@@ -11,8 +11,8 @@ async function swipeToast(page,dx,dy=0,fromButton=false){
   await page.mouse.move(x+dx,y+dy,{steps:10});await page.mouse.up();
 }
 test('Deshacer: un segundo de protección, deslizar a ambos lados y no activar la acción',async({page})=>{
-  await page.goto('/');
-  await page.clock.install();await page.clock.pauseAt(new Date());
+  // Fecha fija: en diciembre Recordatorios se abre solo y tapa el aviso.
+  await page.clock.install({time:new Date('2026-11-20T10:00:00')});await page.goto('/');await page.clock.pauseAt(new Date('2026-11-20T10:00:05'));
   await page.evaluate(()=>{window.undoCount=0;showToast('Cambio de prueba','success',()=>window.undoCount++);});
   await page.clock.runFor(350);
   await swipeToast(page,130);
@@ -31,7 +31,8 @@ test('Deshacer: un segundo de protección, deslizar a ambos lados y no activar l
   expect(await page.evaluate(()=>window.undoCount)).toBe(0);
 });
 test('Deshacer conserva los toques, descarta gestos verticales y reinicia cada aviso',async({page})=>{
-  await page.goto('/');await page.clock.install();await page.clock.pauseAt(new Date());
+  // Fecha fija: en diciembre Recordatorios se abre solo y tapa el aviso.
+  await page.clock.install({time:new Date('2026-11-20T10:00:00')});await page.goto('/');await page.clock.pauseAt(new Date('2026-11-20T10:00:05'));
   await page.evaluate(()=>{window.undoCount=0;showToast('Cambio','info',()=>{window.undoCount++;showToast('Deshecho','success');});});
   await page.clock.runFor(1100);
   await swipeToast(page,6,-100);

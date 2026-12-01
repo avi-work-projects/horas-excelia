@@ -1,6 +1,8 @@
 const {exportFile}=require('./export-helper');
 const {test,expect}=require('@playwright/test');
 const {fullChannel}=require('./browser-channel.cjs');
+/* Fecha fija por defecto (cada prueba puede fijar otra): en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
+test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 // Usa el navegador completo para probar handles de carpetas reales al recargar,
 // también en Linux; sigue ejecutándose sin ventanas visibles.
 test.use({viewport:{width:400,height:880},isMobile:true,hasTouch:true,channel:fullChannel});

@@ -1,5 +1,7 @@
 const {test,expect}=require('@playwright/test');
 require('./vpn-confirmation-fixture.cjs').confirmedVpn(test,'https://home-maintenance.test.ts.net');
+/* Fecha fija por defecto (cada prueba puede fijar otra): en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
+test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 const origin='https://home-maintenance.test.ts.net/';
 async function setup(page,context,{queued=false}={}){
   const calls={hours:0,invoices:[],jobs:0},jobId='10000000-0000-4000-8000-000000000001';let phase='running',offline=false,bundle;

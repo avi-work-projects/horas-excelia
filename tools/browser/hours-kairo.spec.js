@@ -7,6 +7,8 @@ async function syncFromHome(page){
 }
 
 const {spawn}=require('node:child_process');
+/* Fecha fija por defecto (cada prueba puede fijar otra): en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
+test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 const base='https://synthetic-hours.test.ts.net/';
 let demo;
 test.beforeAll(async()=>{

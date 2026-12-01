@@ -1,4 +1,6 @@
 const {test,expect}=require('@playwright/test');
+/* Fecha fija por defecto (cada prueba puede fijar otra): en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
+test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 /* Botón Atrás del móvil (v576): page.goBack() produce el mismo popstate que el
    gesto o el botón Atrás de Android. Cada paso cierra solo la capa de arriba. */
 test.use({timezoneId:'Europe/Madrid'});

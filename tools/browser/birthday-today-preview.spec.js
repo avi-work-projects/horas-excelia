@@ -1,4 +1,6 @@
 const {test,expect}=require('@playwright/test');
+/* Fecha fija por defecto (cada prueba puede fijar otra): en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
+test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 test.use({isMobile:true,hasTouch:true,viewport:{width:400,height:880}});
 for(const count of [1,2])test(`captura: ${count} cumpleaños hoy`,async({page},testInfo)=>{
  await page.clock.setFixedTime(new Date(2026,9,11,12));

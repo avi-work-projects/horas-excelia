@@ -1,4 +1,6 @@
 const {test,expect}=require('@playwright/test');
+/* Fecha fija por defecto (cada prueba puede fijar otra): en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
+test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 test.beforeEach(async({page})=>{
  await page.clock.setFixedTime(new Date('2026-10-15T15:20:00+02:00'));await page.addInitScript(()=>{sessionStorage.setItem('excelia-popup-dismissed','1');localStorage.setItem('excelia-theme-v1','light');localStorage.setItem('excelia-nav-icons-v1','professional');});await page.goto('/');
  await page.evaluate(()=>{const original=swipePreviewRoot;swipePreviewRoot=function(frame,copy,source,scene){if(frame.classList.contains('swipe-live-incoming'))window.qualityPreview=copy;else window.qualityOutgoing=copy;return original(frame,copy,source,scene);};});

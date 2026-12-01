@@ -1,5 +1,7 @@
 const {test,expect}=require('@playwright/test');
 const {chooseTime}=require('./time-picker-helper');
+/* Fecha fija por defecto (cada prueba puede fijar otra): en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
+test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 test.use({serviceWorkers:'block'});
 test.beforeEach(async({page})=>{
  await page.clock.setFixedTime(new Date(2026,9,13,10));

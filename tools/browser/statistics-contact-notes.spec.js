@@ -1,4 +1,6 @@
 const {test,expect}=require('@playwright/test');
+/* Fecha fija por defecto (cada prueba puede fijar otra): en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
+test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date(2026,9,11,12));await page.addInitScript(()=>{sessionStorage.setItem('excelia-popup-dismissed','1');localStorage.setItem('excelia-theme-v1','light');localStorage.setItem('excelia-nav-icons-v1','professional');window.copiedText='';Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{copiedText=text;}}});});await page.goto('/');await page.evaluate(()=>EV_STATS_YEAR='all');});
 test('datos agrupados: migración, ocho correos y direcciones, cuentas, tarjetas y copia asociada',async({page},info)=>{
  await page.evaluate(()=>appStorage.setItem(CONTACT_DATA_KEY,JSON.stringify({email:'old@example.invalid',address:'Calle Antigua',postal:'00000',city:'Lugar Antiguo',iban:'CUENTA ANTIGUA'})));

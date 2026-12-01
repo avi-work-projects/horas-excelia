@@ -1,5 +1,7 @@
 const {test,expect}=require('@playwright/test');
 require('./vpn-confirmation-fixture.cjs').confirmedVpn(test,'https://auth-review.test.ts.net');
+/* Fecha fija por defecto (cada prueba puede fijar otra): en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
+test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 const base='https://auth-review.test.ts.net/';
 test('MFA se avisa sin consultar el buzón y se retira tras recuperar acceso',async({page,context},info)=>{
   await page.setViewportSize({width:393,height:840});

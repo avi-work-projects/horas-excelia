@@ -1,5 +1,7 @@
 const {test,expect}=require('@playwright/test');
 const fixture=require('../visual-map/fixture.cjs');
+/* Fecha fija por defecto (cada prueba puede fijar otra): en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
+test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 const scenarios=[
  {label:'A',rateType:'daily',rateValue:300,hoursMode:'real'},
  {label:'B',rateType:'salary',rateValue:52000,hoursMode:'real'},

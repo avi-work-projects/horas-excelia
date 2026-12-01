@@ -1,4 +1,6 @@
 const {test,expect}=require('@playwright/test');
+/* Fecha fija por defecto (cada prueba puede fijar otra): en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
+test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 test('Todos con selector anual, alternancia VIP y enlaces estadísticos',async({page},info)=>{
  await page.clock.setFixedTime(new Date(2026,9,12,12));await page.addInitScript(()=>{sessionStorage.setItem('excelia-popup-dismissed','1');localStorage.setItem('excelia-theme-v1','light');localStorage.setItem('excelia-nav-icons-v1','professional');});await page.goto('/');
  await page.evaluate(()=>{EVENTS=[{id:'r',kind:'grande',type:'Casa Rural',title:'Casa Rural de Prueba',start:'2026-09-01',end:'2026-09-03',color:'#8b5e34'},{id:'m',kind:'puntual',type:'Médico',title:'Médico de Prueba',start:'2026-09-02',end:'2026-09-02',color:'#328a70'},{id:'p',kind:'puntual',type:'Cine',title:'Cine de Prueba',start:'2026-09-03',end:'2026-09-03',color:'#328a70'},{id:'old',kind:'grande',type:'Viaje',title:'Viaje Antiguo',start:'2025-09-01',end:'2025-09-03',color:'#328a70'}];EV_TYPES_PAST=false;});

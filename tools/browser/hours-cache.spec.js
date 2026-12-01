@@ -1,5 +1,7 @@
 const {test,expect}=require('@playwright/test');
 require('./vpn-confirmation-fixture.cjs').confirmedVpn(test,'https://synthetic-cache.test.ts.net');
+/* Fecha fija por defecto (cada prueba puede fijar otra): en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
+test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 test.use({timezoneId:'Europe/Madrid'});
 const base='https://synthetic-cache.test.ts.net/';
 async function setup(page,context){
