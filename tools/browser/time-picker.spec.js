@@ -1,5 +1,7 @@
 const {test,expect}=require('@playwright/test');
 const {chooseTime}=require('./time-picker-helper');
+/* Fecha fija por defecto: en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
+test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 test('referencia invisible, cancelar, minutos exactos y quitar hora de inicio',async({page})=>{
   await page.addInitScript(()=>sessionStorage.setItem('excelia-popup-dismissed','1'));
   await page.goto('/');await page.locator('#eventsBtn').click();

@@ -2,7 +2,9 @@ const {exportFile}=require('./export-helper');
 const {chooseTime}=require('./time-picker-helper');
 const {test,expect}=require('@playwright/test');
 // Estas pruebas inspeccionan el archivo descargado; Compartir se valida en export-sharing.spec.js.
-test.beforeEach(async({page})=>{await page.addInitScript(()=>Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>false}));});
+/* Fecha fija por defecto (las pruebas que necesitan otra la cambian): en diciembre
+   Recordatorios se abre solo para pedir el CSV del año siguiente y tapaba la pantalla. */
+test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));await page.addInitScript(()=>Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>false}));});
 
 test('rutina flexible: cupo del primer mes, sesiones pasadas y conservación al editar',async({page})=>{
  await page.clock.setFixedTime(new Date('2026-09-25T09:00:00'));

@@ -1,4 +1,6 @@
 const {test,expect}=require('@playwright/test');
+/* Fecha fija por defecto: en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
+test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 test.use({isMobile:true,hasTouch:true});
 
 for(const width of [360,400,440])for(const theme of ['dark','light']){

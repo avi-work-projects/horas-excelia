@@ -501,6 +501,7 @@ function closeEvAlarm(){
   cerrarPanel('evAlarmWrap','evAlarmOv',function(){
     refreshEvents();
     if(typeof refreshBday==='function')refreshBday();
+    if(typeof homeReminderRefresh==='function')homeReminderRefresh();
   });
 }
 
@@ -542,6 +543,8 @@ function bindEvAlarmEvents(ev,firstDate){
   });
   var editBtn=document.getElementById('evAlarmEdit');
   if(editBtn)editBtn.addEventListener('click',function(){
+    /* Abierto desde Recordatorios: se edita como desde ellos, abriendo Eventos. */
+    if(editBtn.closest('#homePopup')&&typeof homeReminderEdit==='function'){closeEvAlarm();homeReminderEdit({event:ev,date:evIsoDate(firstDate)});return;}
     closeEvAlarm();setTimeout(function(){if(ev._rut)openRutForm(ev._rut);else openEvForm(ev,null);},310);
   });
   /* Atajos "1 h / 30 min antes": son interruptores. Con uno marcado, la hora

@@ -1,5 +1,7 @@
 const {test,expect}=require('@playwright/test');
 const {execFileSync}=require('node:child_process');
+/* Fecha fija por defecto: en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
+test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 function invoiceFixture(state='review'){return execFileSync(process.platform==='win32'?'python':'python3',['-c',`from invoice_month_review import render
 from datetime import datetime, timezone
 row={'id':2,'status':'${state}','data':{'period':'2026-11','number':'11-01/2026','send_date':'2026-11-20','display':{'total':1234.56,'days':20,'base':1200,'vat':252,'withholding':217.44},'to':'destino@example.invalid','subject':'Factura de noviembre','body':'Correo sintético de revisión.'}}

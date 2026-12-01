@@ -2,6 +2,8 @@ const {test,expect}=require('@playwright/test');
 require('./vpn-confirmation-fixture.cjs').confirmedVpn(test,'https://synthetic-kairo.test.ts.net');
 const receiverHtml=require('./kairo-receiver-fixture.cjs');
 const {verifyInvoiceExport}=require('../verify-invoice-export');
+/* Fecha fija por defecto: en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
+test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 const base='https://synthetic-kairo.test.ts.net/facturas/';
 test.use({viewport:{width:393,height:880},isMobile:true,hasTouch:true});
 

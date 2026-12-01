@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v583 — Continuar la factura en Kairo';
+var APP_VERSION = 'v584 — Recordatorios renovados y alarmas desde cada fila';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

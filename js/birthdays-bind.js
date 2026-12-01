@@ -339,6 +339,8 @@ function bindBdayUpcoming(root){
 }
 
 function bdayPanelHost(){
+  /* Desde Recordatorios el panel se abre encima de ellos. */
+  var home=document.getElementById('homePopup');if(home&&home.style.display==='flex')return home;
   var events=document.getElementById('eventsOverlay');
   return events&&events.classList.contains('open')?events:document.body;
 }

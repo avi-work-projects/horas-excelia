@@ -28,6 +28,11 @@ function backTopFullOverlay(){
 function backCloseTop(){
   var dialog=backTopDialog();
   if(dialog){var ev=new Event('cancel',{cancelable:true});dialog.dispatchEvent(ev);if(!ev.defaultPrevented&&dialog.open)dialog.close();return true;}
+  /* Los desplegables de la cabecera quedan por encima de cualquier panel. */
+  var menu=document.querySelector('#dataMenu.open');
+  if(menu&&typeof closeSettingsMenu==='function'){closeSettingsMenu();return true;}
+  var alarm=document.querySelector('#alarmPanel.open');
+  if(alarm&&typeof closeAlarmPanel==='function'){closeAlarmPanel();return true;}
   var bd=backTopBackdrop();
   if(bd){
     /* Si el panel tiene su flecha ← (o ×), Atrás hace lo mismo que ella: en
@@ -36,10 +41,6 @@ function backCloseTop(){
     if(own)own.click();else bd.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));
     return true;
   }
-  var menu=document.querySelector('#dataMenu.open');
-  if(menu&&typeof closeSettingsMenu==='function'){closeSettingsMenu();return true;}
-  var alarm=document.querySelector('#alarmPanel.open');
-  if(alarm&&typeof closeAlarmPanel==='function'){closeAlarmPanel();return true;}
   var ov=backTopFullOverlay();
   if(ov){
     var back=[].find.call(ov.querySelectorAll('.sy-back'),function(b){return !b.closest('.app-panel')&&backVisible(b);});

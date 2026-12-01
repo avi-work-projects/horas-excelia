@@ -1,4 +1,6 @@
 const {test,expect}=require('@playwright/test');
+/* Fecha fija por defecto: en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
+test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 async function openBirthdays(page){await page.goto('/');await page.locator('#eventsBtn').click();await page.locator('#evViewBday').click();}
 test.beforeEach(async({page})=>{await page.addInitScript(()=>{sessionStorage.setItem('excelia-popup-dismissed','1');const today=new Date();const person=(name,offset)=>{const d=new Date(today);d.setDate(d.getDate()+offset);return {name,day:d.getDate(),month:d.getMonth()+1,vip:true}};localStorage.setItem('excelia-bdays-v1',JSON.stringify([person('Hoy A',0),person('Hoy B',0),person('Limite',14),person('Lejano',15),person('Ayer',-1)]));});});
 test('alarma: hoy y 14 días sí, 15 y pasado no; protege acceso desde eventos',async({page})=>{

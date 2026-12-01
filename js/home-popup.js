@@ -2,9 +2,24 @@
 var HOME_BIRTHDAYS_OPEN=false;
 var HOME_REMINDER_EDITING=null; // Fila puntual que ofrece Editar/Cancelar, sin modificar datos.
 function homeReminderColor(ev){return ev._rut?getEvDisplayColor(ev):getEvType(ev)==='Ensayos boda'?'#92334d':evTypeColor(getEvKind(ev),getEvType(ev));}
-function homeReminderEventText(time,content,ev){
-  var marker=ev?(getEvType(ev)==='Asturias'?'<span class="home-reminder-asturias" style="background:'+fakeTrans(EV_TYPE_COLORS['grande|Asturias'],.65)+'">'+EV_FILTER_SHORT.Asturias+'</span>':evUpcomingMarkHtml(ev)):'&#128197;';
-  var alarm=ev&&isEvAlarmSet(ev.id)?'<span class="home-reminder-alarm" role="img" aria-label="Alarma creada" title="Alarma creada">⏰</span>':'';
+/* Avisos de Pendientes: un símbolo dibujado por tipo, en el tono del panel o en rojo si urge. */
+var HOME_WARN_ICONS={
+  csv:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/>',
+  routine:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M12 13v5m-2.5-2.5h5"/>',
+  wedding:'<circle cx="12" cy="15" r="6"/><path d="m9.5 6 2.5-3 2.5 3-2.5 3z"/>',
+  week:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>'
+};
+function homeWarnHtml(icon,text,urgent){
+  return {type:'warn',urgent:!!urgent,text:'<span class="home-warn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+HOME_WARN_ICONS[icon]+'</svg></span><span class="home-warn-text">'+text+'</span>'};
+}
+/* Campana de cada fila: rellena si hay alarma, tachada si no. Abre el panel de alarma de siempre. */
+function homeAlarmBtnHtml(on,name){
+  return '<button type="button" class="home-alarm-btn'+(on?' on':'')+'" data-reminder-alarm aria-label="'+(on?'Alarma creada':'Sin alarma')+' · '+escHtml(name)+'" title="'+(on?'Alarma creada':'Crear alarma')+'">'+bellIconHtml(on?'on':'off')+'</button>';
+}
+function homeReminderEventText(time,content,ev,ds){
+  var marker=ev?(getEvType(ev)==='Asturias'?'<span class="home-reminder-asturias" style="background:'+fakeTrans(EV_TYPE_COLORS['grande|Asturias'],.65)+'">'+EV_FILTER_SHORT.Asturias+'</span>':evUpcomingMarkHtml(ev)):'';
+  var set=!!(ev&&isEvAlarmSet(ev.id)),can=!!(ev&&ds&&evAlarmOptions(ev,ds).length);
+  var alarm=set||can?homeAlarmBtnHtml(set,content):'<span class="home-alarm-space" aria-hidden="true"></span>';
   return '<span class="home-reminder-symbol" aria-hidden="true">'+marker+'</span><span class="home-reminder-text"><span class="home-reminder-content">'+escHtml(content)+'</span></span><span class="home-reminder-meta"><span class="home-reminder-when">'+escHtml(time||'Sin hora')+'</span>'+alarm+'</span>';
 }
 function homeReminderNoteHtml(ev,ds){
@@ -34,7 +49,7 @@ function homeReminderEvents(today){
         if(!bodaPlaceOf(ev))content+=' · Sin sala';
       }
       if(ev._rutSkip)content+=' · Cancelada';
-      items.push({event:ev,date:ds,title:content,days:days,time:time||'',type:'event',color:homeReminderColor(ev),text:homeReminderEventText(time,content,ev)+bodaUltimoEnsayoHtml(ev),note:homeReminderNoteHtml(ev,ds)});
+      items.push({event:ev,date:ds,title:content,days:days,time:time||'',type:'event',color:homeReminderColor(ev),text:homeReminderEventText(time,content,ev,ds)+bodaUltimoEnsayoHtml(ev),note:homeReminderNoteHtml(ev,ds)});
     });
   }
   return items.sort(function(a,b){return a.days-b.days||evUpcomingCompare(a.event,b.event);});
@@ -42,19 +57,19 @@ function homeReminderEvents(today){
 function homeReminderTasksHtml(){
   var pending=tasksItems(tasksData(),'pending');
   var h='<section class="home-pending-tasks" aria-label="Tareas pendientes"><div class="home-pending-heading"><strong>Tareas pendientes</strong></div>';
-  if(pending.length){h+='<ul>';pending.slice(0,3).forEach(function(t){h+='<li>'+escHtml(t.title)+'</li>';});h+='</ul>';}
+  if(pending.length){h+='<ul>';pending.slice(0,3).forEach(function(t){var c=TASKS_COLORS[t.color]&&TASKS_COLORS[t.color].hex;h+='<li><span class="home-task-dot"'+(c?' style="background:'+c+'"':'')+' aria-hidden="true"></span><span>'+escHtml(t.title)+'</span></li>';});h+='</ul>';}
   else h+='<p>No tienes tareas pendientes.</p>';
   return h+'</section>';
 }
 function homeReminderCardHtml(it){
   var hasNotes=it.type==='event'&&!!it.note;
-  var attrs=' class="home-popup-item '+it.type+(hasNotes?' home-reminder-disclosure':'')+'"'+(it.color?' style="--reminder-color:'+it.color+'"':'');
+  var attrs=' class="home-popup-item '+it.type+(it.urgent?' urgent':'')+(hasNotes?' home-reminder-disclosure':'')+'"'+(it.color?' style="--reminder-color:'+it.color+'"':'');
   if(it.person)attrs+=' data-reminder-birthday="'+BDAYS.indexOf(it.person)+'" data-birthday-days="'+it.days+'"';
   if(it.type!=='event')return '<div'+attrs+'>'+it.text+'</div>';
   attrs+=' data-reminder-id="'+escHtml(it.event.id)+'" data-reminder-date="'+it.date+'"';
   var actions=isEvBarAlways(it.event)?'':'<span class="home-reminder-edit-actions" hidden><button type="button" data-reminder-edit>Editar</button><button type="button" data-reminder-cancel aria-label="Cancelar edición">×</button></span>';
   if(!hasNotes)return '<div'+attrs+'><div class="home-reminder-row">'+it.text+actions+'</div></div>';
-  return '<details'+attrs+'><summary class="home-reminder-row" aria-label="Notas de '+escHtml(it.title||it.event.title||getEvType(it.event))+'">'+it.text+'<span class="home-reminder-toggle" aria-hidden="true"></span>'+actions+'</summary><div class="home-reminder-expanded">'+it.note+'</div></details>';
+  return '<details'+attrs+'><summary class="home-reminder-row" aria-label="Notas de '+escHtml(it.title||it.event.title||getEvType(it.event))+'">'+it.text+'<span class="home-reminder-toggle" aria-hidden="true"><span class="ev-tax-chevron"></span></span>'+actions+'</summary><div class="home-reminder-expanded">'+it.note+'</div></details>';
 }
 function homeReminderGroup(title,content,extra,tone){
   return '<section class="home-reminder-group'+(tone?' home-reminder-'+tone:'')+(['today','tomorrow'].indexOf(tone)!==-1?' home-reminder-day':'')+'" aria-label="'+title+'"><h3>'+title+(extra?'<small>'+extra+'</small>':'')+'</h3><div class="home-reminder-rows">'+content+'</div></section>';
@@ -62,7 +77,7 @@ function homeReminderGroup(title,content,extra,tone){
 function homeReminderPendingHtml(warnings){
   var count=tasksItems(tasksData(),'pending').length;
   var button='<button type="button" id="homeTasksOpen" class="home-tasks-button">'+TASKS_ICON+'<span>Mis tareas'+(count?' ('+count+')':'')+'</span><span aria-hidden="true">›</span></button>';
-  return '<section class="home-reminder-pending'+(count||warnings.length?' has-pending':'')+'" aria-label="Pendientes"><div class="home-pending-header"><strong>Pendientes</strong>'+button+'</div><div class="home-pending-body">'+homeReminderTasksHtml()+(warnings.length?'<div class="home-pending-warnings" aria-label="Avisos pendientes">'+warnings.map(homeReminderCardHtml).join('')+'</div>':'')+'</div></section>';
+  return '<section class="home-reminder-pending'+(count||warnings.length?' has-pending':'')+(warnings.some(function(w){return w.urgent;})?' has-urgent':'')+'" aria-label="Pendientes"><div class="home-pending-header"><strong>Pendientes</strong>'+button+'</div><div class="home-pending-body">'+homeReminderTasksHtml()+(warnings.length?'<div class="home-pending-warnings" aria-label="Avisos pendientes">'+warnings.map(homeReminderCardHtml).join('')+'</div>':'')+'</div></section>';
 }
 function homeReminderLargeHtml(items){
   var grouped=new Map();
@@ -74,7 +89,7 @@ function homeReminderLargeHtml(items){
     var status=it.date>ev.start?(it.date===ev.end?'Termina hoy':'En curso'):(it.days?'Empieza mañana':'Empieza hoy');
     var legs=list.filter(function(x){return x.time;}).map(function(x){return (x.days?'Mañana':'Hoy')+' · '+(x.date===ev.start?'Ida':'Vuelta')+' '+x.time;});
     var note=list.map(function(x){return x.note?'<div class="home-reminder-day-note"><small>'+(x.days?'Mañana':'Hoy')+'</small>'+x.note+'</div>':'';}).join('');
-    var text=homeReminderEventText(status,ev.title||getEvType(ev),ev)+'<span class="home-reminder-period">'+escHtml(period+(legs.length?' · '+legs.join(' · '):''))+'</span>';
+    var text=homeReminderEventText(status,ev.title||getEvType(ev),ev,it.date)+'<span class="home-reminder-period">'+escHtml(period+(legs.length?' · '+legs.join(' · '):''))+'</span>';
     h+=homeReminderCardHtml(Object.assign({},it,{title:ev.title||getEvType(ev),text:text,note:note}));
   });
   return h;
@@ -104,7 +119,7 @@ function homeReminderItemsHtml(items){
   return h;
 }
 function closeHomePopup(){
-  HOME_REMINDER_EDITING=null;
+  HOME_REMINDER_EDITING=null;
   document.getElementById('homePopup').style.display='none';
   try{sessionStorage.setItem('excelia-popup-dismissed','1');}catch(e){}
 }
@@ -120,6 +135,19 @@ function homeReminderEdit(item){
     if(getEvType(ev)==='Ensayos boda'){openBodaClaseForm(ev,function(){refreshEvents();});return;}
     EV_EDIT_DS=item.date;openEvForm(ev);
   });
+}
+function homeReminderAlarm(item){
+  if(item.person){openBdayAlarm(item.person);return;}
+  openEvAlarm(item.event,new Date(item.date+'T00:00:00'),document.getElementById('homePopup'));
+}
+/* Al cerrar un panel de alarma abierto desde aquí, la campana se repinta sin perder la posición. */
+function homeReminderRefresh(){
+  var pop=document.getElementById('homePopup'),content=document.getElementById('homePopupContent');
+  if(!pop||pop.style.display!=='flex'||!content)return;
+  var top=content.scrollTop,open=HOME_BIRTHDAYS_OPEN;
+  openHomePopup(true);
+  if(open){var toggle=document.getElementById('homeBirthdayToggle');if(toggle)toggle.click();}
+  content.scrollTop=top;
 }
 function homeReminderSelectEdit(content,item){
   HOME_REMINDER_EDITING=item||null;
@@ -141,6 +169,8 @@ function bindHomeReminderEditing(content,items){
     card.addEventListener('pointerdown',function(){card._lpFired=0;},true);
     card.addEventListener('click',function(e){if(card._lpFired){card._lpFired=0;e.preventDefault();e.stopImmediatePropagation();}},true);
     if(edit)edit.onclick=function(e){e.preventDefault();e.stopPropagation();homeReminderEdit(item);};
+    var bell=card.querySelector('[data-reminder-alarm]');
+    if(bell)bell.onclick=function(e){e.preventDefault();e.stopPropagation();if(card._lpFired){card._lpFired=0;return;}homeReminderAlarm(item);};
     if(cancel)cancel.onclick=function(e){e.preventDefault();e.stopPropagation();homeReminderSelectEdit(content,null);target.focus({preventScroll:true});};
     card.addEventListener('keydown',function(e){
       if(e.key==='F2'){e.preventDefault();e.stopPropagation();choose();if(edit)edit.focus({preventScroll:true});}
@@ -152,25 +182,25 @@ function openHomePopup(force){
   loadEvAlarms();
   var csvWarnings=csvPendingWarnings(new Date()),routineWarnings=rutFlexWarnings(evDk(new Date())),pendingTasks=tasksReminder(new Date());
   try{if(!force&&sessionStorage.getItem('excelia-popup-dismissed')&&!csvWarnings.length&&!routineWarnings.length&&!pendingTasks.length)return;}catch(e){}
-  var items=csvWarnings.map(function(it){return {type:'warn',text:'&#9888; '+escHtml(it.text)};});
-  routineWarnings.forEach(function(it){items.push({type:'warn',text:'&#128197; '+escHtml(it.text)});});
+  var items=csvWarnings.map(function(it){return homeWarnHtml('csv',escHtml(it.text));});
+  routineWarnings.forEach(function(it){items.push(homeWarnHtml('routine',escHtml(it.text)));});
   if(typeof bodaUrgentCouples==='function')bodaUrgentCouples().forEach(function(c){
     var falta=bodaProgress(c).falta;
-    items.push({type:'warn',text:'&#128141; <strong>'+escHtml(c.name)+'</strong> boda el '+_bodaFmtCorto(c.weddingDate).slice(4)+' · '+(falta===1?'falta 1 clase':'faltan '+falta+' clases')+' por asignar'});
+    items.push(homeWarnHtml('wedding','<strong>'+escHtml(c.name)+'</strong> boda el '+_bodaFmtCorto(c.weddingDate).slice(4)+' · '+(falta===1?'falta 1 clase':'faltan '+falta+' clases')+' por asignar',true));
   });
   var today=new Date();today.setHours(0,0,0,0);
   homeSubmissionWarnings(today.getFullYear(),today.getMonth()).forEach(function(row){
     var review=['changed','duplicate','uncertain','draft','unverified','ambiguous-thread'].includes(row.state);
     var label='Semana del '+fd(row.mon);
-    items.push({type:'warn',text:'&#128221; <strong>'+label+'</strong> '+(review?'por revisar':hoursRemoteConfigured()?'sin enviar ni programar':'sin enviar')});
+    items.push(homeWarnHtml('week','<strong>'+label+'</strong> '+(review?'por revisar':hoursRemoteConfigured()?'sin enviar ni programar':'sin enviar'),review));
   });
   var birthdays=[];
   bdayItemsInRange(today,-BDAY_RECENT_DAYS,BDAY_RECENT_DAYS+8).forEach(function(it){
     var b=it.b,diff=it.diff,when=diff===0?'Hoy':bdayRelativeLabel(diff);
     var status=diff<0?'past':diff===0?'today':diff===1?'tomorrow':'upcoming';
     var date=b.day+' de '+MN[b.month-1];
-    var detail=diff<0?date:date+' · '+(isBdayAlarmSet(b)?'Alarma creada':'Sin alarma');
-    birthdays.push({days:diff,person:b,date:evDk(it.date),type:b.vip?'vip':'bday',text:'<span class="home-birthday-line home-birthday-'+status+'">'+(b.vip?'<img class="home-reminder-vip" src="./VIP.png" alt="VIP">':bdaySymbolHtml())+'<span class="home-birthday-name" title="'+escHtml(b.name)+'"><strong>'+escHtml(b.name)+'</strong><span class="home-reminder-content">'+detail+'</span></span><span class="home-reminder-when">'+when+'</span></span>'});
+    var set=isBdayAlarmSet(b),bell=diff<0?'':set||bdayCanSetAlarm(b)?homeAlarmBtnHtml(set,b.name):'<span class="home-alarm-space" aria-hidden="true"></span>';
+    birthdays.push({days:diff,person:b,date:evDk(it.date),type:b.vip?'vip':'bday',text:'<span class="home-birthday-line home-birthday-'+status+'">'+(b.vip?'<img class="home-reminder-vip" src="./VIP.png" alt="VIP">':bdaySymbolHtml())+'<span class="home-birthday-name" title="'+escHtml(b.name)+'"><strong>'+escHtml(b.name)+'</strong><span class="home-reminder-content">'+date+'</span></span><span class="home-reminder-when">'+when+'</span>'+bell+'</span>'});
   });
   birthdays.sort(function(a,b){return a.days-b.days||(a.type==='vip'?0:1)-(b.type==='vip'?0:1);});
   items=items.concat(birthdays,homeReminderEvents(today));

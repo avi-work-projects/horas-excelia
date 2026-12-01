@@ -73,8 +73,9 @@ test('recordatorios agrupados: pendientes primero, símbolos propios y alarmas p
   await expect(page.locator('.home-reminder-group>h3')).toHaveText(['CumpleañosPróximos 7 días','Planes en curso y próximos','Hoy2 eventos','Mañana1 evento']);
   await expect(page.locator('.home-birthday-line>.bday-symbol')).toHaveCount(1);
   await expect(page.locator('.home-reminder-vip')).toBeVisible();
-  await expect(page.locator('[data-reminder-id=dinner] .home-reminder-alarm')).toHaveText('⏰');
-  await expect(page.locator('[data-reminder-id=lunch] .home-reminder-alarm')).toHaveCount(0);
+  // v584: campana rellena con alarma y tachada sin ella; las dos abren el panel de alarma.
+  await expect(page.locator('[data-reminder-id=dinner] .home-alarm-btn.on')).toHaveAttribute('title','Alarma creada');
+  await expect(page.locator('[data-reminder-id=lunch] .home-alarm-btn:not(.on)')).toHaveAttribute('title','Crear alarma');
   await expect(page.locator('[data-reminder-id=trip]')).toHaveCount(1);
   await expect(page.locator('[data-reminder-id=trip]')).toContainText('Mañana · Vuelta 18:00');
   await expect(page.locator('[aria-label=Hoy] .home-reminder-content')).toHaveText(['Comida familiar','Cena con amigos']);
@@ -115,7 +116,8 @@ test('recordatorios agrupados: pendientes primero, símbolos propios y alarmas p
   await page.evaluate(()=>{EVENTS=EVENTS.filter(ev=>ev.id!=='empty-trip');openHomePopup(true);});
   await page.locator('#homePopupContent').evaluate(el=>el.scrollTop=0);
   await page.screenshot({path:'test-results/recordatorios-claro.png'});
-  const tones=await page.locator('.home-reminder-day>.home-reminder-rows').evaluateAll(es=>es.map(el=>getComputedStyle(el).backgroundColor));
+  // v584: cada día lleva su color en la cabecera y el contorno; las filas son blancas.
+  const tones=await page.locator('.home-reminder-day').evaluateAll(es=>es.map(el=>getComputedStyle(el).borderTopColor+'|'+getComputedStyle(el.querySelector('h3')).color));
   expect(tones[0]).not.toBe(tones[1]);
   const rows=await page.locator('[aria-label=Hoy] .home-popup-item').evaluateAll(es=>es.map(el=>{const r=el.getBoundingClientRect();return {top:r.top,bottom:r.bottom,bg:getComputedStyle(el).backgroundColor};}));
   expect(rows[0].bg).toBe(rows[1].bg);expect(rows[1].top-rows[0].bottom).toBeLessThan(1);

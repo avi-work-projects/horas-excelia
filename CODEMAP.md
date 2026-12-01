@@ -16,16 +16,16 @@
 
 **Funciones:** saveAlarms:18 · addAlarm:24 · removeAlarm:31 · isAlarmPast:36 · nextAlarmTime:44 · requestMacroAlarm:50 · settled:54
 
-### js/birthdays-bind.js  _(355 líneas)_
-**Funciones:** bindBdayFormEvents:1 · openBday:49 · closeBday:53 · refreshBday:54 · applyBdaySearch:58 · bindBdayEvents:93 (!208) · updateListOffset:99 · _bdResetScroll:139 · _bdScrollToToday:141 · bindBdayUpcoming:301 · bdayPanelHost:341 · openBdayCalendarDay:346 · close:347
+### js/birthdays-bind.js  _(357 líneas)_
+**Funciones:** bindBdayFormEvents:1 · openBday:49 · closeBday:53 · refreshBday:54 · applyBdaySearch:58 · bindBdayEvents:93 (!208) · updateListOffset:99 · _bdResetScroll:139 · _bdScrollToToday:141 · bindBdayUpcoming:301 · bdayPanelHost:341 · openBdayCalendarDay:348 · close:349
 
 ### js/birthdays-groups.js  _(95 líneas)_
 **Estado global:** BDAY_GROUP_DEFAULTS:2 · BDAY_GROUP_FILTER:3 · BDAY_EDIT_GROUP:4 · BDAY_GROUP_PENDING:5 · BDAY_SHOW_GROUPS:6
 
 **Funciones:** bdayNormalizeGroup:7 · bdayGroups:14 · bdayGroupCatalog:15 · bdayGroupHue:17 · bdayGroupTags:18 · bdayGroupMatch:19 · bdayGroupChips:20 · renderBdayGroupTools:21 · bdayGroupFilterLabel:29 · renderBdayGroupPickerFields:30 · renderBdayGroupFields:31 · renderBdayPersonGroups:32 · bindBdayCategoryButton:33 · openBdayCategoryPicker:37 · close:38 · bdayReadGroupFields:45 · updateBdayGroupStatus:46 · bindBdayGroupTools:57 · bdaySaveGroupDraft:64 · cancelBdayGroupEdit:70 · openBdayGroupEdit:71 · close:72 · bindBdayGroupEdit:81 · toggleBdayGroupPerson:89
 
-### js/birthdays-panels.js  _(369 líneas)_
-**Funciones:** bdaySwitchPanel:1 · renderBdayNameVip:6 · updateBdayNameVip:7 · renderBdayVipToggle:8 · renderBdayDetail:9 · renderBdayAlarmPanel:27 · fmtDate:39 · openBdayAlarm:94 · back:99 · _bdRefreshBoth:103 · closeBdayAlarm:107 · bindBdayAlarmEvents:109 (!147) · fmtD:228 · rememberDay:231 · onOk:232 · onErr:233 · renderBdayForm:256 · openBdayDetail:284 · savePerson:288 · closeBdayDetail:304 · openBdayForm:307 · back:308 · closeBdayForm:317 · deleteBdayPerson:321 · persist:324 · bindBdayDateFields:327 · update:329 · openBdayDatePicker:341 · close:342 · index:358 · mark:359 · select:360
+### js/birthdays-panels.js  _(370 líneas)_
+**Funciones:** bdaySwitchPanel:1 · renderBdayNameVip:6 · updateBdayNameVip:7 · renderBdayVipToggle:8 · renderBdayDetail:9 · renderBdayAlarmPanel:27 · fmtDate:39 · openBdayAlarm:94 · back:99 · _bdRefreshBoth:103 · closeBdayAlarm:108 · bindBdayAlarmEvents:110 (!147) · fmtD:229 · rememberDay:232 · onOk:233 · onErr:234 · renderBdayForm:257 · openBdayDetail:285 · savePerson:289 · closeBdayDetail:305 · openBdayForm:308 · back:309 · closeBdayForm:318 · deleteBdayPerson:322 · persist:325 · bindBdayDateFields:328 · update:330 · openBdayDatePicker:342 · close:343 · index:359 · mark:360 · select:361
 
 ### js/birthdays-render.js  _(248 líneas)_
 **Estado global:** DN7:95
@@ -233,8 +233,8 @@
 ### js/events-carousel.js  _(60 líneas)_
 **Funciones:** bindEvCarouselDrag:2 · preview:6 · position:15 · clear:20 · finish:24
 
-### js/events-detail.js  _(644 líneas)_
-**Funciones:** openEvDeleteSheet:7 · closeEvDeleteSheet:37 · evDetailTitleColor:40 · renderEvDetailAlarm:49 · evDetailDateText:55 · renderEvLargeFacts:56 · renderEvDetail:70 (!147) · fd2:74 · _fila:167 · evDayCarItems:217 · evCarGo:230 · _evCarShow:238 · openEvDayCarousel:246 · closeEvDayCarousel:254 · openEvDetail:261 (!155) · repaintRoutine:295 · repintar:312 · closeEvDetail:416 · renderEvAlarmPanel:419 · fd2:421 · openEvAlarm:489 · closeEvAlarm:500 · openBdayAlarmFromEvents:508 · bindEvAlarmEvents:513 (!131) · _syncPre:552 · fmtD:582
+### js/events-detail.js  _(647 líneas)_
+**Funciones:** openEvDeleteSheet:7 · closeEvDeleteSheet:37 · evDetailTitleColor:40 · renderEvDetailAlarm:49 · evDetailDateText:55 · renderEvLargeFacts:56 · renderEvDetail:70 (!147) · fd2:74 · _fila:167 · evDayCarItems:217 · evCarGo:230 · _evCarShow:238 · openEvDayCarousel:246 · closeEvDayCarousel:254 · openEvDetail:261 (!155) · repaintRoutine:295 · repintar:312 · closeEvDetail:416 · renderEvAlarmPanel:419 · fd2:421 · openEvAlarm:489 · closeEvAlarm:500 · openBdayAlarmFromEvents:509 · bindEvAlarmEvents:514 (!133) · _syncPre:555 · fmtD:585
 
 ### js/events-form-controls.js  _(89 líneas)_
 **Funciones:** _evFormEl:2 · _evFormAll:3 · _evFormKind:4 · _evFormColor:5 · _evFormSuggestTitle:9 · _evFormTypeUI:14 · _bindEvFormTypes:22 · _bindEvFormCategories:41 · _evFormShapePreviews:56 · _bindEvFormAppearance:59 · _evFormTravelUI:76 · _bindEvFormDetails:82
@@ -299,20 +299,20 @@
 
 **Funciones:** exportFileName:7 · exportDirectoryStore:15 · initExportDirectory:32 · openExportDirectory:52 · close:54 · status:60 · load:61 · renderExportActionIcon:75 · openExportChoice:79 · close:80 · location:85
 
-### js/history-back.js  _(62 líneas)_
+### js/history-back.js  _(63 líneas)_
 **Estado global:** BACK_GUARD_STATE:8 · BACK_BACKDROPS:10
 
-**Funciones:** backVisible:11 · backTopDialog:12 · backTopBackdrop:14 · backTopFullOverlay:22 · backCloseTop:28 · backOnPop:50 · initHistoryBack:56
+**Funciones:** backVisible:11 · backTopDialog:12 · backTopBackdrop:14 · backTopFullOverlay:22 · backCloseTop:28 · backOnPop:51 · initHistoryBack:57
 
 ### js/home-hours.js  _(51 líneas)_
 **Estado global:** HOME_FORMULA_OPEN:3
 
 **Funciones:** homeHourClass:4 · homeMonthHours:5 · renderHomeMonthHours:20 · hours:21 · row:22 · renderHomeMonthSummary:31 · hours:32
 
-### js/home-popup.js  _(205 líneas)_
-**Estado global:** HOME_BIRTHDAYS_OPEN:2 · HOME_REMINDER_EDITING:3
+### js/home-popup.js  _(235 líneas)_
+**Estado global:** HOME_BIRTHDAYS_OPEN:2 · HOME_REMINDER_EDITING:3 · HOME_WARN_ICONS:6
 
-**Funciones:** homeReminderColor:4 · homeReminderEventText:5 · homeReminderNoteHtml:10 · homeReminderEvents:17 · homeReminderTasksHtml:42 · homeReminderCardHtml:49 · homeReminderGroup:59 · homeReminderPendingHtml:62 · homeReminderLargeHtml:67 · homeReminderBirthdaysHtml:82 · homeReminderItemsHtml:93 · closeHomePopup:106 · homeReminderEdit:112 · homeReminderSelectEdit:124 · bindHomeReminderEditing:132 · choose:139 · openHomePopup:151
+**Funciones:** homeReminderColor:4 · homeWarnHtml:12 · homeAlarmBtnHtml:16 · homeReminderEventText:19 · homeReminderNoteHtml:25 · homeReminderEvents:32 · homeReminderTasksHtml:57 · homeReminderCardHtml:64 · homeReminderGroup:74 · homeReminderPendingHtml:77 · homeReminderLargeHtml:82 · homeReminderBirthdaysHtml:97 · homeReminderItemsHtml:108 · closeHomePopup:121 · homeReminderEdit:127 · homeReminderAlarm:139 · homeReminderRefresh:144 · homeReminderSelectEdit:152 · bindHomeReminderEditing:160 · choose:167 · openHomePopup:181
 
 ### js/home-status.js  _(17 líneas)_
 **Funciones:** homeStatusIcon:2 · homeActionLabel:15 · homePanelAction:16
@@ -410,10 +410,10 @@
 
 **Funciones:** kairoVpnConfirmed:11 · rememberKairoVpn:17 · forgetKairoVpn:21 · done:40 · ensureKairoConnection:47 · cancel:54 · ready:55 · mobileWebhookBase:79 · requestMobileMode:89 · mobileModesHtml:107 · initSettingsConnection:112 · linkedBase:115 · paint:116 · say:117 · openMobileConnection:129 · notify:141 · buttons:147 · schedule:151 · foreground:182 · back:190
 
-### js/nav-icons.js  _(70 líneas)_
+### js/nav-icons.js  _(74 líneas)_
 **Estado global:** NAV_ICON_STYLE:2 · NAV_MAIN_ITEMS:4 · NAV_ICON_PATHS:11
 
-**Funciones:** navIconHtml:20 · applyNavIconStyle:26 · openNavIconPicker:33 · closeNavIconPicker:55 · bindNavIconStyle:56 · initMainNavigation:62 · bdaySymbolHtml:67
+**Funciones:** bellIconHtml:21 · navIconHtml:24 · applyNavIconStyle:30 · openNavIconPicker:37 · closeNavIconPicker:59 · bindNavIconStyle:60 · initMainNavigation:66 · bdaySymbolHtml:71
 
 ### js/personal-cards.js  _(66 líneas)_
 **Estado global:** PERSONAL_CARDS_KEY:3 · PERSONAL_CARDS_OPEN:4
@@ -969,15 +969,22 @@
 **Rangos por prefijo de clase:**
 .boda-asg:101-278 · .boda-det:97-100 · .boda-last:15-18 · .contact-shortcuts:204-207 · .data-actions:134-135 · .energy-bar:86-86 · .energy-caption:2-2 · .energy-choice:12-12 · .energy-compare:128-128 · .energy-contract:4-5 · .energy-cost:82-286 · .energy-coverage:73-73 · .energy-extremes:69-69 · .energy-fee:36-37 · .energy-field:7-7 · .energy-fields:9-9 · .energy-info:57-59 · .energy-inline:79-79 · .energy-legend:87-87 · .energy-metric:120-122 · .energy-metrics:119-119 · .energy-overview:61-63 · .energy-period:64-67 · .energy-price:178-183 · .energy-range:88-88 · .energy-reconciliation:72-72 · .energy-scenario:129-129 · .energy-section:56-56 · .energy-supplier:70-123 · .energy-table:3-3 · .energy-tabs:39-50 · .energy-tariff:75-179 · .energy-tax:68-126 · .energy-vat:124-124 · .energy-window:25-118 · .energy-year:6-94 · .ev-btn:141-141 · .ev-cell:272-273 · .ev-day:274-274 · .ev-io:131-131 · .ev-main:159-160 · .ev-order:229-241 · .ev-routine:225-227 · .ev-routines:219-223 · .ev-stat:208-208 · .ev-stats:209-215 · .ev-type:224-224 · .ev-up:250-259 · .ev-upcoming:168-172 · .ev-wk:16-171 · .imp-mode:108-108 · .imp-preview:109-113 · .nav-bar:136-136 · .rut-addition:244-271 · .rut-bulk:189-194 · .rut-card:153-203 · .rut-day:142-148 · .rut-days:145-145 · .rut-dpick:140-269 · .rut-history:185-200 · .rut-hora:149-151 · .rut-month:193-193 · .rut-recovery:139-139 · .rut-routine:155-155 · .rut-session:138-138 · .rut-time:152-152 · .rut-weekdays:146-146 · .sy-body:166-166 · .sy-hdr:253-253
 
-### css/source/home-reminders.css  _(82 líneas)_
+### css/source/home-reminders.css  _(103 líneas)_
 
 **Secciones:**
 
-- Recordatorios de inicio: marco fijo, filas compactas y detalles interiores.:1
-- Excepción de filas unidas: el contorno y el color pertenecen al día.:61
+- Cabecera: título centrado, con un hueco a la izquierda del mismo ancho que Cerrar.:8
+- Panel de grupo:14
+- Filas:25
+- Campana: rellena con alarma, tachada sin ella. Tocarla abre el panel de alarma.:50
+- Edición con pulsación larga:56
+- Cumpleaños:63
+- Pendientes: tareas y avisos:81
+- Mis tareas conserva su morado (el de la ventana de tareas): texto, icono, flecha y círculos.:83
+- Planes de varios días:100
 
 **Rangos por prefijo de clase:**
-.home-birthday:47-59 · .home-pending:71-79 · .home-popup:3-80 · .home-reminder:9-70 · .home-tasks:76-77 · .reminders-access:2-2
+.home-alarm:51-55 · .home-birthday:65-80 · .home-pending:22-94 · .home-popup:6-97 · .home-reminder:15-101 · .home-task:92-92 · .home-tasks:84-86 · .home-warn:98-99 · .reminders-access:5-5
 
 ### css/source/invoices.css  _(127 líneas)_
 

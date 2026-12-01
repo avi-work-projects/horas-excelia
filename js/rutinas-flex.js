@@ -25,7 +25,7 @@ function rutFlexStatus(r,ds){
 function rutFlexWarnings(ds){
   return RUTINAS.filter(function(r){return rutFlexible(r)&&(!r.start||r.start<=ds)&&!rutSuspendedOn(r,ds);}).map(function(r){
     var st=rutFlexStatus(r,ds);
-    return st.missing?{id:r.id,text:r.name+' - Faltan '+st.missing+' sesiones por programar esta semana'+(r.flex.period==='month'?' · '+st.left+' pendientes del mes':'')}:null;
+    return st.missing?{id:r.id,text:r.name+' · '+(st.missing===1?'Falta 1 sesión':'Faltan '+st.missing+' sesiones')+' por programar esta semana'+(r.flex.period==='month'?' · '+st.left+' pendientes del mes':'')}:null;
   }).filter(Boolean);
 }
 function rutFlexSummary(r){

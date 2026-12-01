@@ -1,6 +1,8 @@
 const {test,expect}=require('@playwright/test');
 const {setup,perform,measure}=require('../visual-map/capture.cjs');
 const {scenes,edges}=require('../visual-map/catalog.cjs');
+/* Fecha fija por defecto: en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
+test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 test('El capturador aislado conserva los recorridos y mide los botones de las flechas',async({browser,baseURL},info)=>{
   const {context,page,errors}=await setup(browser,baseURL);
   try{

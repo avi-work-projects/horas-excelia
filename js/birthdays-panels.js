@@ -102,6 +102,7 @@ function openBdayAlarm(b,onBack){
 
 function _bdRefreshBoth(){
   if(typeof refreshEvents==='function')refreshEvents();
+  if(typeof homeReminderRefresh==='function')homeReminderRefresh();
 }
 
 function closeBdayAlarm(){cerrarPanel('bdAlarmWrap','bdAlarmOv',_bdRefreshBoth);}

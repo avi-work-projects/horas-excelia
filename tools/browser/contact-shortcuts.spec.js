@@ -1,4 +1,6 @@
 const {test,expect}=require('@playwright/test');
+/* Fecha fija por defecto: en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
+test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 test('atajos, principal, copia plegada y altura automática',async({page},info)=>{
  await page.addInitScript(()=>{sessionStorage.setItem('excelia-popup-dismissed','1');localStorage.setItem('excelia-theme-v1','light');localStorage.setItem('excelia-nav-icons-v1','professional');Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>window.copied=text}});});await page.goto('/');
  await page.evaluate(()=>appStorage.setItem(CONTACT_DATA_KEY,JSON.stringify({name:'Persona de Prueba',tax:'DNI ficticio',phone:'Teléfono ficticio',emails:[{value:'test@example.invalid'}],addresses:[{label:'Casa',address:'Calle de Ejemplo con un nombre muy largo\nEdificio segundo, tercera planta\nPuerta al fondo del pasillo',postal:'00000',city:'Localidad de Prueba'},{label:'Otra Casa',address:'Otra calle',city:'Otro Lugar',primary:'1'}],banks:[{label:'Cuenta Uno',iban:'CUENTA FICTICIA UNO'},{label:'Cuenta Dos',iban:'CUENTA FICTICIA DOS'}]})));
