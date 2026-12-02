@@ -25,7 +25,9 @@
    PADDING de .sy-body (padding:16px) — con top:0 quedaba una banda de 16px por
    la que se veían pasar los días al hacer scroll. Los márgenes negativos la
    hacen a sangre para que tape también los laterales. */
-.ev-week-hdr{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin:0 -16px 2px;padding:0 16px;position:sticky;top:-16px;z-index:6;background:var(--bg);box-shadow:0 1px 0 var(--border)}
+/* Bajo la cabecera de días quedan 5 px: el contorno verde del mes actual sale 1,5 px por encima
+   de la primera semana y, con menos hueco, la cabecera (sticky, encima) tapaba su borde superior. */
+.ev-week-hdr{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin:0 -16px 5px;padding:0 16px;position:sticky;top:-16px;z-index:6;background:var(--bg);box-shadow:0 1px 0 var(--border)}
 .ev-week-hdr div{text-align:center;font-size:.55rem;color:var(--text-dim);text-transform:uppercase;padding:2px 0 3px;font-weight:600;line-height:1}
 /* Contenedor semana: barras multi-día ENCIMA (position:absolute) de las celdas */
 .ev-week-outer{margin-bottom:3px;position:relative;isolation:isolate}

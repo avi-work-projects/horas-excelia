@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v591 — Pestaña Eventos, año compartido y futuro en gráficos de Wedding Moves';
+var APP_VERSION = 'v592 — Borde superior del mes actual visible bajo la cabecera de días';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){
