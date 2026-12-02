@@ -67,7 +67,7 @@ test('pendientes: icono de requisito delante de cada frase y acción a la derech
   await mail.locator('summary').click();await expect(mail).toContainText('Se incluyen las 2');
   const action=mail.getByRole('button',{name:'Programar pendientes'});
   expect(await action.evaluate(e=>Array.from(e.children).every(n=>{const a=e.getBoundingClientRect(),b=n.getBoundingClientRect();return b.left>=a.left&&b.right<=a.right;}))).toBe(true);
-  expect((await action.boundingBox()).x).toBeGreaterThan((await mail.locator('.home-panel-status').boundingBox()).x);
+  expect((await action.boundingBox()).x).toBeGreaterThan((await mail.locator('.home-panel-copy').boundingBox()).x);
   await expect(invoice.locator('.home-invoice-rule .home-rule-result')).toHaveText(['✕','✓']);
   for(const rule of await invoice.locator('.home-invoice-rule').all())expect(await rule.evaluate(e=>{const text=e.querySelector('.home-rule-text').getBoundingClientRect(),mark=e.querySelector('.home-rule-result').getBoundingClientRect();return mark.right<=text.left&&text.left-mark.right<14;})).toBe(true);
   await page.screenshot({path:info.outputPath('home-r8-pendientes.png'),animations:'disabled'});
@@ -77,8 +77,8 @@ test('modificar factura usa la revisión real, conserva la confirmación y nunca
   const api=await setup(page,context);
   await page.evaluate(()=>{ST['2027-02-09']={type:'vacaciones'};render();});
   const invoice=page.locator('#homeInvoiceStatus');await expect(invoice).toHaveClass(/scheduled/);
-  await expect(invoice.locator('.home-invoice-alert')).toHaveText('Revisar Cambios');
-  await expect(invoice.locator('.home-invoice-alert')).toHaveCSS('animation-name','home-pending-pulse');
+  await expect(invoice.locator('.home-invoice-alert')).toHaveText('Revisar cambios');
+  await expect(invoice.locator('.home-invoice-alert')).toHaveCSS('animation-name','home-invoice-alert-blink');
   await page.screenshot({path:info.outputPath('home-r8-cambios.png'),animations:'disabled'});
   const old=await page.evaluate(()=>invoiceData().months['2027-02'].kairo.contentHash);
   await invoice.getByRole('button',{name:'Modificar envíos'}).click();
@@ -127,8 +127,8 @@ test('el histórico conserva los rótulos habituales y no inventa fechas ni conf
   await expect(page.locator('#homeInvoiceStatus time')).toHaveCount(0);
   await expect(page.locator('#weeksContainer')).not.toContainText('Mes cerrado');
   await expect(page.locator('.week-card').first()).toContainText('Enviada');
-  for(const status of await page.locator('.home-panel-status').all()){
-    expect(await status.evaluate(e=>{const icon=e.firstElementChild.getBoundingClientRect(),title=e.querySelector('strong').getBoundingClientRect();return title.left-icon.right;})).toBeGreaterThanOrEqual(10);
+  for(const status of await page.locator('.home-panel-head').all()){
+    expect(await status.evaluate(e=>{const icon=e.firstElementChild.getBoundingClientRect(),title=e.querySelector('strong').getBoundingClientRect();return title.left-icon.right;})).toBeGreaterThanOrEqual(6);
   }
   expect(await page.evaluate(()=>JSON.stringify([HOURS_CACHE,INVOICE_HOME_CACHE,invoiceData(),ST,SW]))).toBe(saved);expect(api.posts).toEqual([]);
   await page.screenshot({path:info.outputPath('home-historico-confirmado-v547.png'),animations:'disabled'});

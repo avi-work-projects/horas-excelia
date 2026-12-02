@@ -221,7 +221,7 @@ test('Lista abre en el día sin Hoy flotante y las cinco subpestanas de Bodas ad
  await page.goto('/');await page.locator('#eventsBtn').click();await page.locator('#evViewBday').click();await page.locator('#bdViewList').click();
  await expect(page.locator('#bdVipAll')).toHaveCount(0);
  expect(await page.evaluate(()=>{var body=document.querySelector('#eventsOverlay .sy-body'),sec=body.querySelector('.bday-today-line:not([hidden])'),hdr=sec.closest('.bday-month-section').querySelector('.bday-month-hdr');return Math.abs(sec.getBoundingClientRect().top-body.getBoundingClientRect().top-body.querySelector('.bday-sub-tabs').offsetHeight-hdr.offsetHeight-16)<2;})).toBe(true);
- await page.locator('#eventsContent').getByRole('button',{name:'Eventos',exact:true}).click();await page.locator('#evViewBodas').click();await page.locator('[data-bsub="stats"]').click();
+ await page.locator('#evViewUpcoming').click();await page.locator('#evViewBodas').click();await page.locator('[data-bsub="stats"]').click();
  async function swipe(left){await page.locator('#eventsOverlay .boda-sec').evaluate((el,left)=>{el.dispatchEvent(new TouchEvent('touchstart',{bubbles:true,touches:[new Touch({identifier:1,target:el,clientX:left?300:80,clientY:400})]}));el.dispatchEvent(new TouchEvent('touchend',{bubbles:true,changedTouches:[new Touch({identifier:1,target:el,clientX:left?80:300,clientY:400})]}));},left);}
  await swipe(true);await expect(page.locator('#bodaConfigContent')).toBeVisible();await expect(page.locator('#bodaConfigWrap')).toHaveCount(0);
  await swipe(false);await expect(page.locator('[data-bsub="stats"]')).toHaveClass(/active/);

@@ -183,8 +183,9 @@ for(const width of [320,400,440])test('resumen, fórmula y colores de jornada a 
   const total=summary.locator('.home-base-total'),before=await total.evaluate(font),closedBox=await total.boundingBox();
   const toggleBox=await summary.locator('[data-home-formula]').boundingBox();expect(toggleBox.x).toBeLessThan(closedBox.x);
   await expect(page.locator('.home-submission')).not.toContainText('Próximo envío');
-  const box=await summary.boundingBox(),copy=await page.locator('.home-submission-copy').boundingBox();
-  expect(Math.abs(box.y+box.height/2-copy.y-copy.height/2)).toBeLessThan(2);
+  // v593: el resumen va centrado bajo la cabecera del panel.
+  const box=await summary.boundingBox(),panel=await page.locator('.home-submission').boundingBox();
+  expect(Math.abs(box.x+box.width/2-panel.x-panel.width/2)).toBeLessThan(2);
   await summary.locator('[data-home-formula]').click();await expect(summary.locator('.home-hours-equation')).toContainText('9×14 + 8×1 + 7×1 + 6,5×4');
   await expect(total).toHaveCount(1);expect(await total.evaluate(font)).toEqual(before);expect((await total.boundingBox()).y).toBeGreaterThan(closedBox.y);
   expect(await summary.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);expect(await page.locator('.home-submission').evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);

@@ -123,7 +123,7 @@ test('la factura detecta cambios locales sin consultar Kairo ni alterar lo progr
   await expect(page.locator('#homeInvoiceStatus')).toContainText('Factura programada');
   const count=api.calls.length;
   await page.evaluate(()=>{ST['2026-10-29']={type:'vacaciones'};render();});
-  await expect(page.locator('#homeInvoiceStatus')).toContainText('Revisar Cambios');
+  await expect(page.locator('#homeInvoiceStatus')).toContainText('Revisar cambios');
   await expect(page.locator('#homeInvoiceStatus').getByRole('button',{name:'Modificar envíos'})).toBeVisible();
   expect(api.calls).toHaveLength(count);expect(await page.evaluate(()=>INVOICE_HOME_CACHE.periods['2026-10'].data.state)).toBe('scheduled');
   const box=await page.locator('#homeInvoiceStatus').evaluate(el=>el.getBoundingClientRect().toJSON());await page.screenshot({path:info.outputPath('invoice-local-change.png'),animations:'disabled',clip:{x:0,y:0,width:400,height:Math.ceil(box.y+box.height+12)}});

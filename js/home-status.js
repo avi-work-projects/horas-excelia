@@ -8,9 +8,16 @@ function homeStatusIcon(name){
     schedule:'<path d="M20 10V4H2v14h9 M2 5l9 7 9-7"/><circle cx="17" cy="17" r="5"/><path d="M17 14v3l2 1"/>',
     'edit-mail':'<path d="M19 16v6H2V8h13 M2 9l8.5 6L14 12"/><path d="m13 10 8-8 3 3-8 8-4 1Z M19 4l3 3" fill="var(--surface)"/>',
     'edit-invoice':'<path d="M19 16v7H3V2h10l6 6 M13 2v6h6 M7 12h4 M7 16h2 M7 20h7"/><path d="m13 10 8-8 3 3-8 8-4 1Z M19 4l3 3" fill="var(--surface)"/>',
-    warning:'<path d="M12 3 2 21h20Z M12 9v5 M12 17v.1"/>'
+    warning:'<path d="M12 3 2 21h20Z M12 9v5 M12 17v.1"/>',
+    mail:'<rect x="3" y="5" width="20" height="16" rx="2"/><path d="m3 7 10 7 10-7"/>',
+    doc:'<path d="M7 3h8l6 6v14H7z"/><path d="M15 3v6h6M10 14h7M10 18h7"/>'
   };
   return '<svg class="home-status-svg" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.warning)+'</svg>';
+}
+/* v593 (avisos de Inicio, versión 6): mini-cabecera tintada con el color del estado,
+   el símbolo del panel, el título y a su derecha el estado (!, ✓, — o reloj). */
+function homePanelHead(icon,title,mark){
+  return '<header class="home-panel-head">'+homeStatusIcon(icon)+'<strong>'+escHtml(title)+'</strong><span class="home-panel-mark" aria-hidden="true">'+mark+'</span></header>';
 }
 function homeActionLabel(icon,first,second){return homeStatusIcon(icon)+'<span>'+escHtml(first)+(second?'<br>'+escHtml(second):'')+'</span>';}
 function homePanelAction(icon,first,second,attributes){return '<button type="button" class="home-panel-action" aria-label="'+escHtml(first+' '+second)+'" '+attributes+'>'+homeActionLabel(icon,first,second)+'</button>';}

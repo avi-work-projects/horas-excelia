@@ -57,7 +57,7 @@ function homeInvoiceRequirement(text,done){
 }
 function renderHomeInvoiceStatus(year,month){
   var m=homeInvoiceModel(year,month),urgent=m.unsent&&homeDueSoon(m.date),icon=m.tone==='complete'?'✓':m.tone==='scheduled'?homeStatusIcon('clock'):m.tone==='unknown'?'—':'!';
-  var detail='',action='';
+  var detail='',action='',alert='';
   if(m.requirements)detail='<div class="home-invoice-rules"><span class="home-invoice-rules-intro">Antes deben estar programados:</span>'+homeInvoiceRequirement('Los envíos de horas de este mes',m.hoursReady)+homeInvoiceRequirement('El envío de la factura del mes anterior',m.previousReady)+'</div>';
   if(m.unsent){
     var days=Math.ceil((Date.parse(m.date+'T12:00:00Z')-Date.parse(dk(new Date())+'T12:00:00Z'))/86400000);
@@ -69,14 +69,17 @@ function renderHomeInvoiceStatus(year,month){
     else action=homePanelAction('invoice','Enviar','factura','id="invoiceHomeBtn" data-home-invoice="send"');
   }else if(m.tone==='scheduled'||m.tone==='complete'){
     var warning=m.changed||m.mailChanged||m.attention;
-    detail='<div class="home-invoice-date">'+(m.date?'<span class="home-invoice-date-label">'+homeStatusIcon('invoice')+'<time datetime="'+m.date+'">'+m.date.split('-').reverse().slice(0,2).join('/')+'</time></span>':'')+(warning?'<span class="home-invoice-alert">'+homeStatusIcon('warning')+'<span>Revisar Cambios</span></span>':'')+'</div>';
+    detail=m.date?'<div class="home-invoice-date"><span class="home-invoice-date-label">'+homeStatusIcon('invoice')+'<time datetime="'+m.date+'">'+m.date.split('-').reverse().slice(0,2).join('/')+'</time></span></div>':'';
+    /* «Revisar cambios»: aviso sin recuadro en el centro, entre la fecha y el botón; parpadea. */
+    if(warning)alert='<span class="home-invoice-alert">'+homeStatusIcon('warning')+'<span>Revisar <br>cambios</span></span>';
     if(m.editable)action=homePanelAction('edit-invoice','Modificar','envíos','data-home-invoice="modify"');
     else action=homePanelAction('invoice','Ver','factura','data-home-invoice="view"');
   }else if(m.tone==='urgent'){
     detail='<p class="home-panel-note">Es necesario revisar el estado de la factura en Kairo.</p>';
     action=homePanelAction('invoice','Revisar','factura','data-home-invoice="review"');
   }
-  return '<section class="home-invoice-status home-panel '+m.tone+(urgent?' urgent':'')+(m.unsent?' unsent':'')+'" id="homeInvoiceStatus" aria-label="Estado de factura" aria-live="polite"><div class="home-panel-row'+(action?'':' no-action')+'"><div class="home-panel-status"><span class="home-invoice-icon" aria-hidden="true">'+icon+'</span><div class="home-invoice-copy home-panel-copy"><strong>'+escHtml(m.title)+'</strong>'+detail+'</div></div>'+action+'</div></section>';
+  var row=detail||alert||action?'<div class="home-panel-row'+(action?'':' no-action')+(alert?' with-alert':'')+'"><div class="home-invoice-copy home-panel-copy">'+detail+'</div>'+alert+action+'</div>':'';
+  return '<section class="home-invoice-status home-panel '+m.tone+(urgent?' urgent':'')+(m.unsent?' unsent':'')+'" id="homeInvoiceStatus" aria-label="Estado de factura" aria-live="polite">'+homePanelHead('doc',m.title,icon)+row+'</section>';
 }
 
 function paintHomeInvoiceStatus(){if(typeof paintInvoiceCalendar==='function')paintInvoiceCalendar();var current=document.getElementById('homeInvoiceStatus');if(current)replaceIfChanged(current,renderHomeInvoiceStatus(CY,CM));}

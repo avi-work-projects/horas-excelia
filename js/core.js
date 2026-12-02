@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v592 — Borde superior del mes actual visible bajo la cabecera de días';
+var APP_VERSION = 'v593 — Avisos de Inicio con mini-cabecera (versión 6)';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){
@@ -386,11 +386,13 @@ function renderHomeSubmissionStatus(year,month,state){
   if(changed)detail='Hay cambios en los datos de una semana ya programada.';
   else if(state.review)detail='Hay un envío duplicado o un resultado sin confirmar.';
   else if(!state.complete&&!unknown)detail='<details class="home-pending-note"><summary><span>'+count+(count===1?' semana pendiente':' semanas pendientes')+' por programar</span></summary><p>Se incluyen las 2 que hay que programar del mes siguiente.</p></details>';
-  var copy='<div class="home-panel-status"><span class="home-submission-icon" aria-hidden="true">'+(state.complete?'✓':unknown?'—':'!')+'</span><div class="home-submission-copy home-panel-copy"><strong>'+title+'</strong>'+(detail?'<div class="home-submission-detail">'+detail+'</div>':'')+'</div></div>';
+  var head=homePanelHead('mail',title,state.complete?'✓':unknown?'—':'!');
+  var copy=detail?'<div class="home-submission-copy home-panel-copy"><div class="home-submission-detail">'+detail+'</div></div>':'';
   var showSummary=unknown||closed||state.complete;
   var action=unknown||closed||state.complete?'':homePanelAction(changed?'edit-mail':'schedule',state.review?(changed?'Modificar':'Revisar'):'Programar',state.review?(changed?'envíos':'incidencias'):'pendientes','data-hours-review');
+  /* Con resumen, este va centrado bajo la cabecera con su ancho de siempre. */
   var body='<div class="home-submission-body'+(showSummary?'':' summaryless home-panel-row')+'">'+copy+(showSummary?'<div class="month-summary home-summary-compact">'+renderHomeMonthSummary(homeMonthHours(year,month))+'</div>':action)+'</div>';
-  return '<section class="home-submission home-panel '+(urgent?'urgent ':'')+(state.complete?'complete':unknown?'unknown':'pending')+'" aria-label="Correos y horas del mes">'+body+renderHoursAccess(state)+'</section>';
+  return '<section class="home-submission home-panel '+(urgent?'urgent ':'')+(state.complete?'complete':unknown?'unknown':'pending')+'" aria-label="Correos y horas del mes">'+head+body+renderHoursAccess(state)+'</section>';
 }
 
 // ── Comprueba si hay semanas enviadas en el mes actual ────────

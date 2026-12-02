@@ -70,10 +70,10 @@
 
 **Funciones:** saveBodas:18 · bodaPlaceEmoji:39 · bodaPlaceOf:43 · bodaPlaceLabel:48 · bodaNextColor:69 · bodaCouple:77 · bodaSlot:81 · bodaSlotColors:91 · bodaMarkFor:96 · evBodaSvg:102 · bodaClasses:119 · bodaPrimeraClase:123 · bodaClassesOfCouple:127 · bodaEsUltimoEnsayo:131 · bodaUltimoEnsayoHtml:137 · bodaFreeClasses:140 · bodaClaseById:143 · bodaSortClasses:147 · bodaClassesOnDay:154 · bodaNewClass:157 · bodaNormalizeClasses:172 · bodaPlaceForNewOn:209 · bodaDayFull:214 · bodaBulkCreate:218 · bodaProgress:229 · saveBodaClosed:240 · bodaIsClosed:241 · bodaReopenDay:242 · bodaToggleClosed:246 · bodaPendingCount:256 · bodaEff:258 · bodaSetPending:267 · bodaPendingApply:271 · bodaPendingDiscard:294 · _bodaLegendHtml:314 · _renderBodaCalendario:325 (!108) · _renderBodasBody:433 · _bodaCmpFecha:463 · bodaSortOption:477 · openBodaSortPicker:479 · close:490 · bodaFaltaUrgente:495 · bodaFaltaHtml:500 · bodaUrgentCouples:504 · _renderBodaParejas:508 (!82) · _bodaFmt:590 · bodaClassRoHtml:592 · _bodaFmtCorto:606 · _renderBodaClases:613 (!99)
 
-### js/core.js  _(851 líneas)_
-**Estado global:** APP_VERSION:6 · SWIPE_ACTIVE_STOP:22 · NAV_BACK:120 · THEME_STORAGE_KEY:123 · THEME:124 · THEME_LABELS:130 · THEME_META:131 · THEME_SEQUENCE:132 · ACTION_STYLE_KEY:148 · ACTION_STYLE:149 · ECON_YEAR_CONFIG:166 · MN_SHORT:168 · DN5:515 · FESTIVOS_ANIO:715 · HOURS_WEEK_UNLOCKED:725 · NAV_SWITCH_TIMER:832
+### js/core.js  _(853 líneas)_
+**Estado global:** APP_VERSION:6 · SWIPE_ACTIVE_STOP:22 · NAV_BACK:120 · THEME_STORAGE_KEY:123 · THEME:124 · THEME_LABELS:130 · THEME_META:131 · THEME_SEQUENCE:132 · ACTION_STYLE_KEY:148 · ACTION_STYLE:149 · ECON_YEAR_CONFIG:166 · MN_SHORT:168 · DN5:517 · FESTIVOS_ANIO:717 · HOURS_WEEK_UNLOCKED:727 · NAV_SWITCH_TIMER:834
 
-**Funciones:** normalizeMacroBase:9 · addSwipe:23 · startedInScrollX:30 · startedInPanel:43 · addLongPress:85 · start:89 · move:103 · end:106 · applyTheme:133 · cycleTheme:140 · applyActionStyle:150 · updateThemeBtn:155 · load:173 · save:185 · loadEconYear:190 · saveEconYear:209 · fakeTrans:219 · simpleBarChart:236 · hBarRows:260 · shareOrDownload:277 · fallback:284 · download:285 · dispatchIcon:315 · homeScheduleLabel:316 · renderDocumentIcon:317 · menuTitle:319 · escHtml:325 · mkey:330 · getMonthH:331 · defH:337 · dayH:338 · dayT:339 · dk:340 · fd:341 · ad:342 · fh:343 · fhP:344 · isToday:345 · isPast:346 · wn:347 · weeks:350 · homeSubmissionStatus:364 · renderHomeSubmissionStatus:378 · getWD:398 · _toastReset:414 · _toastBindSwipe:424 · end:449 · showToast:467 · sendEmail:494 · editPencilHtml:497 · eyeIconHtml:499 · prohibitionIconHtml:500 · sendManualEmail:501 · buildMailtoBody:514 · render:536 · replaceIfChanged:557 · buildHomeCalendar:565 · openSheet:614 · closeSheet:633 · selectType:639 · contarVacaciones:674 · confirmarCupoVacaciones:687 · contarFestivos:703 · confirmarCupoFestivos:716 · _panelBorrarLuego:746 · _panelCancelarBorrado:757 · abrirPanel:759 · engancharFondo:780 · abrirUnaVez:798 · cerrarPanel:804 · renderNavBar:815 · bindNavBar:822 · navigateMain:834 · open:845
+**Funciones:** normalizeMacroBase:9 · addSwipe:23 · startedInScrollX:30 · startedInPanel:43 · addLongPress:85 · start:89 · move:103 · end:106 · applyTheme:133 · cycleTheme:140 · applyActionStyle:150 · updateThemeBtn:155 · load:173 · save:185 · loadEconYear:190 · saveEconYear:209 · fakeTrans:219 · simpleBarChart:236 · hBarRows:260 · shareOrDownload:277 · fallback:284 · download:285 · dispatchIcon:315 · homeScheduleLabel:316 · renderDocumentIcon:317 · menuTitle:319 · escHtml:325 · mkey:330 · getMonthH:331 · defH:337 · dayH:338 · dayT:339 · dk:340 · fd:341 · ad:342 · fh:343 · fhP:344 · isToday:345 · isPast:346 · wn:347 · weeks:350 · homeSubmissionStatus:364 · renderHomeSubmissionStatus:378 · getWD:400 · _toastReset:416 · _toastBindSwipe:426 · end:451 · showToast:469 · sendEmail:496 · editPencilHtml:499 · eyeIconHtml:501 · prohibitionIconHtml:502 · sendManualEmail:503 · buildMailtoBody:516 · render:538 · replaceIfChanged:559 · buildHomeCalendar:567 · openSheet:616 · closeSheet:635 · selectType:641 · contarVacaciones:676 · confirmarCupoVacaciones:689 · contarFestivos:705 · confirmarCupoFestivos:718 · _panelBorrarLuego:748 · _panelCancelarBorrado:759 · abrirPanel:761 · engancharFondo:782 · abrirUnaVez:800 · cerrarPanel:806 · renderNavBar:817 · bindNavBar:824 · navigateMain:836 · open:847
 
 ### js/csv-sync.js  _(40 líneas)_
 **Estado global:** CSV_EXPORT_KEY:2 · CSV_WARNED:3
@@ -319,8 +319,8 @@
 
 **Funciones:** homeReminderColor:4 · homeWarnHtml:12 · homeAlarmBtnHtml:16 · homeReminderEventText:19 · homeReminderNoteHtml:25 · homeReminderEvents:32 · homeReminderTasksHtml:58 · homeReminderCardHtml:65 · homeReminderGroup:75 · homeReminderPendingHtml:78 · homeReminderLargeHtml:83 · homeReminderBirthdaysHtml:98 · homeMonitoringItems:110 · homeReminderMonitoringHtml:119 · homeReminderItemsHtml:123 · closeHomePopup:137 · homeReminderEdit:144 · homeReminderAlarm:156 · homeReminderRefresh:161 · homeReminderSelectEdit:169 · bindHomeReminderEditing:177 · choose:184 · homePopupAutoLast:206 · homePopupAutoAllowed:207 · homePopupAutoMark:217 · openHomePopup:218
 
-### js/home-status.js  _(17 líneas)_
-**Funciones:** homeStatusIcon:2 · homeActionLabel:15 · homePanelAction:16
+### js/home-status.js  _(24 líneas)_
+**Funciones:** homeStatusIcon:2 · homePanelHead:19 · homeActionLabel:22 · homePanelAction:23
 
 ### js/home-week-actions.js  _(69 líneas)_
 **Estado global:** HOME_WEEK_ACTIONS:2 · HOME_EDIT_CONFIRM_KEY:3
@@ -381,10 +381,10 @@
 ### js/invoices-history.js  _(17 líneas)_
 **Funciones:** validateInvoiceMailHistory:2 · homeInvoiceHistoricalFact:13
 
-### js/invoices-home.js  _(138 líneas)_
+### js/invoices-home.js  _(141 líneas)_
 **Estado global:** INVOICE_HOME_CACHE_KEY:3 · INVOICE_HOME_STATUS:4 · INVOICE_HOME_REQUESTS:5 · INVOICE_HOME_CACHE:22
 
-**Funciones:** validateHomeInvoiceStatus:6 · homeInvoiceCacheRead:13 · homeInvoiceCacheSave:23 · homeInvoiceCheckedAt:24 · homeInvoiceScheduleDate:25 · homePreviousInvoicePeriod:26 · homeInvoiceModel:27 · homeInvoiceRequirement:55 · renderHomeInvoiceStatus:58 · paintHomeInvoiceStatus:82 · initHomeInvoiceStatus:118
+**Funciones:** validateHomeInvoiceStatus:6 · homeInvoiceCacheRead:13 · homeInvoiceCacheSave:23 · homeInvoiceCheckedAt:24 · homeInvoiceScheduleDate:25 · homePreviousInvoicePeriod:26 · homeInvoiceModel:27 · homeInvoiceRequirement:55 · renderHomeInvoiceStatus:58 · paintHomeInvoiceStatus:85 · initHomeInvoiceStatus:121
 
 ### js/invoices-kairo.js  _(139 líneas)_
 **Estado global:** INVOICE_KAIRO_BUSY:2
@@ -742,7 +742,7 @@
 **Rangos por prefijo de clase:**
 .bd-alarm:26-74 · .bd-detail:93-100 · .bday-hdr:6-6 · .bday-upcoming:24-24 · .bday-vip:23-23 · .ev-alarm:49-55 · .ev-hdr:7-7 · .ev-upcoming:29-32 · .macro-section:77-78 · .macro-url:79-81 · .nav-bar:3-91 · .overlay-nav:2-4 · .sy-puente:14-21 · .sy-tab:9-12
 
-### css/source/event-panels.css  _(486 líneas)_
+### css/source/event-panels.css  _(488 líneas)_
 
 **Secciones:**
 
@@ -750,46 +750,46 @@
 - Zone A: upcoming/list views — subtle blue tint:9
 - Zone B: calendar grid views — subtle teal tint, active = green:10
 - Feat 2: Lista de Eventos subtabs:13
-- Contenedor semana: barras multi-día ENCIMA (position:absolute) de las celdas:30
-- El contorno va 3 px por fuera de los días para no pisar barras ni marcadores.:34
-- Final abierto: puntos del grosor de la línea, juntos al principio y cada vez más separados y tenues.:43
-- La línea se convierte en puntos en su último tramo: no añade alto al calendario.:47
-- El escalón tiene un giro exterior a la izquierda y uno interior junto a hoy.:51
-- Barras multi-día: 65% de la celda, centradas verticalmente, encima de números:54
-- Si hay columna de marcadores en la esquina, la fila se queda a su izquierda:66
-- Marcadores desbordados: SEGUNDA COLUMNA (uno debajo de otro), no en fila:70
-- Carrusel del dia (estrellas VIP / "+" del calendario de 1 mes):76
-- El aspecto base precede a .ev-btn; la geometría final va después de su base.:85
-- Rutinas en anual y 4 meses: puntitos en fila arriba del dia:92
-- Conservar espacio cuando la pila está llena.:101
-- Los cumpleaños VIP se solapan al 75% (12px de marcador -> -9px):104
-- Barra fina: letra algo menor y sin interlineado extra, para no tocar los bordes.:135
-- Título abajo en la barra cuando los marcadores de sus dos primeros días llegan a su altura (it.lowTitle).:142
-- Sin z-index propio para no crear stacking context — permite que ev-badge (z-index:4) quede encima de ev-bars-row (z-index:3):169
-- Perímetro puente: capa inferior a eventos:171
-- Bright past: bombilla override:189
-- Bombilla en Anual/Quad — mismo estilo que la pequeña inline del 1-mes/Semanal:202
-- Bombilla en 1-mes y agenda semanal: posicionada en el centro entre el ▶ y "Hoy":207
-- Quad label 3 lines:210
-- ev-num con altura fija para alinear perfectamente todos los números de la misma semana:217
-- ev-badge: z-index:4 > ev-bars-row z-index:3 → los badges 1-día quedan encima de barras multi-día:219
-- Events list view:221
-- Event form overlay (inside eventsOverlay):235
-- Flechas de carrusel: mantener el padding, fuente y borde heredados de .ev-btn.:259
-- Crear alarma: mismo formato que Editar evento (relleno o suave según el estilo elegido), en el color de su ventana.:285
-- Event detail:291
-- El color del título depende de la familia; el símbolo conserva su identidad.:299
-- Fichas de consulta: jerarquía común, datos legibles y controles discretos.:307
-- Consulta compacta: fecha y estado comparten fila; el carrusel no cambia de alto.:344
-- Formulario de evento: marco fijo, texto a la izquierda y agenda a la derecha.:393
-- Monitoring elige semana y días en su propio bloque: el texto ocupa todo el ancho.:414
-- Solo el contenido de la ficha acompaña el dedo.:435
-- Las etiquetas comparten la línea de Título/Notas; solo el dato ocupa la tarjeta.:444
-- Alarma evento: campanas dibujadas (bellIconHtml) en título, estado, hora y Crear alarma.:478
-- Estado: sin configurar, gris y tachada; configurada, rellena en amarillo con una transición suave.:481
+- Contenedor semana: barras multi-día ENCIMA (position:absolute) de las celdas:32
+- El contorno va 3 px por fuera de los días para no pisar barras ni marcadores.:36
+- Final abierto: puntos del grosor de la línea, juntos al principio y cada vez más separados y tenues.:45
+- La línea se convierte en puntos en su último tramo: no añade alto al calendario.:49
+- El escalón tiene un giro exterior a la izquierda y uno interior junto a hoy.:53
+- Barras multi-día: 65% de la celda, centradas verticalmente, encima de números:56
+- Si hay columna de marcadores en la esquina, la fila se queda a su izquierda:68
+- Marcadores desbordados: SEGUNDA COLUMNA (uno debajo de otro), no en fila:72
+- Carrusel del dia (estrellas VIP / "+" del calendario de 1 mes):78
+- El aspecto base precede a .ev-btn; la geometría final va después de su base.:87
+- Rutinas en anual y 4 meses: puntitos en fila arriba del dia:94
+- Conservar espacio cuando la pila está llena.:103
+- Los cumpleaños VIP se solapan al 75% (12px de marcador -> -9px):106
+- Barra fina: letra algo menor y sin interlineado extra, para no tocar los bordes.:137
+- Título abajo en la barra cuando los marcadores de sus dos primeros días llegan a su altura (it.lowTitle).:144
+- Sin z-index propio para no crear stacking context — permite que ev-badge (z-index:4) quede encima de ev-bars-row (z-index:3):171
+- Perímetro puente: capa inferior a eventos:173
+- Bright past: bombilla override:191
+- Bombilla en Anual/Quad — mismo estilo que la pequeña inline del 1-mes/Semanal:204
+- Bombilla en 1-mes y agenda semanal: posicionada en el centro entre el ▶ y "Hoy":209
+- Quad label 3 lines:212
+- ev-num con altura fija para alinear perfectamente todos los números de la misma semana:219
+- ev-badge: z-index:4 > ev-bars-row z-index:3 → los badges 1-día quedan encima de barras multi-día:221
+- Events list view:223
+- Event form overlay (inside eventsOverlay):237
+- Flechas de carrusel: mantener el padding, fuente y borde heredados de .ev-btn.:261
+- Crear alarma: mismo formato que Editar evento (relleno o suave según el estilo elegido), en el color de su ventana.:287
+- Event detail:293
+- El color del título depende de la familia; el símbolo conserva su identidad.:301
+- Fichas de consulta: jerarquía común, datos legibles y controles discretos.:309
+- Consulta compacta: fecha y estado comparten fila; el carrusel no cambia de alto.:346
+- Formulario de evento: marco fijo, texto a la izquierda y agenda a la derecha.:395
+- Monitoring elige semana y días en su propio bloque: el texto ocupa todo el ancho.:416
+- Solo el contenido de la ficha acompaña el dedo.:437
+- Las etiquetas comparten la línea de Título/Notas; solo el dato ocupa la tarjeta.:446
+- Alarma evento: campanas dibujadas (bellIconHtml) en título, estado, hora y Crear alarma.:480
+- Estado: sin configurar, gris y tachada; configurada, rellena en amarillo con una transición suave.:483
 
 **Rangos por prefijo de clase:**
-.data-btn:2-2 · .ev-alarm:286-477 · .ev-ann:97-99 · .ev-annual:168-188 · .ev-badge:220-220 · .ev-badges:62-62 · .ev-bar:133-133 · .ev-bars:55-55 · .ev-bright:161-209 · .ev-btn:258-270 · .ev-car:77-453 · .ev-category:448-451 · .ev-cell:176-216 · .ev-char:247-247 · .ev-checkbox:252-252 · .ev-chip:114-114 · .ev-colors:248-248 · .ev-date:249-249 · .ev-day:65-124 · .ev-delete:454-454 · .ev-detail:272-455 · .ev-edit:263-264 · .ev-event:395-401 · .ev-field:241-242 · .ev-fixed:402-408 · .ev-form:236-433 · .ev-hdr:3-5 · .ev-input:243-244 · .ev-io:289-290 · .ev-kind:452-452 · .ev-large:379-386 · .ev-list:14-234 · .ev-main:6-6 · .ev-management:327-329 · .ev-month:22-160 · .ev-multi:59-162 · .ev-num:218-218 · .ev-otros:75-129 · .ev-pending:35-53 · .ev-puente:172-172 · .ev-quad:211-212 · .ev-repeat:253-253 · .ev-routine:456-456 · .ev-rut:120-458 · .ev-schedule:426-447 · .ev-stepped:163-197 · .ev-textarea:245-246 · .ev-title:137-158 · .ev-toggle:250-251 · .ev-types:17-19 · .ev-view:4-8 · .ev-wd:255-256 · .ev-week:28-170 · .ev-weekday:254-254 · .rut-marker:116-119 · .rut-week:463-465 · .rut-wpick:466-470 · .swipe-content:461-461 · .sy-body:460-460
+.data-btn:2-2 · .ev-alarm:288-479 · .ev-ann:99-101 · .ev-annual:170-190 · .ev-badge:222-222 · .ev-badges:64-64 · .ev-bar:135-135 · .ev-bars:57-57 · .ev-bright:163-211 · .ev-btn:260-272 · .ev-car:79-455 · .ev-category:450-453 · .ev-cell:178-218 · .ev-char:249-249 · .ev-checkbox:254-254 · .ev-chip:116-116 · .ev-colors:250-250 · .ev-date:251-251 · .ev-day:67-126 · .ev-delete:456-456 · .ev-detail:274-457 · .ev-edit:265-266 · .ev-event:397-403 · .ev-field:243-244 · .ev-fixed:404-410 · .ev-form:238-435 · .ev-hdr:3-5 · .ev-input:245-246 · .ev-io:291-292 · .ev-kind:454-454 · .ev-large:381-388 · .ev-list:14-236 · .ev-main:6-6 · .ev-management:329-331 · .ev-month:22-162 · .ev-multi:61-164 · .ev-num:220-220 · .ev-otros:77-131 · .ev-pending:37-55 · .ev-puente:174-174 · .ev-quad:213-214 · .ev-repeat:255-255 · .ev-routine:458-458 · .ev-rut:122-460 · .ev-schedule:428-449 · .ev-stepped:165-199 · .ev-textarea:247-248 · .ev-title:139-160 · .ev-toggle:252-253 · .ev-types:17-19 · .ev-view:4-8 · .ev-wd:257-258 · .ev-week:30-172 · .ev-weekday:256-256 · .rut-marker:118-121 · .rut-week:465-467 · .rut-wpick:468-472 · .swipe-content:463-463 · .sy-body:462-462
 
 ### css/source/dialogs-responsive.css  _(163 líneas)_
 
@@ -1030,16 +1030,16 @@
 **Rangos por prefijo de clase:**
 .dispatch-icon:126-126 · .home-invoice:6-9 · .home-schedule:8-8 · .home-sync:11-23 · .hours-control:3-24 · .hours-export:68-79 · .invoice-action:93-93 · .invoice-actions:39-39 · .invoice-body:28-28 · .invoice-calculation:95-107 · .invoice-card:30-32 · .invoice-config:37-112 · .invoice-confirm:44-44 · .invoice-day:43-43 · .invoice-days:116-122 · .invoice-document:52-52 · .invoice-equals:102-102 · .invoice-error:45-45 · .invoice-eye:64-65 · .invoice-field:34-34 · .invoice-fields:33-55 · .invoice-filename:46-46 · .invoice-kairo:86-125 · .invoice-line:98-101 · .invoice-mail:108-108 · .invoice-money:103-103 · .invoice-month:29-113 · .invoice-note:35-35 · .invoice-send:83-85 · .invoice-sheet:26-92 · .invoice-status:36-36 · .invoice-summary:62-63 · .invoice-tool:109-111 · .invoice-totals:38-115
 
-### css/source/home-status.css  _(77 líneas)_
+### css/source/home-status.css  _(86 líneas)_
 
 **Secciones:**
 
 - R8: the two Home panels share spacing, status colors and action geometry.:1
-- v566: Acciones se integra con el verde de la semana enviada o programada.:51
-- Semanas en duda (v576): ámbar con parpadeo suave y días dudosos con contorno.:54
+- v566: Acciones se integra con el verde de la semana enviada o programada.:60
+- Semanas en duda (v576): ámbar con parpadeo suave y días dudosos con contorno.:63
 
 **Rangos por prefijo de clase:**
-.home-invoice:27-44 · .home-panel:2-41 · .home-pending:20-25 · .home-rule:30-31 · .home-status:16-16 · .home-submission:15-45 · .home-week:49-76 · .week-actions:48-71 · .week-card:58-61 · .week-doubt:56-66 · .week-header:55-55
+.home-invoice:34-53 · .home-panel:2-50 · .home-pending:27-32 · .home-rule:37-38 · .home-status:21-21 · .home-submission:22-54 · .home-week:58-85 · .week-actions:57-80 · .week-card:67-70 · .week-doubt:65-75 · .week-header:64-64
 
 ### css/source/invoices-calendar.css  _(29 líneas)_
 
