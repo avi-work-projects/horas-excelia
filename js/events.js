@@ -629,18 +629,19 @@ function _evBarMutedColor(color,inside){
 function _evBarPast(it,week,today,inMonth){
   /* Los días del mes vecino ya están apagados por _evBarMutedColor,
      igual que sus marcadores: no aplicar una segunda atenuación. */
-  if(inMonth===false)return {cls:'',style:''};
-  if(week[it.ce]<today)return {cls:' past-bar',style:''};
-  if(week[it.cs]>=today)return {cls:'',style:''};
+  if(inMonth===false)return {cls:'',style:'',pct:0};
+  if(week[it.ce]<today)return {cls:' past-bar',style:'',pct:100};
+  if(week[it.cs]>=today)return {cls:'',style:'',pct:0};
   var elapsed=0;
   for(var day=it.cs;day<=it.ce&&week[day]<today;day++)elapsed++;
   var left=it.halfL?.5:0,right=it.halfR?.5:0;
   var percent=100*(elapsed-left)/(it.ce-it.cs+1-left-right);
-  return {cls:' ev-part-past',style:';--ev-bar-past:'+percent.toFixed(4)+'%'};
+  return {cls:' ev-part-past',style:';--ev-bar-past:'+percent.toFixed(4)+'%',pct:percent};
 }
 /* Orden de grosor de las barras: decide cuál queda por debajo de cuál. */
 var EV_BAR_RANK={sm:1,md:2,lg:3};
 var EV_HALO_SEQ=0; /* ids únicos de los recortes de la línea de separación */
+var EV_HALO_PAD=4;
 /* ¿La barra «it» queda encima de otra más gruesa y la toca de verdad? Coinciden en
    algún día y sus franjas verticales se solapan; compartir días sin tocarse no cuenta. */
 /* Rectángulos (en columnas y % de alto de la fila) donde el trozo «tr» de la barra
@@ -652,7 +653,8 @@ function _evBarHaloRects(it,tr,lista,annual){
     _evBarSegments(other,lista,null).forEach(function(b){
       var c0=Math.max(tr.cs,b.cs),c1=Math.min(tr.ce,b.ce);if(c0>c1)return;
       var eb=_evItemExtent(other,b,annual);if(Math.min(ea.bottom,eb.bottom)-Math.max(ea.top,eb.top)<=0)return;
-      rects.push({x0:c0+(other.halfL&&c0===other.cs?.5:0),x1:c1+1-(other.halfR&&c1===other.ce?.5:0),top:eb.top,bottom:eb.bottom});
+      /* Se amplía un poco (EV_HALO_PAD, % de la fila) para tapar también el borde de la barra de debajo donde toca a la de encima. */
+      rects.push({x0:c0+(other.halfL&&c0===other.cs?.5:0),x1:c1+1-(other.halfR&&c1===other.ce?.5:0),top:eb.top-EV_HALO_PAD,bottom:eb.bottom+EV_HALO_PAD});
     });
   });
   return rects;
@@ -736,11 +738,15 @@ function _evSteppedBar(it,segments,annual,showTitle,week,today){
     /* El titulo aprovecha toda la longitud si existe una franja comun. */
     if(commonBottom-commonTop>=70)label={x:0,end:1000,top:commonTop,bottom:commonBottom};
     var past=_evBarPast({cs:first.cs,ce:last.ce,halfL:it.halfL&&first.cs===it.cs,halfR:it.halfR&&last.ce===it.ce},week,today,first.dentro);
+    /* Días pasados: velo opaco del color del fondo sobre la parte pasada (falso translúcido, sin dejar ver lo de debajo). */
+    var veil='';
+    if(past.pct>0){var veilId='evVeil'+(EV_HALO_SEQ++),vx=past.pct>=100?x1+60:x0+(x1-x0)*past.pct/100;
+      veil='<defs><clipPath id="'+veilId+'"><rect x="'+(x0-60)+'" y="-60" width="'+(vx-x0+60)+'" height="1120"/></clipPath></defs><path class="ev-past-veil" d="'+wholePath+'" fill="var(--bg)" fill-opacity=".6" stroke="var(--bg)" stroke-opacity=".6" stroke-width="'+(annual?1:1.5)+'" vector-effect="non-scaling-stroke" clip-path="url(#'+veilId+')"/>';}
     /* La línea de separación va en una pieza aparte, antes de la barra: así no se atenúa con los días pasados. */
     var haloDiv=halo?'<div class="ev-stepped-halo" aria-hidden="true" style="grid-column:'+(first.cs+1)+'/'+(last.ce+2)+';grid-row:1;z-index:'+evBarZ(it.ev)+med+'"><svg viewBox="'+x0+' 0 '+Math.max(1,x1-x0)+' 1000" preserveAspectRatio="none"'+(groups.length>1?' style="clip-path:inset(-8px '+(gi<groups.length-1?0:-8)+'px -8px '+(gi>0?0:-8)+'px)"':'')+'>'+halo+'</svg></div>':'';
     return haloDiv+'<div class="'+(annual?'ev-annual-mbar':'ev-multi-bar')+' ev-stepped-bar '+evBarSizeCls(it.ev)+(it.under?' ev-bar-under':'')+(!annual&&!isEvMultiDayPlan(it.ev)?' ev-bar-day':'')+past.cls+'" data-id="'+it.ev.id+'"'
       +' style="grid-column:'+(first.cs+1)+'/'+(last.ce+2)+';grid-row:1;z-index:'+evBarZ(it.ev)+med+past.style+'">'
-      +'<svg viewBox="'+x0+' 0 '+Math.max(1,x1-x0)+' 1000" preserveAspectRatio="none" aria-hidden="true"'+(groups.length>1?' style="clip-path:inset(-8px '+(gi<groups.length-1?0:-8)+'px -8px '+(gi>0?0:-8)+'px)"':'')+'><path d="'+wholePath+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(annual?1:1.5)+'" vector-effect="non-scaling-stroke"/></svg>'
+      +'<svg viewBox="'+x0+' 0 '+Math.max(1,x1-x0)+' 1000" preserveAspectRatio="none" aria-hidden="true"'+(groups.length>1?' style="clip-path:inset(-8px '+(gi<groups.length-1?0:-8)+'px -8px '+(gi>0?0:-8)+'px)"':'')+'><path d="'+wholePath+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(annual?1:1.5)+'" vector-effect="non-scaling-stroke"/>'+veil+'</svg>'
       +(showTitle&&gi===titleGroup?'<span title="'+escHtml(it.ev.title)+'" style="left:'+label.x/10+'%;width:'+(label.end-label.x)/10+'%;top:'+label.top/10+'%;height:'+(label.bottom-label.top)/10+'%;'+(it.labelTop?'align-content:start;padding-top:1px;':'')+'">'+escHtml(it.ev.title)+'</span>':'')+'</div>';
   }).join('');
 }

@@ -70,11 +70,12 @@ test('viajes en curso: atenuar solo días pasados y respetar la bombilla',async(
   const segment=page.locator('.ev-part-past[data-id="ongoing"]');
   await expect(segment).toHaveCount(1);await expect(segment).toHaveCSS('--ev-bar-past','25.0000%');
   await expect(page.locator('#eventsOverlay')).toHaveCSS('transform','matrix(1, 0, 0, 1, 0, 0)');
-  expect(await segment.evaluate(e=>getComputedStyle(e).maskImage)).toContain('linear-gradient');
+  /* Días pasados: velo opaco (::after), no transparencia. */
+  expect(await segment.evaluate(e=>{const a=getComputedStyle(e,'::after');return a.display!=='none'&&a.content!=='none'&&getComputedStyle(e).maskImage==='none';})).toBe(true);
   const before=await segment.boundingBox();
-  await page.locator('#evBright').click();await expect(segment).toHaveCSS('mask-image','none');
+  await page.locator('#evBright').click();expect(await segment.evaluate(e=>getComputedStyle(e,'::after').display)).toBe('none');
   const after=await segment.boundingBox();expect(after).toEqual(before);
-  await page.locator('#evBright').click();expect(await segment.evaluate(e=>getComputedStyle(e).maskImage)).toContain('linear-gradient');
+  await page.locator('#evBright').click();expect(await segment.evaluate(e=>getComputedStyle(e,'::after').display)).not.toBe('none');
 });
 
 test('cambio de mes: no atenuar dos veces el tramo exterior de una barra',async({page})=>{
