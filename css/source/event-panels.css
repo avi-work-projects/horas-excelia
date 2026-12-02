@@ -131,7 +131,10 @@
 .ev-multi-bar.ends{border-top-left-radius:0;border-bottom-left-radius:0}
 .ev-multi-bar.continues{border-radius:0}
 .ev-bar-label{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.1}
-.ev-month-title{position:relative;align-self:start;height:100%;min-width:0;pointer-events:none;font-size:.52rem;font-weight:600;color:#fff}
+.ev-month-title{position:relative;align-self:start;height:100%;min-width:0;pointer-events:none;font-size:.46rem;font-weight:600;color:#fff}
+/* Barra fina: letra algo menor y sin interlineado extra, para no tocar los bordes. */
+.ev-month-title.ev-title-thin{font-size:.44rem}
+.ev-title-thin .ev-month-title-label{line-height:1}
 .ev-month-title.past-bar,.ev-month-title.ev-part-past{color:color-mix(in srgb,#fff 40%,var(--bg))}
 .ev-month-title.ev-part-past{mask-image:none}
 .ev-month-title-label{position:absolute;display:flex;align-items:center;box-sizing:border-box;padding:0 6px;overflow:hidden;white-space:nowrap;line-height:1.1}
