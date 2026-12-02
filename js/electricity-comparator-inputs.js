@@ -36,8 +36,9 @@ function electricWeightWarning(t){
   if(!isFinite(total))return 'Completa los tres pesos: deben sumar 100 %.';
   return Math.abs(total-100)>.001?'Los pesos suman '+total.toLocaleString('es-ES',{maximumFractionDigits:2})+' %. Deben sumar 100 %.':'';
 }
-function electricFoldCard(card,index,closed){
-  ELECTRIC_COMPARISON_COLLAPSED[index]=closed;card.classList.toggle('is-collapsed',closed);
+/* store: estado plegado de cada tarjeta (luz o gas); por defecto, el de luz. */
+function electricFoldCard(card,index,closed,store){
+  (store||ELECTRIC_COMPARISON_COLLAPSED)[index]=closed;card.classList.toggle('is-collapsed',closed);
   card.querySelector('.electric-card-body').hidden=closed;
   var button=card.querySelector('[data-electric-collapse]');button.setAttribute('aria-expanded',String(!closed));
   button.querySelector('[data-electric-fold-label]').textContent=closed?'Desplegar':'Plegar';

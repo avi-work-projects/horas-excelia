@@ -78,6 +78,7 @@ var ASSETS = [
   "./js/energy-tariff-editor.js",
   "./js/energy-bills-view.js",
   "./js/electricity-comparator.js",
+  "./js/gas-comparator.js",
   "./js/electricity-comparator-inputs.js",
   "./js/economics-fiscal-bind.js",
   "./js/household.js",

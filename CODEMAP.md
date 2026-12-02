@@ -95,10 +95,10 @@
 
 **Funciones:** _salaryMonths:17 · loadEconComp:23 · saveEconComp:29 · econLineChart:35 · xPos:50 · yPos:51 · econScType:85 · renderEconComp:89 (!97) · bindEconCompEvents:186
 
-### js/economics-estudio.js  _(570 líneas)_
-**Estado global:** ESTUDIO_HIP_ALTS:33 · ESTUDIO_HIP_CALC:34 · ESTUDIO_GAS_SCENARIOS:228 · ESTUDIO_GAS_CALC:229 · ESTUDIO_GAS_IVA:230 · ESTUDIO_ELECT_SCENARIOS:318 · ESTUDIO_ELECT_CALC:319 · ESTUDIO_ELECT_IVA:320 · ESTUDIO_ELECT_TAX:321
+### js/economics-estudio.js  _(468 líneas)_
+**Estado global:** ESTUDIO_HIP_ALTS:33 · ESTUDIO_HIP_CALC:34 · ESTUDIO_GAS_SCENARIOS:228 · ESTUDIO_GAS_CALC:229 · ESTUDIO_GAS_IVA:230 · ESTUDIO_ELECT_SCENARIOS:245 · ESTUDIO_ELECT_CALC:246 · ESTUDIO_ELECT_IVA:247 · ESTUDIO_ELECT_TAX:248
 
-**Funciones:** renderEconEstudio:6 · _defaultVinc:29 · _defaultHipAlt:30 · _renderEstudioHipotecaComp:36 (!95) · bindEconEstudioEvents:131 · _estudioReRender:144 · _bindEstudioHipoteca:149 · _readEstHipAltAt:199 · _readEstHipVincAt:210 · _calcGasCost:232 · _currentGasTariff:233 · _renderEstudioGasComp:241 · _renderGasCompCard:288 · _calcElectCost:323 · _currentElectTariff:324 · _renderEstudioElectComp:329 · _renderMultiScenarioResult:332 · _bindEstudioGas:400 · _bindEstudioElect:431 · _bindScenarios:433 · _readScenarios:452 · _bindCompFields:461 · _saveCompFields:496 · renderEstudioContent:512 · openEstudio:526 · closeEstudio:536 · reRenderEstudio:541 · bindEstudioEvents:549
+**Funciones:** renderEconEstudio:6 · _defaultVinc:29 · _defaultHipAlt:30 · _renderEstudioHipotecaComp:36 (!95) · bindEconEstudioEvents:131 · _estudioReRender:144 · _bindEstudioHipoteca:149 · _readEstHipAltAt:199 · _readEstHipVincAt:210 · _calcGasCost:232 · _currentGasTariff:233 · _renderEstudioGasComp:242 · _calcElectCost:250 · _currentElectTariff:251 · _renderEstudioElectComp:256 · _renderMultiScenarioResult:259 · _bindEstudioGas:327 · _bindEstudioElect:329 · _bindScenarios:331 · _readScenarios:350 · _bindCompFields:359 · _saveCompFields:394 · renderEstudioContent:410 · openEstudio:424 · closeEstudio:434 · reRenderEstudio:439 · bindEstudioEvents:447
 
 ### js/economics-fiscal-bind.js  _(580 líneas)_
 **Funciones:** openFiscal:9 · closeFiscal:27 · reRenderFiscal:33 · bindFiscalEvents:44 · _switchTab:48 · _bindYearSelector:82 · _bindTabPersonal:120 · updateField:168 · _bindTabIrpf:183 · _bindTabGastosDesg:228 (!91) · _rebindComprasDel:277 · _bindTabIrpfDeduc:319 · _bindTabDesgrav:332 (!96) · _bindList:334 · _bindTabDespachoOnly:428 (!87) · _syncLiveD:443 · _updateFmt:481 · _saveFiscalAll:515 · _rv:544
@@ -146,10 +146,10 @@
 
 **Funciones:** computeSalaryNet:24 · fc:42 · fcPlain:47 · _rateForDate:57 · _buildDatePeriods:72 · computeEconEx:86 · econBarChart:145 · _fmtDateEs:173 · _prevDate:178 · _ensureDatePeriods:185 · _renderRateInputs:202 · _econCard:219 · _econCards7:225 · f:227 · _getMultiRateOpts:242 · renderEconResumen:246 (!194) · renderEconContent:440 · openEcon:465 · closeEcon:482 · reRenderEcon:487 · bindEconEvents:499 · bindEconResumenEvents:537 (!153)
 
-### js/electricity-comparator-inputs.js  _(113 líneas)_
+### js/electricity-comparator-inputs.js  _(114 líneas)_
 **Estado global:** ELECTRIC_COMPARISON_COLORS:2 · ELECTRIC_COMPARISON_COLLAPSED:3
 
-**Funciones:** electricComparisonTaxes:4 · electricComparisonApplied:8 · electricInputValue:12 · electricFixedDay:18 · electricInputField:19 · electricUsageYear:23 · electricInitialScenarios:28 · electricWeightWarning:33 · electricFoldCard:39 · electricUsageYears:45 · bindElectricComparisonCard:50 · validate:52 · save:57 · bindElectricityComparison:89 · refresh:93
+**Funciones:** electricComparisonTaxes:4 · electricComparisonApplied:8 · electricInputValue:12 · electricFixedDay:18 · electricInputField:19 · electricUsageYear:23 · electricInitialScenarios:28 · electricWeightWarning:33 · electricFoldCard:40 · electricUsageYears:46 · bindElectricComparisonCard:51 · validate:53 · save:58 · bindElectricityComparison:90 · refresh:94
 
 ### js/electricity-comparator.js  _(85 líneas)_
 **Funciones:** energyHistoricalTariffs:2 · electricComparisonTariff:9 · electricHistoricalCopy:16 · electricModesHtml:24 · electricTariffFieldsHtml:28 · electricComparisonCard:46 · electricConsumptionScenariosHtml:55 · electricUsageYearsHtml:63 · renderElectricityComparison:69 · _renderElectricityComparison:72
@@ -298,6 +298,11 @@
 **Estado global:** EXPORT_DIRECTORY:3 · EXPORT_DIRECTORY_LABEL:4 · EXPORT_DIRECTORY_READY:5 · EXPORT_NAME_LAST:6
 
 **Funciones:** exportFileName:7 · exportDirectoryStore:15 · initExportDirectory:32 · openExportDirectory:52 · close:54 · status:60 · load:61 · renderExportActionIcon:75 · openExportChoice:79 · close:80 · location:85
+
+### js/gas-comparator.js  _(121 líneas)_
+**Estado global:** GAS_COMPARISON_COLLAPSED:4 · ESTUDIO_GAS_TAX:5
+
+**Funciones:** gasComparisonTaxes:7 · gasComparisonApplied:12 · gasComparisonTariff:16 · gasHistoricalCopy:20 · gasTariffFieldsHtml:26 · gasComparisonCard:37 · gasConsumptionScenariosHtml:46 · renderGasComparison:53 · _renderGasComparison:54 · bindGasComparisonCard:67 · validate:69 · save:73 · bindGasComparison:98 · refresh:102
 
 ### js/history-back.js  _(63 líneas)_
 **Estado global:** BACK_GUARD_STATE:8 · BACK_BACKDROPS:10
@@ -536,7 +541,7 @@
 
 > `css/styles.css` se genera: editar las fuentes listadas a continuación.
 
-### css/source/base.css  _(335 líneas)_
+### css/source/base.css  _(337 líneas)_
 
 **Secciones:**
 
@@ -551,25 +556,26 @@
 - WEEK CARDS:116
 - WEEK ACTIONS:147
 - BOTTOM SHEET (day type selector):156
-- Cabecera del tipo de día: ← a la izquierda y título centrado en todo el ancho.:164
-- TOAST:181
-- Tema claro: el fondo oscuro con letra de color no se leia bien:191
-- SW UPDATE BUTTON (en menú ⋯):195
-- Aviso pulsable entero (el de nueva version): se nota que se puede tocar.:199
-- ANIMATIONS:203
-- Las semanas se desplazan con el mes, sin otra entrada vertical.:205
-- Los dias marcados (festivo/vacaciones/ausencia) mandan sobre la jornada:223
-- OVERLAY BASE (summary, econ, bday, events):229
-- SHARED OVERLAY HEADER:234
-- SHARED BODY:248
-- En Proximos la cabecera de semana manda sobre las de dia: va en pastilla:297
-- Vacaciones config:303
-- Quitar festivos/vacaciones checkboxes:307
-- Month summary breakdown:329
-- Ausencia list tag:333
+- Cerrada queda fuera de la pantalla: también fuera del teclado y de los lectores (visibility tras la animación).:161
+- Cabecera del tipo de día: ← a la izquierda y título centrado en todo el ancho.:166
+- TOAST:183
+- Tema claro: el fondo oscuro con letra de color no se leia bien:193
+- SW UPDATE BUTTON (en menú ⋯):197
+- Aviso pulsable entero (el de nueva version): se nota que se puede tocar.:201
+- ANIMATIONS:205
+- Las semanas se desplazan con el mes, sin otra entrada vertical.:207
+- Los dias marcados (festivo/vacaciones/ausencia) mandan sobre la jornada:225
+- OVERLAY BASE (summary, econ, bday, events):231
+- SHARED OVERLAY HEADER:236
+- SHARED BODY:250
+- En Proximos la cabecera de semana manda sobre las de dia: va en pastilla:299
+- Vacaciones config:305
+- Quitar festivos/vacaciones checkboxes:309
+- Month summary breakdown:331
+- Ausencia list tag:335
 
 **Rangos por prefijo de clase:**
-.action-btn:149-153 · .app-logo:50-50 · .app-version:114-114 · .bd-export:245-245 · .bottom-sheet:159-160 · .btn-icon:89-89 · .csv-export:61-62 · .data-actions:85-85 · .data-btn:86-101 · .data-menu:103-109 · .day-cell:127-227 · .day-date:132-132 · .day-hours:133-133 · .day-name:131-131 · .day-status:140-140 · .days-grid:126-126 · .default-hours:57-67 · .edit-pencil:65-65 · .ev-dot:145-145 · .ev-dots:144-144 · .ev-upcoming:302-302 · .ev-week:298-299 · .excl-item:328-328 · .excl-row:308-308 · .full-overlay:230-231 · .header:46-48 · .header-brand:49-49 · .hour-chip:76-77 · .hour-chips:75-75 · .hour-picker:73-74 · .hours-chip:70-71 · .hours-chips:69-69 · .hours-control:56-56 · .hours-label:68-68 · .hours-panel:72-72 · .ico-doc:63-63 · .ico-exportar:246-246 · .month-nav:51-53 · .month-stat:79-82 · .month-summary:78-78 · .ms-breakdown:330-331 · .ms-hrs:84-84 · .ms-label:83-83 · .ms-num:80-80 · .ms-sep:332-332 · .option-dot:172-176 · .option-hours:179-179 · .option-info:177-177 · .option-label:178-178 · .overlay:157-158 · .sent-badge:123-123 · .settings-quick:110-112 · .sheet-handle:161-161 · .sheet-head:165-167 · .sheet-option:169-171 · .sheet-options:168-168 · .sheet-subtitle:163-163 · .sheet-title:162-162 · .sw-upd:196-196 · .sy-body:249-249 · .sy-card:260-267 · .sy-cards3:252-252 · .sy-cards4:253-253 · .sy-chart:278-278 · .sy-hdr:239-239 · .sy-header:235-238 · .sy-lbl:269-269 · .sy-list:282-334 · .sy-month:296-296 · .sy-note:279-281 · .sy-pdf:243-244 · .sy-puente:288-292 · .sy-section:250-251 · .sy-spain:254-259 · .sy-suelto:293-295 · .sy-table:270-274 · .sy-td:275-275 · .sy-tr:276-277 · .sy-val:265-268 · .sy-year:236-242 · .toast:182-201 · .toast-undo:198-198 · .vac-config:304-306 · .week-actions:148-148 · .week-card:118-214 · .week-header:120-120 · .week-info:121-122 · .week-total:124-124 · .weeks-container:117-117
+.action-btn:149-153 · .app-logo:50-50 · .app-version:114-114 · .bd-export:247-247 · .bottom-sheet:159-162 · .btn-icon:89-89 · .csv-export:61-62 · .data-actions:85-85 · .data-btn:86-101 · .data-menu:103-109 · .day-cell:127-229 · .day-date:132-132 · .day-hours:133-133 · .day-name:131-131 · .day-status:140-140 · .days-grid:126-126 · .default-hours:57-67 · .edit-pencil:65-65 · .ev-dot:145-145 · .ev-dots:144-144 · .ev-upcoming:304-304 · .ev-week:300-301 · .excl-item:330-330 · .excl-row:310-310 · .full-overlay:232-233 · .header:46-48 · .header-brand:49-49 · .hour-chip:76-77 · .hour-chips:75-75 · .hour-picker:73-74 · .hours-chip:70-71 · .hours-chips:69-69 · .hours-control:56-56 · .hours-label:68-68 · .hours-panel:72-72 · .ico-doc:63-63 · .ico-exportar:248-248 · .month-nav:51-53 · .month-stat:79-82 · .month-summary:78-78 · .ms-breakdown:332-333 · .ms-hrs:84-84 · .ms-label:83-83 · .ms-num:80-80 · .ms-sep:334-334 · .option-dot:174-178 · .option-hours:181-181 · .option-info:179-179 · .option-label:180-180 · .overlay:157-158 · .sent-badge:123-123 · .settings-quick:110-112 · .sheet-handle:163-163 · .sheet-head:167-169 · .sheet-option:171-173 · .sheet-options:170-170 · .sheet-subtitle:165-165 · .sheet-title:164-164 · .sw-upd:198-198 · .sy-body:251-251 · .sy-card:262-269 · .sy-cards3:254-254 · .sy-cards4:255-255 · .sy-chart:280-280 · .sy-hdr:241-241 · .sy-header:237-240 · .sy-lbl:271-271 · .sy-list:284-336 · .sy-month:298-298 · .sy-note:281-283 · .sy-pdf:245-246 · .sy-puente:290-294 · .sy-section:252-253 · .sy-spain:256-261 · .sy-suelto:295-297 · .sy-table:272-276 · .sy-td:277-277 · .sy-tr:278-279 · .sy-val:267-270 · .sy-year:238-244 · .toast:184-203 · .toast-undo:200-200 · .vac-config:306-308 · .week-actions:148-148 · .week-card:118-216 · .week-header:120-120 · .week-info:121-122 · .week-total:124-124 · .weeks-container:117-117
 
 ### css/source/navigation-controls.css  _(36 líneas)_
 

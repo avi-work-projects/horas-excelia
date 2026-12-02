@@ -60,8 +60,8 @@ function electricConsumptionScenariosHtml(taxes){
   h+='<div class="electric-tax-settings"><label>IVA <span><input id="estElectIva" type="number" min="0" max="100" step="any" value="'+taxes.vat+'"> %</span></label><label>Impuesto eléctrico <span><input id="estElectTax" type="number" min="0" max="100" step="any" value="'+(ESTUDIO_ELECT_TAX==null?taxes.other.toFixed(1):taxes.other)+'"> %</span></label><small>El impuesto eléctrico se aplica antes del IVA.</small></div>';
   return h+'</section>';
 }
-function electricUsageYearsHtml(){
-  var years=electricUsageYears('luz'),h='<section class="electric-usage-history"><h3>Tu consumo mensual</h3><div>';
+function electricUsageYearsHtml(kind){
+  var years=electricUsageYears(kind||'luz'),h='<section class="electric-usage-history"><h3>Tu consumo mensual</h3><div>';
   years.forEach(function(y){h+='<article><span>'+y.year+'</span><b>'+(y.monthly==null?'—':Math.round(y.monthly))+' <small>kWh</small></b><small>'+y.months+(y.months===1?' mes':' meses')+' con lecturas</small></article>';});
   if(!years.length)h+='<p>Sin lecturas importadas.</p>';
   return h+'</div><small>Media equivalente a 30 días, calculada solo con días documentados.</small></section>';

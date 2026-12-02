@@ -216,6 +216,9 @@
       "path": "js/electricity-comparator.js"
     },
     {
+      "path": "js/gas-comparator.js"
+    },
+    {
       "path": "js/electricity-comparator-inputs.js"
     },
     {

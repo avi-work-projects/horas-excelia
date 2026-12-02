@@ -238,81 +238,8 @@ function _currentGasTariff(){
   return Object.assign({},d,{modo:activo,precioKwh:d.precioKwh||0,terminoFijoDia:d.terminoFijoDia||0,terminoFijo:d.terminoFijo||0,cuotaFija:d.cuotaFija||0,comercializadora:d.comercializadora||''});
 }
 
-function _renderEstudioGasComp(){
-  if(typeof loadDespacho==='function')loadDespacho();
-  var cur=_currentGasTariff();
-  var comps=DESPACHO&&DESPACHO.gasComparaciones?DESPACHO.gasComparaciones:[];
-  var h='';
-  /* Current tariff card */
-  h+='<section class="sy-section study-reference"><div class="est-section-hdr"><span class="sy-section-title">Tu referencia actual</span><button class="est-detail-btn" id="estGasGoDetail">Ver detalle</button></div>';
-  h+='<h3 class="study-company">'+escHtml(cur.comercializadora||'Gas')+'</h3>'+householdUtilityPrices('gas',cur,DESPACHO.gas.ivaGas,cur.modo==='fijo',false)+'</section>';
-  /* Consumption scenarios */
-  h+='<div class="sy-section">';
-  h+='<div class="sy-section-title">Consumo a comparar</div>';
-  ESTUDIO_GAS_SCENARIOS.forEach(function(sc,si){
-    h+='<div class="est-tariff-card study-consumption">';
-    h+='<div style="display:flex;gap:6px;align-items:center">';
-    h+='<input class="est-card-name est-sc-name" data-stipo="gas" data-sidx="'+si+'" type="text" value="'+escHtml(sc.nombre||'')+'" placeholder="Escenario '+(si+1)+'" style="flex:1">';
-    if(ESTUDIO_GAS_SCENARIOS.length>1)h+='<button class="est-card-del est-sc-del" data-stipo="gas" data-sidx="'+si+'">\u2715</button>';
-    h+='</div>';
-    h+='<div class="analisis-mortgage-inputs" style="margin-top:4px">';
-    h+='<div class="analisis-input-group"><label>kWh</label><input class="analisis-input est-sc-f" data-stipo="gas" data-sidx="'+si+'" data-sf="consumoKwh" type="number" min="0" step="10" value="'+sc.consumoKwh+'"></div>';
-    h+='<div class="analisis-input-group"><label>D\u00edas</label><input class="analisis-input est-sc-f" data-stipo="gas" data-sidx="'+si+'" data-sf="dias" type="number" min="1" step="1" value="'+sc.dias+'"></div>';
-    h+='</div></div>';
-  });
-  if(ESTUDIO_GAS_SCENARIOS.length<3)h+='<button class="hip-add-sub-btn" id="estGasAddSc" style="font-size:.66rem;padding:4px">+ A\u00f1adir escenario</button>';
-  /* IVA */
-  var gasIva=ESTUDIO_GAS_IVA!=null?ESTUDIO_GAS_IVA:(DESPACHO&&DESPACHO.gas&&DESPACHO.gas.ivaGas!=null?DESPACHO.gas.ivaGas:21);
-  h+='<div class="analisis-mortgage-inputs" style="margin-top:6px">';
-  h+='<div class="analisis-input-group"><label>IVA %</label><input class="analisis-input" id="estGasIva" type="number" min="0" step="1" value="'+gasIva+'"></div>';
-  h+='</div>';
-  h+='</div>';
-  /* Alternative tariff cards */
-  h+='<div class="sy-section">';
-  h+='<div class="sy-section-title">Elige tus tarifas</div>';
-  comps.forEach(function(c,i){h+=_renderGasCompCard(c,i);});
-  if(comps.length<5)h+='<button class="hip-add-sub-btn" id="estGasAdd">+ A\u00f1adir tarifa</button>';
-  h+='<button class="econ-calc-btn" id="estGasCalc" style="margin-top:8px">Comparar</button>';
-  h+='</div>';
-  /* Results */
-  if(ESTUDIO_GAS_CALC&&comps.length>0){
-    var gasIvaCalc=ESTUDIO_GAS_IVA!=null?ESTUDIO_GAS_IVA:(DESPACHO&&DESPACHO.gas&&DESPACHO.gas.ivaGas!=null?DESPACHO.gas.ivaGas:21);
-    h+='<div class="sy-section">';
-    h+='<div class="sy-section-title">Resultado <span style="font-size:.62rem;font-weight:400;color:var(--text-dim)">(IVA '+gasIvaCalc+'% incluido)</span></div>';
-    h+=_renderMultiScenarioResult(ESTUDIO_GAS_SCENARIOS,comps,'gas',cur,gasIvaCalc);
-    h+='</div>';
-  }
-  return h;
-}
-
-function _renderGasCompCard(c,i){
-  if(c.energyMode==='tramos')c=Object.assign({},c,{precioKwh:energyWeightedPrice(c)});
-  var h='<div class="est-tariff-card study-alternative" style="--study-tone:'+ELECTRIC_COMPARISON_COLORS[i%5]+'">';
-  h+='<div class="est-card-hdr">';
-  h+='<input class="est-card-name" data-tipo="gas" data-idx="'+i+'" data-field="nombre" type="text" value="'+escHtml(c.nombre||'')+'" placeholder="Tarifa '+(i+1)+'">';
-  h+='<button class="est-card-del" data-tipo="gas" data-idx="'+i+'">\u2715</button>';
-  h+='</div>';
-  h+='<div class="est-modo-row">';
-  h+='<button class="fiscal-onoff est-modo-btn'+((!c.modo||c.modo==='consumo')?' on':'')+'" data-tipo="gas" data-idx="'+i+'" data-modo="consumo">Por consumo</button>';
-  h+='<button class="fiscal-onoff est-modo-btn'+(c.modo==='fijo'?' on':'')+'" data-tipo="gas" data-idx="'+i+'" data-modo="fijo">Fijo mensual</button>';
-  h+='</div>';
-  if(c.modo==='fijo'){
-    h+='<div class="est-fields-row">';
-    h+='<div class="est-field"><label>Cuota fija/mes</label><div class="est-field-inp"><input class="fiscal-despacho-input est-comp-f" data-tipo="gas" data-idx="'+i+'" data-field="cuotaFija" type="number" min="0" step="1" value="'+(c.cuotaFija||0)+'"><span class="fiscal-despacho-unit">\u20ac</span></div></div>';
-    h+='</div>';
-  } else {
-    h+='<div class="est-fields-row">';
-    h+='<div class="est-field"><label>Precio kWh</label><div class="est-field-inp"><input class="fiscal-despacho-input est-comp-f" data-tipo="gas" data-idx="'+i+'" data-field="precioKwh" type="number" min="0" step="0.0001" value="'+(c.precioKwh||0)+'"><span class="fiscal-despacho-unit">\u20ac/kWh</span></div></div>';
-    h+='<div class="est-field"><label>T. fijo/d\u00eda</label><div class="est-field-inp"><input class="fiscal-despacho-input est-comp-f" data-tipo="gas" data-idx="'+i+'" data-field="terminoFijoDia" type="number" min="0" step="0.0001" value="'+(c.terminoFijoDia||0)+'"><span class="fiscal-despacho-unit">\u20ac/d</span></div></div>';
-    h+='<div class="est-field"><label>T. fijo/fact.</label><div class="est-field-inp"><input class="fiscal-despacho-input est-comp-f" data-tipo="gas" data-idx="'+i+'" data-field="terminoFijo" type="number" min="0" step="0.01" value="'+(c.terminoFijo||0)+'"><span class="fiscal-despacho-unit">\u20ac</span></div></div>';
-    h+='</div>';
-  }
-  h+='<div class="est-fields-row">';
-  h+='<div class="est-field est-field-wide"><label>Comercializadora</label><input class="fiscal-despacho-input est-comp-f" data-tipo="gas" data-idx="'+i+'" data-field="comercializadora" type="text" value="'+escHtml(c.comercializadora||'')+'" placeholder="Ej: Naturgy..." style="text-align:left"></div>';
-  h+='</div>';
-  h+='<button class="hip-edit-btn" data-energy-legacy="'+i+'" data-energy-kind="gas">Tramos / cuota fija</button></div>';
-  return h;
-}
+/* Mismo formato que el comparador eléctrico: js/gas-comparator.js. */
+function _renderEstudioGasComp(){return renderGasComparison();}
 
 /* ── Estudio: Comparar Electricidad ──────────────────────── */
 var ESTUDIO_ELECT_SCENARIOS=null; // Se inicia al abrir con la media documentada de 2026.
@@ -397,36 +324,7 @@ function _renderMultiScenarioResult(scenarios,comps,tipo,currentTariff,ivaPct){
 }
 
 /* ── Shared bindings for gas/elect comparison ────────────── */
-function _bindEstudioGas(){
-  document.querySelectorAll('[data-energy-legacy][data-energy-kind="gas"]').forEach(function(b){b.onclick=function(){energyEditLegacyTariff('gas',+b.dataset.energyLegacy,document.getElementById('estudioOverlay'),_estudioReRender);};});
-  var goDetail=document.getElementById('estGasGoDetail');
-  if(goDetail)goDetail.addEventListener('click',function(){FISCAL_TAB='despacho';FISCAL_HIP_SUB='gas';if(typeof openFiscal==='function')openFiscal();});
-  _bindScenarios('gas',ESTUDIO_GAS_SCENARIOS);
-  var addScBtn=document.getElementById('estGasAddSc');
-  if(addScBtn)addScBtn.addEventListener('click',function(){
-    if(ESTUDIO_GAS_SCENARIOS.length>=3)return;
-    ESTUDIO_GAS_SCENARIOS.push({nombre:'',consumoKwh:0,dias:30});
-    _estudioReRender();
-  });
-  var cur=_currentGasTariff();
-  var addBtn=document.getElementById('estGasAdd');
-  if(addBtn)addBtn.addEventListener('click',function(){
-    if(!DESPACHO.gasComparaciones)DESPACHO.gasComparaciones=[];
-    if(DESPACHO.gasComparaciones.length>=5)return;
-    DESPACHO.gasComparaciones.push({nombre:'',precioKwh:0,terminoFijoDia:0,terminoFijo:cur.terminoFijo||0,modo:'consumo',cuotaFija:0,comercializadora:''});
-    saveDespacho();_estudioReRender();
-  });
-  var calcBtn=document.getElementById('estGasCalc');
-  if(calcBtn)calcBtn.addEventListener('click',function(){
-    _saveCompFields('gas','gasComparaciones');
-    _readScenarios('gas',ESTUDIO_GAS_SCENARIOS);
-    var ivaEl=document.getElementById('estGasIva');
-    ESTUDIO_GAS_IVA=ivaEl?parseFloat(ivaEl.value)||0:21;
-    ESTUDIO_GAS_CALC=true;
-    _estudioReRender();
-  });
-  _bindCompFields('gas','gasComparaciones');
-}
+function _bindEstudioGas(){bindGasComparison();}
 
 function _bindEstudioElect(){bindElectricityComparison();}
 
