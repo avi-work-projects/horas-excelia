@@ -13,6 +13,8 @@ test.beforeEach(async({page})=>{
 });
 for(const width of [320,400,440])test('Títulos cruzan el cambio de mes, capuchón proporcionado y domingo sin abreviatura '+width,async({page},info)=>{
  await page.setViewportSize({width,height:880});await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(350);
+ /* Medir con la ventana ya colocada: durante la entrada deslizante las posiciones no son las finales. */
+ await expect(page.locator('#eventsOverlay')).toHaveCSS('transform','matrix(1, 0, 0, 1, 0, 0)');
  const month=page.locator('.ev-month-title[data-title-for="month-split"]');
  const text=await month.locator('.ev-month-title-text').boundingBox(),label=await month.locator('.ev-month-title-label').boundingBox();
  expect(text.x).toBeGreaterThanOrEqual(label.x);expect(text.x+text.width).toBeLessThanOrEqual(label.x+label.width+1);
