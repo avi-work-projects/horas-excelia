@@ -156,6 +156,8 @@
 .ev-bright-past .ev-month-title{color:#fff}
 .ev-multi-bar.ev-stepped-bar,.ev-annual-mbar.ev-stepped-bar{height:100%;min-height:0;position:relative;align-self:start;padding:0;border:0;border-radius:0;background:none;overflow:visible;pointer-events:none}
 .ev-stepped-bar svg{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ev-stepped-halo{height:100%;position:relative;align-self:start;pointer-events:none}
+.ev-stepped-halo svg{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ev-stepped-bar path{pointer-events:visiblePainted;cursor:pointer}
 .ev-stepped-bar span{position:absolute;display:block;align-content:center;box-sizing:border-box;padding:0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1;pointer-events:none}
 .ev-annual-mbar.ev-stepped-bar span{font-size:.3rem;padding:0 3px}
@@ -470,5 +472,3 @@
 @keyframes ev-bell-on{from{color:var(--text-muted);transform:scale(.85)}to{color:var(--c-yellow);transform:none}}
 @media(prefers-reduced-motion:reduce){#evAlarmOv .bd-alarm-marker-bell .bell-on{animation:none}}
 #evAlarmOv .bd-alarm-title{display:flex;align-items:center;justify-content:center}
-/* Calendario 1 mes: la barra fina que cruza una gruesa baja 5 px para pasar entera su borde inferior. */
-.ev-month-wrap .ev-bar-under{translate:0 5px}

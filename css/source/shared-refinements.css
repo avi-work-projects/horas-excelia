@@ -47,10 +47,11 @@
 }
 
 /* Separacion de siluetas incluso entre grosores distintos. */
-/* El borde de fondo solo en la barra fina que queda encima de una gruesa. En el mes baja 5 px:
-   arriba y a los lados, nunca en la parte que queda por debajo de la gruesa (sombras recortadas). */
-.ev-annual-mbar.ev-bar-under:not(.ev-stepped-bar){box-shadow:0 0 0 1.5px var(--bg)}
-.ev-month-wrap .ev-multi-bar.ev-bar-under:not(.ev-stepped-bar){box-shadow:0 -1.5px 0 0 var(--bg),-4px -2.5px 0 -2.5px var(--bg),4px -2.5px 0 -2.5px var(--bg)}
+/* Línea de separación (_evBarHaloHtml): contorno color fondo de la barra de encima, recortado a la zona de la barra de debajo.
+   Solo se ve donde las dos barras se pisan: nunca sobre el fondo ni con la atenuación de los días pasados. */
+.ev-bar-halo{pointer-events:none;border:1.5px solid transparent;border-radius:20px;box-shadow:0 0 0 1.5px var(--bg)}
+.ev-bar-halo.starts{border-top-right-radius:0;border-bottom-right-radius:0}.ev-bar-halo.ends{border-top-left-radius:0;border-bottom-left-radius:0}.ev-bar-halo.continues{border-radius:0}
+.ev-annual-halo{border-width:1px;border-radius:6px}
 .ev-multi-bar.ev-label-top:not(.ev-stepped-bar),.ev-annual-mbar.ev-label-top:not(.ev-stepped-bar){align-items:flex-start;padding-top:1px}
 
 .ev-sort-chip.active{border-color:var(--accent);background:var(--accent-glow);color:var(--accent-bright);font-weight:600}

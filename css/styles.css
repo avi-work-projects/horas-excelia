@@ -1896,6 +1896,8 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .ev-bright-past .ev-month-title{color:#fff}
 .ev-multi-bar.ev-stepped-bar,.ev-annual-mbar.ev-stepped-bar{height:100%;min-height:0;position:relative;align-self:start;padding:0;border:0;border-radius:0;background:none;overflow:visible;pointer-events:none}
 .ev-stepped-bar svg{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ev-stepped-halo{height:100%;position:relative;align-self:start;pointer-events:none}
+.ev-stepped-halo svg{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ev-stepped-bar path{pointer-events:visiblePainted;cursor:pointer}
 .ev-stepped-bar span{position:absolute;display:block;align-content:center;box-sizing:border-box;padding:0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1;pointer-events:none}
 .ev-annual-mbar.ev-stepped-bar span{font-size:.3rem;padding:0 3px}
@@ -2210,8 +2212,6 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 @keyframes ev-bell-on{from{color:var(--text-muted);transform:scale(.85)}to{color:var(--c-yellow);transform:none}}
 @media(prefers-reduced-motion:reduce){#evAlarmOv .bd-alarm-marker-bell .bell-on{animation:none}}
 #evAlarmOv .bd-alarm-title{display:flex;align-items:center;justify-content:center}
-/* Calendario 1 mes: la barra fina que cruza una gruesa baja 5 px para pasar entera su borde inferior. */
-.ev-month-wrap .ev-bar-under{translate:0 5px}
 
 /* Fuente: css/source/dialogs-responsive.css */
 /* ── LOGO POPUP ── */
@@ -3043,10 +3043,11 @@ body:has(#rutWkOv.open) .tasks-fab{visibility:hidden}
 }
 
 /* Separacion de siluetas incluso entre grosores distintos. */
-/* El borde de fondo solo en la barra fina que queda encima de una gruesa. En el mes baja 5 px:
-   arriba y a los lados, nunca en la parte que queda por debajo de la gruesa (sombras recortadas). */
-.ev-annual-mbar.ev-bar-under:not(.ev-stepped-bar){box-shadow:0 0 0 1.5px var(--bg)}
-.ev-month-wrap .ev-multi-bar.ev-bar-under:not(.ev-stepped-bar){box-shadow:0 -1.5px 0 0 var(--bg),-4px -2.5px 0 -2.5px var(--bg),4px -2.5px 0 -2.5px var(--bg)}
+/* Línea de separación (_evBarHaloHtml): contorno color fondo de la barra de encima, recortado a la zona de la barra de debajo.
+   Solo se ve donde las dos barras se pisan: nunca sobre el fondo ni con la atenuación de los días pasados. */
+.ev-bar-halo{pointer-events:none;border:1.5px solid transparent;border-radius:20px;box-shadow:0 0 0 1.5px var(--bg)}
+.ev-bar-halo.starts{border-top-right-radius:0;border-bottom-right-radius:0}.ev-bar-halo.ends{border-top-left-radius:0;border-bottom-left-radius:0}.ev-bar-halo.continues{border-radius:0}
+.ev-annual-halo{border-width:1px;border-radius:6px}
 .ev-multi-bar.ev-label-top:not(.ev-stepped-bar),.ev-annual-mbar.ev-label-top:not(.ev-stepped-bar){align-items:flex-start;padding-top:1px}
 
 .ev-sort-chip.active{border-color:var(--accent);background:var(--accent-glow);color:var(--accent-bright);font-weight:600}

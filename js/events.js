@@ -569,8 +569,15 @@ function _evBarBand(ev,annual){
     {lg:[17.5,65],md:[36.5,42],sm:[87,20]};
   return band[size];
 }
-function _evBarSegmentStyle(ev,tr,annual){
-  var extent=_evBarExtent(ev,tr,annual);
+/* En el mes, la barra fina que cruza una gruesa baja un 10 % de la fila para pasar entera su borde
+   inferior. Va en la geometría (no en píxeles) para que barra, título y línea de separación coincidan. */
+var EV_UNDER_SHIFT=10;
+function _evItemExtent(it,tr,annual){
+  var e=_evBarExtent(it.ev,tr,annual);
+  return !annual&&it.under?{top:e.top+EV_UNDER_SHIFT,bottom:e.bottom+EV_UNDER_SHIFT}:e;
+}
+function _evBarSegmentStyle(ev,tr,annual,shift){
+  var extent=_evBarExtent(ev,tr,annual);if(shift)extent={top:extent.top+shift,bottom:extent.bottom+shift};
   return ';position:relative;align-self:start;transform:none;min-height:0;box-sizing:border-box'
     +';top:'+extent.top+'%;height:'+(extent.bottom-extent.top)+'%';
 }
@@ -633,8 +640,36 @@ function _evBarPast(it,week,today,inMonth){
 }
 /* Orden de grosor de las barras: decide cuál queda por debajo de cuál. */
 var EV_BAR_RANK={sm:1,md:2,lg:3};
+var EV_HALO_SEQ=0; /* ids únicos de los recortes de la línea de separación */
 /* ¿La barra «it» queda encima de otra más gruesa y la toca de verdad? Coinciden en
    algún día y sus franjas verticales se solapan; compartir días sin tocarse no cuenta. */
+/* Rectángulos (en columnas y % de alto de la fila) donde el trozo «tr» de la barra
+   «it» queda sobre una barra más gruesa. Solo ahí va la línea blanca de separación. */
+function _evBarHaloRects(it,tr,lista,annual){
+  var ea=_evItemExtent(it,tr,annual),rects=[];
+  lista.forEach(function(other){
+    if(other===it||EV_BAR_RANK[evBarSize(other.ev)]<=EV_BAR_RANK[evBarSize(it.ev)]||other.cs>tr.ce||other.ce<tr.cs)return;
+    _evBarSegments(other,lista,null).forEach(function(b){
+      var c0=Math.max(tr.cs,b.cs),c1=Math.min(tr.ce,b.ce);if(c0>c1)return;
+      var eb=_evItemExtent(other,b,annual);if(Math.min(ea.bottom,eb.bottom)-Math.max(ea.top,eb.top)<=0)return;
+      rects.push({x0:c0+(other.halfL&&c0===other.cs?.5:0),x1:c1+1-(other.halfR&&c1===other.ce?.5:0),top:eb.top,bottom:eb.bottom});
+    });
+  });
+  return rects;
+}
+/* Una pieza por zona: el contorno de la barra (sombra de 1,5 px color fondo) recortado
+   al rectángulo de la barra de debajo. No lleva la atenuación de días pasados. */
+function _evBarHaloHtml(it,tr,lista,annual,cls,style){
+  var ea=_evItemExtent(it,tr,annual),h=ea.bottom-ea.top;
+  var start=tr.cs+(it.halfL&&tr.cs===it.cs?.5:0),end=tr.ce+1-(it.halfR&&tr.ce===it.ce?.5:0),w=end-start;
+  return _evBarHaloRects(it,tr,lista,annual).map(function(r){
+    var left=r.x0<=start?'-3px':(100*(r.x0-start)/w)+'%',right=r.x1>=end?'-3px':(100*(end-r.x1)/w)+'%';
+    var top=(100*(r.top-ea.top)/h)+'%';
+    var bottomInset=100*(ea.bottom-r.bottom)/h;
+    var bottom=bottomInset+'%';
+    return '<div class="'+cls+'" aria-hidden="true" style="'+style+';clip-path:inset('+top+' '+right+' '+bottom+' '+left+')"></div>';
+  }).join('');
+}
 function _evBarOverThicker(it,lista,annual){
   return lista.some(function(other){
     if(other===it||EV_BAR_RANK[evBarSize(other.ev)]<=EV_BAR_RANK[evBarSize(it.ev)]||other.cs>it.ce||other.ce<it.cs)return false;
@@ -659,7 +694,7 @@ function _evSteppedBar(it,segments,annual,showTitle,week,today){
   var allLeft=it.halfL&&allFirst.cs===it.cs?.5:0,allRight=it.halfR&&allLast.ce===it.ce?.5:0;
   var allDays=allLast.ce-allFirst.cs+1,allVisible=allDays-allLeft-allRight;
   function wholeX(column){return Math.max(0,Math.min(1000,1000*(column-allFirst.cs-allLeft)/allVisible));}
-  var allPts=segments.map(function(tr){var extent=_evBarExtent(it.ev,tr,annual);return {x:wholeX(tr.cs),end:wholeX(tr.ce+1),top:10*extent.top,bottom:10*extent.bottom};});
+  var allPts=segments.map(function(tr){var extent=_evItemExtent(it,tr,annual);return {x:wholeX(tr.cs),end:wholeX(tr.ce+1),top:10*extent.top,bottom:10*extent.bottom};});
   var allVertices=[];
   allPts.forEach(function(p){allVertices.push([p.x,p.top],[p.end,p.top]);});
   allPts.slice().reverse().forEach(function(p){allVertices.push([p.end,p.bottom],[p.x,p.bottom]);});
@@ -669,9 +704,17 @@ function _evSteppedBar(it,segments,annual,showTitle,week,today){
      en los tramos donde se solapan; abajo se recorta lo que en el mes baja por
      debajo de la barra gruesa (ev-bar-under), para que nunca quede sobre el fondo. */
   var haloPath='<path d="'+wholePath+'" fill="none" stroke="var(--bg)" stroke-width="4" vector-effect="non-scaling-stroke"/>';
-  var halo=it.under?segments.filter(function(tr){return tr.overlap;}).map(function(tr){
-    return '<g style="clip-path:inset(0 '+(100-wholeX(tr.ce+1)/10)+'% '+(annual?0:7)+'px '+(wholeX(tr.cs)/10)+'%)">'+haloPath+'</g>';
-  }).join(''):'';
+  /* Recorte exacto con <clipPath> en coordenadas del dibujo (x 0-1000 de la semana, y 0-1000 de la fila):
+     un rectángulo por cada zona donde esta barra pisa a otra más gruesa (la franja de la barra de debajo). */
+  var halo='';
+  if(it.under&&it._lista){
+    var rects=[];segments.forEach(function(tr){rects=rects.concat(_evBarHaloRects(it,tr,it._lista,annual));});
+    if(rects.length){
+      var clipId='evHalo'+(EV_HALO_SEQ++);
+      halo='<defs><clipPath id="'+clipId+'">'+rects.map(function(r){var x0=r.x0<=allFirst.cs+allLeft?-60:wholeX(r.x0),x1=r.x1>=allLast.ce+1-allRight?1060:wholeX(r.x1);return '<rect x="'+x0+'" y="'+(r.top*10)+'" width="'+(x1-x0)+'" height="'+((r.bottom-r.top)*10)+'"/>';}).join('')+'</clipPath></defs>'
+        +'<g clip-path="url(#'+clipId+')">'+haloPath+'</g>';
+    }
+  }
   return groups.map(function(g,gi){
     var first=g[0],last=g[g.length-1],days=last.ce-first.cs+1;
     var leftInset=it.halfL&&first.cs===it.cs?.5:0,rightInset=it.halfR&&last.ce===it.ce?.5:0;
@@ -680,7 +723,7 @@ function _evSteppedBar(it,segments,annual,showTitle,week,today){
     var dc=getEvDisplayColor(it.ev);
     var stroke=_evBarMutedColor(dc,first.dentro),fill=_evBarMutedColor(fakeTrans(dc,.65),first.dentro);
     var pts=g.map(function(tr){
-      var extent=_evBarExtent(it.ev,tr,annual);
+      var extent=_evItemExtent(it,tr,annual);
       return {x:position(tr.cs),end:position(tr.ce+1),
         top:10*extent.top,bottom:10*extent.bottom};
     });
@@ -693,9 +736,11 @@ function _evSteppedBar(it,segments,annual,showTitle,week,today){
     /* El titulo aprovecha toda la longitud si existe una franja comun. */
     if(commonBottom-commonTop>=70)label={x:0,end:1000,top:commonTop,bottom:commonBottom};
     var past=_evBarPast({cs:first.cs,ce:last.ce,halfL:it.halfL&&first.cs===it.cs,halfR:it.halfR&&last.ce===it.ce},week,today,first.dentro);
-    return '<div class="'+(annual?'ev-annual-mbar':'ev-multi-bar')+' ev-stepped-bar '+evBarSizeCls(it.ev)+(it.under?' ev-bar-under':'')+(!annual&&!isEvMultiDayPlan(it.ev)?' ev-bar-day':'')+past.cls+'" data-id="'+it.ev.id+'"'
+    /* La línea de separación va en una pieza aparte, antes de la barra: así no se atenúa con los días pasados. */
+    var haloDiv=halo?'<div class="ev-stepped-halo" aria-hidden="true" style="grid-column:'+(first.cs+1)+'/'+(last.ce+2)+';grid-row:1;z-index:'+evBarZ(it.ev)+med+'"><svg viewBox="'+x0+' 0 '+Math.max(1,x1-x0)+' 1000" preserveAspectRatio="none"'+(groups.length>1?' style="clip-path:inset(-8px '+(gi<groups.length-1?0:-8)+'px -8px '+(gi>0?0:-8)+'px)"':'')+'>'+halo+'</svg></div>':'';
+    return haloDiv+'<div class="'+(annual?'ev-annual-mbar':'ev-multi-bar')+' ev-stepped-bar '+evBarSizeCls(it.ev)+(it.under?' ev-bar-under':'')+(!annual&&!isEvMultiDayPlan(it.ev)?' ev-bar-day':'')+past.cls+'" data-id="'+it.ev.id+'"'
       +' style="grid-column:'+(first.cs+1)+'/'+(last.ce+2)+';grid-row:1;z-index:'+evBarZ(it.ev)+med+past.style+'">'
-      +'<svg viewBox="'+x0+' 0 '+Math.max(1,x1-x0)+' 1000" preserveAspectRatio="none" aria-hidden="true"'+(groups.length>1?' style="clip-path:inset(-8px '+(gi<groups.length-1?0:-8)+'px -8px '+(gi>0?0:-8)+'px)"':'')+'>'+halo+'<path d="'+wholePath+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(annual?1:1.5)+'" vector-effect="non-scaling-stroke"/></svg>'
+      +'<svg viewBox="'+x0+' 0 '+Math.max(1,x1-x0)+' 1000" preserveAspectRatio="none" aria-hidden="true"'+(groups.length>1?' style="clip-path:inset(-8px '+(gi<groups.length-1?0:-8)+'px -8px '+(gi>0?0:-8)+'px)"':'')+'><path d="'+wholePath+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(annual?1:1.5)+'" vector-effect="non-scaling-stroke"/></svg>'
       +(showTitle&&gi===titleGroup?'<span title="'+escHtml(it.ev.title)+'" style="left:'+label.x/10+'%;width:'+(label.end-label.x)/10+'%;top:'+label.top/10+'%;height:'+(label.bottom-label.top)/10+'%;'+(it.labelTop?'align-content:start;padding-top:1px;':'')+'">'+escHtml(it.ev.title)+'</span>':'')+'</div>';
   }).join('');
 }
@@ -705,7 +750,7 @@ function _evMonthBarTitle(it,segments,showTitle,week,today,monthFirst,monthLast)
   if(!showTitle||!it.ev.title)return '';
   var runs=[];
   segments.forEach(function(tr){
-    var extent=_evBarExtent(it.ev,tr,false),previous=runs[runs.length-1];
+    var extent=_evItemExtent(it,tr,false),previous=runs[runs.length-1];
     if(previous&&previous.ce+1===tr.cs&&previous.top===extent.top&&previous.bottom===extent.bottom)previous.ce=tr.ce;
     else runs.push({cs:tr.cs,ce:tr.ce,top:extent.top,bottom:extent.bottom});
   });
