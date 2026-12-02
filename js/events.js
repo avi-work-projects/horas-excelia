@@ -692,6 +692,8 @@ function _evMonthBarTitle(it,segments,showTitle,week,today,monthFirst,monthLast)
   // Una línea necesita ~10 px: 20% de la fila mensual mínima de 50 px.
   var label=bottom-top>=20?{cs:it.cs,ce:it.ce,top:top,bottom:bottom}:runs.reduce(function(best,r){return width(r)>width(best)?r:best;},runs[0]);
   var left=it.halfL?.5:0,right=it.halfR?.5:0,days=it.ce-it.cs+1-left-right;
+  /* Medio día de barra no da para el título: una letra y «…» no dicen nada. */
+  if(days<=.5)return '';
   var start=Math.max(0,100*(label.cs-it.cs-left)/days),end=Math.min(100,100*(label.ce+1-it.cs-left)/days);
   var optional=_evMonthBarTitleRepeats(it,week,monthFirst,monthLast);
   var shortTitle=evBarSize(it.ev)!=='sm'&&it.starts&&it.ends&&it.ce-it.cs<=1;

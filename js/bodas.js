@@ -476,8 +476,13 @@ function bodaSortOption(v){return BODA_PAREJAS_SORTS.find(function(o){return o[0
 /* Menú propio (no el selector nativo): una ficha con una fila por orden. */
 function openBodaSortPicker(){
   var cur=bodaSortOption(BODA_PAREJAS_SORT)[0];
-  var h='<div class="ev-detail-overlay" id="bodaSortOv"><div class="ev-detail-sheet"><div class="ev-detail-handle"></div><header class="bd-panel-header panel-header-centered"><button class="sy-back" id="bodaSortClose" aria-label="Volver">&#8592;</button><h2>Ordenar parejas</h2></header><div class="ev-bficha">';
-  BODA_PAREJAS_SORTS.forEach(function(o){h+='<button class="ev-bfila" data-sort="'+o[0]+'" aria-pressed="'+(o[0]===cur)+'"><span class="ev-bfila-lbl">'+o[1]+'</span><span class="ev-bfila-val boda-sort-check">'+(o[0]===cur?'&#10003;':'')+'</span></button>';});
+  var h='<div class="ev-detail-overlay" id="bodaSortOv"><div class="ev-detail-sheet"><div class="ev-detail-handle"></div><header class="bd-panel-header panel-header-centered"><button class="sy-back" id="bodaSortClose" aria-label="Volver">&#8592;</button><h2>Ordenar parejas</h2></header><div class="boda-sort-groups">';
+  /* Las opciones van por pares (boda, primera clase, nombre, alta): una ficha por par. */
+  BODA_PAREJAS_SORTS.forEach(function(o,i){
+    if(i%2===0)h+='<div class="ev-bficha">';
+    h+='<button class="ev-bfila" data-sort="'+o[0]+'" aria-pressed="'+(o[0]===cur)+'"><span class="ev-bfila-lbl">'+o[1]+'</span><span class="ev-bfila-val boda-sort-short">('+o[2]+')</span><span class="boda-sort-check" aria-hidden="true">'+(o[0]===cur?'&#10003;':'')+'</span></button>';
+    if(i%2===1)h+='</div>';
+  });
   h+='</div></div></div>';
   var close=function(){cerrarPanel('bodaSortWrap','bodaSortOv');};
   var w=abrirPanel('bodaSortWrap',h,{overlay:'bodaSortOv',alCerrar:close});w.querySelector('#bodaSortClose').onclick=close;
