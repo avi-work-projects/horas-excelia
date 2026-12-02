@@ -347,7 +347,7 @@ function _renderRutStats(){
   if(!RUTINAS.length)return '<div class="stats-stack stats-stack-routines">'+renderStatsCard('Actividad de rutinas','<p class="stats-empty">Sin rutinas todavía.</p>')+'</div>';
   var hoy=new Date(),hoyDs=evDk(hoy),tH=0,tS=0,tR=0,tE=0,tP=0;
   RUTINAS.forEach(function(r){var s=rutStats(r);tH+=s.hechas;tS+=s.saltadas;tR+=s.recuperadas;tE+=s.extras;tP+=s.total;});
-  var h=renderStatsCard('Resumen de actividad',renderStatsMetrics([[tH,'hechas'],[tS,'canceladas'],[tR,'recuperadas'],[tE,'extras'],[tP,'previstas'],[(tP?Math.round((tH+tR+tE)*100/tP):0)+'%','cumplimiento']]),'Cumplimiento = (hechas + recuperadas + extras) / previstas.');
+  var h=renderStatsCard('Resumen de actividad',renderStatsMetrics([[tH,'hechas'],[tS,'canceladas'],[tR,'recuperadas'],[tE,'extras'],[tP,'previstas'],[(tP?Math.round((tH+tR+tE)*100/tP):0)+'%','cumplimiento']]));
   h+=renderStatsCard('Actividad por rutina',hBarRows(RUTINAS.map(function(r){var s=rutStats(r);return {label:r.name,value:s.hechas+s.recuperadas+s.extras,color:rutDisplayColor(r)};}),{}),'Sesiones hechas, recuperadas y extras.');
   RUTINAS.forEach(function(r){
     var s=rutStats(r);

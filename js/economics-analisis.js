@@ -109,7 +109,6 @@ function _renderAnalisisGastos(){
   if(tInv>0)h+='<div class="hip-stat"><span class="hip-stat-val" style="color:#c084fc">'+fcPlain(Math.round(tInv/resDiv*100)/100)+'</span><span class="hip-stat-lbl">Inversiones'+resSuffix+'</span></div>';
   h+='<div class="hip-stat" style="border:2px solid '+(balance>=0?'#fbbf24':'var(--c-red)')+';box-shadow:0 0 8px '+(balance>=0?'#fbbf2455':'rgba(255,107,107,.33)')+'"><span class="hip-stat-val" style="color:'+(balance>=0?'#fbbf24':'var(--c-red)')+'">'+fcPlain(Math.ceil(balance/resDiv))+'</span><span class="hip-stat-lbl">Sin asignar'+resSuffix+'</span></div>';
   h+='</div>';
-  h+='<div style="font-size:.62rem;color:var(--text-dim);margin-top:4px">Disponible = post decl. renta'+(tIngExtra>0?' + ingresos extra':'')+' \u2212 gastos profesionales</div>';
   /* Key ratios */
   if(disponible>0){
     var ratioGastos=Math.round(tGastos/disponible*100);

@@ -183,7 +183,6 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .option-dot.ausencia{background:var(--ausencia)}
 .option-info{flex:1}
 .option-label{font-size:.85rem;font-weight:500}
-.option-desc{font-size:.7rem;color:var(--text-muted);margin-top:1px}
 .option-hours{font-family:var(--mono);font-size:.82rem;color:var(--text-muted)}
 
 /* ── TOAST ── */

@@ -443,7 +443,7 @@ function _renderHipSectionContent(sectionId,isEditing,editable){
 }
 
 function _renderCompraSection(comp,isEditing,editable){
-  var h='<div class="hip-section-hdr"><span class="fiscal-section-title">\uD83C\uDFE0 Compra de vivienda</span>';
+  var h='<div class="hip-section-hdr"><span class="fiscal-section-title">'+lineIconHtml('house','hogar-icon')+'Compra de vivienda</span>';
   if(editable!==false&&!isEditing)h+='<button class="hip-edit-btn" data-editsection="compra">Editar</button>';
   h+='</div>';
   if(isEditing){
@@ -483,7 +483,7 @@ function _hipRateDetail(base,vinc){
 
 function _renderPrestamoSection(comp,isEditing,editable){
   var vinc=comp.vinculaciones||{nomina:{enabled:false,costeAnual:0,reduccion:0},segHogar:{enabled:false,costeAnual:0,reduccion:0},segSalud:{enabled:false,costeAnual:0,reduccion:0},segVida:{enabled:false,costeAnual:0,reduccion:0}};
-  var h='<div class="hip-section-hdr"><span class="fiscal-section-title">\uD83C\uDFE6 Pr\u00e9stamo original</span>';
+  var h='<div class="hip-section-hdr"><span class="fiscal-section-title">'+lineIconHtml('bank','hogar-icon')+'Pr\u00e9stamo original</span>';
   if(editable!==false&&!isEditing)h+='<button class="hip-edit-btn" data-editsection="prestamo">Editar</button>';
   h+='</div>';
   if(isEditing){

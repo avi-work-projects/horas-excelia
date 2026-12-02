@@ -20,7 +20,7 @@ function renderFiscalContent(){
   if(FISCAL_TAB!=='despacho')h+=_renderYearSelector();
   var descriptions={personal:['Economía personal','Organiza tus ingresos y gastos personales del año.'],gastos_desg:['Gastos desgravables','Configura aportaciones y gastos para tus cálculos fiscales.'],irpf_deduc:['IRPF y deducciones','Revisa la retención y los criterios de cálculo de la renta.'],despacho:['Hipoteca y facturas','Consulta los datos del hogar. Abre el detalle para editarlos.']};
   var description=descriptions[FISCAL_TAB];
-  var intro='<div class="fiscal-intro"><h2>'+description[0]+'</h2><p>'+description[1]+'</p></div>';
+  var intro='<div class="fiscal-intro"><h2>'+description[0]+'</h2></div>';
   h+='<div class="sy-body fiscal-body">';
   if(FISCAL_TAB!=='irpf_deduc'&&FISCAL_TAB!=='despacho')h+=intro;
   if(FISCAL_TAB==='personal')h+=renderFiscalTabPersonal();
@@ -92,7 +92,6 @@ function renderFiscalTabPersonal(){
   /* 1. Gastos Recurrentes Personales (todo en una sección) */
   h+='<div class="fiscal-section">';
   h+='<div class="fiscal-section-title expense">Gastos Recurrentes Personales</div>';
-  h+='<div style="font-size:.72rem;color:var(--text-dim);margin-bottom:8px">Gastos semanales, suscripciones, viajes, etc.</div>';
   /* Gastos semanales primero */
   h+='<div id="personalGastosSem">'+_personalListHtml(PERSONAL_DATA.gastosSemanales,'gastosSemanales','weekly')+'</div>';
   if(PERSONAL_DATA.gastosSemanales.length<2){h+='<button class="fiscal-add-btn fiscal-add-btn-expense" data-padd="gastosSemanales" style="margin-bottom:6px">+ A\u00f1adir gasto semanal</button>';}
@@ -274,7 +273,7 @@ function renderFiscalTabDesgrav(){
   var h='';
   h+='<div class="fiscal-section">';
   h+='<div class="fiscal-section-title" style="color:var(--c-green)">Desgravaciones IRPF \u2014 Declaraci\u00f3n de la Renta</div>';
-  h+='<div style="font-size:.72rem;color:var(--text-dim);margin-bottom:10px">Partidas que reducen la base imponible o la cuota IRPF. Los items con <em>&#128279;</em> se calculan desde tus gastos.</div>';
+  h+='<div style="font-size:.72rem;color:var(--text-dim);margin-bottom:10px;font-style:italic">* Los ítems con &#128279; se calculan desde tus gastos.</div>';
   var _dgParts=[];
   if(dg.base>0)_dgParts.push('Base: <b>'+fcPlain(dg.base)+'</b>');
   if(dg.quota>0)_dgParts.push('Cuota: <b>'+fcPlain(dg.quota)+'</b>');

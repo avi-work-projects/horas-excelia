@@ -18,6 +18,18 @@ var NAV_ICON_PATHS={
  alarm:'<path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5zM10 20h4M12 2v2"/>'
 };
 /* Campana de alarma: 'on' rellena, 'off' tachada. Mismo trazo que la campana de la cabecera. */
+/* Símbolos de trazo para títulos y filas, en lugar de emojis. Mismo grosor que los iconos profesionales. */
+var LINE_ICON_PATHS={
+ house:'<path d="m3 11 9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>',
+ bank:'<path d="M3 9 12 4l9 5M4 9h16M6 9v8m4-8v8m4-8v8m4-8v8M3 20h18"/>',
+ bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+ flame:'<path d="M12 21c-4 0-7-2.7-7-6.5 0-3 2-5 3.5-6.5.3 2 1.3 3 2.5 3.5C11 8 12 5 14 3c.5 3 5 5.5 5 11 0 4-3 7-7 7z"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ room:'<path d="M4 21V5l8-3v19M12 9h8v12M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2M3 21h18"/>',
+ rings:'<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="m10 5 2-3 2 3"/>'
+};
+function lineIconHtml(key,cls){return '<svg class="line-icon'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+LINE_ICON_PATHS[key]+'</svg>';}
 function bellIconHtml(state){
  return '<svg class="bell-icon bell-'+state+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5z"'+(state==='on'?' fill="currentColor" fill-opacity=".22"':'')+'/><path d="M10 20h4M12 2v2"/>'+(state==='off'?'<path d="M4 3.5 20 20.5"/>':'')+'</svg>';
 }
@@ -38,11 +50,10 @@ function openNavIconPicker(){
  closeSettingsMenu();
  var h='<div class="ev-form-overlay" id="navIconPickerOv"><div class="ev-form-sheet nav-icon-sheet" role="dialog" aria-modal="true" aria-labelledby="navIconPickerTitle"><div class="ev-form-handle"></div>';
  h+='<div class="nav-icon-picker-head"><button class="sy-back" id="navIconPickerClose" aria-label="Cerrar">&#8592;</button><h2 id="navIconPickerTitle">Iconos de Navegación</h2></div>';
- h+='<p class="nav-icon-picker-note">Prueba ambos estilos. La elección se guarda al volver atrás o tocar fuera.</p>';
  [['original','Originales','Ilustraciones con volumen y color'],['professional','Profesionales','Trazos limpios y colores por ventana']].forEach(function(option){
   var selected=NAV_ICON_STYLE===option[0];
   h+='<button class="nav-icon-choice'+(selected?' selected':'')+'" data-icon-style="'+option[0]+'" aria-pressed="'+selected+'"><span class="nav-icon-choice-head"><strong>'+option[1]+'</strong><span class="nav-icon-choice-check" aria-hidden="true">'+(selected?'&#10003;':'')+'</span></span>';
-  h+='<span class="nav-icon-choice-preview" aria-hidden="true">'+NAV_MAIN_ITEMS.map(function(item){return item.key;}).concat(['alarm']).map(function(key){return navIconHtml(key,option[0]);}).join('')+'</span><span class="nav-icon-choice-note">'+option[2]+'</span></button>';
+  h+='<span class="nav-icon-choice-preview" aria-hidden="true">'+NAV_MAIN_ITEMS.map(function(item){return item.key;}).concat(['alarm']).map(function(key){return navIconHtml(key,option[0]);}).join('')+'</span></button>';
  });
  h+='</div></div>';
  var wrap=abrirPanel('navIconPickerWrap',h,{contenedor:document.body,overlay:'navIconPickerOv',alCerrar:closeNavIconPicker});

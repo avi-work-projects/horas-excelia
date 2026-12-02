@@ -84,7 +84,7 @@
 #estudioOverlay .sy-body{gap:12px}
 .study-intro,.fiscal-intro{margin:0}
 .study-intro h2,.fiscal-intro h2{font-size:1.1rem;line-height:1.35;margin:0 0 6px;color:var(--text)}
-.study-intro p,.fiscal-intro p{font-size:.78rem;line-height:1.5;color:var(--text-muted);margin:0}
+.study-intro p{font-size:.78rem;line-height:1.5;color:var(--text-muted);margin:0}
 .est-nav{display:flex;gap:12px;padding:0 0 12px;box-shadow:0 1px 0 var(--border)}
 .est-group{display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}
 .est-group-label{font-size:.68rem;color:var(--text-muted);font-weight:600;text-align:left;margin-bottom:2px}
@@ -325,7 +325,7 @@
 .fiscal-bracket-del{width:26px;height:26px;border:none;background:transparent;color:var(--c-red);font-size:.85rem;cursor:pointer;border-radius:6px;vertical-align:middle}
 .fiscal-add-btn{width:100%;margin-top:8px;padding:7px;border:1.5px dashed var(--border);border-radius:var(--radius-sm);background:transparent;color:var(--text-muted);font-size:.8rem;cursor:pointer;transition:all .15s}
 .fiscal-add-btn:active{background:var(--surface2)}
-.fiscal-save-btn{width:100%;padding:12px;background:#c084fc;border:none;border-radius:var(--radius-sm);color:#fff;font-size:.9rem;font-weight:700;cursor:pointer;margin-top:12px;transition:opacity .15s}
+.fiscal-save-btn{width:100%;padding:12px;background:var(--c-purple);border:none;border-radius:var(--radius-sm);color:#fff;font-size:.9rem;font-weight:700;cursor:pointer;margin-top:12px;transition:opacity .15s}
 .fiscal-save-btn:active{opacity:.8}
 .fiscal-error{color:var(--c-red);font-size:.78rem;padding:4px 0}
 

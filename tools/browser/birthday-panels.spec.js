@@ -34,7 +34,7 @@ test('filas VIP uniformes y acceso al configurador de alarma',async({page},testI
   await expect(page.locator('#bdDetailOv '+selector)).toHaveCSS('border-radius','12px');
  }
  await page.locator('#bdDAlarm').click();await expect(page.locator('#bdAlarmOv')).toBeVisible();
- await expect(page.locator('#bdAlarmPoner')).toBeVisible();await expect(page.locator('#bdAlarmH2')).toBeVisible();
+ await expect(page.locator('#bdAlarmMark')).toBeVisible();await expect(page.locator('#bdAlarmH2')).toBeVisible();
  await expect(page.locator('#bdAlarmCreate')).toBeVisible();
  await page.screenshot({path:testInfo.outputPath('alarma.png')});
 });

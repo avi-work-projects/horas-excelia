@@ -247,8 +247,8 @@ function renderBodaAssignHtml(A){
   var h='<div class="ev-detail-handle"></div>';
   h+='<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">';
   h+='<button class="sy-back" id="bodaAsgClose">&#8592;</button>';
-  h+='<div style="flex:1;font-size:.88rem;font-weight:600;text-align:center;color:'+c.color+'">'
-    +'Asignar clases — '+escHtml(c.name)+'</div>';
+  h+='<div style="flex:1;font-size:.88rem;font-weight:600;text-align:center;color:var(--text)">'
+    +'Asignar clases — <span class="boda-asg-couple" style="--couple:'+c.color+'">'+escHtml(c.name)+'</span></div>';
   h+='<div style="width:36px"></div></div>';
   h+='<div class="boda-asg-info"><b>'+nSel+'</b> / '+p.total+' clases'
     +(c.weddingDate?(' · boda el <b>'+_bodaFmt(c.weddingDate)+'</b>'):'')+'</div>';

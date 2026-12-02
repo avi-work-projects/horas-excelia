@@ -9,7 +9,7 @@ function _renderElectDetalle(editable){
   var e=DESPACHO.elect;
   if(e.ivaElect===undefined)e.ivaElect=21;
   var h=(editable?energyHistoryButton('luz'):'')+'<div class="fiscal-section">';
-  h+='<div class="hip-section-hdr"><span class="fiscal-section-title">\u26A1 Tarifa de Electricidad</span>';
+  h+='<div class="hip-section-hdr"><span class="fiscal-section-title">'+lineIconHtml('bolt','hogar-icon')+'Tarifa de Electricidad</span>';
   if(editable&&!FISCAL_ELECT_EDITING)h+='<button class="hip-edit-btn" id="electEditBtn">Editar</button>';
   h+='</div>';
   if(editable&&FISCAL_ELECT_EDITING){

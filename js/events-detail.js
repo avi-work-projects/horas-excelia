@@ -446,14 +446,11 @@ function renderEvAlarmPanel(ev,firstDate){
       +'<span class="ev-alarm-info-f">&#8250;</span></button>';
   h+='</div>';
   // Permanent 3-zone alarm marker
-  h+='<div class="bd-alarm-marker-row">';
-  h+='<div class="bd-alarm-marker-text">Estado manual<small>Solo marca el estado; no programa una alarma</small></div>';
-  h+='<div class="bd-alarm-marker-bell">'+(isSet?'&#128276;':'&#128277;')+'</div>';
-  h+='<div class="bd-alarm-marker-btns">';
-  h+='<button class="bd-alarm-marker-btn quitar'+(isSet?'':' active')+'" id="evAlarmUnmark">Quitar</button>';
-  h+='<button class="bd-alarm-marker-btn poner'+(isSet?' active':'')+'" id="evAlarmPoner">Poner</button>';
-  h+='</div>';
-  h+='</div>';
+  h+='<label class="bd-alarm-marker-row" for="evAlarmMark">';
+  h+='<span class="bd-alarm-marker-text">Marcar como configurada</span>';
+  h+='<span class="bd-alarm-marker-bell">'+(isSet?'&#128276;':'&#128277;')+'</span>';
+  h+='<input type="checkbox" role="switch" class="boda-switch" id="evAlarmMark"'+(isSet?' checked':'')+'>';
+  h+='</label>';
   /* Atajos "1 h antes" / "30 min antes". Sirven para cualquier evento con
      hora: clases de boda, puntuales con hora de inicio y, en los eventos
      grandes, para CADA trayecto (ida y vuelta) por separado. Se pueden marcar
@@ -513,31 +510,14 @@ function openBdayAlarmFromEvents(b){
 
 function bindEvAlarmEvents(ev,firstDate){
   document.getElementById('evAlarmClose').addEventListener('click',closeEvAlarm);
-  // 3-zone marker: Quitar
-  var unmarkBtn=document.getElementById('evAlarmUnmark');
-  if(unmarkBtn)unmarkBtn.addEventListener('click',function(e){
-    e.stopPropagation();
-    setEvAlarmState(ev.id,false);
-    showToast('Marca eliminada','success');
+  // Interruptor «Marcar como configurada»: solo cambia el estado guardado.
+  var markSw=document.getElementById('evAlarmMark');
+  if(markSw)markSw.addEventListener('change',function(){
+    var on=markSw.checked;
+    setEvAlarmState(ev.id,on);
+    showToast(on?'✓ Alarma marcada como configurada':'Marca eliminada','success');
     var bellEl=document.querySelector('#evAlarmOv .bd-alarm-marker-bell');
-    if(bellEl)bellEl.innerHTML='&#128277;';
-    unmarkBtn.classList.add('active');
-    var ponerBtn=document.getElementById('evAlarmPoner');
-    if(ponerBtn)ponerBtn.classList.remove('active');
-    refreshEvents();
-    if(typeof refreshBday==='function')refreshBday();
-  });
-  // 3-zone marker: Poner
-  var ponerBtn=document.getElementById('evAlarmPoner');
-  if(ponerBtn)ponerBtn.addEventListener('click',function(e){
-    e.stopPropagation();
-    setEvAlarmState(ev.id,true);
-    showToast('\u2713 Alarma marcada como configurada','success');
-    var bellEl=document.querySelector('#evAlarmOv .bd-alarm-marker-bell');
-    if(bellEl)bellEl.innerHTML='&#128276;';
-    ponerBtn.classList.add('active');
-    var uBtn=document.getElementById('evAlarmUnmark');
-    if(uBtn)uBtn.classList.remove('active');
+    if(bellEl)bellEl.innerHTML=on?'&#128276;':'&#128277;';
     refreshEvents();
     if(typeof refreshBday==='function')refreshBday();
   });

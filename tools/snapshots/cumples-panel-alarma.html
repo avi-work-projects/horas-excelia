@@ -13,14 +13,11 @@
 <img src="./VIP.png" class="bday-vip-img" alt="VIP"> Ana Pruebas</div>
 <div class="bd-alarm-date">26 de Agosto · en 5 días</div>
 </div>
-<div class="bd-alarm-marker-row">
-<div class="bd-alarm-marker-text">Marcar alarma como configurada</div>
-<div class="bd-alarm-marker-bell">&#128277;</div>
-<div class="bd-alarm-marker-btns">
-<button class="bd-alarm-marker-btn quitar active" id="bdAlarmUnmark">Quitar</button>
-<button class="bd-alarm-marker-btn poner" id="bdAlarmPoner">Poner</button>
-</div>
-</div>
+<label class="bd-alarm-marker-row" for="bdAlarmMark">
+<span class="bd-alarm-marker-text">Marcar como configurada</span>
+<span class="bd-alarm-marker-bell">&#128277;</span>
+<input type="checkbox" role="switch" class="boda-switch" id="bdAlarmMark">
+</label>
 <div class="bd-alarm-count-row">
 <button class="bd-alarm-count-btn" data-cnt="1" id="bdAlarmCount1">1 alarma</button>
 <button class="bd-alarm-count-btn active" data-cnt="2" id="bdAlarmCount2">2 alarmas</button>

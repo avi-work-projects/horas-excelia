@@ -185,7 +185,6 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .option-dot.ausencia{background:var(--ausencia)}
 .option-info{flex:1}
 .option-label{font-size:.85rem;font-weight:500}
-.option-desc{font-size:.7rem;color:var(--text-muted);margin-top:1px}
 .option-hours{font-family:var(--mono);font-size:.82rem;color:var(--text-muted)}
 
 /* ── TOAST ── */
@@ -467,7 +466,7 @@ input[type="checkbox"]:disabled{opacity:.4;cursor:default}
 #estudioOverlay .sy-body{gap:12px}
 .study-intro,.fiscal-intro{margin:0}
 .study-intro h2,.fiscal-intro h2{font-size:1.1rem;line-height:1.35;margin:0 0 6px;color:var(--text)}
-.study-intro p,.fiscal-intro p{font-size:.78rem;line-height:1.5;color:var(--text-muted);margin:0}
+.study-intro p{font-size:.78rem;line-height:1.5;color:var(--text-muted);margin:0}
 .est-nav{display:flex;gap:12px;padding:0 0 12px;box-shadow:0 1px 0 var(--border)}
 .est-group{display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}
 .est-group-label{font-size:.68rem;color:var(--text-muted);font-weight:600;text-align:left;margin-bottom:2px}
@@ -708,7 +707,7 @@ input[type="checkbox"]:disabled{opacity:.4;cursor:default}
 .fiscal-bracket-del{width:26px;height:26px;border:none;background:transparent;color:var(--c-red);font-size:.85rem;cursor:pointer;border-radius:6px;vertical-align:middle}
 .fiscal-add-btn{width:100%;margin-top:8px;padding:7px;border:1.5px dashed var(--border);border-radius:var(--radius-sm);background:transparent;color:var(--text-muted);font-size:.8rem;cursor:pointer;transition:all .15s}
 .fiscal-add-btn:active{background:var(--surface2)}
-.fiscal-save-btn{width:100%;padding:12px;background:#c084fc;border:none;border-radius:var(--radius-sm);color:#fff;font-size:.9rem;font-weight:700;cursor:pointer;margin-top:12px;transition:opacity .15s}
+.fiscal-save-btn{width:100%;padding:12px;background:var(--c-purple);border:none;border-radius:var(--radius-sm);color:#fff;font-size:.9rem;font-weight:700;cursor:pointer;margin-top:12px;transition:opacity .15s}
 .fiscal-save-btn:active{opacity:.8}
 .fiscal-error{color:var(--c-red);font-size:.78rem;padding:4px 0}
 
@@ -1699,13 +1698,9 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .bd-alarm-set-badge{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:var(--radius-sm);background:rgba(90,224,136,.1);border:1px solid rgba(90,224,136,.3);color:var(--sent-text);font-size:.8rem;font-weight:600;margin-bottom:8px}
 .bd-alarm-unmark-btn{background:var(--sent);border:1px solid var(--sent-border);border-radius:8px;padding:5px 12px;font-size:.72rem;color:var(--sent-text);cursor:pointer;margin-left:auto;flex-shrink:0;font-weight:600}
 /* ── 3-ZONE ALARM MARKER ── */
-.bd-alarm-marker-row{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:var(--radius-sm);background:var(--surface2);border:1px solid var(--border);margin-bottom:10px}
-.bd-alarm-marker-text{flex:1;font-size:.7rem;color:var(--text-muted);line-height:1.3}
+.bd-alarm-marker-row{--switch-on:var(--c-green);display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-sm);background:var(--surface2);border:1px solid var(--border);margin-bottom:10px;cursor:pointer}
+.bd-alarm-marker-text{flex:1;font-size:.8rem;color:var(--text);line-height:1.3}
 .bd-alarm-marker-bell{font-size:1.1rem;flex-shrink:0}
-.bd-alarm-marker-btns{display:flex;gap:4px;flex-shrink:0}
-.bd-alarm-marker-btn{padding:5px 10px;border-radius:8px;font-size:.72rem;font-weight:600;border:1px solid var(--border);background:var(--surface);color:var(--text-muted);cursor:pointer;transition:all .15s}
-.bd-alarm-marker-btn.quitar.active{background:rgba(239,68,68,.15);border-color:var(--c-red);color:var(--c-red)}
-.bd-alarm-marker-btn.poner.active{background:rgba(52,211,153,.15);border-color:var(--c-green);color:var(--c-green)}
 .bd-alarm-count-row{display:flex;gap:8px;margin-bottom:14px;align-items:center}
 .bd-alarm-count-btn{flex:1;padding:9px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface2);color:var(--text-muted);font-size:.8rem;font-weight:600;cursor:pointer;transition:all .15s;text-align:center;-webkit-user-select:none;user-select:none}
 .bd-alarm-count-btn.active{border-color:var(--accent);background:var(--accent-glow);color:var(--accent-bright)}
@@ -2191,8 +2186,6 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 #bodaAsgSheet .boda-asg-day{min-height:0;aspect-ratio:auto}
 
 .ev-alarm-pre-btn:disabled{opacity:.45;cursor:default}
-
-#evAlarmOv .bd-alarm-marker-text small{display:block;font-size:.65rem;font-weight:400;line-height:1.4;margin-top:4px;color:var(--text-muted)}
 
 /* Fuente: css/source/dialogs-responsive.css */
 /* ── LOGO POPUP ── */
@@ -2738,7 +2731,7 @@ button.stats-metric{cursor:pointer}
 .boda-card-open .boda-det-actions{margin-top:10px}
 input[type="checkbox"].boda-switch{position:relative;flex:none;width:42px;height:24px;margin:0;border:0;border-radius:999px;background:var(--border);transition:background .18s}
 input[type="checkbox"].boda-switch::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transform:none;transition:transform .18s}
-input[type="checkbox"].boda-switch:checked{background:#a0703f}
+input[type="checkbox"].boda-switch:checked{background:var(--switch-on,#a0703f)}
 input[type="checkbox"].boda-switch:checked::after{top:3px;left:3px;width:18px;height:18px;border:0;border-radius:50%;transform:translateX(18px)}
 input[type="checkbox"].boda-switch:active{transform:none}
 input[type="checkbox"].boda-switch:focus-visible{outline:2px solid #8b5e34;outline-offset:2px}
@@ -2810,6 +2803,10 @@ button.boda-sum-part{cursor:pointer}
 /* Etiquetas de la ficha de pareja algo mayores que las de las fichas compactas. */
 .boda-cform-ficha .ev-bfila{font-size:.84rem}
 .boda-switch-cell{color:var(--wm-wine)}
+.line-icon.wm-icon{color:var(--wm-wine)}
+.boda-asg-couple{color:var(--wm-wine);white-space:nowrap}
+.boda-asg-couple::before{content:"";display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:50%;background:var(--couple);vertical-align:.08em}
+#bodaFormDia::-webkit-calendar-picker-indicator{display:none}
 .boda-cform-pack{margin-bottom:12px}
 .boda-pack-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px}
 .boda-pack-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;padding:7px 6px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);color:var(--text);font:inherit;cursor:pointer}
@@ -3311,6 +3308,9 @@ input[type="checkbox"]:not(:checked){border-color:var(--chk,currentColor)}
 #econBtn,.nav-bar-btn[data-nav="econ"]{--nav-tone:var(--c-blue)}
 #householdBtn,.nav-bar-btn[data-nav="household"]{--nav-tone:#169a94}
 .nav-pro-household{color:#169a94}
+/* Símbolos de trazo (lineIconHtml): tamaño del texto; el color lo da la ventana. */
+.line-icon{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;margin-right:.35em}
+.line-icon.hogar-icon{color:#169a94}
 #estudioBtn,.nav-bar-btn[data-nav="estudio"]{--nav-tone:var(--study-tone)}
 #homeBtn,.nav-bar-btn[data-nav="home"]{--nav-tone:var(--home-tone)}
 #eventsBtn,.nav-bar-btn[data-nav="events"]{--nav-tone:#65a367}
@@ -3326,7 +3326,6 @@ input[type="checkbox"]:not(:checked){border-color:var(--chk,currentColor)}
 #navIconStyleValue{margin-left:auto;font-size:.7rem;color:var(--text-muted)}
 .nav-icon-picker-head{display:flex;align-items:center;gap:12px;margin:12px 0}
 .nav-icon-picker-head h2{font-size:1rem;font-weight:600}
-.nav-icon-picker-note{font-size:.78rem;color:var(--text-muted);line-height:1.5;margin-bottom:20px}
 .nav-icon-choice{display:flex;flex-direction:column;width:100%;gap:16px;text-align:left;padding:16px;margin:12px 0;border:1px solid var(--border);border-radius:14px;background:var(--surface2);color:var(--text);cursor:pointer;font:inherit}
 .nav-icon-choice.selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
 .nav-icon-choice-head{display:flex;align-items:center;justify-content:space-between;font-size:.9rem}
@@ -3334,7 +3333,6 @@ input[type="checkbox"]:not(:checked){border-color:var(--chk,currentColor)}
 .selected .nav-icon-choice-check{background:var(--accent);border-color:var(--accent);color:white}
 .nav-icon-choice-preview{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .nav-icon-choice-preview .btn-icon{width:34px;height:34px;object-fit:contain}
-.nav-icon-choice-note{font-size:.74rem;color:var(--text-muted)}
 
 #navIconPickerOv{position:fixed;z-index:1500}
 
@@ -4357,7 +4355,7 @@ body:has(#energyAnalysisOverlay.open){overflow:hidden}
 .rut-session-state{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.rut-session-state>.ev-io-btn{flex:1}
 .rut-recovery-list{position:relative;max-height:50vh;overflow-y:auto;margin-top:18px}.rut-recovery-list>h3{position:sticky;top:0;background:var(--surface);padding:10px 0;font-size:.8rem;z-index:1}.rut-recovery-list>.ev-io-btn{display:flex;flex-direction:column;gap:5px;width:100%;margin-bottom:8px;text-align:left}.rut-recovery-list small{color:var(--text-muted)}
 .rut-dpick-real *{pointer-events:none!important}.rut-dpick-real .ev-cell[data-ds]{pointer-events:auto!important;cursor:pointer}.rut-dpick-real .ev-month-wrap .ev-cell.rut-day-selected{outline:3px solid #ec168c;outline-offset:-3px;background:color-mix(in srgb,#ec168c 14%,var(--surface))}.rut-dpick-real .ev-cell.rut-day-selected::after{content:"✓";position:absolute;right:2px;bottom:2px;border-radius:50%;width:15px;height:15px;background:#b51068;color:#fff;font-size:11px;font-weight:800;text-align:center;line-height:15px;z-index:7}.rut-dpick-real>.ev-io-row{display:none}
-.ev-btn.rut-recovery-confirm,.ev-io-btn.rut-recovery-confirm{background:#ec168c;color:white;border-color:#ec168c;font-weight:600}.rut-addition-sheet>.rut-recovery-confirm{width:100%;margin-top:12px}.rut-recovery-confirm:disabled{opacity:.4;cursor:default}
+.ev-btn.rut-recovery-confirm,.ev-io-btn.rut-recovery-confirm{background:var(--accent);color:white;border-color:var(--accent);font-weight:600}.rut-addition-sheet>.rut-recovery-confirm{width:100%;margin-top:12px}.rut-recovery-confirm:disabled{opacity:.4;cursor:default}
 .rut-day-agenda{display:flex;flex-direction:column;gap:6px;max-height:22vh;overflow:auto;margin:10px 0 0}.rut-agenda-item{padding:9px 10px;border-left:3px solid var(--agenda-color);border-radius:7px;background:var(--surface2);display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;font-size:.75rem}.rut-agenda-item strong{flex:1;min-width:110px}.rut-agenda-item span{font-size:.7rem;color:var(--text-muted);white-space:nowrap}.rut-day-agenda>.sy-note{margin:0}
 
 /* Tarjetas compactas: días visibles y un único estilo para inicio y fin. */
@@ -4870,7 +4868,7 @@ body:has(#invoiceOv.open) .tasks-fab{visibility:hidden}
 --hdr-bg:#fbf6ec;--shadow:rgba(72,49,47,.09);
 }
 [data-theme="grey"] .nav-pro-events{color:var(--calendar-tone)}
-[data-theme="grey"] .nav-pro-household{color:var(--household-tone)}
+[data-theme="grey"] .nav-pro-household,[data-theme="grey"] .line-icon.hogar-icon{color:var(--household-tone)}
 [data-theme="grey"] .nav-pro-alarm{color:var(--alarm-tone)}
 [data-theme="grey"] :is(#eventsBtn,.nav-bar-btn[data-nav="events"]){--nav-tone:var(--calendar-tone)}
 [data-theme="grey"] :is(#householdBtn,.nav-bar-btn[data-nav="household"]){--nav-tone:var(--household-tone)}
@@ -4925,7 +4923,6 @@ body:has(#invoiceOv.open) .tasks-fab{visibility:hidden}
 [data-theme="grey"] .sy-period-total{--period-tone:var(--household-tone)}
 [data-theme="grey"] .econ-gear-btn{color:var(--c-purple);border-color:color-mix(in srgb,var(--c-purple) 35%,var(--border));background:color-mix(in srgb,var(--c-purple) 8%,var(--surface))}
 [data-theme="grey"] .econ-gear-btn:active{background:color-mix(in srgb,var(--c-purple) 18%,var(--surface))}
-[data-theme="grey"] .fiscal-save-btn{background:var(--c-purple)}
 [data-theme="grey"] :is(button.hip-edit-btn,button.action-edit.action-edit-text,button.bday-vip-edit-btn:not(.active)){background:var(--c-orange)!important;border-color:var(--c-orange)!important;color:#fff!important}
 [data-theme="grey"] button.settings-edit-btn{background:var(--settings-tone,var(--c-orange))!important;border-color:var(--settings-tone,var(--c-orange))!important;color:#fff!important}
 [data-theme="grey"] #evFormOv .ev-kind-btn{--kind-tone:var(--c-purple)}

@@ -52,7 +52,6 @@ function renderEconGastos(){
 
   /* §A Cascade completo con toggles */
   h+='<div class="sy-section"><div class="sy-section-title">Flujo de ingresos y gastos</div>';
-  h+='<div style="font-size:.72rem;color:var(--text-dim);margin-bottom:8px">Marca/desmarca cada partida para incluirla en el c\u00e1lculo del neto final.</div>';
   h+='<div class="econ-gastos-card">';
 
   // Líneas base (siempre visibles, sin toggle)
@@ -139,7 +138,6 @@ function renderEconGastos(){
 
   /* Nota configurabilidad */
   h+='<div class="sy-section" style="padding:10px 14px">';
-  h+='<div style="font-size:.7rem;color:var(--text-dim);text-align:center">Configurable desde el men\u00fa &#9881;\ufe0f de la ventana econ\u00f3mica</div>';
   h+='</div>';
 
 /* §B.3 Resultado declaraci\u00f3n (secci\u00f3n destacada con flow + desglose ahorro) */

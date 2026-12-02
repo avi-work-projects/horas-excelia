@@ -43,7 +43,7 @@ function _bodaFormRender(){
   if(!F.nuevo)h+='<button class="ev-btn danger" id="bodaFormDel" style="flex:none;padding:6px 12px;font-size:.75rem">Eliminar</button>';
   h+='</header>';
   var _multi=(F.dates&&F.dates.length)?F.dates.slice().sort():null;
-  h+='<div class="ev-bficha boda-date-ficha"><label class="ev-bfila"><span class="ev-bfila-lbl">\ud83d\udcc5 Día del ensayo</span>';
+  h+='<div class="ev-bficha boda-date-ficha"><label class="ev-bfila"><span class="ev-bfila-lbl">'+lineIconHtml('calendar','wm-icon')+'Día del ensayo</span>';
 
   h+='<input class="ev-input" id="bodaFormDia" type="date" value="'+F.ds+'"'+(_multi?' disabled':'')+'>';
   h+='</label>';
@@ -56,15 +56,15 @@ function _bodaFormRender(){
   h+='</div>';
   h+='<div class="ev-bficha">';
   h+='<button type="button" class="ev-bfila'+(b.time?'':' warn')+'" data-fcampo="hora">'
-    +'<span class="ev-bfila-lbl">\ud83d\udd52 Hora</span>'
+    +'<span class="ev-bfila-lbl">'+lineIconHtml('clock','wm-icon')+'Hora</span>'
     +'<span class="ev-bfila-val">'+(b.time?(b.time+' \u2013 '+bodaEndAt(b.time,b.duration)):'\u26a0 Sin asignar')+'</span>'
     +'</button>';
   h+='<button type="button" class="ev-bfila'+(pl?'':' warn')+'" data-fcampo="sala">'
-    +'<span class="ev-bfila-lbl">'+(pl?bodaPlaceEmoji(pl):'\ud83c\udfe0')+' Sala</span>'
+    +'<span class="ev-bfila-lbl">'+lineIconHtml('room','wm-icon')+'Sala</span>'
     +'<span class="ev-bfila-val">'+(pl?escHtml(BODA_PLACE_SHORT[pl]):'\u26a0 Sin asignar')+'</span>'
     +'</button>';
   h+='<button type="button" class="ev-bfila'+(c?'':' warn')+'" data-fcampo="pareja">'
-    +'<span class="ev-bfila-lbl">\ud83d\udc8d Pareja</span>'
+    +'<span class="ev-bfila-lbl">'+lineIconHtml('rings','wm-icon')+'Pareja</span>'
     +'<span class="ev-bfila-val">'
     +(c?('<span class="ev-bpunto" style="background:'+c.color+'"></span>'+escHtml(c.name)):'\u26a0 Sin asignar')
     +'</span></button>';
@@ -82,6 +82,8 @@ function _bodaFormRender(){
   document.getElementById('bodaFormTeachers').onclick=function(){F.ds=dia.value||F.ds;openBodaTeachersPicker();};
   document.getElementById('bodaFormDuration').onclick=function(){F.ds=dia.value||F.ds;openBodaDurationPicker();};
   dia.addEventListener('change',function(){F.ds=this.value||F.ds;F.tmp.start=F.ds;});
+  /* Sin el icono nativo: tocar la fecha abre el selector, como en Editar pareja. */
+  dia.addEventListener('click',function(){if(!dia.disabled&&dia.showPicker)try{dia.showPicker();}catch(e){}});
   /* Multidia: el mismo selector que usa la categoria "Otros" del formulario
      de eventos. Solo al crear; cambiar una clase existente sigue siendo un dia. */
   var _mb=document.getElementById('bodaFormMulti');

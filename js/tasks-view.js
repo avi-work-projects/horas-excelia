@@ -5,7 +5,7 @@ function renderTasks(data,view){
   var items=view==='pending'?tasksPendingRows(data):tasksItems(data,'done'),pending=tasksItems(data,'pending').length;
   var checked=tasksPendingRows(data).filter(function(t){return t.completedAt!==null;}).length;
   var h='<div class="tasks-overlay" id="tasksOverlay"><section class="tasks-sheet" role="dialog" aria-modal="true" aria-labelledby="tasksTitle">';
-  h+='<header class="tasks-header"><span class="tasks-heading-icon">'+TASKS_ICON+'</span><div><h2 id="tasksTitle">Mis tareas</h2><p>'+pending+' pendiente'+(pending===1?'':'s')+'</p></div><button type="button" class="home-tasks-button tasks-reminders-button" id="tasksReminders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+NAV_ICON_PATHS.alarm+'</svg><span>Recordatorios</span><span aria-hidden="true">›</span></button><button type="button" class="sy-back" id="tasksClose" aria-label="Cerrar tareas">×</button></header>';
+  h+='<header class="tasks-header"><span class="tasks-heading-icon">'+TASKS_ICON+'</span><div><h2 id="tasksTitle">Mis tareas</h2><p>'+pending+' pendiente'+(pending===1?'':'s')+'</p></div><button type="button" class="home-tasks-button tasks-reminders-button" id="tasksReminders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5M8 9h8M8 13h4"/></svg><span>Recordatorios</span><span aria-hidden="true">›</span></button><button type="button" class="sy-back" id="tasksClose" aria-label="Cerrar tareas">×</button></header>';
   h+='<div class="tasks-tabs" role="tablist" aria-label="Estado de las tareas">';
   [['pending','Pendientes'],['done','Completadas']].forEach(function(v){h+='<button type="button" role="tab" aria-selected="'+(view===v[0])+'" data-tasks-view="'+v[0]+'" class="'+(view===v[0]?'active':'')+'">'+v[1]+' <span>'+tasksItems(data,v[0]).length+'</span></button>';});
   h+='</div>';
@@ -14,7 +14,7 @@ function renderTasks(data,view){
   if(!items.length)h+='<div class="tasks-empty">'+TASKS_ICON+'<strong>'+(view==='pending'?'Todo al día':'Aún no hay tareas completadas')+'</strong><p>'+(view==='pending'?'Anota algo arriba para empezar.':'Marca una tarea cuando la termines.')+'</p></div>';
   h+=renderTasksList(items,view);
   h+='</div><footer class="tasks-footer">';
-  if(view==='pending')h+='<div class="tasks-move-row"><span>'+(checked?checked+' marcada'+(checked===1?'':'s')+' para mover':'Marca las tareas que ya has terminado')+'</span><button type="button" class="ev-io-btn io-primaria" id="tasksMoveCompleted"'+(!checked?' disabled':'')+'>Mover'+(checked?' ('+checked+')':'')+'</button></div>';
+  if(view==='pending')h+='<div class="tasks-move-row"><span>'+(checked?checked+' marcada'+(checked===1?'':'s')+' para mover':'')+'</span><button type="button" class="ev-io-btn io-primaria" id="tasksMoveCompleted"'+(!checked?' disabled':'')+'>Mover'+(checked?' ('+checked+')':'')+'</button></div>';
   return h+'</footer><div class="tasks-status" id="tasksStatus" role="status" aria-live="polite"></div></section></div>';
 }
 function tasksDateLabel(timestamp,short){
@@ -43,7 +43,7 @@ function renderTaskRow(t,i,count,view){
   h+='<input type="checkbox" data-task-action="complete" aria-label="'+(done?'Reabrir':'Completar')+' '+title+'"'+(done?' checked':'')+'>';
   h+='<div class="task-content"><button type="button" class="task-title" data-task-action="complete" aria-pressed="'+done+'">'+title+'</button>'+(t.eventRef?'<small>Gestión · '+tasksDateLabel(new Date(t.eventRef.date+'T00:00:00').getTime(),true)+'</small>':'')+'</div><button type="button" class="task-more" data-task-action="edit" aria-expanded="'+editing+'" aria-label="Opciones de '+title+'">⋯</button>';
   if(editing){
-    h+='<form class="task-editor">'+(t.eventRef?'<p class="task-linked-note">El título se edita desde el evento del calendario.</p>':'<label>Texto de la tarea<input class="ev-input" name="title" maxlength="160" value="'+title+'"></label>')+'<div class="task-actions">';
+    h+='<form class="task-editor">'+(t.eventRef?'':'<label>Texto de la tarea<input class="ev-input" name="title" maxlength="160" value="'+title+'"></label>')+'<div class="task-actions">';
     h+=renderTaskColors(t);
     h+='<button type="button" data-task-action="complete">'+(done?'Volver a pendientes':'Completar')+'</button><button type="submit" class="task-save">Guardar</button></div></form>';
   }

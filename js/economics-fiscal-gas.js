@@ -18,7 +18,7 @@ function _renderGasDetalle(editable){
   var h=editable?energyHistoryButton('gas'):'';
   /* Active scenario selector */
   h+='<div class="fiscal-section">';
-  h+='<div class="fiscal-section-title">\uD83D\uDD25 Tarifa activa</div>';
+  h+='<div class="fiscal-section-title">'+lineIconHtml('flame','hogar-icon')+'Tarifa activa</div>';
   if(editable){h+='<div style="display:flex;gap:6px">';
   h+='<button class="fiscal-onoff'+(g.activo==='consumo'?' on':'')+'" id="gasActivoConsumo" aria-pressed="'+(g.activo==='consumo')+'">Por consumo</button>';
   h+='<button class="fiscal-onoff'+(g.activo==='fijo'?' on':'')+'" id="gasActivoFijo" aria-pressed="'+(g.activo==='fijo')+'">Fijo mensual</button>';

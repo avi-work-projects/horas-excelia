@@ -350,6 +350,9 @@ input[type="checkbox"]:not(:checked){border-color:var(--chk,currentColor)}
 #econBtn,.nav-bar-btn[data-nav="econ"]{--nav-tone:var(--c-blue)}
 #householdBtn,.nav-bar-btn[data-nav="household"]{--nav-tone:#169a94}
 .nav-pro-household{color:#169a94}
+/* Símbolos de trazo (lineIconHtml): tamaño del texto; el color lo da la ventana. */
+.line-icon{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;margin-right:.35em}
+.line-icon.hogar-icon{color:#169a94}
 #estudioBtn,.nav-bar-btn[data-nav="estudio"]{--nav-tone:var(--study-tone)}
 #homeBtn,.nav-bar-btn[data-nav="home"]{--nav-tone:var(--home-tone)}
 #eventsBtn,.nav-bar-btn[data-nav="events"]{--nav-tone:#65a367}
@@ -365,7 +368,6 @@ input[type="checkbox"]:not(:checked){border-color:var(--chk,currentColor)}
 #navIconStyleValue{margin-left:auto;font-size:.7rem;color:var(--text-muted)}
 .nav-icon-picker-head{display:flex;align-items:center;gap:12px;margin:12px 0}
 .nav-icon-picker-head h2{font-size:1rem;font-weight:600}
-.nav-icon-picker-note{font-size:.78rem;color:var(--text-muted);line-height:1.5;margin-bottom:20px}
 .nav-icon-choice{display:flex;flex-direction:column;width:100%;gap:16px;text-align:left;padding:16px;margin:12px 0;border:1px solid var(--border);border-radius:14px;background:var(--surface2);color:var(--text);cursor:pointer;font:inherit}
 .nav-icon-choice.selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
 .nav-icon-choice-head{display:flex;align-items:center;justify-content:space-between;font-size:.9rem}
@@ -373,7 +375,6 @@ input[type="checkbox"]:not(:checked){border-color:var(--chk,currentColor)}
 .selected .nav-icon-choice-check{background:var(--accent);border-color:var(--accent);color:white}
 .nav-icon-choice-preview{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .nav-icon-choice-preview .btn-icon{width:34px;height:34px;object-fit:contain}
-.nav-icon-choice-note{font-size:.74rem;color:var(--text-muted)}
 
 #navIconPickerOv{position:fixed;z-index:1500}
 

@@ -22,7 +22,7 @@
 --hdr-bg:#fbf6ec;--shadow:rgba(72,49,47,.09);
 }
 [data-theme="grey"] .nav-pro-events{color:var(--calendar-tone)}
-[data-theme="grey"] .nav-pro-household{color:var(--household-tone)}
+[data-theme="grey"] .nav-pro-household,[data-theme="grey"] .line-icon.hogar-icon{color:var(--household-tone)}
 [data-theme="grey"] .nav-pro-alarm{color:var(--alarm-tone)}
 [data-theme="grey"] :is(#eventsBtn,.nav-bar-btn[data-nav="events"]){--nav-tone:var(--calendar-tone)}
 [data-theme="grey"] :is(#householdBtn,.nav-bar-btn[data-nav="household"]){--nav-tone:var(--household-tone)}
@@ -77,7 +77,6 @@
 [data-theme="grey"] .sy-period-total{--period-tone:var(--household-tone)}
 [data-theme="grey"] .econ-gear-btn{color:var(--c-purple);border-color:color-mix(in srgb,var(--c-purple) 35%,var(--border));background:color-mix(in srgb,var(--c-purple) 8%,var(--surface))}
 [data-theme="grey"] .econ-gear-btn:active{background:color-mix(in srgb,var(--c-purple) 18%,var(--surface))}
-[data-theme="grey"] .fiscal-save-btn{background:var(--c-purple)}
 [data-theme="grey"] :is(button.hip-edit-btn,button.action-edit.action-edit-text,button.bday-vip-edit-btn:not(.active)){background:var(--c-orange)!important;border-color:var(--c-orange)!important;color:#fff!important}
 [data-theme="grey"] button.settings-edit-btn{background:var(--settings-tone,var(--c-orange))!important;border-color:var(--settings-tone,var(--c-orange))!important;color:#fff!important}
 [data-theme="grey"] #evFormOv .ev-kind-btn{--kind-tone:var(--c-purple)}

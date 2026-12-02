@@ -45,7 +45,6 @@ function renderEventStatistics(){
     rows.forEach(function(r){table+='<tr><th scope="row"><span class="ev-stat-dot" style="background:'+r.color+'"></span>'+escHtml(menuTitle(r.type))+'</th><td>'+r.count+'</td>'+(showDays?'<td>'+r.days+'</td>':'')+'</tr>';});table+='</tbody><tfoot><tr><th>Total</th><td>'+stats.groups[g[0]].count+'</td>'+(showDays?'<td>'+stats.groups[g[0]].days+'</td>':'')+'</tr></tfoot></table>';
     h+=renderStatsCard(g[1],table,'','ev-stat-section');
   });
-  h+=renderStatsCard('Criterios del recuento','<p class="stats-note">'+(EV_STATS_PERIOD!=='past'&&EV_STATS_YEAR==='all'?'Las repeticiones previstas abarcan los próximos 12 meses. ':'')+'Los viajes en curso aportan solo los días del período elegido. Días Fuera reúne Viajes, Asturias y Casa Rural sin duplicar fechas. En puntuales, cada evento cuenta una vez por día activo; dos planes el mismo día son dos veces y un día.</p>');
   h+=renderStatsCard('Otras estadísticas','<div class="ev-stats-links"><button class="ev-view-toggle ev-btn-bodas" id="evStatsRehearsals" aria-label="Estadísticas de Wedding Moves"><span class="wm-logo" aria-hidden="true"></span></button><button class="ev-view-toggle ev-btn-rutinas" id="evStatsRoutines">Rutinas</button></div>');
   return '<div class="stats-stack stats-stack-events">'+h+'</div>';
 }

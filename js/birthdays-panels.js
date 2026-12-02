@@ -52,14 +52,11 @@ function renderBdayAlarmPanel(b){
   h+='<div class="bd-alarm-date">'+b.day+' de '+MN[b.month-1]+' \u00b7 '+lbl+'</div>';
   h+='</div>';
   // Permanent 3-zone alarm marker
-  h+='<div class="bd-alarm-marker-row">';
-  h+='<div class="bd-alarm-marker-text">Marcar alarma como configurada</div>';
-  h+='<div class="bd-alarm-marker-bell">'+(isSet?'&#128276;':'&#128277;')+'</div>';
-  h+='<div class="bd-alarm-marker-btns">';
-  h+='<button class="bd-alarm-marker-btn quitar'+(isSet?'':' active')+'" id="bdAlarmUnmark">Quitar</button>';
-  h+='<button class="bd-alarm-marker-btn poner'+(isSet?' active':'')+'" id="bdAlarmPoner">Poner</button>';
-  h+='</div>';
-  h+='</div>';
+  h+='<label class="bd-alarm-marker-row" for="bdAlarmMark">';
+  h+='<span class="bd-alarm-marker-text">Marcar como configurada</span>';
+  h+='<span class="bd-alarm-marker-bell">'+(isSet?'&#128276;':'&#128277;')+'</span>';
+  h+='<input type="checkbox" role="switch" class="boda-switch" id="bdAlarmMark"'+(isSet?' checked':'')+'>';
+  h+='</label>';
   // Count toggle + Create button in same row
   var hasCount=!isToday&&b.vip;
   h+='<div class="bd-alarm-count-row'+(hasCount?'':' bd-alarm-count-single')+'">';
@@ -153,40 +150,17 @@ function bindBdayAlarmEvents(b,onBack,back){
     });
   });
 
-  // 3-zone marker: Quitar
-  var unmarkBtn=document.getElementById('bdAlarmUnmark');
-  if(unmarkBtn){
-    unmarkBtn.addEventListener('click',function(e){
-      e.stopPropagation();
-      setBdayAlarmState(b,false);
-      showToast('Marca eliminada','success');
-      // Update UI inline
-      var bellEl=document.querySelector('#bdAlarmOv .bd-alarm-marker-bell');
-      if(bellEl)bellEl.innerHTML='&#128277;';
-      unmarkBtn.classList.add('active');
-      var ponerBtn=document.getElementById('bdAlarmPoner');
-      if(ponerBtn)ponerBtn.classList.remove('active');
-      _bdRefreshBoth();
-    });
-  }
-
-  // 3-zone marker: Poner
-  var ponerBtn=document.getElementById('bdAlarmPoner');
-  if(ponerBtn){
-    ponerBtn.addEventListener('click',function(e){
-      e.stopPropagation();
-      if(!bdayCanSetAlarm(b)){closeBdayAlarm();showToast('El cumpleaños está fuera de los próximos 14 días','error');return;}
-      setBdayAlarmState(b,true);
-      showToast('\u2713 Marcado como configurada','success');
-      // Update UI inline
-      var bellEl=document.querySelector('#bdAlarmOv .bd-alarm-marker-bell');
-      if(bellEl)bellEl.innerHTML='&#128276;';
-      ponerBtn.classList.add('active');
-      var uBtn=document.getElementById('bdAlarmUnmark');
-      if(uBtn)uBtn.classList.remove('active');
-      _bdRefreshBoth();
-    });
-  }
+  // Interruptor «Marcar como configurada»: solo cambia el estado guardado.
+  var markSw=document.getElementById('bdAlarmMark');
+  if(markSw)markSw.addEventListener('change',function(){
+    var on=markSw.checked;
+    if(on&&!bdayCanSetAlarm(b)){markSw.checked=false;closeBdayAlarm();showToast('El cumpleaños está fuera de los próximos 14 días','error');return;}
+    setBdayAlarmState(b,on);
+    showToast(on?'✓ Marcado como configurada':'Marca eliminada','success');
+    var bellEl=document.querySelector('#bdAlarmOv .bd-alarm-marker-bell');
+    if(bellEl)bellEl.innerHTML=on?'&#128276;':'&#128277;';
+    _bdRefreshBoth();
+  });
 
   // Edit birthday
   var editBdBtn=document.getElementById('bdAlarmEdit');
