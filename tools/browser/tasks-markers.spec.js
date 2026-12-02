@@ -1,5 +1,6 @@
 const {exportFile}=require('./export-helper');
 const {test,expect}=require('@playwright/test');
+const {toCategory,toDetails,pickKind,pickCategory}=require('./event-form-steps-helper');
 /* Fecha fija por defecto (cada prueba puede fijar otra): en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
 test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 // Estas pruebas inspeccionan el archivo descargado; Compartir se valida en export-sharing.spec.js.
@@ -108,7 +109,7 @@ test('raquetas compuestas, VIP compacto y categorías de gestión con color fijo
   expect(new Set(row.ys).size).toBe(1);expect(row.scroll).toBeLessThanOrEqual(row.width+1);
   await page.locator('#evViewUpcoming').click();await page.locator('#evAdd').click();
   await expect(page.getByRole('region',{name:'Rec. Gestiones',exact:true}).locator('.ev-category-children .ev-type-name')).toHaveText(['Llamada','Cita','Peluquería','Más Opciones']);
-  await page.locator('[data-picker=management]').click();await page.locator('#evPlanPickerOv [data-type="Dentista"]').click();await page.locator('#evPlanConfirm').click();await expect(page.locator('#evPlanPickerWrap')).toHaveCount(0);await expect(page.locator('#evFColorSection')).toBeHidden();await expect(page.locator('#evFTitle')).toHaveValue('Dentista');await page.locator('#evFSave').click();
+  await page.locator('[data-picker=management]').click();await page.locator('#evPlanPickerOv [data-type="Dentista"]').click();await page.locator('#evPlanConfirm').click();await expect(page.locator('#evPlanPickerWrap')).toHaveCount(0);await expect(page.locator('#evFColorSection')).toBeHidden();await expect(page.locator('#evFTitle')).toHaveValue('Dentista');await toDetails(page);await page.locator('#evFSave').click();
   await page.locator('#evViewCal').click();await expect(page.locator('.ev-shape-tooth')).toBeVisible();
 });
 test('recordatorios: acceso desde tareas, tres pendientes, cumpleaños plegables y todas las ocurrencias',async({page})=>{

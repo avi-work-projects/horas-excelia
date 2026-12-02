@@ -1,4 +1,5 @@
 const {test,expect}=require('@playwright/test');
+const {toCategory,toDetails,pickKind,pickCategory}=require('./event-form-steps-helper');
 /* Fecha fija por defecto: en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
 test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 test('planes: cuatro accesos, selección provisional, confirmar fijo y persistencia',async({page})=>{
@@ -18,12 +19,12 @@ test('planes: cuatro accesos, selección provisional, confirmar fijo y persisten
   await page.locator('#evPlanPickerOv [data-type="Brunch"]').click();await page.locator('#evPlanConfirm').click();
   await expect(page.locator('#evFTitle')).toHaveValue('Brunch');await expect(page.locator('#evFTime')).toHaveValue('');
   await expect(page.locator('#evPlanPickerWrap')).toHaveCount(0);
-  await page.locator('#evFTime').click();await expect(page.locator('#timePickerHours')).toHaveAttribute('aria-valuenow','11');
+  await toDetails(page);await page.locator('#evFTime').click();await expect(page.locator('#timePickerHours')).toHaveAttribute('aria-valuenow','11');
   await page.locator('#timePickerCancel').click();await expect(page.locator('#timePickerWrap')).toHaveCount(0);
-  await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);
+  await toDetails(page);await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);
   expect(await page.evaluate(()=>EVENTS[0].type)).toBe('Brunch');expect(await page.evaluate(()=>EVENTS[0].time)).toBeFalsy();
   await page.evaluate(()=>openEvForm(EVENTS[0]));await expect(page.locator('[data-group=plans] .ev-quick-selection')).toContainText('Brunch');
-  await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);
+  await toDetails(page);await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);
   expect(await page.evaluate(()=>EVENTS[0].type)).toBe('Brunch');
 });
 
@@ -40,8 +41,8 @@ test('nuevos planes: símbolos y selección en móvil',async({page},info)=>{
  for(const type of ['Carrera','Merendar']){
   await page.locator('[data-picker=plans]').click();await page.locator('#evPlanPickerOv [data-type="'+type+'"]').click();await page.locator('#evPlanConfirm').click();await expect(page.locator('#evFTitle')).toHaveValue(type);
  }
- await page.locator('[data-picker=plans]').click();await page.locator('#evPlanPickerOv [data-type="Plan cultural"]').click();await page.locator('#evPlanConfirm').click();await expect(page.locator('#evFTitle')).toHaveValue('Plan cultural');await page.locator('[data-culture=Otro]').click();
- await page.locator('#evFTitle').fill('Visita al museo');await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);
+ await page.locator('[data-picker=plans]').click();await page.locator('#evPlanPickerOv [data-type="Plan cultural"]').click();await page.locator('#evPlanConfirm').click();await expect(page.locator('#evFTitle')).toHaveValue('Plan cultural');await toCategory(page);await page.locator('[data-culture=Otro]').click();
+ await toDetails(page);await page.locator('#evFTitle').fill('Visita al museo');await toDetails(page);await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);
  expect(await page.evaluate(()=>({type:EVENTS[0].type,title:EVENTS[0].title}))).toEqual({type:'Plan cultural',title:'Visita al museo'});
  await page.evaluate(()=>openEvForm(EVENTS[0]));await expect(page.locator('#evFTitle')).toHaveValue('Visita al museo');
 

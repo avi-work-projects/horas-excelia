@@ -1,5 +1,5 @@
 <div class="ev-form-overlay" id="evFormOv">
-<div class="ev-form-sheet ev-event-form-sheet">
+<div class="ev-form-sheet ev-event-form-sheet" data-step="details">
 <div class="ev-form-handle">
 </div>
 <header class="bd-panel-header panel-header-centered ev-event-form-header">
@@ -8,6 +8,13 @@
 <button class="ev-btn danger" id="evFDel">Eliminar</button>
 </header>
 <div class="ev-event-form-body">
+<button type="button" class="ev-form-cat-summary" id="evFCatSummary" aria-label="Cambiar categoría">
+<span class="ev-form-cat-dot" aria-hidden="true">
+</span>
+<span class="ev-form-cat-label">
+</span>
+<span class="ev-form-cat-change">Cambiar ›</span>
+</button>
 <div class="ev-form-lead">
 <div class="ev-form-writing">
 <div class="ev-field">
@@ -56,6 +63,7 @@
 </div>
 </div>
 </div>
+<div class="ev-form-cat-step">
 <div class="ev-field">
 <label>Clase de evento</label>
 <div class="ev-kind-picker" data-cur-kind="grande" data-cur-type="Viaje">
@@ -171,6 +179,8 @@
 <button type="button" data-culture="Otro" aria-pressed="false">Otro</button>
 </div>
 </div>
+</div>
+<div class="ev-form-extras">
 <div class="ev-field ev-form-color-section" id="evFColorSection" style="display:block">
 <div class="ev-bficha color-row-ficha">
 <button type="button" class="ev-bfila color-row" id="evFCpRow" aria-expanded="false" aria-controls="evFCpPanel">
@@ -443,8 +453,10 @@
 <div class="ev-field ev-monitoring-box" id="evFMonBox" style="display:none">
 </div>
 </div>
+</div>
 <div class="ev-form-actions ev-event-form-actions">
 <button class="ev-btn primary" id="evFSave">Guardar</button>
+<button class="ev-btn primary" id="evFNext">Continuar</button>
 </div>
 </div>
 </div>

@@ -116,7 +116,11 @@ function _evFormDelete(form){
   },320);
 }
 function _bindEvFormActions(form){
-  _evFormEl(form,'evFClose').addEventListener('click',closeEvForm);
+  _evFormEl(form,'evFClose').addEventListener('click',function(){
+    var sheet=form.root.querySelector('.ev-event-form-sheet');
+    if(sheet&&sheet.dataset.step==='category'&&form.seenDetails){_evFormStep(form,'details');return;}
+    closeEvForm();
+  });
   var del=_evFormEl(form,'evFDel');if(del)del.addEventListener('click',function(){_evFormDelete(form);});
   _evFormEl(form,'evFSave').addEventListener('click',function(){
     var event=_evFormRead(form);if(!event||_evFormSaveBodas(form,event))return;_evFormCommit(form,event);

@@ -67,18 +67,23 @@ function renderEvForm(ev){
   var dayNote=showDayNote?((ev.dayNotes&&ev.dayNotes[EV_EDIT_DS])||''):'';
   var lead=renderEvFormLead(ev,showDayNote);
   var h='<div class="ev-form-overlay" id="evFormOv">';
-  h+='<div class="ev-form-sheet ev-event-form-sheet"><div class="ev-form-handle"></div>';
+  /* Dos pasos (v594): al crear, primero la categoría (data-step="category"); después el
+     mismo formulario que al editar (data-step="details"), con la categoría en una fila
+     y «Cambiar ›» para volver a elegirla. */
+  h+='<div class="ev-form-sheet ev-event-form-sheet" data-step="'+(isEdit?'details':'category')+'"><div class="ev-form-handle"></div>';
   h+='<header class="bd-panel-header panel-header-centered ev-event-form-header"><button class="sy-back" id="evFClose" aria-label="Volver">&#8592;</button><h2 id="evFHeadingTitle">'+escHtml(title||(isEdit?'Editar Evento':'Nuevo Evento'))+'</h2>';
   h+=isEdit?'<button class="ev-btn danger" id="evFDel">Eliminar</button>':'<span></span>';
-  h+='</header><div class="ev-event-form-body">'+(isEdit?lead:'');
+  h+='</header><div class="ev-event-form-body">';
+  h+='<button type="button" class="ev-form-cat-summary" id="evFCatSummary" aria-label="Cambiar categoría"><span class="ev-form-cat-dot" aria-hidden="true"></span><span class="ev-form-cat-label"></span><span class="ev-form-cat-change">Cambiar ›</span></button>';
+  h+=lead;
   /* Nota especifica de ESTE dia */
   if(showDayNote){
     h+='<div class="ev-field ev-daynote-field"><label>Nota de este d\u00eda <span class="ev-note-scope">('+EV_EDIT_DS.slice(8)+'/'+EV_EDIT_DS.slice(5,7)+')</span> '
       +'<span id="evDayCnt" style="font-weight:400;color:var(--text-dim)">'+dayNote.length+'/200</span></label>';
     h+='<textarea class="ev-textarea" id="evFDayNote" maxlength="200" placeholder="Solo para este d\u00eda...">'+escHtml(dayNote)+'</textarea></div>';
   }
-  /* Selector de clase + categoria */
-  h+='<div class="ev-field"><label>Clase de evento</label>';
+  /* Paso 1: selector de clase + categoria */
+  h+='<div class="ev-form-cat-step"><div class="ev-field"><label>Clase de evento</label>';
   h+='<div class="ev-kind-picker" data-cur-kind="'+curKind+'" data-cur-type="'+escHtml(curType)+'">';
   ['puntual','grande'].forEach(function(k){
     h+='<button type="button" class="ev-kind-btn'+(k===curKind?' selected':'')+'" data-kind="'+k+'">'
@@ -90,6 +95,7 @@ function renderEvForm(ev){
   h+='</div></div>';
   h+=renderEvTaxFields(ev);
   h+=renderEvCultureFields(ev);
+  h+='</div><div class="ev-form-extras">';
   /* Color picker section: visible para Viaje y Otros */
   var isOtros=!!EV_FREE_SHAPE[curKey];
   var showColorPicker=!!EV_FREE_COLOR[curKey];
@@ -162,8 +168,7 @@ function renderEvForm(ev){
   h+='</div>';
   /* Monitoring: semana y días laborables en vez de fechas y trayectos */
   h+='<div class="ev-field ev-monitoring-box" id="evFMonBox" style="display:'+(curType==='Monitoring'&&curKind==='grande'?'block':'none')+'"></div>';
-  if(!isEdit)h+=lead;
-  h+='</div><div class="ev-form-actions ev-event-form-actions"><button class="ev-btn primary" id="evFSave">Guardar</button></div>';
+  h+='</div></div><div class="ev-form-actions ev-event-form-actions"><button class="ev-btn primary" id="evFSave">Guardar</button><button class="ev-btn primary" id="evFNext"'+(curType?'':' disabled')+'>Continuar</button></div>';
   h+='</div></div>';
   return h;
 }
@@ -213,5 +218,5 @@ function bindEvFormEvents(){
   evFormRenderTypes(form,_evFormKind(form),root.querySelector('.ev-kind-picker').dataset.curType);
   bindMonitoringField(form);
   bindEvTaxFields(form);_bindEvFormCategories(form);_bindEvFormAppearance(form);
-  bindEvFormSchedule(form);_bindEvFormDetails(form);_bindEvFormActions(form);
+  bindEvFormSchedule(form);_bindEvFormDetails(form);_bindEvFormActions(form);_bindEvFormSteps(form);
 }

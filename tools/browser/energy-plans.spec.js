@@ -1,4 +1,5 @@
 const {test,expect}=require('@playwright/test');
+const {toCategory,toDetails,pickKind,pickCategory}=require('./event-form-steps-helper');
 /* Fecha fija por defecto: en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
 test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 test.beforeEach(async({page})=>{
@@ -96,19 +97,19 @@ test('autotítulos, planes fijos y símbolos anteriores compatibles',async({page
   await expect(form.locator('.ev-kind-picker')).toBeVisible();
   for(const type of ['Llamada','Peluquería','Médico','Cena','Tomar algo','Montaña','¡Sorpresa!','Comida','Salir de fiesta','Ir a casa de','Barbacoa','Hacer deporte']){
     const option=page.locator('#evFTypePicker').locator('[data-type="'+type+'"]');
-    if(await option.count())await option.click();
-    else {await page.locator('[data-picker="'+(['Llamada','Peluquería','Médico'].includes(type)?'management':'plans')+'"]').click();await page.locator('#evPlanPickerOv').locator('[data-type="'+type+'"]').click();await page.locator('#evPlanConfirm').click();await expect(page.locator('#evPlanPickerWrap')).toHaveCount(0);}
+    if(await option.count()){await toCategory(page);await option.click();}
+    else {await toCategory(page);await page.locator('[data-picker="'+(['Llamada','Peluquería','Médico'].includes(type)?'management':'plans')+'"]').click();await page.locator('#evPlanPickerOv').locator('[data-type="'+type+'"]').click();await page.locator('#evPlanConfirm').click();await expect(page.locator('#evPlanPickerWrap')).toHaveCount(0);}
     await expect(title).toHaveValue(type);await expect(page.locator('#evFColorSection')).toBeHidden();
   }
-  await title.fill('Mi título');await page.locator('#evFTypePicker').getByRole('button',{name:'Cena',exact:true}).click();
-  await expect(title).toHaveValue('Mi título');await page.locator('#evFSave').click();
+  await toDetails(page);await title.fill('Mi título');await toCategory(page);await page.locator('#evFTypePicker').getByRole('button',{name:'Cena',exact:true}).click();
+  await expect(title).toHaveValue('Mi título');await toDetails(page);await page.locator('#evFSave').click();
   expect(await page.evaluate(()=>EVENTS[EVENTS.length-1].type)).toBe('Cena');
   await page.locator('#evAdd').click();await page.locator('#evFTypePicker').getByRole('button',{name:'Otros',exact:true}).click();
   await expect(page.locator('#evFShapePicker [data-shape="rings"]')).toHaveCount(0);await expect(page.locator('#evFShapePicker [data-shape="repair"]')).toHaveCount(1);
   await expect(page.locator('#evFShapePicker [data-shape="cloud"],#evFShapePicker [data-shape="beer"],#evFShapePicker [data-shape="mountain"],#evFShapePicker [data-shape="square"]')).toHaveCount(0);
   await expect(page.locator('#evFShapePicker [data-shape="gym"],#evFShapePicker [data-shape="padel"],#evFShapePicker [data-shape="baile"]')).toHaveCount(0);
   await page.locator('[data-picker=plans]').click();await page.locator('#evPlanPickerOv [data-type="Pádel"]').click();await page.locator('#evPlanConfirm').click();await expect(page.locator('#evFColorSection')).toBeHidden();
-  await expect(page.locator('#evFTypePicker [data-type="Pádel"] svg')).toBeVisible();await expect(page.locator('#evFTypePicker [data-type="Pádel"] svg > rect[fill="#fff"]')).toHaveCount(0);expect(await page.evaluate(()=>rutIconSvg('padel','#a3e635'))).toContain('fill="#fff"');await page.locator('#evFTypePicker [data-type="Otros"]').click();
+  await expect(page.locator('#evFTypePicker [data-type="Pádel"] svg')).toBeVisible();await expect(page.locator('#evFTypePicker [data-type="Pádel"] svg > rect[fill="#fff"]')).toHaveCount(0);expect(await page.evaluate(()=>rutIconSvg('padel','#a3e635'))).toContain('fill="#fff"');await pickCategory(page,'Otros');
   await page.locator('#evFShapePicker [data-shape="wave"]').click();await expect(page.locator('#evFColorSection')).toBeVisible();
   const preserved=await page.evaluate(()=>evMarkerHtml({id:'old-beer',kind:'puntual',type:'Otros',shape:'beer',color:'#ffcc00'},false,18));
   expect(preserved).toContain('ev-shape-beer');

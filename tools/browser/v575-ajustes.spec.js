@@ -1,4 +1,5 @@
 const {test,expect}=require('@playwright/test');
+const {toCategory,toDetails,pickKind,pickCategory}=require('./event-form-steps-helper');
 /* Fecha fija por defecto (cada prueba puede fijar otra): en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
 test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 test.use({timezoneId:'Europe/Madrid'});
@@ -27,8 +28,8 @@ test('Elige tu Plan: Cumpleaños excluye a Romántico, pinta la tarta salvo en C
   await expect(picker.locator('[data-type="Cumpleaños"] .ev-birthday-badge')).toHaveCount(0);
   await picker.locator('[data-type="Cena"]').click();await picker.locator('#evPlanConfirm').click();
   await expect(page.locator('#evFBirthday')).toBeChecked();await expect(page.locator('#evFRomantic')).not.toBeChecked();
-  await page.locator('#evFTitle').fill('Cena de cumpleaños');
-  await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);
+  await toDetails(page);await page.locator('#evFTitle').fill('Cena de cumpleaños');
+  await toDetails(page);await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);
   const ev=await page.evaluate(()=>EVENTS.find(e=>e.title==='Cena de cumpleaños'));
   expect(ev.birthday).toBe(true);expect(ev.romantic).toBeUndefined();
   expect(await page.evaluate(id=>evMarkerHtml(EVENTS.find(e=>e.id===id)).includes('ev-birthday-badge'),ev.id)).toBe(true);
@@ -58,6 +59,6 @@ test('Calendario de Wedding Moves: las parejas quedan justo bajo la última sema
 test('Nuevo evento: los accesos rápidos de cada grupo no lanzan errores (regresión v576)',async({page})=>{
   const errs=[];page.on('pageerror',e=>errs.push(e.message));
   await page.locator('#eventsBtn').click();await page.evaluate(()=>openEvForm(null));
-  for(const t of ['Llamada','Cita','Peluquería','Comida','Tomar algo','Cena'])await page.locator('#evFTypePicker [data-type="'+t+'"]').first().click();
+  for(const t of ['Llamada','Cita','Peluquería','Comida','Tomar algo','Cena']){await toCategory(page);await page.locator('#evFTypePicker [data-type="'+t+'"]').first().click();}
   expect(errs).toEqual([]);
 });

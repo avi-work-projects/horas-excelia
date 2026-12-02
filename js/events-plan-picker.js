@@ -99,7 +99,7 @@ function openEvPlanPicker(form,key){
     if(evQuickSelection(type,group))form.quickExtras[key]=type;
     evFormRenderTypes(form,'puntual',type);
     _bindEvFormTypes(form);_evFormTypeUI(form,'puntual',type);_evFormSuggestTitle(form,type);
-    closeEvPlanPicker();
+    closeEvPlanPicker();_evFormPaintSummary(form);
     if(type==='Presentar Modelo'||type==='Plan cultural')requestAnimationFrame(function(){_evFormEl(form,type==='Plan cultural'?'evFCultureBlock':'evFTaxBlock').scrollIntoView({block:'nearest',behavior:'smooth'});});
   };
 }

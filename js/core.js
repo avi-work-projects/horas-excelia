@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v593 — Avisos de Inicio con mini-cabecera (versión 6)';
+var APP_VERSION = 'v594 — Crear y editar eventos en dos pasos';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

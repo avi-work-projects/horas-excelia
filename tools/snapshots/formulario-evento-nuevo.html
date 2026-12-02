@@ -1,5 +1,5 @@
 <div class="ev-form-overlay" id="evFormOv">
-<div class="ev-form-sheet ev-event-form-sheet">
+<div class="ev-form-sheet ev-event-form-sheet" data-step="category">
 <div class="ev-form-handle">
 </div>
 <header class="bd-panel-header panel-header-centered ev-event-form-header">
@@ -9,6 +9,62 @@
 </span>
 </header>
 <div class="ev-event-form-body">
+<button type="button" class="ev-form-cat-summary" id="evFCatSummary" aria-label="Cambiar categoría">
+<span class="ev-form-cat-dot" aria-hidden="true">
+</span>
+<span class="ev-form-cat-label">
+</span>
+<span class="ev-form-cat-change">Cambiar ›</span>
+</button>
+<div class="ev-form-lead">
+<div class="ev-form-writing">
+<div class="ev-field">
+<label for="evFTitle">Título</label>
+<input class="ev-input" id="evFTitle" type="text" maxlength="80" placeholder="Nombre del evento" value="">
+</div>
+<div class="ev-field">
+<label for="evFNote">Notas <span id="evCharCnt" class="ev-form-counter">0/200</span>
+</label>
+<textarea class="ev-textarea" id="evFNote" maxlength="200" placeholder="Notas opcionales…">
+</textarea>
+</div>
+</div>
+<div class="ev-form-schedule">
+<div id="evFHoraRow">
+<div class="ev-schedule-field">
+<label data-schedule-label for="evFTime">Hora</label>
+<label class="ev-schedule-control" data-schedule="evFTime">
+<strong data-schedule-value>Sin hora</strong>
+<input class="ev-input ev-schedule-input" id="evFTime" aria-label="Hora" type="text" readonly data-time-picker aria-haspopup="dialog" value="">
+</label>
+</div>
+<div class="ev-schedule-field">
+<label data-schedule-label for="evFEndTime">Hora fin</label>
+<label class="ev-schedule-control disabled" data-schedule="evFEndTime">
+<strong data-schedule-value>Sin hora</strong>
+<input class="ev-input ev-schedule-input" id="evFEndTime" aria-label="Hora fin" type="text" readonly data-time-picker aria-haspopup="dialog" value="" disabled>
+</label>
+</div>
+</div>
+<div id="evFDateRow">
+<div class="ev-schedule-field">
+<label data-schedule-label for="evFStart">Día</label>
+<label class="ev-schedule-control" data-schedule="evFStart">
+<strong data-schedule-value>21/08</strong>
+<input class="ev-input ev-schedule-input" id="evFStart" aria-label="Día" type="date" value="2026-08-21">
+</label>
+</div>
+<div class="ev-schedule-field">
+<label data-schedule-label for="evFEnd">Día fin</label>
+<label class="ev-schedule-control disabled" data-schedule="evFEnd">
+<strong data-schedule-value>21/08</strong>
+<input class="ev-input ev-schedule-input" id="evFEnd" aria-label="Día fin" type="date" value="2026-08-21" disabled>
+</label>
+</div>
+</div>
+</div>
+</div>
+<div class="ev-form-cat-step">
 <div class="ev-field">
 <label>Clase de evento</label>
 <div class="ev-kind-picker" data-cur-kind="puntual" data-cur-type="">
@@ -335,6 +391,8 @@
 <button type="button" data-culture="Otro" aria-pressed="false">Otro</button>
 </div>
 </div>
+</div>
+<div class="ev-form-extras">
 <div class="ev-field ev-form-color-section" id="evFColorSection" style="display:none">
 <div class="ev-bficha color-row-ficha">
 <button type="button" class="ev-bfila color-row" id="evFCpRow" aria-expanded="false" aria-controls="evFCpPanel">
@@ -606,57 +664,11 @@
 </div>
 <div class="ev-field ev-monitoring-box" id="evFMonBox" style="display:none">
 </div>
-<div class="ev-form-lead">
-<div class="ev-form-writing">
-<div class="ev-field">
-<label for="evFTitle">Título</label>
-<input class="ev-input" id="evFTitle" type="text" maxlength="80" placeholder="Nombre del evento" value="">
-</div>
-<div class="ev-field">
-<label for="evFNote">Notas <span id="evCharCnt" class="ev-form-counter">0/200</span>
-</label>
-<textarea class="ev-textarea" id="evFNote" maxlength="200" placeholder="Notas opcionales…">
-</textarea>
-</div>
-</div>
-<div class="ev-form-schedule">
-<div id="evFHoraRow">
-<div class="ev-schedule-field">
-<label data-schedule-label for="evFTime">Hora</label>
-<label class="ev-schedule-control" data-schedule="evFTime">
-<strong data-schedule-value>Sin hora</strong>
-<input class="ev-input ev-schedule-input" id="evFTime" aria-label="Hora" type="text" readonly data-time-picker aria-haspopup="dialog" value="">
-</label>
-</div>
-<div class="ev-schedule-field">
-<label data-schedule-label for="evFEndTime">Hora fin</label>
-<label class="ev-schedule-control disabled" data-schedule="evFEndTime">
-<strong data-schedule-value>Sin hora</strong>
-<input class="ev-input ev-schedule-input" id="evFEndTime" aria-label="Hora fin" type="text" readonly data-time-picker aria-haspopup="dialog" value="" disabled>
-</label>
-</div>
-</div>
-<div id="evFDateRow">
-<div class="ev-schedule-field">
-<label data-schedule-label for="evFStart">Día</label>
-<label class="ev-schedule-control" data-schedule="evFStart">
-<strong data-schedule-value>21/08</strong>
-<input class="ev-input ev-schedule-input" id="evFStart" aria-label="Día" type="date" value="2026-08-21">
-</label>
-</div>
-<div class="ev-schedule-field">
-<label data-schedule-label for="evFEnd">Día fin</label>
-<label class="ev-schedule-control disabled" data-schedule="evFEnd">
-<strong data-schedule-value>21/08</strong>
-<input class="ev-input ev-schedule-input" id="evFEnd" aria-label="Día fin" type="date" value="2026-08-21" disabled>
-</label>
-</div>
-</div>
-</div>
 </div>
 </div>
 <div class="ev-form-actions ev-event-form-actions">
 <button class="ev-btn primary" id="evFSave">Guardar</button>
+<button class="ev-btn primary" id="evFNext" disabled>Continuar</button>
 </div>
 </div>
 </div>

@@ -1,4 +1,5 @@
 const {test,expect}=require('@playwright/test');
+const {toCategory,toDetails,pickKind,pickCategory}=require('./event-form-steps-helper');
 /* Fecha fija por defecto (cada prueba puede fijar otra): en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
 test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 test.beforeEach(async({page})=>{
@@ -18,7 +19,7 @@ test('gestiones: selector, confirmación, check compartido y vencimiento',async(
  expect(order).toEqual(['Peluquería','Médico','Dentista','Cita','Llamada','Contratar seguro','Contratar gas','Contratar electricidad','Enviar factura','Pago','Pago Hacienda','Presentar Modelo']);
  for(const type of ['Pago Hacienda','Pago','Contratar seguro','Contratar gas','Contratar electricidad','Presentar Modelo','Enviar factura'])await expect(page.locator('#evPlanPickerOv [data-type="'+type+'"]')).toBeVisible();
  await page.locator('#evPlanPickerOv [data-type="Enviar factura"]').click();await page.locator('#evPlanConfirm').click();await expect(page.locator('#evPlanPickerWrap')).toHaveCount(0);
- await expect(page.locator('#evFTitle')).toHaveValue('Enviar factura');await page.locator('#evFStart').fill('2026-10-08');await expect(page.locator('#evFEnd')).toBeDisabled();await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);
+ await expect(page.locator('#evFTitle')).toHaveValue('Enviar factura');await toDetails(page);await page.locator('#evFStart').fill('2026-10-08');await expect(page.locator('#evFEnd')).toBeDisabled();await toDetails(page);await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);
  await page.locator('#evViewCal').click();await page.locator('.ev-cell[data-ds="2026-10-08"] .ev-shape-invoice').click();
  await expect(page.locator('#evManagementDone')).not.toBeChecked();await page.locator('#evManagementDone').check();
  await page.locator('#evDClose').click();await expect(page.locator('#evDWrap')).toHaveCount(0);await page.locator('#tasksFab').click();
@@ -44,11 +45,11 @@ test('modelo fiscal: título, otro modelo y persistencia al editar',async({page}
  await page.goto('/');await page.locator('#eventsBtn').click();await page.locator('#evViewUpcoming').click();await page.locator('#evAdd').click();
  await page.locator('[data-picker=management]').click();await page.locator('#evPlanPickerOv [data-type="Presentar Modelo"]').click();await page.locator('#evPlanConfirm').click();
  await expect(page.locator('#evFTaxBlock')).toBeVisible();await expect(page.locator('#evFTitle')).toHaveValue('Domiciliar y presentar IVA');
- await page.locator('#evFTaxTrigger').click();await page.locator('[data-tax="390"]').click();await expect(page.locator('#evFTitle')).toHaveValue('Presentar IVA anual');
- await page.locator('#evFTaxTrigger').click();await page.locator('[data-tax="100"]').click();await expect(page.locator('#evFTitle')).toHaveValue('Presentar Dec. Renta');
- await page.locator('#evFTaxTrigger').click();await page.locator('[data-tax="other"]').click();await page.locator('#evFTaxOther').fill('130');await expect(page.locator('#evFTitle')).toHaveValue('Presentar Modelo 130');
- await page.locator('#evFTitle').fill('Mi presentación');await page.locator('#evFTaxOther').fill('111');await expect(page.locator('#evFTitle')).toHaveValue('Mi presentación');
- await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);await page.locator('#evViewCal').click();await page.locator('.ev-shape-tax-form').click();
+ await toCategory(page);await page.locator('#evFTaxTrigger').click();await page.locator('[data-tax="390"]').click();await expect(page.locator('#evFTitle')).toHaveValue('Presentar IVA anual');
+ await toCategory(page);await page.locator('#evFTaxTrigger').click();await page.locator('[data-tax="100"]').click();await expect(page.locator('#evFTitle')).toHaveValue('Presentar Dec. Renta');
+ await toCategory(page);await page.locator('#evFTaxTrigger').click();await page.locator('[data-tax="other"]').click();await page.locator('#evFTaxOther').fill('130');await expect(page.locator('#evFTitle')).toHaveValue('Presentar Modelo 130');
+ await toDetails(page);await page.locator('#evFTitle').fill('Mi presentación');await toCategory(page);await page.locator('#evFTaxOther').fill('111');await expect(page.locator('#evFTitle')).toHaveValue('Mi presentación');
+ await toDetails(page);await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);await page.locator('#evViewCal').click();await page.locator('.ev-shape-tax-form').click();
  await expect(page.locator('#evDWrap')).toContainText('Modelo 111');await page.locator('#evDEdit').click();await expect(page.locator('#evFTaxModel')).toHaveValue('other');await expect(page.locator('#evFTaxOther')).toHaveValue('111');
 });
 
@@ -63,9 +64,9 @@ test('selección compartida: genéricos, acentos y nombre elegido fuera de acces
    await expect(page.locator('[data-group='+key+'] .ev-quick-selection')).toContainText(type);await expect(page.locator('[data-picker='+key+'] .ev-type-name')).toHaveText('Más Opciones');await expect(page.locator('[data-picker='+key+'] .ev-type-name')).toHaveCSS('font-weight','400');
  }
  await expect(mg.locator('.ev-quick-selection')).toBeVisible();
- await mg.locator('[data-type="Llamada"]').click();await expect(mg.locator('.selected')).toHaveCSS('border-top-color','rgb(39, 132, 92)');await expect(pl.locator('.ev-quick-selection')).toBeVisible();
- await pl.locator('[data-type="Plan/Quedada"]').click();await expect(pl.locator('[data-type="Plan/Quedada"]')).toHaveClass(/selected/);await page.locator('#evFTitle').fill('Plan de prueba');
- await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);expect(await page.evaluate(()=>EVENTS[0].type)).toBe('Plan/Quedada');
+ await mg.locator('[data-type="Llamada"]').click();await toCategory(page);await expect(mg.locator('.selected')).toHaveCSS('border-top-color','rgb(39, 132, 92)');await expect(pl.locator('.ev-quick-selection')).toBeVisible();
+ await pl.locator('[data-type="Plan/Quedada"]').click();await expect(pl.locator('[data-type="Plan/Quedada"]')).toHaveClass(/selected/);await toDetails(page);await page.locator('#evFTitle').fill('Plan de prueba');
+ await toDetails(page);await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);expect(await page.evaluate(()=>EVENTS[0].type)).toBe('Plan/Quedada');
 });
 
 test('último extra: se puede reelegir, sustituye al anterior y se olvida al cerrar',async({page})=>{
@@ -73,11 +74,12 @@ test('último extra: se puede reelegir, sustituye al anterior y se olvida al cer
  const mg=page.locator('[data-group=management]');
  await page.locator('[data-picker=management]').click();await page.locator('#evPlanPickerOv [data-type="Presentar Modelo"]').click();await page.locator('#evPlanConfirm').click();await expect(page.locator('#evPlanPickerWrap')).toHaveCount(0);
  await expect(mg.locator('#evFTaxBlock')).toBeVisible();await expect(mg.locator('select')).toHaveCount(0);
- await page.locator('#evFTaxTrigger').click();await page.locator('[data-tax="390"]').click();
- await mg.locator('[data-type="Llamada"]').click();await expect(mg.locator('#evFTaxBlock')).toBeHidden();await mg.locator('.ev-quick-selection button').click();await expect(mg.locator('#evFTaxBlock')).toBeVisible();await expect(page.locator('#evFTaxModel')).toHaveValue('390');
+ await toCategory(page);await page.locator('#evFTaxTrigger').click();await page.locator('[data-tax="390"]').click();
+ await toCategory(page);await mg.locator('[data-type="Llamada"]').click();await toCategory(page);await expect(mg.locator('#evFTaxBlock')).toBeHidden();await mg.locator('.ev-quick-selection button').click();await expect(mg.locator('#evFTaxBlock')).toBeVisible();await expect(page.locator('#evFTaxModel')).toHaveValue('390');
  await page.locator('[data-picker=plans]').click();await page.locator('#evPlanPickerOv [data-type="Brunch"]').click();await page.locator('#evPlanConfirm').click();await expect(page.locator('#evPlanPickerWrap')).toHaveCount(0);
  await mg.locator('.ev-quick-selection button').click();await expect(page.locator('#evFTaxModel')).toHaveValue('390');
  await page.locator('[data-picker=management]').click();await page.locator('#evPlanPickerOv [data-type="Pago"]').click();await page.locator('#evPlanConfirm').click();await expect(page.locator('#evPlanPickerWrap')).toHaveCount(0);
  await expect(mg.locator('.ev-quick-selection button')).toHaveCount(1);await expect(mg.locator('.ev-quick-selection button')).toHaveText('Pago');
- await page.locator('#evFClose').click();await expect(page.locator('#evFWrap')).toHaveCount(0);await page.locator('#evAdd').click();await expect(page.locator('#evFTitle')).toBeVisible();await expect(page.locator('.ev-quick-selection')).toHaveCount(0);
+ // Dos pasos (v594): ← en la categoría vuelve a los datos ya vistos; otra ← cierra.
+ await page.locator('#evFClose').click();await toDetails(page);await page.locator('#evFClose').click();await expect(page.locator('#evFWrap')).toHaveCount(0);await page.locator('#evAdd').click();await expect(page.locator('.ev-kind-picker')).toBeVisible();await expect(page.locator('.ev-quick-selection')).toHaveCount(0);
 });

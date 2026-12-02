@@ -1,5 +1,6 @@
 const {test,expect}=require('@playwright/test');
 const {chooseTime}=require('./time-picker-helper');
+const {pickCategory}=require('./event-form-steps-helper');
 test.use({timezoneId:'Europe/Madrid'});
 async function setup(page){
  await page.addInitScript(()=>{
@@ -85,7 +86,7 @@ test('Calendario: Editar cambia una clase, conserva el resto y permite cancelar 
 test('Hoy se actualiza al volver otro día sin recargar ni perder un formulario abierto',async({page})=>{
  await page.clock.setFixedTime(new Date('2026-10-24T12:00:00+02:00'));await setup(page);
  await expect(page.locator('.ev-cell.today-ev')).toHaveAttribute('data-ds','2026-10-24');
- await page.evaluate(()=>openEvForm(null,'2026-10-28'));await page.locator('#evFTitle').fill('Borrador conservado');
+ await page.evaluate(()=>openEvForm(null,'2026-10-28'));await pickCategory(page,'Llamada');await page.locator('#evFTitle').fill('Borrador conservado');
  await page.clock.setFixedTime(new Date('2026-10-25T12:00:00+01:00'));
  await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
  await expect(page.locator('.ev-cell.today-ev')).toHaveAttribute('data-ds','2026-10-25');await expect(page.locator('#evFTitle')).toHaveValue('Borrador conservado');

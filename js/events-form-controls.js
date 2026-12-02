@@ -37,6 +37,7 @@ function _bindEvFormTypes(form){
       if(EV_FREE_COLOR[evTypeKey(kind,type)])form.colorPicker.setColor(evTypeColor(kind,type));
       _evFormSuggestTitle(form,type);
       updateEvQuickPlan(form,type);
+      _evFormAfterType(form,kind,type);
     });
   });
 }
@@ -87,4 +88,45 @@ function _bindEvFormDetails(form){
     if(input&&count)input.addEventListener('input',function(){count.textContent=input.value.length+'/200';});
   });
   _evFormAll(form,'.ev-viaje-chk,.ev-viaje-modo').forEach(function(el){el.addEventListener('change',function(){_evFormTravelUI(form,el.dataset.tramo);});});
+}
+
+/* ── Dos pasos: categoría y datos (v594) ───────────────────── */
+/* Categorías que aún tienen opciones en el paso 1 (distintivo del plan, Multidía,
+   modelo fiscal o tipo de plan cultural): se sigue con «Continuar». */
+function _evFormStaysOnCategory(kind,type){
+  return kind==='puntual'&&(evPickerHas(EV_PICKER_GROUPS.plans,type)||type==='Presentar Modelo'||!!EV_FREE_DATES[evTypeKey(kind,type)]);
+}
+/* Grupo de la categoría (Recordatorio Gestiones, Plan/Quedada) o null. */
+function _evFormPickerGroup(kind,type){
+  var hit=null;if(kind==='puntual')Object.keys(EV_PICKER_GROUPS).forEach(function(k){if(evPickerHas(EV_PICKER_GROUPS[k],type))hit=EV_PICKER_GROUPS[k];});return hit;
+}
+function _evFormCategoryLabel(kind,type){
+  var g=_evFormPickerGroup(kind,type);
+  return g?menuTitle(g.generic)+(type===g.generic?'':' · '+menuTitle(type)):menuTitle(type);
+}
+function _evFormPaintSummary(form){
+  var picker=form.root.querySelector('.ev-kind-picker'),kind=_evFormKind(form),type=picker&&picker.dataset.curType||'';
+  var row=_evFormEl(form,'evFCatSummary'),next=_evFormEl(form,'evFNext');
+  if(next)next.disabled=!type;
+  if(!row||!type)return;
+  var g=_evFormPickerGroup(kind,type),color=EV_FREE_COLOR[evTypeKey(kind,type)]?_evFormColor(form):g?g.accent:evTypeColor(kind,type);
+  row.style.setProperty('--category-tone',color);
+  row.querySelector('.ev-form-cat-label').textContent=_evFormCategoryLabel(kind,type);
+}
+function _evFormStep(form,step){
+  var sheet=form.root.querySelector('.ev-event-form-sheet');if(!sheet)return;
+  if(step==='details'){form.seenDetails=true;_evFormPaintSummary(form);}
+  sheet.dataset.step=step;
+  var body=form.root.querySelector('.ev-event-form-body');if(body)body.scrollTop=0;
+}
+function _evFormAfterType(form,kind,type){
+  _evFormPaintSummary(form);
+  if(!_evFormStaysOnCategory(kind,type))_evFormStep(form,'details');
+}
+function _bindEvFormSteps(form){
+  form.seenDetails=!!form.edit;_evFormPaintSummary(form);
+  _evFormEl(form,'evFCatSummary').onclick=function(){_evFormStep(form,'category');};
+  _evFormEl(form,'evFNext').onclick=function(){if(!this.disabled)_evFormStep(form,'details');};
+  /* Modelo fiscal y plan cultural son la última elección del paso 1. */
+  form.root.addEventListener('click',function(e){if(e.target.closest('[data-tax]:not([data-tax="other"]),[data-culture]'))_evFormStep(form,'details');});
 }

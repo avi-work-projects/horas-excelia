@@ -1,5 +1,6 @@
 const {chooseTime}=require('./time-picker-helper');
 const {test,expect}=require('@playwright/test');
+const {toCategory,toDetails,pickKind,pickCategory}=require('./event-form-steps-helper');
 /* Fecha fija por defecto (cada prueba puede fijar otra): en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
 test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 
@@ -10,8 +11,8 @@ test('Médico: crear, volver a editar, filtrar y conservar color en recordatorio
  await page.locator('#evViewUpcoming').click();await page.locator('#evAdd').click();
  await page.locator('[data-picker=management]').click();await page.locator('#evPlanPickerOv [data-type="Médico"]').click();await page.locator('#evPlanConfirm').click();await expect(page.locator('#evPlanPickerWrap')).toHaveCount(0);
  await expect(page.locator('#evFTitle')).toHaveValue('Médico');
- await page.locator('#evFTitle').fill('Consulta de prueba');
- await chooseTime(page,'#evFTime','12:00');await page.locator('#evFSave').click();
+ await toDetails(page);await page.locator('#evFTitle').fill('Consulta de prueba');
+ await toDetails(page);await chooseTime(page,'#evFTime','12:00');await toDetails(page);await page.locator('#evFSave').click();
  await expect(page.locator('#evFormOv')).toBeHidden();
  await expect(page.locator('.ev-upcoming-item')).toContainText('Consulta de prueba');
  await page.locator('#evViewCal').click();
@@ -26,7 +27,7 @@ test('Médico: crear, volver a editar, filtrar y conservar color en recordatorio
  await page.locator('.ev-list-item').click();await page.locator('#evDEdit').click();
  await expect(page.locator('[data-picker=management]')).toHaveClass(/selected/);
  await expect(page.locator('#evFTime')).toHaveValue('12:00');
- await page.locator('#evFSave').click();await expect(page.locator('#evFormOv')).toBeHidden();
+ await toDetails(page);await page.locator('#evFSave').click();await expect(page.locator('#evFormOv')).toBeHidden();
  await page.evaluate(()=>sessionStorage.removeItem('excelia-popup-dismissed'));
  await page.reload();
  const reminder=page.locator('.home-popup-item').filter({hasText:'Consulta de prueba'});
