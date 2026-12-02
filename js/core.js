@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v589 — Revisión visual: cumpleaños, calendario, Comparar Gas y menos ayudas';
+var APP_VERSION = 'v590 — Monitoring entre meses, Recordatorios cada 6 h y orden de parejas';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

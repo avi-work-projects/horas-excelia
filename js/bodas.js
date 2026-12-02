@@ -467,11 +467,13 @@ function _bodaCmpFecha(x,y,desc){
   return x<y?(desc?1:-1):x>y?(desc?-1:1):0;
 }
 /* Opciones del menú de orden: [valor, título en el menú, texto corto del botón]. null equivale a «new». */
+/* Los tres primeros pares van bajo el rótulo «Ver primero» (cuarto campo), que
+   ahorra repetir «primero» en cada opción; el orden alfabético va aparte. */
 var BODA_PAREJAS_SORTS=[
-  ['boda','Bodas más antiguas primero','Boda: antiguas'],['boda-desc','Bodas más recientes primero','Boda: recientes'],
-  ['clase','Primera clase más antigua primero','1.ª clase: antiguas'],['clase-desc','Primera clase más reciente primero','1.ª clase: recientes'],
-  ['az','Orden alfabético','A–Z'],['za','Orden contraalfabético','Z–A'],
-  ['new','Añadidas más recientes primero','Añadidas: recientes'],['old','Añadidas más antiguas primero','Añadidas: antiguas']];
+  ['boda','Bodas más antiguas','Boda: antiguas',1],['boda-desc','Bodas más recientes','Boda: recientes',1],
+  ['clase','Primera clase más antigua','1.ª clase: antiguas',1],['clase-desc','Primera clase más reciente','1.ª clase: recientes',1],
+  ['new','Añadidas más recientes','Añadidas: recientes',1],['old','Añadidas más antiguas','Añadidas: antiguas',1],
+  ['az','Orden alfabético','A–Z'],['za','Orden contraalfabético','Z–A']];
 function bodaSortOption(v){return BODA_PAREJAS_SORTS.find(function(o){return o[0]===(v||'new');})||BODA_PAREJAS_SORTS[0];}
 /* Menú propio (no el selector nativo): una ficha con una fila por orden. */
 function openBodaSortPicker(){
@@ -479,6 +481,7 @@ function openBodaSortPicker(){
   var h='<div class="ev-detail-overlay" id="bodaSortOv"><div class="ev-detail-sheet"><div class="ev-detail-handle"></div><header class="bd-panel-header panel-header-centered"><button class="sy-back" id="bodaSortClose" aria-label="Volver">&#8592;</button><h2>Ordenar parejas</h2></header><div class="boda-sort-groups">';
   /* Las opciones van por pares (boda, primera clase, nombre, alta): una ficha por par. */
   BODA_PAREJAS_SORTS.forEach(function(o,i){
+    if(i===0&&o[3])h+='<div class="boda-sort-label">Ver primero</div>';
     if(i%2===0)h+='<div class="ev-bficha">';
     h+='<button class="ev-bfila" data-sort="'+o[0]+'" aria-pressed="'+(o[0]===cur)+'"><span class="ev-bfila-lbl">'+o[1]+'</span><span class="ev-bfila-val boda-sort-short">('+o[2]+')</span><span class="boda-sort-check" aria-hidden="true">'+(o[0]===cur?'&#10003;':'')+'</span></button>';
     if(i%2===1)h+='</div>';

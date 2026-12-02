@@ -353,6 +353,7 @@
 #bodaSortOv .ev-bfila[aria-pressed="true"]{color:var(--wm-wine);font-weight:700}
 .boda-sort-groups{display:flex;flex-direction:column;gap:10px}
 .boda-sort-groups .ev-bfila{gap:8px}
+.boda-sort-label{margin:0 4px -4px;font-size:.72rem;font-weight:700;color:var(--text-muted)}
 .boda-sort-short{margin-left:auto;font-weight:500;color:var(--text-muted);white-space:nowrap}
 .boda-sort-check{flex:none;width:12px;text-align:right;color:var(--wm-wine);font-weight:700}
 /* Tarjeta de pareja desplegada en su sitio (antes era un modal) */

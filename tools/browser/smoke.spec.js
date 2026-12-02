@@ -626,10 +626,10 @@ test('CSV: aviso persistente y horas en recordatorios',async({page})=>{
  await page.evaluate(()=>{ST['2026-09-14']={type:'festivo'};save();});
  await expect(page.locator('#toast')).toContainText('CSV de 2026 desactualizado');
  await page.reload();await expect(page.locator('#homePopupContent')).toContainText('CSV de 2026 desactualizado');
- await page.locator('#homePopupClose').click();await page.reload();
- await expect(page.locator('#homePopup')).toBeVisible();
  await page.screenshot({path:'.local-preview/csv-reminders.png',animations:'disabled'});
- await page.locator('#homePopupClose').click();
+ // Norma del 02/12/2026: cerrado, recargar no lo vuelve a abrir (cada 6 h o con un aviso nuevo).
+ await page.locator('#homePopupClose').click();await page.reload();await page.waitForTimeout(400);
+ await expect(page.locator('#homePopup')).toBeHidden();
  const second=page.waitForEvent('download');await exportFile(page,'#csvExportBtn','save');await second;
  await page.reload();await expect(page.locator('#homePopup')).toBeHidden();
  // Cancelar compartir no sustituye el registro de lo exportado.

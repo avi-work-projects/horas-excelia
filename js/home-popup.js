@@ -138,6 +138,7 @@ function closeHomePopup(){
   HOME_REMINDER_EDITING=null;
   document.getElementById('homePopup').style.display='none';
   try{sessionStorage.setItem('excelia-popup-dismissed','1');}catch(e){}
+  if(HOME_POPUP_KEYS){homePopupAutoMark(HOME_POPUP_KEYS,Date.now());HOME_POPUP_KEYS=null;}
 }
 /* Abrir los editores existentes, sin escribir datos al mantener pulsado. */
 function homeReminderEdit(item){
@@ -194,21 +195,45 @@ function bindHomeReminderEditing(content,items){
     });
   });
 }
+/* Apertura automática de Recordatorios (Ángel, 02/12/2026): como mucho una vez
+   cada 6 horas, y antes solo si aparece un aviso que no estaba la última vez
+   (avisos de CSV o rutinas, tareas de la semana, Monitoring, bodas urgentes o
+   semanas por revisar). Así recargar no lo vuelve a abrir. Desde ⋯ o Mis tareas
+   se abre siempre (force). La clave es local y no viaja en el backup. */
+var HOME_POPUP_AUTO_KEY='excelia-popup-auto-v1';
+var HOME_POPUP_AUTO_GAP=6*3600*1000;
+var HOME_POPUP_KEYS=null;   // avisos de la última vez que se pintó (al cerrar quedan vistos)
+function homePopupAutoLast(){try{var v=JSON.parse(appStorage.getItem(HOME_POPUP_AUTO_KEY)||'null');return v&&typeof v.at==='number'&&Array.isArray(v.keys)?v:null;}catch(e){return null;}}
+function homePopupAutoAllowed(keys,now){
+  var last=homePopupAutoLast();
+  var dismissed=false;try{dismissed=!!sessionStorage.getItem('excelia-popup-dismissed');}catch(e){}
+  /* Sin registro pero ya cerrado en esta sesión (primera carga tras actualizar):
+     las semanas y bodas cuentan como vistas, como hasta ahora. */
+  var seen=last?last.keys:dismissed?keys.filter(function(k){return /^(week|boda):/.test(k);}):[];
+  var fresh=keys.some(function(k){return seen.indexOf(k)<0;});
+  var recent=last?now-last.at<HOME_POPUP_AUTO_GAP&&now>=last.at:dismissed;
+  return !recent||fresh;
+}
+function homePopupAutoMark(keys,now){try{appStorage.setItem(HOME_POPUP_AUTO_KEY,JSON.stringify({at:now,keys:keys}));}catch(e){}}
 function openHomePopup(force){
   loadEvAlarms();
   var csvWarnings=csvPendingWarnings(new Date()),routineWarnings=rutFlexWarnings(evDk(new Date())),pendingTasks=tasksReminder(new Date());
-  var monitoringDue=monitoringCurrent(evDk(new Date())).length>0&&!monitoringSeenToday(evDk(new Date()));
-  try{if(!force&&sessionStorage.getItem('excelia-popup-dismissed')&&!csvWarnings.length&&!routineWarnings.length&&!pendingTasks.length&&!monitoringDue)return;}catch(e){}
+  var autoKeys=csvWarnings.map(function(it){return 'csv:'+it.text;})
+    .concat(routineWarnings.map(function(it){return 'rut:'+it.text;}))
+    .concat(pendingTasks.length?['tasks:'+rutWeekKey(evDk(new Date()))]:[])
+    .concat(monitoringCurrent(evDk(new Date())).map(function(ev){return 'mon:'+ev.id;}));
   var items=csvWarnings.map(function(it){return homeWarnHtml('csv',escHtml(it.text));});
   routineWarnings.forEach(function(it){items.push(homeWarnHtml('routine',escHtml(it.text)));});
   if(typeof bodaUrgentCouples==='function')bodaUrgentCouples().forEach(function(c){
     var falta=bodaProgress(c).falta;
+    autoKeys.push('boda:'+c.id);
     items.push(homeWarnHtml('wedding','<strong>'+escHtml(c.name)+'</strong> boda el '+_bodaFmtCorto(c.weddingDate).slice(4)+' · '+(falta===1?'falta 1 clase':'faltan '+falta+' clases')+' por asignar',true));
   });
   var today=new Date();today.setHours(0,0,0,0);
   homeSubmissionWarnings(today.getFullYear(),today.getMonth()).forEach(function(row){
     var review=['changed','duplicate','uncertain','draft','unverified','ambiguous-thread'].includes(row.state);
     var label='Semana del '+fd(row.mon);
+    autoKeys.push('week:'+evDk(row.mon)+':'+row.state);
     items.push(homeWarnHtml('week','<strong>'+label+'</strong> '+(review?'por revisar':hoursRemoteConfigured()?'sin enviar ni programar':'sin enviar'),review));
   });
   var birthdays=[];
@@ -223,6 +248,9 @@ function openHomePopup(force){
   var monitoring=homeMonitoringItems(today);
   items=monitoring.concat(items,birthdays,homeReminderEvents(today));
   if(!force&&!items.length&&!pendingTasks.length)return;
+  var now=Date.now();
+  if(!force){if(!homePopupAutoAllowed(autoKeys,now))return;homePopupAutoMark(autoKeys,now);}
+  HOME_POPUP_KEYS=autoKeys;
   var content=document.getElementById('homePopupContent');if(!content)return;
   HOME_BIRTHDAYS_OPEN=false;
   HOME_REMINDER_EDITING=null;
@@ -231,7 +259,6 @@ function openHomePopup(force){
   content.scrollTop=0;
   document.getElementById('homePopup').style.display='flex';
   if(pendingTasks.length)tasksReminderSeen(new Date());
-  if(monitoring.length)monitoringMarkSeen(evDk(new Date()));
   var tasksButton=document.getElementById('homeTasksOpen');if(tasksButton)tasksButton.onclick=function(){closeHomePopup();openTasks();};
   var toggle=document.getElementById('homeBirthdayToggle');
   if(toggle)toggle.onclick=function(){
@@ -248,7 +275,8 @@ function openHomePopup(force){
   var closeBtn=document.getElementById('homePopupClose');if(closeBtn)closeBtn.onclick=closeHomePopup;
 }
 openHomePopup();
+/* Al volver a primer plano se aplica la misma norma (cada 6 h o algo nuevo). */
 document.addEventListener('visibilitychange',function(){
-  var day=evDk(new Date()),monitoringDue=monitoringCurrent(day).length>0&&!monitoringSeenToday(day);
-  if(document.visibilityState==='visible'&&(csvPendingWarnings(new Date()).length||tasksReminder(new Date()).length||monitoringDue))openHomePopup();
+  var pop=document.getElementById('homePopup');
+  if(document.visibilityState==='visible'&&!(pop&&pop.style.display==='flex'))openHomePopup();
 });

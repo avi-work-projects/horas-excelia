@@ -406,7 +406,7 @@ const REGLAS = [
       'excelia-theme-v1':          'theme',
       'excelia-action-style-v1':   'actionStyle',
       'excelia-week-doubts-v1':    'weekDoubts',
-      'excelia-monitoring-seen-v1':false,          // día en que Recordatorios ya avisó de Monitoring (estado de pantalla)
+      'excelia-popup-auto-v1':false,                // última apertura automática de Recordatorios (estado de pantalla)
       /* A proposito FUERA del backup: */
       'excelia-macro-alarm-url':   false,   /* clave antigua, solo se lee como respaldo */
       'excelia-popup-dismissed':   false,   /* aviso de una sesion, no es un dato */
@@ -654,6 +654,19 @@ REGLAS.push(['recordatorios: acceso manual tras cerrar y bloque de tareas siempr
   if(content.innerHTML)return false;
   ctx.openHomePopup(true);
   return content.innerHTML.includes('Tareas pendientes')&&content.innerHTML.includes('homeTasksOpen');
+}]);
+REGLAS.push(['recordatorios: se abre solo cada 6 h o con un aviso nuevo, no al recargar',function(){
+  const ctx=cargarApp(claves),content={innerHTML:'',querySelectorAll:()=>[]},store={};
+  ctx.sessionStorage={getItem:()=>null,setItem:()=>{}};ctx.tasksReminder=()=>[];ctx.rutFlexWarnings=()=>[];
+  let csv=[{text:'Aviso A'}];ctx.csvPendingWarnings=()=>csv;
+  ctx.appStorage={getItem:k=>k in store?store[k]:null,setItem:(k,v)=>{store[k]=String(v);}};
+  ctx.document.getElementById=id=>id==='homePopupContent'?content:id==='homePopup'?{style:{}}:null;
+  require('vm').runInContext(fs.readFileSync(path.join(RAIZ,'js/home-popup.js'),'utf8'),ctx);
+  if(!content.innerHTML)return false;                       // primera vez: se abre
+  content.innerHTML='';ctx.openHomePopup();if(content.innerHTML)return false;   // recarga: no
+  csv=[{text:'Aviso A'},{text:'Aviso B'}];ctx.openHomePopup();if(!content.innerHTML)return false;  // aviso nuevo: sí
+  content.innerHTML='';const rec=JSON.parse(store['excelia-popup-auto-v1']);rec.at-=6*3600*1000+1;store['excelia-popup-auto-v1']=JSON.stringify(rec);
+  ctx.openHomePopup();return !!content.innerHTML;          // pasadas 6 h: sí
 }]);
 REGLAS.push(['swipe proximos: orden, extremos y modal protegido',function(){
   const ctx=cargarApp(claves),handlers={},el={addEventListener:(name,fn)=>{handlers[name]=fn;}};

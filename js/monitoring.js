@@ -1,11 +1,10 @@
 /* Monitoring (v585): turno de trabajo que toca una semana laborable suelta.
    Es un evento grande «Monitoring» con barra fina (no tapa otros eventos) cuyos
    días son solo los laborables elegidos de esa semana (ev.monitoring.days).
-   Desde el jueves anterior hasta su último día la barra late y Recordatorios lo
-   muestra el primero; ese periodo Recordatorios se abre solo una vez al día. */
+   Desde el lunes de la semana anterior hasta su último día la barra late y Recordatorios lo
+   muestra el primero (su apertura automática sigue la norma de home-popup.js). */
 var MONITORING_TYPE='Monitoring';
-var MONITORING_LEAD_DAYS=4;               // aviso desde el jueves anterior al lunes
-var MONITORING_SEEN_KEY='excelia-monitoring-seen-v1';
+var MONITORING_LEAD_DAYS=7;               // aviso desde el lunes de la semana anterior
 var MONITORING_WEEK_CAL={y:null,m:null};  // mes que enseña el selector de semana
 function isMonitoring(ev){return !!ev&&getEvKind(ev)==='grande'&&getEvType(ev)===MONITORING_TYPE;}
 function monitoringMonday(ds){var d=new Date(ds+'T00:00:00');d.setDate(d.getDate()-(d.getDay()+6)%7);return evDk(d);}
@@ -30,29 +29,33 @@ function monitoringActive(ev,today){
   return days.length>0&&today>=monitoringAlertFrom(ev)&&today<=days[days.length-1];
 }
 /* Fondo de un tramo de barra: la barra cubre la semana entera (L–V); los días
-   con turno van en el color pleno y los que no, rayados sin relleno. */
+   con turno van en el color pleno y los que no, rayados sin relleno. «dentro»
+   es un booleano para todo el tramo o una lista por columna (inMCols): así los
+   días del mes vecino se apagan sin partir la barra. */
 function monitoringBarStyle(ev,wk,cs,ce,dentro){
   if(!isMonitoring(ev)||!wk)return '';
-  var days=monitoringDays(ev),n=ce-cs+1,color=getEvDisplayColor(ev),stops=[];
-  if(dentro===false)color=_evBarMutedColor(color,false);
+  var days=monitoringDays(ev),n=ce-cs+1,base=getEvDisplayColor(ev),stops=[];
+  function inside(c){return Array.isArray(dentro)?dentro[c]!==false:dentro!==false;}
+  var any=false;for(var k=cs;k<=ce;k++)any=any||inside(k);
+  var color=any?base:_evBarMutedColor(base,false);
   for(var c=cs;c<=ce;c++){
     var on=!!wk[c]&&days.indexOf(evDk(wk[c]))>=0,a=((c-cs)/n*100).toFixed(3),b=((c-cs+1)/n*100).toFixed(3);
-    stops.push((on?color:'transparent')+' '+a+'% '+b+'%');
+    stops.push((on?_evBarMutedColor(base,inside(c)):'transparent')+' '+a+'% '+b+'%');
   }
   return ';background:linear-gradient(90deg,'+stops.join(',')+'),repeating-linear-gradient(135deg,'+fakeTrans(color,.55)+' 0 2px,transparent 2px 5px);border-color:'+color+';--mon:'+color;
 }
 /* Monitoring va siempre en la línea de abajo, así que sus trozos de una semana
-   miden lo mismo: se dibuja como una sola pieza (sin costura donde empieza otra
-   barra), partiendo solo donde se sale del mes. */
+   miden lo mismo: se dibuja como una sola pieza, también cuando la semana cruza
+   de mes (los días del mes vecino se apagan en su fondo, monitoringBarStyle).
+   Partida en dos, cada pieza latía por su cuenta. */
 function monitoringMergeParts(parts){
-  var out=[];
-  parts.forEach(function(tr){
-    var prev=out[out.length-1];
-    if(prev&&prev.dentro===tr.dentro){prev.ce=tr.ce;prev.overlap=prev.overlap||tr.overlap;}
-    else out.push({cs:tr.cs,ce:tr.ce,n:1,lane:0,dentro:tr.dentro,overlap:tr.overlap});
-  });
-  return out;
+  if(!parts.length)return parts;
+  var out={cs:parts[0].cs,ce:parts[0].ce,n:1,lane:0,dentro:false,overlap:false};
+  parts.forEach(function(tr){out.cs=Math.min(out.cs,tr.cs);out.ce=Math.max(out.ce,tr.ce);out.dentro=out.dentro||tr.dentro!==false;out.overlap=out.overlap||tr.overlap;});
+  if(parts.every(function(tr){return tr.dentro===undefined;}))out.dentro=undefined;
+  return [out];
 }
+function monitoringAlerting(ev){return isMonitoring(ev)&&monitoringActive(ev,evDk(new Date()));}
 function monitoringCurrent(today){
   return (typeof EVENTS!=='undefined'?EVENTS:[]).filter(function(ev){return isMonitoring(ev)&&monitoringActive(ev,today);})
     .sort(function(a,b){return a.start<b.start?-1:a.start>b.start?1:0;});
@@ -81,9 +84,6 @@ function monitoringDayChipsHtml(ev,today){
     return '<span class="home-monitoring-day'+(on?' on':' off')+(on&&ds<today?' done':'')+(ds===today?' today':'')+'">'+MONITORING_DAY_LETTERS[i]+'</span>';
   }).join('')+'</div>';
 }
-/* Abrirlo solo una vez al día mientras avisa. */
-function monitoringSeenToday(today){try{return appStorage.getItem(MONITORING_SEEN_KEY)===today;}catch(e){return false;}}
-function monitoringMarkSeen(today){try{appStorage.setItem(MONITORING_SEEN_KEY,today);}catch(e){}}
 
 /* ── Formulario: semana y días laborables ─────────────────── */
 function renderMonitoringField(days){
@@ -99,9 +99,18 @@ function bindMonitoringField(form){
   var box=form.root.querySelector('#evFMonBox');if(!box)return;
   form.monDays=form.edit&&isMonitoring(form.edit)?monitoringDays(form.edit):[];
   function paint(){box.innerHTML=renderMonitoringField(form.monDays);wire();}
+  /* Alta desde un día del calendario: la semana de ese día queda elegida;
+     el botón Semana sigue sirviendo para cambiarla. */
+  var start=form.root.querySelector('#evFStart'),weekChosen=!!form.monDays.length;
+  function fromStart(){
+    if(weekChosen||!start||!validIsoDate(start.value))return;
+    var monday=monitoringMonday(start.value);
+    form.monDays=monitoringDefaultDays(monday);if(!form.monDays.length)form.monDays=monitoringWeekDays(monday);paint();
+  }
+  if(!form.edit&&start)start.addEventListener('change',fromStart);   // openEvForm(null,día) lo dispara
   function wire(){
     box.querySelector('#evFMonWeek').onclick=function(){
-      openMonitoringWeekPick(form.monDays[0]||evDk(new Date()),function(monday){form.monDays=monitoringDefaultDays(monday);if(!form.monDays.length)form.monDays=monitoringWeekDays(monday);paint();},form.root.parentElement);
+      openMonitoringWeekPick(form.monDays[0]||evDk(new Date()),function(monday){weekChosen=true;form.monDays=monitoringDefaultDays(monday);if(!form.monDays.length)form.monDays=monitoringWeekDays(monday);paint();},form.root.parentElement);
     };
     box.querySelectorAll('[data-mon-day]').forEach(function(btn){btn.onclick=function(){
       var ds=btn.dataset.monDay,i=form.monDays.indexOf(ds);

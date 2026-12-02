@@ -1634,11 +1634,14 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .ev-type-picker .ev-quick-group .ev-color-swatch.selected .ev-type-name{font-weight:700;color:var(--picker-accent)}
 .ev-tax-chevron{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 4px 4px;flex-shrink:0;transition:transform .18s}
 [aria-expanded=true]>.ev-tax-chevron{transform:rotate(225deg);margin-bottom:0}
-/* Monitoring (v585): barra fina fucsia que late mientras avisa (desde el jueves
-   anterior hasta su último día). Con movimiento reducido, contorno fijo. */
+/* Monitoring (v585): barra fina fucsia que late mientras avisa (desde el lunes
+   de la semana anterior hasta su último día). Con movimiento reducido, contorno fijo.
+   El título late a la vez que su barra (sin resplandor). */
 .ev-bar-monitoring.ev-bar-alert{animation:ev-monitoring-pulse 1.2s ease-in-out infinite}
+.ev-title-alert .ev-month-title-label{animation:ev-monitoring-title 1.2s ease-in-out infinite}
+@keyframes ev-monitoring-title{0%,100%{opacity:1}50%{opacity:.3}}
 @keyframes ev-monitoring-pulse{0%,100%{opacity:1;filter:drop-shadow(0 0 3px var(--mon,#ff0f7b))}50%{opacity:.3;filter:none}}
-@media (prefers-reduced-motion:reduce){.ev-bar-monitoring.ev-bar-alert{animation:none;outline:1.5px solid var(--text);outline-offset:0}}
+@media (prefers-reduced-motion:reduce){.ev-title-alert .ev-month-title-label{animation:none}.ev-bar-monitoring.ev-bar-alert{animation:none;outline:1.5px solid var(--text);outline-offset:0}}
 /* Formulario de Monitoring: semana y días laborables */
 .ev-monitoring-week{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;box-sizing:border-box;padding:8px 14px;border:1px solid color-mix(in srgb,#ff0f7b 55%,var(--border));border-radius:12px;background:color-mix(in srgb,#ff0f7b 8%,var(--surface));color:var(--text);font:600 .82rem var(--font);cursor:pointer}
 .ev-monitoring-days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
@@ -2785,6 +2788,7 @@ button.stats-metric{cursor:pointer}
 #bodaSortOv .ev-bfila[aria-pressed="true"]{color:var(--wm-wine);font-weight:700}
 .boda-sort-groups{display:flex;flex-direction:column;gap:10px}
 .boda-sort-groups .ev-bfila{gap:8px}
+.boda-sort-label{margin:0 4px -4px;font-size:.72rem;font-weight:700;color:var(--text-muted)}
 .boda-sort-short{margin-left:auto;font-weight:500;color:var(--text-muted);white-space:nowrap}
 .boda-sort-check{flex:none;width:12px;text-align:right;color:var(--wm-wine);font-weight:700}
 /* Tarjeta de pareja desplegada en su sitio (antes era un modal) */

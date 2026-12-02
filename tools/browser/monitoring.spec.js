@@ -46,7 +46,7 @@ test('Monitoring: alta por semana, días laborables, barra que late y aviso el p
   expect(await bar.evaluate(e=>getComputedStyle(e).animationName)).toBe('ev-monitoring-pulse');
   expect(await bar.getAttribute('style')).toContain('repeating-linear-gradient'); // martes festivo y viernes sin turno, rayados
   await shot(page,'4-calendario');
-  // Recordatorios se abre solo (una vez al día) y Monitoring va el primero.
+  // Recordatorios se abre solo (cada 6 h o con un aviso nuevo) y Monitoring va el primero.
   await page.reload();await expect(page.locator('#homePopup')).toBeVisible();
   await expect(page.locator('#homePopupContent>:first-child')).toHaveClass(/home-reminder-monitoring/);
   await expect(page.locator('.home-reminder-monitoring')).toContainText('Empieza el lunes 7/12');
@@ -62,6 +62,22 @@ test('Monitoring: alta por semana, días laborables, barra que late y aviso el p
   await page.clock.setFixedTime(new Date('2026-12-09T09:00:00+01:00'));
   await page.reload();await expect(page.locator('.home-reminder-monitoring')).toContainText('Hoy · día 2 de 3');
   expect(errs).toEqual([]);
+});
+test('Monitoring: desde un día del calendario la semana ya viene elegida',async({page})=>{
+  await page.goto('/');
+  await page.evaluate(()=>{csvRecordExport(2027,csvYearContent(2027));closeHomePopup();openEvents();openEvForm(null,'2026-12-16');});await expect(page.locator('#evFormOv')).toHaveClass(/open/);
+  await page.locator('.ev-kind-btn[data-kind="grande"]').click();
+  await page.locator('#evFTypePicker [data-type="Monitoring"]').click();
+  await expect(page.locator('#evFMonWeekText')).toHaveText('14–18 dic');
+  await expect(page.locator('[data-mon-day]')).toHaveCount(5);
+  await expect(page.locator('#monWkOv')).toHaveCount(0); // no pide la semana; el botón sigue para cambiarla
+});
+test('Monitoring: una semana que cruza de mes es una sola barra y su título late con ella',async({page})=>{
+  await page.addInitScript(()=>{localStorage.setItem('excelia-events-v1',JSON.stringify([{id:'mon',kind:'grande',type:'Monitoring',title:'Monitoring',start:'2026-11-30',end:'2026-12-04',color:'#ff0f7b',monitoring:{days:['2026-11-30','2026-12-01','2026-12-02','2026-12-03','2026-12-04']}}]));});
+  await page.goto('/');
+  await page.evaluate(()=>{closeHomePopup();openEvents();_switchEvView('cal');EV_YEAR=2026;EV_MONTH=11;refreshEvents();});
+  await expect(page.locator('#eventsOverlay .ev-month-wrap .ev-multi-bar[data-id="mon"]')).toHaveCount(1);
+  await expect(page.locator('#eventsOverlay .ev-month-wrap .ev-month-title[data-title-for="mon"]')).toHaveClass(/ev-title-alert/);
 });
 test('Monitoring: una sola barra continua en la línea de abajo aunque otra barra fina empiece a mitad de semana',async({page})=>{
   await page.addInitScript(()=>{localStorage.setItem('excelia-events-v1',JSON.stringify([
