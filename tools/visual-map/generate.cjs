@@ -8,6 +8,7 @@ const {createTracker,retainReview,importHistoricalReview,sameMapContent,digest}=
 const {writeAtomically}=require('./files.cjs');
 const ROOT=path.resolve(__dirname,'../..'),OUT=path.join(ROOT,'docs/visual-map');
 const options=process.argv.slice(2),only=options.find(x=>x.startsWith('--scene='))?.slice(8);
+const appVersion=fs.readFileSync(path.join(ROOT,'js/core.js'),'utf8').match(/^var APP_VERSION = ['"](v\d+)\b/m)[1];
 let referenceCommit;
 const sha=()=>referenceCommit||(referenceCommit=execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim());
 const tracker=createTracker({root:ROOT,scenes,edges,assets:require('../../app-assets.json')});
@@ -36,7 +37,7 @@ function inventory(captures){
   return result.map(x=>x.scene?(!captures[x.scene]?{...x,status:'Pendiente de captura',scene:undefined}:{...x,status:'Capturada · '+captures[x.scene].review}):x);
 }
 function assemble(captures){
-  return {schemaVersion:2,title:'Gestify · mapa visual',generatedAt:new Date().toISOString(),referenceCommit:sha(),date:DATE,viewport:VIEWPORT,theme:'light',icons:'professional',scope:'Atlas de las secciones de la app y sus paneles secundarios, con capturas reales y recorridos comprobados. Estados condicionales y selectores nativos se identifican en el inventario.',scenes:scenes.map(s=>({...s,...captures[s.id],fresh:tracker.fresh(s,captures[s.id]),route:s.route})),edges,inventory:inventory(captures),openers:census()};
+  return {schemaVersion:2,title:'Gestify · mapa visual',generatedAt:new Date().toISOString(),referenceCommit:sha(),appVersion,date:DATE,viewport:VIEWPORT,theme:'light',icons:'professional',scope:'Atlas de las secciones de la app y sus paneles secundarios, con capturas reales y recorridos comprobados. Estados condicionales y selectores nativos se identifican en el inventario.',scenes:scenes.map(s=>({...s,...captures[s.id],fresh:tracker.fresh(s,captures[s.id]),route:s.route})),edges,inventory:inventory(captures),openers:census()};
 }
 function writeData(captures){
   const data=assemble(captures);fs.mkdirSync(OUT,{recursive:true});

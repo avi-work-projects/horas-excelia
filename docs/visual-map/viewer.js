@@ -24,7 +24,7 @@
   const position=s=>state.view==='general'?s.layout:state.view==='flow'?s.flow:[40+(maps.get(state.view).ids.indexOf(s.id)%4)*350,180+Math.floor(maps.get(state.view).ids.indexOf(s.id)/4)*700];
   const dimensions=()=>({width:Math.max(...visible().map(s=>position(s)[0]+W))+(state.view.startsWith('area-')?160:90),height:Math.max(...visible().map(s=>position(s)[1]+TOP+H))+100+(state.returns?150:0)});
   const availableEdges=()=>data.edges.filter(e=>visible().some(s=>s.id===e.from)&&visible().some(s=>s.id===e.to)&&(e.view!=='return'||state.returns)&&(!state.view.startsWith('area-')||!$('focusEdges').checked||e.from===state.selected||e.to===state.selected));
-  $('edition').textContent='Base '+data.referenceCommit.slice(0,7)+' · móvil 400 × 880';$('scope').textContent=data.scope;
+  $('edition').textContent=[data.appVersion,data.referenceCommit.slice(0,7)].filter(Boolean).join(' · ')+' · móvil 400 × 880';$('scope').textContent=data.scope;
   function activate(view){
     state.view=view;document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
     const map=maps.has(view);$('workspace').hidden=!map;$('inspector').hidden=!map;$('comparison').hidden=view!=='compare';$('inventory').hidden=view!=='inventory';$('areaSelect').value=view.startsWith('area-')?view:'';

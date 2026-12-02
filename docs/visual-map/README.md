@@ -1,5 +1,26 @@
 # Mapa visual de Gestify
 
+## Atlas completo de v588 · 2 de diciembre de 2026
+
+[Abrir el mapa interactivo](index.html) · [Ver el mapa general](map-general.png) · [Recorrer un evento](map-flow.png)
+
+Las 198 capturas se tomaron de nuevo en Edge sobre Gestify v588 (`f100eaf`).
+El visor reúne 13 áreas y 206 conexiones entre pantallas. La pestaña
+**Inventario** permite buscar una ficha por nombre y abrir su captura.
+El estado de revisión y las evidencias anteriores se conservan por imagen.
+
+Entre los recorridos nuevos están Semana en duda, las acciones de una semana
+enviada, el turno semanal de Monitoring, las alarmas desde Recordatorios,
+Ordenar parejas, el filtro anual de Wedding Moves y la edición de tarifas en
+Comparar gas. Las flechas incluyen los desplazamientos necesarios para llegar
+a los controles. El calendario de ejemplo sigue fijado al 21 de agosto de 2026.
+
+## Ediciones anteriores
+
+Las entradas siguientes documentan el alcance de cada edición. Los enlaces a
+`captures/` abren la referencia vigente de esa pantalla. Las comparativas y
+evidencias de `review/` corresponden a su versión histórica.
+
 v569 (26/11/2026). El [selector compacto](captures/plan-picker.png)
 reduce las tarjetas a 72 px y agrupa celebraciones, juegos y deportes junto a
 exterior. Se corrigen cuatro iconos recortados, Fiesta usa un gorro con confeti
@@ -99,6 +120,8 @@ privado de Kairo y el buzón autenticado siguen siendo un límite del atlas.
 
 Atlas ampliado el 24/10/2026 tras aprobar Ángel el piloto: **173 capturas,
 179 relaciones y 13 áreas**, repartidas en láminas legibles.
+
+## Abrir el visor local
 
 ```sh
 npm ci
