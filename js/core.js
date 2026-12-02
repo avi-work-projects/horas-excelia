@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v585 — Recordatorios renovados (pruebas con fecha fija)';
+var APP_VERSION = 'v588 — Revisión visual: cumpleaños, calendario, Comparar Gas y menos ayudas';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

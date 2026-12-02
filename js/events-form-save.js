@@ -25,7 +25,16 @@ function _evFormRead(form){
     var bar=form.root.querySelector('#evFBarPicker .ev-barsize-opt.selected'),size=bar?bar.dataset.bar:form.barSize;
     if(size)event.barSize=size;
   }
-  _evFormReadDetails(form,event);return event;
+  if(kind==='grande'&&type==='Monitoring'){
+    var days=(form.monDays||[]).slice().sort();
+    if(!days.length){showToast('Elige la semana de Monitoring','error');return null;}
+    /* La barra cubre la semana entera; los días con turno son los elegidos. */
+    var week=monitoringWeekDays(monitoringMonday(days[0]));
+    event.start=week[0];event.end=week[4];event.monitoring={days:days};
+  }
+  _evFormReadDetails(form,event);
+  if(event.monitoring){delete event.viaje;}
+  return event;
 }
 function _evFormReadDetails(form,event){
   if(event.type!=='Ensayos boda'){

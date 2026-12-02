@@ -35,6 +35,7 @@ function homeReminderEvents(today){
     var date=new Date(today);date.setDate(date.getDate()+days);var ds=evDk(date);
     getEventsOn(ds).forEach(function(ev){
       if(ev.id&&ev.id.indexOf('ev-bday-vip-')===0)return; // Ya figuran en el bloque de cumpleaños.
+      if(isMonitoring(ev))return; // Tiene su propio panel, el primero.
       var time=evTimeLabel(ev),content=ev.title||getEvType(ev),type=getEvType(ev);
       if(isEvBarAlways(ev)&&!isEvMultiDayPlan(ev))time=time||evBarTravelTimes(ev).start||'';
       if(isEvMultiDayPlan(ev)){
@@ -105,10 +106,25 @@ function homeReminderBirthdaysHtml(birthdays){
   if(recent.length)cards+='<div class="home-birthday-recent-heading">Recientes <small>Últimos '+BDAY_RECENT_DAYS+' días</small></div>'+recent.map(homeReminderCardHtml).join('');
   return homeReminderGroup('Cumpleaños',cards,upcoming.length?'Próximos 7 días':'','birthdays');
 }
+/* Monitoring: primer panel mientras avisa, con su estado, los días L–V y la campana del día que toca. */
+function homeMonitoringItems(today){
+  var ds=evDk(today);
+  return monitoringCurrent(ds).map(function(ev){
+    var st=monitoringStatus(ev,ds),days=monitoringDays(ev),set=isEvAlarmSet(ev.id),can=evAlarmOptions(ev,st.next).length>0;
+    var bell=set||can?homeAlarmBtnHtml(set,'Monitoring'):'<span class="home-alarm-space" aria-hidden="true"></span>';
+    var text='<span class="home-reminder-symbol" aria-hidden="true"><span class="home-monitoring-bar"></span></span><span class="home-reminder-text"><span class="home-reminder-content">'+escHtml(st.text)+'</span></span><span class="home-reminder-meta"><span class="home-reminder-when">'+escHtml(monitoringRange(days))+'</span>'+bell+'</span>'+monitoringDayChipsHtml(ev,ds);
+    return {event:ev,date:st.next,title:'Monitoring',days:0,time:'',type:'event',monitoring:true,color:evTypeColor('grande',MONITORING_TYPE),text:text,note:''};
+  });
+}
+function homeReminderMonitoringHtml(list){
+  if(!list.length)return '';
+  return '<section class="home-reminder-group home-reminder-monitoring" aria-label="Monitoring"><h3><span><span class="home-monitoring-pulse" aria-hidden="true"></span>Monitoring</span></h3><div class="home-reminder-rows">'+list.map(homeReminderCardHtml).join('')+'</div></section>';
+}
 function homeReminderItemsHtml(items){
   var birthdays=items.filter(function(it){return it.type==='vip'||it.type==='bday';});
-  var events=items.filter(function(it){return it.type==='event';});
-  var h=homeReminderPendingHtml(items.filter(function(it){return it.type==='warn';}));
+  var events=items.filter(function(it){return it.type==='event'&&!it.monitoring;});
+  var h=homeReminderMonitoringHtml(items.filter(function(it){return it.monitoring;}));
+  h+=homeReminderPendingHtml(items.filter(function(it){return it.type==='warn';}));
   if(birthdays.length)h+=homeReminderBirthdaysHtml(birthdays);
   var large=events.filter(function(it){return isEvMultiDayPlan(it.event);});
   if(large.length)h+=homeReminderGroup('Planes en curso y próximos',homeReminderLargeHtml(large),'','plans');
@@ -181,7 +197,8 @@ function bindHomeReminderEditing(content,items){
 function openHomePopup(force){
   loadEvAlarms();
   var csvWarnings=csvPendingWarnings(new Date()),routineWarnings=rutFlexWarnings(evDk(new Date())),pendingTasks=tasksReminder(new Date());
-  try{if(!force&&sessionStorage.getItem('excelia-popup-dismissed')&&!csvWarnings.length&&!routineWarnings.length&&!pendingTasks.length)return;}catch(e){}
+  var monitoringDue=monitoringCurrent(evDk(new Date())).length>0&&!monitoringSeenToday(evDk(new Date()));
+  try{if(!force&&sessionStorage.getItem('excelia-popup-dismissed')&&!csvWarnings.length&&!routineWarnings.length&&!pendingTasks.length&&!monitoringDue)return;}catch(e){}
   var items=csvWarnings.map(function(it){return homeWarnHtml('csv',escHtml(it.text));});
   routineWarnings.forEach(function(it){items.push(homeWarnHtml('routine',escHtml(it.text)));});
   if(typeof bodaUrgentCouples==='function')bodaUrgentCouples().forEach(function(c){
@@ -203,7 +220,8 @@ function openHomePopup(force){
     birthdays.push({days:diff,person:b,date:evDk(it.date),type:b.vip?'vip':'bday',text:'<span class="home-birthday-line home-birthday-'+status+'">'+(b.vip?'<img class="home-reminder-vip" src="./VIP.png" alt="VIP">':bdaySymbolHtml())+'<span class="home-birthday-name" title="'+escHtml(b.name)+'"><strong>'+escHtml(b.name)+'</strong><span class="home-reminder-content">'+date+'</span></span><span class="home-reminder-when">'+when+'</span>'+bell+'</span>'});
   });
   birthdays.sort(function(a,b){return a.days-b.days||(a.type==='vip'?0:1)-(b.type==='vip'?0:1);});
-  items=items.concat(birthdays,homeReminderEvents(today));
+  var monitoring=homeMonitoringItems(today);
+  items=monitoring.concat(items,birthdays,homeReminderEvents(today));
   if(!force&&!items.length&&!pendingTasks.length)return;
   var content=document.getElementById('homePopupContent');if(!content)return;
   HOME_BIRTHDAYS_OPEN=false;
@@ -213,6 +231,7 @@ function openHomePopup(force){
   content.scrollTop=0;
   document.getElementById('homePopup').style.display='flex';
   if(pendingTasks.length)tasksReminderSeen(new Date());
+  if(monitoring.length)monitoringMarkSeen(evDk(new Date()));
   var tasksButton=document.getElementById('homeTasksOpen');if(tasksButton)tasksButton.onclick=function(){closeHomePopup();openTasks();};
   var toggle=document.getElementById('homeBirthdayToggle');
   if(toggle)toggle.onclick=function(){
@@ -230,5 +249,6 @@ function openHomePopup(force){
 }
 openHomePopup();
 document.addEventListener('visibilitychange',function(){
-  if(document.visibilityState==='visible'&&(csvPendingWarnings(new Date()).length||tasksReminder(new Date()).length))openHomePopup();
+  var day=evDk(new Date()),monitoringDue=monitoringCurrent(day).length>0&&!monitoringSeenToday(day);
+  if(document.visibilityState==='visible'&&(csvPendingWarnings(new Date()).length||tasksReminder(new Date()).length||monitoringDue))openHomePopup();
 });

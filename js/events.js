@@ -545,7 +545,9 @@ function _evBarSegments(it,lista,inMonth){
     var active=lista.filter(function(b){
       return b.cs<=day&&b.ce>=day&&evBarSize(b.ev)===evBarSize(it.ev);
     }).sort(function(a,b){
-      return a.ev.start.localeCompare(b.ev.start)||String(a.ev.id).localeCompare(String(b.ev.id));
+      /* Monitoring va siempre en la línea de abajo (la última): así sigue
+         continua y las barras finas que coincidan se apilan encima. */
+      return (isMonitoring(a.ev)?1:0)-(isMonitoring(b.ev)?1:0)||a.ev.start.localeCompare(b.ev.start)||String(a.ev.id).localeCompare(String(b.ev.id));
     });
     var lanes=[],lane=0;
     active.forEach(function(b){
@@ -764,7 +766,9 @@ function _evMonthBarTitle(it,segments,showTitle,week,today,monthFirst,monthLast)
   var bottom=Math.min.apply(null,runs.map(function(r){return r.bottom;}));
   function width(r){return r.ce-r.cs+1-(r.cs===it.cs&&it.halfL?.5:0)-(r.ce===it.ce&&it.halfR?.5:0);}
   // Una línea necesita ~10 px: 20% de la fila mensual mínima de 50 px.
-  var label=bottom-top>=20?{cs:it.cs,ce:it.ce,top:top,bottom:bottom}:runs.reduce(function(best,r){return width(r)>width(best)?r:best;},runs[0]);
+  /* El título va en el tramo donde empieza (si tiene al menos dos días) y se centra en su alto;
+     así no lo sube un estrechamiento de la barra que ocurre más adelante en la semana. */
+  var label=width(runs[0])>=2?runs[0]:bottom-top>=20?{cs:it.cs,ce:it.ce,top:top,bottom:bottom}:runs.reduce(function(best,r){return width(r)>width(best)?r:best;},runs[0]);
   var left=it.halfL?.5:0,right=it.halfR?.5:0,days=it.ce-it.cs+1-left-right;
   /* Medio día de barra no da para el título: una letra y «…» no dicen nada. */
   if(days<=.5)return '';

@@ -49,7 +49,7 @@ function evIsRomantic(ev){return !!ev&&getEvKind(ev)==='puntual'&&evIsPlan(getEv
 function evFixedSymbol(type){return EV_MANAGEMENT_SUBTYPES[type]||EV_PLAN_SUBTYPES[evPlanType(type)]||null;}
 var EV_KINDS = {
   puntual:{label:'Puntual', types:['Rec. Gestiones'].concat(Object.keys(EV_MANAGEMENT_SUBTYPES),['Plan/Quedada'],Object.keys(EV_PLAN_SUBTYPES),['Ensayos boda','Otros'])},
-  grande: {label:'Grande',  types:['Viaje','Asturias','Casa Rural','Otros']}
+  grande: {label:'Grande',  types:['Viaje','Asturias','Casa Rural','Otros','Monitoring']}
 };
 /* Color por defecto de cada categor\u00eda (par kind|type) */
 var EV_TYPE_COLORS = {
@@ -103,7 +103,8 @@ var EV_TYPE_COLORS = {
   'grande|Viaje'          :'#38bdf8',
   'grande|Asturias'       :'#1d4ed8',
   'grande|Casa Rural'     :'#8b5e34',   /* marr\u00f3n */
-  'grande|Otros'          :'#ff6b6b'
+  'grande|Otros'          :'#ff6b6b',
+  'grande|Monitoring'     :'#ff0f7b'    /* fucsia: turno de trabajo (js/monitoring.js) */
 };
 /* Categor\u00edas con color libre (paleta) y con selector de forma */
 var EV_FREE_COLOR = {'grande|Viaje':1,'grande|Otros':1,'puntual|Otros':1,'grande|Casa Rural':1};
@@ -125,10 +126,12 @@ var EV_DOT_SOLID = {'grande|Casa Rural':1};
 function evBarSize(ev){
   var t=getEvType(ev);
   if(t==='Viaje'||t==='Asturias')return 'lg';
+  if(t==='Monitoring')return 'sm';
   if(ev&&(ev.barSize==='lg'||ev.barSize==='md'||ev.barSize==='sm'))return ev.barSize;
   return 'md';
 }
-function evBarSizeCls(ev){return 'ev-bar-'+evBarSize(ev);}
+/* Monitoring: barra fina que late mientras avisa (js/monitoring.js). */
+function evBarSizeCls(ev){return 'ev-bar-'+evBarSize(ev)+(typeof isMonitoring==='function'&&isMonitoring(ev)?' ev-bar-monitoring'+(monitoringActive(ev,evDk(new Date()))?' ev-bar-alert':''):'');}
 function evTypeKey(kind,type){return kind+'|'+evPlanType(type);}
 function evTypeColor(kind,type){return EV_TYPE_COLORS[evTypeKey(kind,type)]||'#a3e635';}
 /* Clase de un evento: ev.kind si existe; si no, se deduce del tipo/duraci\u00f3n
