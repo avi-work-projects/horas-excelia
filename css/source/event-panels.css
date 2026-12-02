@@ -136,6 +136,8 @@
 .ev-month-title.ev-part-past{mask-image:none}
 .ev-month-title-label{position:absolute;display:flex;align-items:center;box-sizing:border-box;padding:0 6px;overflow:hidden;white-space:nowrap;line-height:1.1}
 .ev-month-title-text{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Título abajo en la barra cuando los marcadores de sus dos primeros días llegan a su altura (it.lowTitle). */
+.ev-title-low .ev-month-title-label{align-items:flex-end;padding-bottom:2px}
 .ev-title-short .ev-month-title-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow-wrap:anywhere}
 .ev-multi-bar.ev-bar-day:not(.ev-stepped-bar){border-radius:5px}
 .ev-title-day .ev-month-title-label{padding:0 1px;justify-content:center;container-type:inline-size}

@@ -775,7 +775,7 @@ function _evMonthBarTitle(it,segments,showTitle,week,today,monthFirst,monthLast)
   var text='<span class="ev-month-title-text">'+escHtml(it.ev.title)+'</span>';
   if(singleTitle)text='<span class="ev-month-day-copy">'+text+'<span class="ev-month-title-overflow" aria-hidden="true" hidden>…</span></span>';
   var past=_evBarPast(it,week,today,true);
-  return '<div class="ev-month-title'+past.cls+(it.under?' ev-bar-under':'')+(it.labelTop?' ev-label-top':'')+(shortTitle?' ev-title-short':'')+(!isEvMultiDayPlan(it.ev)?' ev-title-day':'')+'" data-title-for="'+escHtml(it.ev.id)+'" style="grid-column:'+(it.cs+1)+'/'+(it.ce+2)+';grid-row:1;z-index:'+evBarZ(it.ev)+_evMitadesStyle(it)+past.style+'">'
+  return '<div class="ev-month-title'+past.cls+(it.lowTitle?' ev-title-low':'')+(it.under?' ev-bar-under':'')+(it.labelTop?' ev-label-top':'')+(shortTitle?' ev-title-short':'')+(!isEvMultiDayPlan(it.ev)?' ev-title-day':'')+'" data-title-for="'+escHtml(it.ev.id)+'" style="grid-column:'+(it.cs+1)+'/'+(it.ce+2)+';grid-row:1;z-index:'+evBarZ(it.ev)+_evMitadesStyle(it)+past.style+'">'
     +'<span class="ev-month-title-label'+(optional?' ev-title-optional':'')+'" style="left:'+start+'%;width:'+(end-start)+'%;top:'+label.top+'%;height:'+(label.bottom-label.top)+'%">'+text+'</span></div>';
 }
 /* Ocultar una abreviatura solo si hay una continuación mayor dentro del mes

@@ -67,6 +67,7 @@ function _renderEvCalMonth(opts){
     h+='<div class="ev-week-outer">';
     h+='<div class="ev-week-grid">';
     var bspanStart=-1,bspans=[];
+    var stackHigh=[]; /* días cuyos marcadores llegan a la altura del título de una barra */
     for(var di=0;di<7;di++){
       var d=wk[di];
       var inM=d.getMonth()===EV_MONTH;
@@ -110,6 +111,8 @@ function _renderEvCalMonth(opts){
           h+='<span class="ev-day-more" data-ds="'+ds+'">'+evMorePlusHtml('ev-marker-lg')+'</span>';
         h+='</div>';
       }
+      /* Derecha: 3 o más marcadores; izquierda: 2 o más filas (VIP + grupos de rutina). */
+      stackHigh[di]=Math.min(_corner.length,EV_CAL_CORNER_STACK)>=3||((_vips.length?1:0)+(_ruts.length?rutMarkerGroups(_ruts).length:0))>=2;
       if(_vips.length||_ruts.length){
         h+='<div class="ev-day-left">';
         if(_vips.length){
@@ -153,6 +156,7 @@ function _renderEvCalMonth(opts){
            barra hasta el 4 de octubre se veria a todo color sobre unos dias en
            gris. */
         var trozos=_evBarSegments(it,wMulti,inMCols);
+        it.lowTitle=(stackHigh[it.cs]||(it.cs<it.ce&&stackHigh[it.cs+1]))&&!wMulti.some(function(o){return o!==it&&o.cs<=it.ce+1&&o.ce>=it.cs-1;});
         var title=_evMonthBarTitle(it,trozos,showT,wk,today,first,last);
         if(trozos.some(function(tr){return tr.n>1||tr.n!==trozos[0].n||tr.lane!==trozos[0].lane||tr.overlap!==trozos[0].overlap;})){
           h+=_evSteppedBar(it,trozos,false,false,wk,today)+title;
