@@ -4209,7 +4209,7 @@ body:has(#personalNotesOv.open) .tasks-fab{visibility:hidden}
 /* Agenda y consultas anuales: cabecera estable y flechas neutras compartidas. */
 .ev-period-header .sy-year{width:91px;min-width:91px;flex:0 0 91px}
 .ev-period-header .ev-period-label{display:flex;align-items:center;justify-content:center;min-height:32px}
-.ev-period-history{font-size:.75rem;line-height:1.15}
+.ev-period-history{font-size:inherit;line-height:1.15}
 .ev-period-total{position:static;--energy-resumen:var(--upcoming-text)}
 
 

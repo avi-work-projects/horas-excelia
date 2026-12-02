@@ -24,7 +24,10 @@ test('Agenda, Todos y Estadísticas comparten geometría y flechas neutras; año
   }
  }
  await page.locator('[data-stats-year="-1"]').click();await expect(page.locator('#evStatsYear')).toHaveText('2025');await page.locator('#evStatsTotal').click();await expect(page.locator('#evStatsYear')).toBeHidden();await expect(page.locator('.ev-stat-cards strong').first()).toHaveText('2');await page.locator('#evStatsTotal').click();await expect(page.locator('#evStatsYear')).toHaveText('2025');
- await page.locator('#evSubTodos').click();await expect(page.locator('.ev-list-item')).toHaveCount(1);await expect(page.locator('.ev-list-item')).toContainText('Viaje actual');await page.locator('[data-list-year="-1"]').click();await expect(page.locator('.ev-list-item')).toContainText('Viaje anterior');
+ // Todos y Estadísticas comparten el año: Todos abre en el 2025 elegido en Estadísticas.
+ await page.locator('#evSubTodos').click();await expect(page.locator('#evListYear')).toHaveText('2025');await expect(page.locator('.ev-list-item')).toHaveCount(1);await expect(page.locator('.ev-list-item')).toContainText('Viaje anterior');
+ await page.locator('[data-list-year="1"]').click();await expect(page.locator('.ev-list-item')).toContainText('Viaje actual');await page.locator('#evSubStats').click();await expect(page.locator('#evStatsYear')).toHaveText('2026');
+ await page.locator('#evSubTodos').click();await page.locator('[data-list-year="-1"]').click();await expect(page.locator('.ev-list-item')).toContainText('Viaje anterior');
  const before=await page.locator('#eventsContent .sy-header').boundingBox();await page.locator('#evListTotal').click();await expect(page.locator('#evListYear')).toBeHidden();await expect(page.locator('[data-list-year="1"]')).toBeHidden();await expect(page.locator('.ev-list-item')).toHaveCount(2);expect(await page.locator('#eventsContent .sy-header').boundingBox()).toEqual(before);await page.screenshot({path:info.outputPath('todos-total.png')});
  await page.locator('#evListSearch').fill('anterior');await expect(page.locator('.ev-list-item')).toHaveCount(1);await page.locator('#evListTotal').click();await expect(page.locator('#evListYear')).toHaveText('2025');await expect(page.locator('#evListSearch')).toHaveValue('anterior');
 });

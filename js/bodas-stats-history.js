@@ -4,17 +4,18 @@
    también futuras y sin pareja, como «Ritmo programado»).
    ============================================================ */
 
-/* Meses YYYY-MM desde la primera clase hasta la última o el mes actual. */
+/* Meses YYYY-MM desde la primera clase hasta la última o el mes actual: si hay
+   clases futuras, la serie sigue hasta el último mes que tenga alguna. */
 function bodaMonthSeries(all,today){
-  var counts={};
-  all.forEach(function(ev){var k=ev.start.slice(0,7);counts[k]=(counts[k]||0)+1;});
-  var keys=Object.keys(counts).sort(),now=evDk(today).slice(0,7);
+  var counts={},done=0,todayDs=evDk(today),now=todayDs.slice(0,7);
+  all.forEach(function(ev){var k=ev.start.slice(0,7);counts[k]=(counts[k]||0)+1;if(k===now&&ev.start<=todayDs)done++;});
+  var keys=Object.keys(counts).sort();
   if(!keys.length)return [];
   var last=keys[keys.length-1]>now?keys[keys.length-1]:now,out=[];
-  var y=+keys[0].slice(0,4),m=+keys[0].slice(5,7)-1;
+  var first=keys[0]<now?keys[0]:now,y=+first.slice(0,4),m=+first.slice(5,7)-1;   // siempre incluye hoy
   for(var guard=0;guard<600;guard++){
     var key=y+'-'+String(m+1).padStart(2,'0');
-    out.push({key:key,year:y,month:m,value:counts[key]||0,current:key===now});
+    out.push({key:key,year:y,month:m,value:counts[key]||0,current:key===now,future:key>now,done:key===now?done:null});
     if(key===last)break;
     m++;if(m>11){m=0;y++;}
   }
@@ -22,15 +23,15 @@ function bodaMonthSeries(all,today){
 }
 /* Semanas (lunes) desde la primera clase hasta la última o la semana actual. */
 function bodaWeekSeries(all,today){
-  var counts={};
-  all.forEach(function(ev){var k=_bodaWeekKey(new Date(ev.start+'T00:00:00'));counts[k]=(counts[k]||0)+1;});
-  var keys=Object.keys(counts).sort(),now=_bodaWeekKey(today);
+  var counts={},done=0,todayDs=evDk(today),now=_bodaWeekKey(today);
+  all.forEach(function(ev){var k=_bodaWeekKey(new Date(ev.start+'T00:00:00'));counts[k]=(counts[k]||0)+1;if(k===now&&ev.start<=todayDs)done++;});
+  var keys=Object.keys(counts).sort();
   if(!keys.length)return [];
   var last=keys[keys.length-1]>now?keys[keys.length-1]:now,out=[];
-  var d=new Date(keys[0]+'T00:00:00');
+  var d=new Date((keys[0]<now?keys[0]:now)+'T00:00:00');   // siempre incluye hoy
   for(var guard=0;guard<2000;guard++){
     var key=evDk(d);
-    out.push({key:key,value:counts[key]||0,current:key===now});
+    out.push({key:key,value:counts[key]||0,current:key===now,future:key>now,done:key===now?done:null});
     if(key>=last)break;
     d.setDate(d.getDate()+7);
   }
@@ -71,7 +72,10 @@ function renderBodaRecords(all){
   });
   return renderStatsCard('Récords',h+'</div>');
 }
-/* Barras con scroll horizontal: anchura fija por barra y foco en el periodo actual. */
+/* Barras con scroll horizontal: anchura fija por barra y foco en el periodo actual.
+   Una línea vertical «Hoy» tras el periodo actual separa lo hecho de lo
+   programado; lo futuro va más claro y con contorno discontinuo, también la
+   parte aún por llegar de la barra del periodo actual. */
 function bodaScrollBarChart(items,labelOf,color,label){
   if(!items.length)return '<div class="sy-note">Sin datos.</div>';
   var slot=30,bw=20,H=106,PT=26,PB=30,W=items.length*slot,max=1,focus=0;
@@ -82,11 +86,19 @@ function bodaScrollBarChart(items,labelOf,color,label){
   items.forEach(function(it,i){
     var x=i*slot+(slot-bw)/2,bh=it.value>0?Math.max(2,Math.round(it.value/max*(H-PT))):0,l=labelOf(it,i);
     svg+='<line x1="'+(x-.5)+'" y1="'+H+'.5" x2="'+(x+bw+.5)+'" y2="'+H+'.5" stroke="currentColor" stroke-opacity=".18"/>';
-    if(bh)svg+='<rect x="'+x+'" y="'+(H-bh)+'" width="'+bw+'" height="'+bh+'" rx="3" fill="'+color+'" opacity="'+(it.current?1:.6)+'"/>';
+    var dh=it.future?0:it.current&&it.done!=null&&it.done<it.value?Math.round(bh*it.done/it.value):bh;
+    if(bh>dh)svg+='<rect class="boda-bar-future" x="'+(x+.5)+'" y="'+(H-bh+.5)+'" width="'+(bw-1)+'" height="'+(bh-dh-1)+'" rx="3" fill="'+color+'" fill-opacity=".28" stroke="'+color+'" stroke-dasharray="3 2"/>';
+    if(dh)svg+='<rect x="'+x+'" y="'+(H-dh)+'" width="'+bw+'" height="'+dh+'" rx="3" fill="'+color+'" opacity="'+(it.current?1:.6)+'"/>';
     if(it.value)svg+='<text x="'+(x+bw/2)+'" y="'+(H-bh-4)+'" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor">'+it.value+'</text>';
     svg+='<text x="'+(x+bw/2)+'" y="'+(H+13)+'" text-anchor="middle" font-size="9.5" fill="currentColor"'+(it.current?' font-weight="700"':' fill-opacity=".75"')+'>'+escHtml(l[0])+'</text>';
     if(l[1])svg+='<text x="'+(x+bw/2)+'" y="'+(H+25)+'" text-anchor="middle" font-size="9" font-weight="600" fill="currentColor" fill-opacity=".6">'+escHtml(l[1])+'</text>';
   });
+  var cur=items[focus];
+  if(cur&&cur.current&&focus<items.length-1){
+    var tx=(focus+1)*slot+.5;
+    svg+='<line class="boda-today-line" x1="'+tx+'" y1="10" x2="'+tx+'" y2="'+H+'" stroke="var(--c-green)" stroke-width="1.5"/>'
+      +'<text x="'+(tx+3)+'" y="9" font-size="9" font-weight="700" fill="var(--c-green)">Hoy</text>';
+  }
   svg+='</svg>';
   /* La leyenda del récord va fuera de la serie: siempre a la vista y sin tapar cifras. */
   return '<div class="boda-scroll-wrap" data-swipe-lock><span class="boda-record-tag"><i aria-hidden="true"></i>Récord '+max+'</span>'
@@ -98,10 +110,11 @@ function renderBodaHistoryCharts(all,today){
   h+=renderStatsCard('Clases por semana',bodaScrollBarChart(weeks,function(it,i){var prev=weeks[i-1];return [it.key.slice(8)+'/'+it.key.slice(5,7),!prev||prev.key.slice(0,4)!==it.key.slice(0,4)?it.key.slice(0,4):''];},'#e879a8','Clases por semana desde la primera clase'));
   return h;
 }
-/* Coloca cada gráfico con el periodo actual a la vista, cerca del borde derecho. */
+/* Coloca cada gráfico con el periodo actual a la vista, a dos tercios del ancho:
+   a la izquierda lo hecho y a la derecha lo programado (el resto, deslizando). */
 function bindBodaHistoryCharts(root){
   (root||document).querySelectorAll('.boda-scroll-chart[data-focus]').forEach(function(el){
     var slot=+el.dataset.slot,focus=+el.dataset.focus;
-    el.scrollLeft=Math.max(0,(focus+1)*slot-el.clientWidth+slot*2);
+    el.scrollLeft=Math.max(0,(focus+.5)*slot-el.clientWidth*.66);
   });
 }

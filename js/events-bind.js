@@ -92,9 +92,9 @@ function bindEvYearHeader(){
   var stats=EV_VIEW==='stats';
   if(!stats&&EV_VIEW!=='months')return;
   var scope=stats?'stats':'list',total=document.getElementById(stats?'evStatsTotal':'evListTotal');
+  /* Todos y Estadísticas comparten el año (o Total): al cambiar de subpestaña se conserva. */
   function setYear(year,last){
-    if(stats){EV_STATS_YEAR=year;EV_STATS_LAST_YEAR=last;}
-    else{EV_LIST_YEAR=year;EV_LIST_LAST_YEAR=last;}
+    EV_STATS_YEAR=EV_LIST_YEAR=year;EV_STATS_LAST_YEAR=EV_LIST_LAST_YEAR=last;
     refreshEvents(false);
   }
   document.querySelectorAll('[data-'+scope+'-year]').forEach(function(button){button.onclick=function(){

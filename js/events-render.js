@@ -488,7 +488,7 @@ function renderEvYearHeader(scope){
   var last=stats?EV_STATS_LAST_YEAR:EV_LIST_LAST_YEAR,id=stats?'evStats':'evList',total=year==='all';
   var h='<div class="sy-year-nav ev-period-selector">';
   h+='<button class="sy-nav" data-'+scope+'-year="-1" aria-label="Año Anterior"'+(total?' style="visibility:hidden" tabindex="-1"':'')+'>◀</button>';
-  h+='<div class="sy-year ev-period-label"><span id="'+id+'Year"'+(total?' hidden':'')+'>'+(total?last:year)+'</span>'+(total?'<span class="ev-period-history">Todo el<br>Histórico</span>':'')+'</div>';
+  h+='<div class="sy-year ev-period-label"><span id="'+id+'Year"'+(total?' hidden':'')+'>'+(total?last:year)+'</span>'+(total?'<span class="ev-period-history">Total</span>':'')+'</div>';
   h+='<button class="sy-nav" data-'+scope+'-year="1" aria-label="Año Siguiente"'+(total?' style="visibility:hidden" tabindex="-1"':'')+'>▶</button></div>';
   return h+'<div class="sy-hdr-right"><button class="energy-total-button ev-period-total" id="'+id+'Total" aria-pressed="'+total+'">Total</button></div>';
 }
@@ -502,7 +502,7 @@ function renderEvContent(){
     ['evViewAnnual','Calendario<br>Anual','ev-btn-calendar',EV_VIEW==='annual'],
     ['evViewBodas','<span class="wm-logo" role="img" aria-label="Wedding Moves"></span>','ev-btn-bodas',EV_VIEW==='bodas'],
     ['evViewBday',navIconHtml('bday','professional'),'ev-btn-bday',EV_VIEW==='bday'],
-    ['evViewUpcoming','Próximos','ev-btn-upcoming',upcomingViews.indexOf(EV_VIEW)>=0],
+    ['evViewUpcoming','Eventos','ev-btn-upcoming',upcomingViews.indexOf(EV_VIEW)>=0],
     ['evViewCal','Calendario<br>1 mes','ev-btn-calendar',EV_VIEW==='cal'],
     ['evViewRutinas','Rutinas','ev-btn-rutinas',EV_VIEW==='rutinas']
   ];

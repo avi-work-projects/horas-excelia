@@ -668,6 +668,16 @@ REGLAS.push(['recordatorios: se abre solo cada 6 h o con un aviso nuevo, no al r
   content.innerHTML='';const rec=JSON.parse(store['excelia-popup-auto-v1']);rec.at-=6*3600*1000+1;store['excelia-popup-auto-v1']=JSON.stringify(rec);
   ctx.openHomePopup();return !!content.innerHTML;          // pasadas 6 h: sí
 }]);
+REGLAS.push(['estadisticas WM: la serie incluye hoy, separa lo hecho de lo programado y sigue hasta la última clase futura',function(){
+  const ctx=cargarApp(claves),today=new Date(2026,7,21);
+  const cls=['2026-08-12','2026-08-24','2026-09-16'].map(d=>({start:d}));
+  const m=ctx.bodaMonthSeries(cls,today),w=ctx.bodaWeekSeries(cls,today);
+  const cur=m.find(x=>x.current);if(!cur||cur.key!=='2026-08'||cur.value!==2||cur.done!==1)return false;
+  if(m[m.length-1].key!=='2026-09'||!m[m.length-1].future)return false;
+  const wc=w.find(x=>x.current);if(!wc||wc.key!=='2026-08-17'||wc.value!==0)return false;
+  const svg=ctx.bodaScrollBarChart(m,()=>['',''],'#000','x');
+  return svg.includes('boda-today-line')&&svg.includes('boda-bar-future');
+}]);
 REGLAS.push(['swipe proximos: orden, extremos y modal protegido',function(){
   const ctx=cargarApp(claves),handlers={},el={addEventListener:(name,fn)=>{handlers[name]=fn;}};
   require('vm').runInContext(fs.readFileSync(path.join(RAIZ,'js/events-bind.js'),'utf8'),ctx);
