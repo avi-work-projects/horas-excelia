@@ -19,6 +19,8 @@ function _renderEvCalMonth(opts){
   // También en el mes siguiente si hoy está en su primera semana compartida.
   var showsToday=today>=cur&&today<=last;
   var remaining=(!opts||opts.remaining!==false)&&showsToday;
+  /* Meses posteriores al actual: el contorno sigue por los bordes, abierto arriba y abajo. */
+  var rails=(!opts||opts.remaining!==false)&&first>today;
   var puenteMap={};
   if(typeof computePuentes==='function'){
     computePuentes(EV_YEAR).puentes.forEach(function(seq){
@@ -171,6 +173,7 @@ function _renderEvCalMonth(opts){
       h+='</div>';
     }
     if(remaining)h+=_evMonthRemainingOutline(wk,today,last);
+    else if(rails)h+=_evMonthRailOutline(wk[0]<=first,wk[6]>=last);
     h+='</div>'; // ev-week-outer
     cur.setDate(cur.getDate()+7);
   }
@@ -379,8 +382,16 @@ function _evMonthRemainingOutline(week,today,last){
   var turn=starts&&column>0&&!ends;
   return '<div aria-hidden="true" class="ev-pending-outline'+(starts?' ev-pending-start':'')+(ends?' ev-pending-end':'')+(step?' ev-pending-step':'')+(turn?' ev-pending-turn':'')+'" style="--ev-pending-from:'+(starts?column:0)+';--ev-pending-step:'+step+'">'
     +'<span class="ev-pending-left"></span><span class="ev-pending-right"></span>'
-    +(starts?'<span class="ev-pending-top"></span>':'')+(ends?'<span class="ev-pending-bottom"></span>':'')
+    +(starts?'<span class="ev-pending-top"></span>':'')+(ends?'<span class="ev-pending-fade ev-fade-down ev-fade-l"></span><span class="ev-pending-fade ev-fade-down ev-fade-r"></span>':'')
     +(step?'<span class="ev-pending-step-edge"></span>':'')+(turn?'<span class="ev-pending-turn-edge"></span>':'')+'</div>';
+}
+/* Meses siguientes: dos líneas por el borde externo de los días; en la primera
+   y la última semana, puntos que se desvanecen para indicar que continúa. */
+function _evMonthRailOutline(isFirst,isLast){
+  return '<div aria-hidden="true" class="ev-pending-outline ev-pending-rail" style="--ev-pending-from:0">'
+    +'<span class="ev-pending-left"></span><span class="ev-pending-right"></span>'
+    +(isFirst?'<span class="ev-pending-fade ev-fade-up ev-fade-l"></span><span class="ev-pending-fade ev-fade-up ev-fade-r"></span>':'')
+    +(isLast?'<span class="ev-pending-fade ev-fade-down ev-fade-l"></span><span class="ev-pending-fade ev-fade-down ev-fade-r"></span>':'')+'</div>';
 }
 function renderEvCalMonth(opts){return withEventDateIndex(new Date(EV_YEAR,EV_MONTH, -6),new Date(EV_YEAR,EV_MONTH+1,7),function(){return _renderEvCalMonth(opts);});}
 function renderEvAnnual(){return withEventDateIndex(new Date(EV_YEAR,0,1),new Date(EV_YEAR,11,31),_renderEvAnnual);}

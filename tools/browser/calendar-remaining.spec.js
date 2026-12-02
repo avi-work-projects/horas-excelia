@@ -17,7 +17,7 @@ for(const width of [320,400,440])test('Un contorno continuo desde hoy, con escal
   await expect(outlines).toHaveClass(/ev-pending-start ev-pending-end/);
   const today=page.locator('.ev-cell[data-ds="2026-10-26"]'),nextMonth=page.locator('.ev-cell[data-ds="2026-11-01"]');
   const start=await today.boundingBox(),end=await nextMonth.boundingBox(),outline=await outlines.boundingBox();
-  expect(Math.abs(outline.x-start.x)).toBeLessThan(1);expect(Math.abs(outline.x+outline.width-end.x-end.width)).toBeLessThan(1);
+  expect(Math.abs(outline.x-start.x+3)).toBeLessThan(1);expect(Math.abs(outline.x+outline.width-end.x-end.width-3)).toBeLessThan(1);
   await expect(today).toHaveCSS('outline-style','none');await expect(outlines).toHaveCSS('pointer-events','none');
   await page.screenshot({path:info.outputPath('pendientes-octubre-'+width+'.png'),animations:'disabled'});
 
@@ -26,7 +26,7 @@ for(const width of [320,400,440])test('Un contorno continuo desde hoy, con escal
   await expect(outlines).toHaveCount(3);
   const first=await outlines.first().boundingBox(),second=await outlines.nth(1).boundingBox(),last=await outlines.last().boundingBox();
   const friday=await page.locator('.ev-cell[data-ds="2026-08-21"]').boundingBox();
-  expect(Math.abs(first.x-friday.x)).toBeLessThan(1);expect(Math.abs(first.y+first.height-second.y)).toBeLessThan(1);
+  expect(Math.abs(first.x-friday.x+3)).toBeLessThan(1);expect(Math.abs(first.y+first.height-second.y)).toBeLessThan(1);
   await expect(outlines.nth(1)).toHaveClass(/ev-pending-step/);
   expect((await outlines.nth(1).locator('.ev-pending-step-edge').boundingBox()).width).toBeCloseTo(first.x-second.x-4,0);
   await expect(outlines.first().locator('.ev-pending-turn-edge')).toHaveCSS('border-bottom-right-radius','6px');
@@ -35,7 +35,8 @@ for(const width of [320,400,440])test('Un contorno continuo desde hoy, con escal
   expect(Math.abs(turn.y+turn.height-step.y-2)).toBeLessThan(1);
   expect(Math.abs(step.x+step.width-turn.x-2)).toBeLessThan(1);
   await expect(outlines.nth(1)).toHaveCSS('border-top-width','0px');await expect(outlines.nth(1)).toHaveCSS('border-bottom-width','0px');
-  const sunday=await page.locator('.ev-cell[data-ds="2026-09-06"]').boundingBox();expect(Math.abs(last.y+last.height-sunday.y-sunday.height)).toBeLessThan(1);
+  const sunday=await page.locator('.ev-cell[data-ds="2026-09-06"]').boundingBox();expect(Math.abs(last.y+last.height-sunday.y-sunday.height-3)).toBeLessThan(1);
+  await expect(outlines.last().locator('.ev-pending-fade')).toHaveCount(2);await expect(outlines.last().locator('.ev-pending-bottom')).toHaveCount(0);
   const before=await page.locator('.ev-month-wrap').boundingBox();
   await page.screenshot({path:info.outputPath('pendientes-escalon-'+width+'.png'),animations:'disabled'});
   await page.evaluate(()=>{const wrap=document.querySelector('.ev-month-wrap');wrap.outerHTML=renderEvCalMonth({remaining:false});});
@@ -52,12 +53,12 @@ test('Mes actual y siguiente si incluye hoy, también al cambiar de año',async(
     await page.clock.setFixedTime(new Date(date));await page.evaluate(({year,month})=>{EV_YEAR=year;EV_MONTH=month;refreshEvents(false);},{year,month});
     const todayColor=await page.locator('.ev-cell.today-ev').evaluate(el=>getComputedStyle(el).backgroundColor);
     await expect(page.locator('.ev-current-weekday')).toHaveCount(1);
-    const last=await page.locator('.ev-pending-end').boundingBox(),cell=await page.locator('.ev-cell[data-ds="'+lastVisible+'"]').boundingBox();expect(Math.abs(last.y+last.height-cell.y-cell.height)).toBeLessThan(1);
+    const last=await page.locator('.ev-pending-end').boundingBox(),cell=await page.locator('.ev-cell[data-ds="'+lastVisible+'"]').boundingBox();expect(Math.abs(last.y+last.height-cell.y-cell.height-3)).toBeLessThan(1);
     await page.evaluate(()=>{EV_MONTH--;refreshEvents(false);});await expect(page.locator('.ev-pending-outline')).toHaveCount(0);await expect(page.locator('.ev-current-weekday')).toHaveCount(0);
     await page.evaluate(()=>{EV_MONTH+=2;refreshEvents(false);});
     const visibleToday=await page.locator('.ev-cell.today-ev').count();
     if(visibleToday){await expect(page.locator('.ev-pending-start')).toHaveCount(1);await expect(page.locator('.ev-current-weekday')).toHaveCount(1);await expect(page.locator('.ev-cell.today-ev')).toHaveCSS('background-color',todayColor);}
-    else{await expect(page.locator('.ev-pending-outline')).toHaveCount(0);await expect(page.locator('.ev-current-weekday')).toHaveCount(0);}
+    else{await expect(page.locator('.ev-pending-start')).toHaveCount(0);await expect(page.locator('.ev-pending-rail').first()).toBeVisible();await expect(page.locator('.ev-current-weekday')).toHaveCount(0);}
   }
   await page.clock.setFixedTime(new Date('2026-10-24T12:00:00+02:00'));await page.evaluate(()=>{EV_YEAR=2026;EV_MONTH=9;refreshEvents(false);});await expect(page.locator('.ev-pending-step')).toHaveCount(1);
 });
@@ -68,10 +69,10 @@ for(const width of [320,400,440])test('Mes siguiente continúa el contorno desde
   const currentColor=await page.locator('.ev-cell[data-ds="2026-10-28"]').evaluate(el=>getComputedStyle(el).backgroundColor);
   await page.evaluate(()=>{EV_MONTH=10;refreshEvents(false);});
   const today=await page.locator('.ev-cell[data-ds="2026-10-28"]').boundingBox(),first=await page.locator('.ev-pending-start').boundingBox();
-  expect(Math.abs(first.x-today.x)).toBeLessThan(1);expect(Math.abs(first.y-today.y)).toBeLessThan(3);
+  expect(Math.abs(first.x-today.x+3)).toBeLessThan(1);expect(Math.abs(first.y-today.y)).toBeLessThan(4);
   const second=await page.locator('.ev-pending-outline').nth(1).boundingBox();expect(Math.abs(first.y+first.height-second.y)).toBeLessThan(1);
   await expect(page.locator('.ev-pending-step')).toHaveCount(1);
-  const end=await page.locator('.ev-pending-end').boundingBox(),last=await page.locator('.ev-cell[data-ds="2026-12-06"]').boundingBox();expect(Math.abs(end.y+end.height-last.y-last.height)).toBeLessThan(1);
+  const end=await page.locator('.ev-pending-end').boundingBox(),last=await page.locator('.ev-cell[data-ds="2026-12-06"]').boundingBox();expect(Math.abs(end.y+end.height-last.y-last.height-3)).toBeLessThan(1);
   const current=page.locator('.ev-cell[data-ds="2026-10-28"]');
   await expect(current).toHaveCSS('outline-style','none');await expect(current).toHaveCSS('background-color',currentColor);
   await expect(current.locator('.ev-num')).toHaveCSS('opacity','1');
@@ -84,5 +85,5 @@ for(const width of [320,400,440])test('Mes siguiente continúa el contorno desde
     const color=await current.evaluate(el=>getComputedStyle(el).backgroundColor);
     await page.evaluate(()=>{EV_MONTH=10;refreshEvents(false);});await expect(current).toHaveCSS('background-color',color);await expect(page.locator('.ev-current-weekday')).toHaveText('X');
   }
-  await page.evaluate(()=>{EV_MONTH=11;refreshEvents(false);});await expect(page.locator('.ev-pending-outline')).toHaveCount(0);await expect(page.locator('.ev-current-weekday')).toHaveCount(0);
+  await page.evaluate(()=>{EV_MONTH=11;refreshEvents(false);});await expect(page.locator('.ev-pending-start')).toHaveCount(0);await expect(page.locator('.ev-pending-rail .ev-fade-up')).toHaveCount(2);await expect(page.locator('.ev-pending-rail .ev-fade-down')).toHaveCount(2);await expect(page.locator('.ev-current-weekday')).toHaveCount(0);
 });

@@ -31,17 +31,25 @@
 .ev-week-outer{margin-bottom:3px;position:relative;isolation:isolate}
 /* Un contorno para hoy y lo pendiente, incluidos los días del mes vecino.
    Las semanas solo aportan el borde exterior; el escalón enlaza con hoy. */
-.ev-pending-outline{position:absolute;top:-1.5px;bottom:-1.5px;left:calc(var(--ev-pending-from) * (100% + 2px) / 7);right:0;pointer-events:none;z-index:6}
-.ev-pending-start{top:0}.ev-pending-end{bottom:0}
+/* El contorno va 3 px por fuera de los días para no pisar barras ni marcadores. */
+.ev-pending-outline{position:absolute;top:-1.5px;bottom:-1.5px;left:calc(var(--ev-pending-from) * (100% + 2px) / 7 - 3px);right:-3px;pointer-events:none;z-index:6}
+.ev-pending-start{top:-3px}.ev-pending-end{bottom:-3px}
 .ev-pending-outline>span{position:absolute;box-sizing:border-box;border-color:var(--calendar-tone);border-style:solid;border-width:0;pointer-events:none}
 .ev-pending-outline>.ev-pending-left{left:0;top:0;bottom:0;border-left-width:2px}
 .ev-pending-outline>.ev-pending-right{right:0;top:0;bottom:0;border-right-width:2px}
 .ev-pending-start>.ev-pending-left,.ev-pending-step>.ev-pending-left,.ev-pending-start>.ev-pending-right{top:6px}
-.ev-pending-end>.ev-pending-left,.ev-pending-turn>.ev-pending-left,.ev-pending-end>.ev-pending-right{bottom:6px}
+.ev-pending-turn>.ev-pending-left{bottom:6px}
 .ev-pending-outline>.ev-pending-top{top:0;left:0;right:0;height:8px;border-width:2px 2px 0;border-radius:6px 6px 0 0}
-.ev-pending-outline>.ev-pending-bottom{bottom:0;left:0;right:0;height:8px;border-width:0 2px 2px;border-radius:0 0 6px 6px}
+/* Final abierto: puntos del grosor de la línea, juntos al principio y cada vez más separados y tenues. */
+.ev-pending-outline>.ev-pending-fade{width:2px;height:18px;background:linear-gradient(var(--fade-dir,to bottom),var(--calendar-tone) 0 2px,transparent 2px 4px,var(--calendar-tone) 4px 6px,transparent 6px 9px,var(--calendar-tone) 9px 11px,transparent 11px 15px,var(--calendar-tone) 15px 17px,transparent 17px);-webkit-mask-image:linear-gradient(var(--fade-dir,to bottom),#000 20%,transparent);mask-image:linear-gradient(var(--fade-dir,to bottom),#000 20%,transparent)}
+.ev-pending-outline>.ev-fade-down{bottom:0}
+.ev-pending-outline>.ev-fade-up{top:0;--fade-dir:to top}
+/* La línea se convierte en puntos en su último tramo: no añade alto al calendario. */
+.ev-pending-outline:has(.ev-fade-down)>:is(.ev-pending-left,.ev-pending-right){bottom:18px}
+.ev-pending-outline:has(.ev-fade-up)>:is(.ev-pending-left,.ev-pending-right){top:18px}
+.ev-pending-outline>.ev-fade-l{left:0}.ev-pending-outline>.ev-fade-r{right:0}
 /* El escalón tiene un giro exterior a la izquierda y uno interior junto a hoy. */
-.ev-pending-outline>.ev-pending-step-edge{left:0;top:0;width:calc(var(--ev-pending-step) * (100% + 2px) / 7 - 4px);height:8px;border-width:2px 0 0 2px;border-radius:6px 0 0 0}
+.ev-pending-outline>.ev-pending-step-edge{left:0;top:0;width:calc(var(--ev-pending-step) * (100% - 4px) / 7 - 4px);height:8px;border-width:2px 0 0 2px;border-radius:6px 0 0 0}
 .ev-pending-outline>.ev-pending-turn-edge{left:-6px;bottom:-2px;width:8px;height:8px;border-width:0 2px 2px 0;border-radius:0 0 6px 0}
 /* Barras multi-día: 65% de la celda, centradas verticalmente, encima de números */
 .ev-bars-row{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;position:absolute;top:19px;left:0;right:0;bottom:4px;z-index:3;pointer-events:none;grid-auto-rows:1fr;align-items:center}
