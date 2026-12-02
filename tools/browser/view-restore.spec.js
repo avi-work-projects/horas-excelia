@@ -8,6 +8,7 @@ test.beforeEach(async({page})=>{
 test('recargar conserva Wedding Moves › Parejas, Comparar › Hipotecas y vuelve a Inicio desde Inicio',async({page})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.evaluate(()=>{openEvents();});
+  await expect(page.locator('#eventsOverlay')).toHaveClass(/open/);
   await page.evaluate(()=>{EV_VIEW='bodas';BODA_SUBTAB='parejas';refreshEvents();});
   await page.reload();
   await expect(page.locator('#eventsOverlay')).toHaveClass(/open/);
