@@ -2203,10 +2203,13 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 /* Alarma evento: campanas dibujadas (bellIconHtml) en título, estado, hora y Crear alarma. */
 #evAlarmOv .bell-icon{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;margin-right:.35em}
 #evAlarmOv .bd-alarm-marker-bell .bell-icon{width:20px;height:20px;margin:0;color:var(--text-muted)}
-#evAlarmOv .bd-alarm-marker-bell .bell-on{color:var(--c-green)}
+/* Estado: sin configurar, gris y tachada; configurada, rellena en amarillo con una transición suave. */
+#evAlarmOv .bd-alarm-marker-bell .bell-on{color:var(--c-yellow);animation:ev-bell-on .45s ease-out}
+@keyframes ev-bell-on{from{color:var(--text-muted);transform:scale(.85)}to{color:var(--c-yellow);transform:none}}
+@media(prefers-reduced-motion:reduce){#evAlarmOv .bd-alarm-marker-bell .bell-on{animation:none}}
 #evAlarmOv .bd-alarm-title{display:flex;align-items:center;justify-content:center}
 /* Calendario 1 mes: la barra fina que cruza una gruesa baja 5 px para pasar entera su borde inferior. */
-.ev-month-wrap .ev-bar-under{transform:translateY(5px)}
+.ev-month-wrap .ev-bar-under{translate:0 5px}
 
 /* Fuente: css/source/dialogs-responsive.css */
 /* ── LOGO POPUP ── */
@@ -3038,8 +3041,10 @@ body:has(#rutWkOv.open) .tasks-fab{visibility:hidden}
 }
 
 /* Separacion de siluetas incluso entre grosores distintos. */
-/* El borde de fondo separa barras que se solapan; una barra sola va directamente sobre el calendario. */
-.ev-multi-bar:not(.ev-stepped-bar):not(.ev-bar-alone),.ev-annual-mbar:not(.ev-stepped-bar):not(.ev-bar-alone){box-shadow:0 0 0 1.5px var(--bg)}
+/* El borde de fondo solo en la barra fina que queda encima de una gruesa. En el mes baja 5 px:
+   arriba y a los lados, nunca en la parte que queda por debajo de la gruesa (sombras recortadas). */
+.ev-annual-mbar.ev-bar-under:not(.ev-stepped-bar){box-shadow:0 0 0 1.5px var(--bg)}
+.ev-month-wrap .ev-multi-bar.ev-bar-under:not(.ev-stepped-bar){box-shadow:0 -1.5px 0 0 var(--bg),-4px -2.5px 0 -2.5px var(--bg),4px -2.5px 0 -2.5px var(--bg)}
 .ev-multi-bar.ev-label-top:not(.ev-stepped-bar),.ev-annual-mbar.ev-label-top:not(.ev-stepped-bar){align-items:flex-start;padding-top:1px}
 
 .ev-sort-chip.active{border-color:var(--accent);background:var(--accent-glow);color:var(--accent-bright);font-weight:600}

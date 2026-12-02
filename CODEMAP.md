@@ -220,10 +220,10 @@
 
 **Funciones:** refreshCalendarDate:8 · initCalendarDateRefresh:14 · resume:16 · _switchEvView:28 · openEvents:46 · closeEvents:56 · openEventsAt:63 · refreshEvents:70 · bindEvYearHeader:91 · setYear:95 · bindEvEvents:108 · _bindEvNav:118 (!202) · _scrollWeekToMonth:127 · _scrollWeekToToday:174 · doScroll:184 · _bindEvCal:320 (!93) · evLayoutWeekTitles:413 · evLayoutMonthDayTitles:437 · _bindEvMonthDayTitles:450 · layout:454 · _bindEvWeekTitleBackground:462 · update:468 · schedule:469 · evFilterCategories:474 · evFilterCategoryFor:483 · evListFilterLabel:484 · evListFilterMatches:492 · evToggleListFilter:498 · openEvTypeFilter:510 · isSelected:512 · option:513 · close:522 · paint:525 · _bindEvListas:529 (!122) · apply:639 · _bindEvGestos:651 · _evSwipeUpcoming:664 · _evSwipeBodas:671 · _evSwipeRutinas:678
 
-### js/events-cal.js  _(401 líneas)_
+### js/events-cal.js  _(402 líneas)_
 **Estado global:** DN7:33
 
-**Funciones:** _renderEvCalMonth:14 (!172) · _renderEvMonthCard:186 (!161) · _renderEvAnnual:347 · _renderEvQuad:356 · _evMonthRemainingOutline:378 · _evMonthRailOutline:392 · renderEvCalMonth:398 · renderEvAnnual:399 · renderEvQuad:400
+**Funciones:** _renderEvCalMonth:14 (!172) · _renderEvMonthCard:186 (!162) · _renderEvAnnual:348 · _renderEvQuad:357 · _evMonthRemainingOutline:379 · _evMonthRailOutline:393 · renderEvCalMonth:399 · renderEvAnnual:400 · renderEvQuad:401
 
 ### js/events-calendar-export.js  _(230 líneas)_
 **Estado global:** EV_CAL_EXPORT:3 · EV_ICS_KEY:4 · EV_ICS_UPPER_KEY:5 · EV_ICS_NOTES_KEY:6 · EV_ICS_AUTHOR_KEY:7
@@ -289,10 +289,10 @@
 
 **Funciones:** evTaxTitle:3 · renderEvTaxFields:4 · evFormTaxCode:8 · bindEvTaxFields:9 · change:11 · close:18
 
-### js/events.js  _(898 líneas)_
-**Estado global:** EV_STORAGE_KEY:5 · EV_YEAR:6 · EV_MONTH:7 · EV_LIST_YEAR:8 · EV_LIST_LAST_YEAR:9 · EV_VIEW_STATE:13 · EV_SCROLL_RESET:18 · EV_VIEW:19 · EV_EDIT:20 · EV_EDIT_DS:21 · EV_FORM_CONTAINER:22 · EV_EDIT_MODE:23 · EV_BRIGHT_PAST:24 · EV_ANNUAL_VIEW:25 · EV_ANNUAL_FILTER_HIDDEN:26 · EV_FILTER_GROUPS:35 · EV_FILTER_SHORT:41 · EV_FILTER_COLOR:43 · EV_FILTER_SEP_AFTER:46 · EV_FILTER_CYCLE:47 · EV_PREV_VIEW:65 · EV_QUAD_YEAR:66 · EV_QUAD_MONTH:67 · EV_TO_SUBTAB:68 · EV_TYPES_FILTER:69 · EV_TYPES_PAST:70 · EV_LIST_SORT:71 · EV_LIST_SEARCH:72 · EV_COLORS:73 · EVENTS:74 · EV_ALARM_SK:103 · EV_ALARMS_SET:104 · EV_NO_RUT:196 · EV_MAX_BAR_DIA:252 · EV_MARK_ORDER:359 · EV_MAX_PUNT_DIA:401 · EV_MAX_RUT_DIA:402 · EV_CAL_CORNER_STACK:405 · EV_MAX_VIP_DIA:407 · EV_CAL_VIP_MAX:408 · EV_UP_SHOW_RUT:410 · EV_UP_SHOW_BODA:411 · EV_BAR_Z:463 · EV_COMPARTE_DIA:467 · EV_BAR_RANK:635 · EV_MNS:747 · EV_CAR:790 · EV_TRANSPORTES:810 · EV_TRANS_EMOJI:817 · EV_DATE_INDEX:884
+### js/events.js  _(900 líneas)_
+**Estado global:** EV_STORAGE_KEY:5 · EV_YEAR:6 · EV_MONTH:7 · EV_LIST_YEAR:8 · EV_LIST_LAST_YEAR:9 · EV_VIEW_STATE:13 · EV_SCROLL_RESET:18 · EV_VIEW:19 · EV_EDIT:20 · EV_EDIT_DS:21 · EV_FORM_CONTAINER:22 · EV_EDIT_MODE:23 · EV_BRIGHT_PAST:24 · EV_ANNUAL_VIEW:25 · EV_ANNUAL_FILTER_HIDDEN:26 · EV_FILTER_GROUPS:35 · EV_FILTER_SHORT:41 · EV_FILTER_COLOR:43 · EV_FILTER_SEP_AFTER:46 · EV_FILTER_CYCLE:47 · EV_PREV_VIEW:65 · EV_QUAD_YEAR:66 · EV_QUAD_MONTH:67 · EV_TO_SUBTAB:68 · EV_TYPES_FILTER:69 · EV_TYPES_PAST:70 · EV_LIST_SORT:71 · EV_LIST_SEARCH:72 · EV_COLORS:73 · EVENTS:74 · EV_ALARM_SK:103 · EV_ALARMS_SET:104 · EV_NO_RUT:196 · EV_MAX_BAR_DIA:252 · EV_MARK_ORDER:359 · EV_MAX_PUNT_DIA:401 · EV_MAX_RUT_DIA:402 · EV_CAL_CORNER_STACK:405 · EV_MAX_VIP_DIA:407 · EV_CAL_VIP_MAX:408 · EV_UP_SHOW_RUT:410 · EV_UP_SHOW_BODA:411 · EV_BAR_Z:463 · EV_COMPARTE_DIA:467 · EV_BAR_RANK:635 · EV_MNS:749 · EV_CAR:792 · EV_TRANSPORTES:812 · EV_TRANS_EMOJI:819 · EV_DATE_INDEX:886
 
-**Funciones:** evCycleFilters:48 · evFilterGroup:54 · saveEvents:98 · loadEvAlarms:105 · saveEvAlarms:106 · _findBdayByEvId:107 · isEvAlarmSet:119 · setEvAlarmState:125 · evDk:132 · _evClampDate:141 · eventOccursOn:145 · getEventsOn:189 · evSignature:204 · evMergeIncoming:214 · evMergeMsg:239 · _fmtDayEs:251 · evBarLimitExceeded:253 · evDayLimitExceeded:263 · rutDayCount:299 · hasUpcomingEvent:306 · updateEventsBtn:315 · evDefaultShape:329 · evMarkerHtml:337 · evMorePlusHtml:353 · evMarkPriority:360 · evBodaMinutes:368 · evSortMarks:379 · ev0:380 · evAnnualXsHtml:412 · vipStarSvgHtml:422 · vipIconHtml:431 · evIsoDate:437 · _isVipBdayTooFar:438 · evUpcomingMarkHtml:445 · _evRowOcc:464 · evComparteDia:468 · _evSoloSeRozan:473 · _evTrozosSeRozan:484 · _evAssignRow:492 · evBarTravelTimes:506 · _evMarcarMitades:511 · _evMitadesStyle:531 · evBarZ:538 · _evBarSegments:542 · _evBarBand:566 · _evBarSegmentStyle:572 · _evBarExtent:577 · _evRoundedOutline:588 · near:597 · _evBarMutedColor:617 · _evBarPast:622 · _evSteppedBar:636 · wholeX:651 · position:667 · _evMonthBarTitle:692 · width:702 · _evMonthBarTitleRepeats:720 · _evAnnualCtx:750 · visible:751 · _evLoadPuentes:769 · _evScheduleRemove:797 · _evCancelRemove:798 · evStartTime:819 · evCompareTime:825 · evEndTime:826 · evTimeLabel:833 · evTramos:840 · evTramoTexto:851 · evMinutosDe:858 · _positionEvBright:868 · withEventDateIndex:885
+**Funciones:** evCycleFilters:48 · evFilterGroup:54 · saveEvents:98 · loadEvAlarms:105 · saveEvAlarms:106 · _findBdayByEvId:107 · isEvAlarmSet:119 · setEvAlarmState:125 · evDk:132 · _evClampDate:141 · eventOccursOn:145 · getEventsOn:189 · evSignature:204 · evMergeIncoming:214 · evMergeMsg:239 · _fmtDayEs:251 · evBarLimitExceeded:253 · evDayLimitExceeded:263 · rutDayCount:299 · hasUpcomingEvent:306 · updateEventsBtn:315 · evDefaultShape:329 · evMarkerHtml:337 · evMorePlusHtml:353 · evMarkPriority:360 · evBodaMinutes:368 · evSortMarks:379 · ev0:380 · evAnnualXsHtml:412 · vipStarSvgHtml:422 · vipIconHtml:431 · evIsoDate:437 · _isVipBdayTooFar:438 · evUpcomingMarkHtml:445 · _evRowOcc:464 · evComparteDia:468 · _evSoloSeRozan:473 · _evTrozosSeRozan:484 · _evAssignRow:492 · evBarTravelTimes:506 · _evMarcarMitades:511 · _evMitadesStyle:531 · evBarZ:538 · _evBarSegments:542 · _evBarBand:566 · _evBarSegmentStyle:572 · _evBarExtent:577 · _evRoundedOutline:588 · near:597 · _evBarMutedColor:617 · _evBarPast:622 · _evSteppedBar:636 · wholeX:651 · position:669 · _evMonthBarTitle:694 · width:704 · _evMonthBarTitleRepeats:722 · _evAnnualCtx:752 · visible:753 · _evLoadPuentes:771 · _evScheduleRemove:799 · _evCancelRemove:800 · evStartTime:821 · evCompareTime:827 · evEndTime:828 · evTimeLabel:835 · evTramos:842 · evTramoTexto:853 · evMinutosDe:860 · _positionEvBright:870 · withEventDateIndex:887
 
 ### js/export-files.js  _(91 líneas)_
 **Estado global:** EXPORT_DIRECTORY:3 · EXPORT_DIRECTORY_LABEL:4 · EXPORT_DIRECTORY_READY:5 · EXPORT_NAME_LAST:6
@@ -730,7 +730,7 @@
 **Rangos por prefijo de clase:**
 .bd-alarm:26-74 · .bd-detail:93-100 · .bday-hdr:6-6 · .bday-upcoming:24-24 · .bday-vip:23-23 · .ev-alarm:49-55 · .ev-hdr:7-7 · .ev-upcoming:29-32 · .macro-section:77-78 · .macro-url:79-81 · .nav-bar:3-91 · .overlay-nav:2-4 · .sy-puente:14-21 · .sy-tab:9-12
 
-### css/source/event-panels.css  _(472 líneas)_
+### css/source/event-panels.css  _(475 líneas)_
 
 **Secciones:**
 
@@ -771,10 +771,11 @@
 - Solo el contenido de la ficha acompaña el dedo.:422
 - Las etiquetas comparten la línea de Título/Notas; solo el dato ocupa la tarjeta.:431
 - Alarma evento: campanas dibujadas (bellIconHtml) en título, estado, hora y Crear alarma.:465
-- Calendario 1 mes: la barra fina que cruza una gruesa baja 5 px para pasar entera su borde inferior.:470
+- Estado: sin configurar, gris y tachada; configurada, rellena en amarillo con una transición suave.:468
+- Calendario 1 mes: la barra fina que cruza una gruesa baja 5 px para pasar entera su borde inferior.:473
 
 **Rangos por prefijo de clase:**
-.data-btn:2-2 · .ev-alarm:275-464 · .ev-ann:97-99 · .ev-annual:161-183 · .ev-badge:209-209 · .ev-badges:62-62 · .ev-bar:133-133 · .ev-bars:55-55 · .ev-bright:156-198 · .ev-btn:247-259 · .ev-car:77-440 · .ev-category:435-438 · .ev-cell:169-205 · .ev-char:236-236 · .ev-checkbox:241-241 · .ev-chip:114-114 · .ev-colors:237-237 · .ev-date:238-238 · .ev-day:65-124 · .ev-delete:441-441 · .ev-detail:261-442 · .ev-edit:252-253 · .ev-event:384-390 · .ev-field:230-231 · .ev-fixed:391-397 · .ev-form:225-420 · .ev-hdr:3-5 · .ev-input:232-233 · .ev-io:278-279 · .ev-kind:439-439 · .ev-large:368-375 · .ev-list:14-223 · .ev-main:6-6 · .ev-management:316-318 · .ev-month:22-471 · .ev-multi:59-177 · .ev-num:207-207 · .ev-otros:75-129 · .ev-part:186-186 · .ev-pending:35-53 · .ev-puente:165-165 · .ev-quad:200-201 · .ev-repeat:242-242 · .ev-routine:443-443 · .ev-rut:120-445 · .ev-schedule:413-434 · .ev-stepped:158-160 · .ev-textarea:234-235 · .ev-title:139-153 · .ev-toggle:239-240 · .ev-types:17-19 · .ev-view:4-8 · .ev-wd:244-245 · .ev-week:28-163 · .ev-weekday:243-243 · .rut-marker:116-119 · .rut-week:450-452 · .rut-wpick:453-457 · .swipe-content:448-448 · .sy-body:447-447
+.data-btn:2-2 · .ev-alarm:275-464 · .ev-ann:97-99 · .ev-annual:161-183 · .ev-badge:209-209 · .ev-badges:62-62 · .ev-bar:133-133 · .ev-bars:55-55 · .ev-bright:156-198 · .ev-btn:247-259 · .ev-car:77-440 · .ev-category:435-438 · .ev-cell:169-205 · .ev-char:236-236 · .ev-checkbox:241-241 · .ev-chip:114-114 · .ev-colors:237-237 · .ev-date:238-238 · .ev-day:65-124 · .ev-delete:441-441 · .ev-detail:261-442 · .ev-edit:252-253 · .ev-event:384-390 · .ev-field:230-231 · .ev-fixed:391-397 · .ev-form:225-420 · .ev-hdr:3-5 · .ev-input:232-233 · .ev-io:278-279 · .ev-kind:439-439 · .ev-large:368-375 · .ev-list:14-223 · .ev-main:6-6 · .ev-management:316-318 · .ev-month:22-474 · .ev-multi:59-177 · .ev-num:207-207 · .ev-otros:75-129 · .ev-part:186-186 · .ev-pending:35-53 · .ev-puente:165-165 · .ev-quad:200-201 · .ev-repeat:242-242 · .ev-routine:443-443 · .ev-rut:120-445 · .ev-schedule:413-434 · .ev-stepped:158-160 · .ev-textarea:234-235 · .ev-title:139-153 · .ev-toggle:239-240 · .ev-types:17-19 · .ev-view:4-8 · .ev-wd:244-245 · .ev-week:28-163 · .ev-weekday:243-243 · .rut-marker:116-119 · .rut-week:450-452 · .rut-wpick:453-457 · .swipe-content:448-448 · .sy-body:447-447
 
 ### css/source/dialogs-responsive.css  _(163 líneas)_
 
@@ -868,7 +869,7 @@
 **Rangos por prefijo de clase:**
 .ev-shape:19-19 · .rut-add:82-82 · .rut-card:72-80 · .rut-day:88-89 · .rut-days:87-87 · .rut-dot:75-75 · .rut-first:16-16 · .rut-flex:13-21 · .rut-hist:91-94 · .rut-hpd:2-5 · .rut-icon:7-11 · .rut-name:76-76 · .rut-pct:81-81 · .rut-plan:22-71 · .rut-scope:124-128 · .rut-sec:12-12 · .rut-session:47-69 · .rut-sug:83-86 · .rut-susp:90-90 · .rut-tag:77-78 · .rut-vacio:79-79 · .rut-week:98-135
 
-### css/source/shared-refinements.css  _(1015 líneas)_
+### css/source/shared-refinements.css  _(1017 líneas)_
 
 **Secciones:**
 
@@ -876,64 +877,63 @@
 - Diálogo: modo de importación (añadir vs reemplazar):16
 - PRINT:29
 - Separacion de siluetas incluso entre grosores distintos.:49
-- El borde de fondo separa barras que se solapan; una barra sola va directamente sobre el calendario.:50
-- Controles tactiles: mismo minimo en filtros y navegacion, sin agrandar marcadores.:61
-- Editar: tono comun, con geometria propia de cada pantalla.:71
-- Marca oficial con transparencia; conserva contraste en ambos temas.:85
-- Geometría constante aunque una subpestaña tenga más contenido y scroll.:105
-- Catálogos: cabecera de sección, ficha y controles siempre en el mismo orden.:123
-- Cada opción en una fila: nombre, Por defecto, interruptor de activo y lápiz.:126
-- Las tres vistas de Cumpleaños comparten el naranja en ambos temas.:160
-- Text edits retain the solid orange; only standalone pencils use a tint.:169
-- Estilo «Suave» (Ajustes, v575): Editar con fondo claro, contorno y texto naranja.:172
-- Etiquetas y casillas comparten tono dentro de Eventos, tambien en sus hojas.:179
-- Canceladas: visibles solo en las vistas de detalle, con marca y tono apagado.:246
-- Formulario de rutina: ritmo y etiquetas comunes, sin alterar otros paneles.:261
-- Cancelaciones sutiles: el calendario mensual conserva el color original.:271
-- Pestañas de Eventos: la seleccion solo intensifica el fondo.:283
-- Titulo y estado separados para que "saltada" nunca quede tachado.:308
-- Casillas vacias: mantener el tono de su etiqueta o su color explicito.:318
-- El titulo queda dentro del borde de 1.5px de su caja continua.:323
-- Economia, Fiscal y Escenarios: tono constante, seleccion por fondo.:329
-- Los SVG comparten caja; Home solo es mas grande con los iconos originales.:346
-- Una identidad de color por ventana para ambos juegos de iconos.:350
-- Símbolos de trazo (lineIconHtml): tamaño del texto; el color lo da la ventana.:354
-- Mes y titulo fijo comparten una referencia de altura: sin franja abierta.:382
-- Semanas enviadas en claro: verdes suaves, sin pastillas oscuras.:390
-- Borde discreto para identificar semanas enviadas en ambos temas.:395
-- Filtros junto al buscador sin ensanchar la ventana movil.:399
-- Configuracion de tarifa: controles verdes y valores neutros.:413
-- Aire entre dias; el hueco entre eventos del mismo dia se conserva.:431
-- Texto del trayecto alineado con el titulo, sin mover las tarjetas puntuales.:448
-- Controles de plegado compartidos: superficie, foco y chevrón dibujado.:451
-- Los controles de cumpleaños heredan el tema de la vista que los aloja.:473
-- Calendario mensual: malla tranquila; conserva la geometría de eventos y puentes.:485
-- La cabecera sigue su mes; hoy comparte el acento de cumpleaños.:509
-- Lista de cumpleaños: etiquetas opcionales y acceso a hoy junto al mes.:521
-- Controles compactos y paneles estables: solo se desplaza su contenido.:548
-- Buscador y filtro comparten fila; las opciones conservan todo el ancho.:591
-- Ficha compacta, acciones compartidas y fecha sin controles nativos.:635
-- Cumpleaños: jerarquía por espacios y edición junto a cada campo.:669
-- Todas las personas de hoy comparten acento; solo la primera lleva la línea.:692
-- Separadores discretos con aire y alarma dentro de su propia sección.:698
-- Ficha de cumpleaños: paneles como en Próximos, sin separadores sueltos.:707
-- Controles de cumpleaños: aire en los bordes y símbolos sin alterar las filas.:729
-- Cumpleaños: resumen abierto y paneles blancos con acento suave.:740
-- Fichas ajustadas a su contenido y acciones con tonos suaves.:752
-- Lista de cumpleaños: controles compactos y edición por etiqueta.:805
-- Todos: búsqueda y categoría a ancho completo, ordenación segmentada.:836
-- Centro geométrico del panel: ambos extremos reservan el mismo ancho.:856
-- Configuración personal: grupos de registros con edición explícita.:907
-- Filtros: contorno de identidad, nunca relleno gris al seleccionar.:923
-- Próximos: el selector de cumpleaños conserva su posición al alternar.:933
-- Estadísticas: período explícito y días únicos.:939
-- v457: selección de categoría separada de su desplegable.:965
-- Mantener la misma composición de texto antes, durante y después del swipe.:978
-- Navegación cuadrada, calendarios y accesos de consulta (v481).:984
-- Conservar fuentes y controles a su tamaño habitual, también en móviles estrechos.:988
+- Controles tactiles: mismo minimo en filtros y navegacion, sin agrandar marcadores.:63
+- Editar: tono comun, con geometria propia de cada pantalla.:73
+- Marca oficial con transparencia; conserva contraste en ambos temas.:87
+- Geometría constante aunque una subpestaña tenga más contenido y scroll.:107
+- Catálogos: cabecera de sección, ficha y controles siempre en el mismo orden.:125
+- Cada opción en una fila: nombre, Por defecto, interruptor de activo y lápiz.:128
+- Las tres vistas de Cumpleaños comparten el naranja en ambos temas.:162
+- Text edits retain the solid orange; only standalone pencils use a tint.:171
+- Estilo «Suave» (Ajustes, v575): Editar con fondo claro, contorno y texto naranja.:174
+- Etiquetas y casillas comparten tono dentro de Eventos, tambien en sus hojas.:181
+- Canceladas: visibles solo en las vistas de detalle, con marca y tono apagado.:248
+- Formulario de rutina: ritmo y etiquetas comunes, sin alterar otros paneles.:263
+- Cancelaciones sutiles: el calendario mensual conserva el color original.:273
+- Pestañas de Eventos: la seleccion solo intensifica el fondo.:285
+- Titulo y estado separados para que "saltada" nunca quede tachado.:310
+- Casillas vacias: mantener el tono de su etiqueta o su color explicito.:320
+- El titulo queda dentro del borde de 1.5px de su caja continua.:325
+- Economia, Fiscal y Escenarios: tono constante, seleccion por fondo.:331
+- Los SVG comparten caja; Home solo es mas grande con los iconos originales.:348
+- Una identidad de color por ventana para ambos juegos de iconos.:352
+- Símbolos de trazo (lineIconHtml): tamaño del texto; el color lo da la ventana.:356
+- Mes y titulo fijo comparten una referencia de altura: sin franja abierta.:384
+- Semanas enviadas en claro: verdes suaves, sin pastillas oscuras.:392
+- Borde discreto para identificar semanas enviadas en ambos temas.:397
+- Filtros junto al buscador sin ensanchar la ventana movil.:401
+- Configuracion de tarifa: controles verdes y valores neutros.:415
+- Aire entre dias; el hueco entre eventos del mismo dia se conserva.:433
+- Texto del trayecto alineado con el titulo, sin mover las tarjetas puntuales.:450
+- Controles de plegado compartidos: superficie, foco y chevrón dibujado.:453
+- Los controles de cumpleaños heredan el tema de la vista que los aloja.:475
+- Calendario mensual: malla tranquila; conserva la geometría de eventos y puentes.:487
+- La cabecera sigue su mes; hoy comparte el acento de cumpleaños.:511
+- Lista de cumpleaños: etiquetas opcionales y acceso a hoy junto al mes.:523
+- Controles compactos y paneles estables: solo se desplaza su contenido.:550
+- Buscador y filtro comparten fila; las opciones conservan todo el ancho.:593
+- Ficha compacta, acciones compartidas y fecha sin controles nativos.:637
+- Cumpleaños: jerarquía por espacios y edición junto a cada campo.:671
+- Todas las personas de hoy comparten acento; solo la primera lleva la línea.:694
+- Separadores discretos con aire y alarma dentro de su propia sección.:700
+- Ficha de cumpleaños: paneles como en Próximos, sin separadores sueltos.:709
+- Controles de cumpleaños: aire en los bordes y símbolos sin alterar las filas.:731
+- Cumpleaños: resumen abierto y paneles blancos con acento suave.:742
+- Fichas ajustadas a su contenido y acciones con tonos suaves.:754
+- Lista de cumpleaños: controles compactos y edición por etiqueta.:807
+- Todos: búsqueda y categoría a ancho completo, ordenación segmentada.:838
+- Centro geométrico del panel: ambos extremos reservan el mismo ancho.:858
+- Configuración personal: grupos de registros con edición explícita.:909
+- Filtros: contorno de identidad, nunca relleno gris al seleccionar.:925
+- Próximos: el selector de cumpleaños conserva su posición al alternar.:935
+- Estadísticas: período explícito y días únicos.:941
+- v457: selección de categoría separada de su desplegable.:967
+- Mantener la misma composición de texto antes, durante y después del swipe.:980
+- Navegación cuadrada, calendarios y accesos de consulta (v481).:986
+- Conservar fuentes y controles a su tamaño habitual, también en móviles estrechos.:990
 
 **Rangos por prefijo de clase:**
-.alarm-now:1011-1011 · .alarm-panel:1008-1010 · .app-update:686-688 · .bd-detail:608-609 · .bd-panel:562-857 · .bday-alarm:824-828 · .bday-category:534-703 · .bday-date:643-738 · .bday-detail:576-827 · .bday-edit:809-809 · .bday-filter:525-600 · .bday-first:546-546 · .bday-form:681-682 · .bday-group:522-685 · .bday-hdr:161-162 · .bday-header:156-475 · .bday-label:552-552 · .bday-list:531-731 · .bday-month:177-743 · .bday-name:610-690 · .bday-next:97-98 · .bday-no:582-582 · .bday-person:529-575 · .bday-show:533-637 · .bday-sub:288-289 · .bday-today:515-730 · .bday-upcoming:55-500 · .bday-vip:501-850 · .boda-catalog:78-83 · .boda-cfg:124-147 · .boda-config:74-121 · .boda-date:149-167 · .boda-day:111-111 · .boda-field:112-117 · .boda-mini:64-64 · .boda-pfilters:58-59 · .boda-stat:1012-1012 · .boda-sticky:75-144 · .boda-teachers:99-99 · .contact-add:919-919 · .contact-entry:912-917 · .contact-group:909-911 · .contact-remove:918-918 · .data-actions:347-347 · .data-btn:348-362 · .econ-equiv:469-469 · .econ-tab:330-334 · .econ-tariff:414-471 · .energy-tariff:460-462 · .est-nav:332-333 · .ev-alarm:759-760 · .ev-annual:504-504 · .ev-bday:290-538 · .ev-bright:450-450 · .ev-btn:761-762 · .ev-calendar:985-1000 · .ev-current:1002-1002 · .ev-del:13-14 · .ev-filter:780-970 · .ev-hairdresser:1006-1007 · .ev-list:2-974 · .ev-month:486-1005 · .ev-multi:51-69 · .ev-rut:247-314 · .ev-search:3-7 · .ev-sort:8-54 · .ev-stat:940-976 · .ev-type:435-437 · .ev-types:434-795 · .ev-up:274-937 · .ev-upcoming:938-962 · .ev-view:63-63 · .ev-wk:229-449 · .export-choice:765-947 · .export-folder:745-777 · .fiscal-hdr:508-508 · .fiscal-hip:411-412 · .fiscal-tab:331-331 · .hip-rate:477-481 · .hip-ro:505-506 · .imp-mode:17-27 · .invoice-field:960-960 · .invoice-sheet:880-880 · .line-icon:355-356 · .macro-url:67-67 · .nav-icon:370-378 · .nav-pro:341-353 · .nav-style:368-368 · .panel-header:858-859 · .personal-copy:896-896 · .personal-data:895-902 · .personal-note:920-952 · .personal-notes:953-957 · .rate-input:46-46 · .rut-addition:209-226 · .rut-agenda:223-224 · .rut-cancelled:250-309 · .rut-done:763-764 · .rut-history:193-244 · .rut-hpd:191-191 · .rut-icon:175-176 · .rut-recovery:218-227 · .rut-session:228-228 · .rut-skipped:310-311 · .rut-week:192-192 · .selected:376-376 · .settings-copy:888-891 · .settings-details:100-102 · .settings-edit:68-908 · .settings-editor:865-903 · .settings-field:886-905 · .settings-is:875-982 · .settings-menu:446-446 · .sw-upd:898-898 · .sy-back:37-37 · .sy-body:35-541 · .sy-card:41-41 · .sy-header:36-476 · .sy-lbl:40-40 · .sy-period:420-427 · .sy-table:42-42 · .sy-tr:43-43 · .sy-val:39-39 · .sy-year:38-38 · .week-action:852-853 · .week-card:396-396 · .weeks-container:979-979 · .wm-logo:86-254
+.alarm-now:1013-1013 · .alarm-panel:1010-1012 · .app-update:688-690 · .bd-detail:610-611 · .bd-panel:564-859 · .bday-alarm:826-830 · .bday-category:536-705 · .bday-date:645-740 · .bday-detail:578-829 · .bday-edit:811-811 · .bday-filter:527-602 · .bday-first:548-548 · .bday-form:683-684 · .bday-group:524-687 · .bday-hdr:163-164 · .bday-header:158-477 · .bday-label:554-554 · .bday-list:533-733 · .bday-month:179-745 · .bday-name:612-692 · .bday-next:99-100 · .bday-no:584-584 · .bday-person:531-577 · .bday-show:535-639 · .bday-sub:290-291 · .bday-today:517-732 · .bday-upcoming:57-502 · .bday-vip:503-852 · .boda-catalog:80-85 · .boda-cfg:126-149 · .boda-config:76-123 · .boda-date:151-169 · .boda-day:113-113 · .boda-field:114-119 · .boda-mini:66-66 · .boda-pfilters:60-61 · .boda-stat:1014-1014 · .boda-sticky:77-146 · .boda-teachers:101-101 · .contact-add:921-921 · .contact-entry:914-919 · .contact-group:911-913 · .contact-remove:920-920 · .data-actions:349-349 · .data-btn:350-364 · .econ-equiv:471-471 · .econ-tab:332-336 · .econ-tariff:416-473 · .energy-tariff:462-464 · .est-nav:334-335 · .ev-alarm:761-762 · .ev-annual:52-506 · .ev-bday:292-540 · .ev-bright:452-452 · .ev-btn:763-764 · .ev-calendar:987-1002 · .ev-current:1004-1004 · .ev-del:13-14 · .ev-filter:782-972 · .ev-hairdresser:1008-1009 · .ev-list:2-976 · .ev-month:53-1007 · .ev-multi:54-71 · .ev-rut:249-316 · .ev-search:3-7 · .ev-sort:8-56 · .ev-stat:942-978 · .ev-type:437-439 · .ev-types:436-797 · .ev-up:276-939 · .ev-upcoming:940-964 · .ev-view:65-65 · .ev-wk:231-451 · .export-choice:767-949 · .export-folder:747-779 · .fiscal-hdr:510-510 · .fiscal-hip:413-414 · .fiscal-tab:333-333 · .hip-rate:479-483 · .hip-ro:507-508 · .imp-mode:17-27 · .invoice-field:962-962 · .invoice-sheet:882-882 · .line-icon:357-358 · .macro-url:69-69 · .nav-icon:372-380 · .nav-pro:343-355 · .nav-style:370-370 · .panel-header:860-861 · .personal-copy:898-898 · .personal-data:897-904 · .personal-note:922-954 · .personal-notes:955-959 · .rate-input:46-46 · .rut-addition:211-228 · .rut-agenda:225-226 · .rut-cancelled:252-311 · .rut-done:765-766 · .rut-history:195-246 · .rut-hpd:193-193 · .rut-icon:177-178 · .rut-recovery:220-229 · .rut-session:230-230 · .rut-skipped:312-313 · .rut-week:194-194 · .selected:378-378 · .settings-copy:890-893 · .settings-details:102-104 · .settings-edit:70-910 · .settings-editor:867-905 · .settings-field:888-907 · .settings-is:877-984 · .settings-menu:448-448 · .sw-upd:900-900 · .sy-back:37-37 · .sy-body:35-543 · .sy-card:41-41 · .sy-header:36-478 · .sy-lbl:40-40 · .sy-period:422-429 · .sy-table:42-42 · .sy-tr:43-43 · .sy-val:39-39 · .sy-year:38-38 · .week-action:854-855 · .week-card:398-398 · .weeks-container:981-981 · .wm-logo:88-256
 
 ### css/source/home-sharing.css  _(177 líneas)_
 

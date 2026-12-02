@@ -221,6 +221,7 @@ function _renderEvMonthCard(m,yr,o){
     wMulti.forEach(function(it){
       it.row=0;
       it.labelTop=evBarSize(it.ev)==='lg'&&wMulti.some(function(other){return evBarSize(other.ev)==='md'&&other.cs<=it.ce&&other.ce>=it.cs;});
+      it.under=wMulti.some(function(other){return other!==it&&EV_BAR_RANK[evBarSize(other.ev)]>EV_BAR_RANK[evBarSize(it.ev)]&&other.cs<=it.ce&&other.ce>=it.cs;});
     });
     _evMarcarMitades(wMulti);
     h+='<div class="ev-annual-week-outer">';
@@ -313,7 +314,7 @@ function _renderEvMonthCard(m,yr,o){
           var med=_evMitadesStyle({cs:tr.cs,ce:tr.ce,
             halfL:it.halfL&&tr.cs===it.cs,halfR:it.halfR&&tr.ce===it.ce});
           var past=_evBarPast({cs:tr.cs,ce:tr.ce,halfL:it.halfL&&tr.cs===it.cs,halfR:it.halfR&&tr.ce===it.ce},wk,today);
-          h+='<div class="ev-annual-mbar '+evBarSizeCls(it.ev)+(!tr.overlap?' ev-bar-alone':'')+sc+past.cls+(it.labelTop?' ev-label-top':'')+'" data-id="'+it.ev.id+'"'
+          h+='<div class="ev-annual-mbar '+evBarSizeCls(it.ev)+(!tr.overlap?' ev-bar-alone':'')+(it.under?' ev-bar-under':'')+sc+past.cls+(it.labelTop?' ev-label-top':'')+'" data-id="'+it.ev.id+'"'
             +' style="grid-column:'+(tr.cs+1)+'/'+(tr.ce+2)+';grid-row:1'
             +';z-index:'+evBarZ(it.ev)
             +';border:1px solid '+dc+';background:'+fakeTrans(dc,0.65)+extra+med+past.style

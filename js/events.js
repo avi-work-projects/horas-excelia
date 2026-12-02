@@ -655,11 +655,13 @@ function _evSteppedBar(it,segments,annual,showTitle,week,today){
   allPts.slice().reverse().forEach(function(p){allVertices.push([p.end,p.bottom],[p.x,p.bottom]);});
   var wholePath=_evRoundedOutline(allVertices,60/(annual?allDays:allVisible),annual?30:60,annual?allDays:allVisible,
     it.starts&&allFirst.cs===it.cs,it.ends&&allLast.ce===it.ce,!annual&&!isEvMultiDayPlan(it.ev)?60:null);
-  /* El borde de fondo solo separa barras que se solapan; sobre el calendario no se dibuja. */
+  /* El borde de fondo solo lo lleva la barra que queda encima de otra más gruesa,
+     en los tramos donde se solapan; abajo se recorta lo que en el mes baja por
+     debajo de la barra gruesa (ev-bar-under), para que nunca quede sobre el fondo. */
   var haloPath='<path d="'+wholePath+'" fill="none" stroke="var(--bg)" stroke-width="4" vector-effect="non-scaling-stroke"/>';
-  var halo=segments.filter(function(tr){return tr.overlap;}).map(function(tr){
-    return '<g style="clip-path:inset(0 '+(100-wholeX(tr.ce+1)/10)+'% 0 '+(wholeX(tr.cs)/10)+'%)">'+haloPath+'</g>';
-  }).join('');
+  var halo=it.under?segments.filter(function(tr){return tr.overlap;}).map(function(tr){
+    return '<g style="clip-path:inset(0 '+(100-wholeX(tr.ce+1)/10)+'% '+(annual?0:7)+'px '+(wholeX(tr.cs)/10)+'%)">'+haloPath+'</g>';
+  }).join(''):'';
   return groups.map(function(g,gi){
     var first=g[0],last=g[g.length-1],days=last.ce-first.cs+1;
     var leftInset=it.halfL&&first.cs===it.cs?.5:0,rightInset=it.halfR&&last.ce===it.ce?.5:0;
@@ -681,7 +683,7 @@ function _evSteppedBar(it,segments,annual,showTitle,week,today){
     /* El titulo aprovecha toda la longitud si existe una franja comun. */
     if(commonBottom-commonTop>=70)label={x:0,end:1000,top:commonTop,bottom:commonBottom};
     var past=_evBarPast({cs:first.cs,ce:last.ce,halfL:it.halfL&&first.cs===it.cs,halfR:it.halfR&&last.ce===it.ce},week,today,first.dentro);
-    return '<div class="'+(annual?'ev-annual-mbar':'ev-multi-bar')+' ev-stepped-bar '+evBarSizeCls(it.ev)+(!annual&&it.under?' ev-bar-under':'')+(!annual&&!isEvMultiDayPlan(it.ev)?' ev-bar-day':'')+past.cls+'" data-id="'+it.ev.id+'"'
+    return '<div class="'+(annual?'ev-annual-mbar':'ev-multi-bar')+' ev-stepped-bar '+evBarSizeCls(it.ev)+(it.under?' ev-bar-under':'')+(!annual&&!isEvMultiDayPlan(it.ev)?' ev-bar-day':'')+past.cls+'" data-id="'+it.ev.id+'"'
       +' style="grid-column:'+(first.cs+1)+'/'+(last.ce+2)+';grid-row:1;z-index:'+evBarZ(it.ev)+med+past.style+'">'
       +'<svg viewBox="'+x0+' 0 '+Math.max(1,x1-x0)+' 1000" preserveAspectRatio="none" aria-hidden="true"'+(groups.length>1?' style="clip-path:inset(-8px '+(gi<groups.length-1?0:-8)+'px -8px '+(gi>0?0:-8)+'px)"':'')+'>'+halo+'<path d="'+wholePath+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(annual?1:1.5)+'" vector-effect="non-scaling-stroke"/></svg>'
       +(showTitle&&gi===titleGroup?'<span title="'+escHtml(it.ev.title)+'" style="left:'+label.x/10+'%;width:'+(label.end-label.x)/10+'%;top:'+label.top/10+'%;height:'+(label.bottom-label.top)/10+'%;'+(it.labelTop?'align-content:start;padding-top:1px;':'')+'">'+escHtml(it.ev.title)+'</span>':'')+'</div>';
