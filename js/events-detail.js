@@ -425,7 +425,7 @@ function renderEvAlarmPanel(ev,firstDate){
   var h='<div class="ev-alarm-overlay" id="evAlarmOv"><div class="bd-alarm-sheet">';
   h+='<div class="bd-alarm-handle"></div>';
   h+='<div class="bd-alarm-hdr"><button class="sy-back" id="evAlarmClose">&#8592;</button>';
-  h+='<div class="bd-alarm-title">&#128276; Alarma evento</div><div style="width:36px"></div></div>';
+  h+='<div class="bd-alarm-title">'+bellIconHtml('plain')+'Alarma evento</div><div style="width:36px"></div></div>';
   var note=ev.note&&ev.note.trim()?escHtml(ev.note):'<span style="opacity:.45;font-style:italic">Sin descripci\u00f3n</span>';
   var _ac=getEvDisplayColor(ev);
   /* El atajo a la ficha va PEGADO a la tarjeta del evento y con su mismo
@@ -448,7 +448,7 @@ function renderEvAlarmPanel(ev,firstDate){
   // Permanent 3-zone alarm marker
   h+='<label class="bd-alarm-marker-row" for="evAlarmMark">';
   h+='<span class="bd-alarm-marker-text">Marcar como configurada</span>';
-  h+='<span class="bd-alarm-marker-bell">'+(isSet?'&#128276;':'&#128277;')+'</span>';
+  h+='<span class="bd-alarm-marker-bell">'+bellIconHtml(isSet?'on':'off')+'</span>';
   h+='<input type="checkbox" role="switch" class="boda-switch" id="evAlarmMark"'+(isSet?' checked':'')+'>';
   h+='</label>';
   /* Atajos "1 h antes" / "30 min antes". Sirven para cualquier evento con
@@ -473,11 +473,11 @@ function renderEvAlarmPanel(ev,firstDate){
     h+='</div></div>';
   });
   h+='<div class="bd-alarm-row" style="margin:16px 0">';
-  h+='<span class="bd-alarm-row-lbl">&#128276; Hora de la alarma<br><span style="font-size:.65rem;opacity:.7">D\u00eda del evento: '+fd2(firstDate)+'</span></span>';
+  h+='<span class="bd-alarm-row-lbl">'+bellIconHtml('plain')+'Hora de la alarma<br><span style="font-size:.65rem;opacity:.7">D\u00eda del evento: '+fd2(firstDate)+'</span></span>';
   h+='<div class="bd-alarm-time"><input id="evAlarmH" type="number" min="0" max="23" value="'+_evT.h+'"><span class="bd-alarm-time-sep">:</span><input id="evAlarmM" type="number" min="0" max="59" value="'+String(_evT.m).padStart(2,'0')+'"></div>';
   h+='</div>';
   h+='<div class="ev-form-actions">';
-  h+='<button class="ev-btn primary ev-alarm-create" id="evAlarmCreate">&#128276; Crear alarma</button>';
+  h+='<button class="ev-btn primary ev-alarm-create" id="evAlarmCreate">'+bellIconHtml('plain')+'Crear alarma</button>';
   h+='<button class="action-edit action-edit-text ev-btn ev-edit-orange" id="evAlarmEdit">'+editPencilHtml()+' '+(ev._rut?'Editar rutina':'Editar evento')+'</button>';
   h+='</div></div></div>';
   return h;
@@ -517,7 +517,7 @@ function bindEvAlarmEvents(ev,firstDate){
     setEvAlarmState(ev.id,on);
     showToast(on?'✓ Alarma marcada como configurada':'Marca eliminada','success');
     var bellEl=document.querySelector('#evAlarmOv .bd-alarm-marker-bell');
-    if(bellEl)bellEl.innerHTML=on?'&#128276;':'&#128277;';
+    if(bellEl)bellEl.innerHTML=bellIconHtml(on?'on':'off');
     refreshEvents();
     if(typeof refreshBday==='function')refreshBday();
   });

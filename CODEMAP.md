@@ -730,7 +730,7 @@
 **Rangos por prefijo de clase:**
 .bd-alarm:26-74 · .bd-detail:93-100 · .bday-hdr:6-6 · .bday-upcoming:24-24 · .bday-vip:23-23 · .ev-alarm:49-55 · .ev-hdr:7-7 · .ev-upcoming:29-32 · .macro-section:77-78 · .macro-url:79-81 · .nav-bar:3-91 · .overlay-nav:2-4 · .sy-puente:14-21 · .sy-tab:9-12
 
-### css/source/event-panels.css  _(466 líneas)_
+### css/source/event-panels.css  _(470 líneas)_
 
 **Secciones:**
 
@@ -770,6 +770,7 @@
 - Formulario de evento: marco fijo, texto a la izquierda y agenda a la derecha.:382
 - Solo el contenido de la ficha acompaña el dedo.:422
 - Las etiquetas comparten la línea de Título/Notas; solo el dato ocupa la tarjeta.:431
+- Alarma evento: campanas dibujadas (bellIconHtml) en título, estado, hora y Crear alarma.:465
 
 **Rangos por prefijo de clase:**
 .data-btn:2-2 · .ev-alarm:275-464 · .ev-ann:97-99 · .ev-annual:161-183 · .ev-badge:209-209 · .ev-badges:62-62 · .ev-bar:133-133 · .ev-bars:55-55 · .ev-bright:156-198 · .ev-btn:247-259 · .ev-car:77-440 · .ev-category:435-438 · .ev-cell:169-205 · .ev-char:236-236 · .ev-checkbox:241-241 · .ev-chip:114-114 · .ev-colors:237-237 · .ev-date:238-238 · .ev-day:65-124 · .ev-delete:441-441 · .ev-detail:261-442 · .ev-edit:252-253 · .ev-event:384-390 · .ev-field:230-231 · .ev-fixed:391-397 · .ev-form:225-420 · .ev-hdr:3-5 · .ev-input:232-233 · .ev-io:278-279 · .ev-kind:439-439 · .ev-large:368-375 · .ev-list:14-223 · .ev-main:6-6 · .ev-management:316-318 · .ev-month:22-155 · .ev-multi:59-177 · .ev-num:207-207 · .ev-otros:75-129 · .ev-part:186-186 · .ev-pending:35-53 · .ev-puente:165-165 · .ev-quad:200-201 · .ev-repeat:242-242 · .ev-routine:443-443 · .ev-rut:120-445 · .ev-schedule:413-434 · .ev-stepped:158-160 · .ev-textarea:234-235 · .ev-title:139-153 · .ev-toggle:239-240 · .ev-types:17-19 · .ev-view:4-8 · .ev-wd:244-245 · .ev-week:28-163 · .ev-weekday:243-243 · .rut-marker:116-119 · .rut-week:450-452 · .rut-wpick:453-457 · .swipe-content:448-448 · .sy-body:447-447
