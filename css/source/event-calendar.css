@@ -300,14 +300,19 @@
 .ev-annual-vt-btn.active{border-color:var(--accent);background:var(--accent-glow);color:var(--accent-bright)}
 /* ── Dropdown de vista anual ── */
 .ev-ann-vd-wrap{position:relative;flex:1}
-.ev-ann-vd-btn{display:flex;align-items:center;justify-content:center;width:100%;height:28px;border:1px solid var(--accent);border-radius:14px;background:var(--accent-glow);color:var(--accent-bright);font-size:.68rem;cursor:pointer;transition:all .15s;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-ann-vd-btn{display:flex;align-items:center;justify-content:center;width:100%;height:28px;border:1px solid color-mix(in srgb,var(--c-green) 55%,var(--border));border-radius:14px;background:color-mix(in srgb,var(--c-green) 9%,var(--surface));color:var(--c-green);font-weight:600;font-size:.68rem;cursor:pointer;transition:all .15s;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ev-ann-vd-btn .ev-tax-chevron{width:6px;height:6px;margin-left:7px;flex:none}
 .ev-ann-vd-menu{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:30;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;display:none;flex-direction:column;min-width:180px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .ev-ann-vd-menu.open{display:flex}
 .ev-ann-vd-opt{display:flex;align-items:center;padding:10px 14px;font-size:.72rem;color:var(--text-muted);text-align:left;background:none;border:none;cursor:pointer;border-bottom:1px solid var(--border);transition:background .1s}
 .ev-ann-vd-opt:last-child{border-bottom:none}
 .ev-ann-vd-opt:active,.ev-ann-vd-opt:hover{background:var(--surface2)}
-.ev-ann-vd-opt.active{color:var(--accent-bright);font-weight:600;background:var(--accent-glow)}
+.ev-ann-vd-opt.active{color:var(--text);font-weight:700;background:color-mix(in srgb,var(--vd-tone,var(--c-green)) 10%,var(--surface))}
+/* Cada opción con el color de lo que enseña: puentes, vacaciones, festivos. */
+.ev-vd-puentes{--vd-tone:var(--puente)}.ev-vd-vacaciones{--vd-tone:var(--vacaciones)}.ev-vd-festivos{--vd-tone:var(--festivo)}.ev-vd-fiestas{--vd-tone:var(--vacaciones)}.ev-vd-none{--vd-tone:var(--text-muted)}
+.ev-ann-vd-opt .line-icon,.ev-ann-vd-btn .line-icon{color:var(--vd-tone)}
+.ev-ann-vd-opt.ev-vd-fiestas .line-icon,.ev-ann-vd-btn.ev-vd-fiestas .line-icon{color:var(--festivo)}
+:is(.ev-ann-vd-opt,.ev-ann-vd-btn) .tone-vac{color:var(--vacaciones)}:is(.ev-ann-vd-opt,.ev-ann-vd-btn) .tone-fest{color:var(--festivo)}
 /* Linea que separa los chips de eventos grandes de los puntuales */
 .ev-filter-sep{width:1px;align-self:stretch;margin:2px 1px;background:var(--border-light);flex:0 0 auto}
 .ev-annual-filter-row{display:flex;gap:clamp(3px,1vw,6px);flex-wrap:nowrap;padding-bottom:2px}

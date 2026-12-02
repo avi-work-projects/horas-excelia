@@ -73,9 +73,10 @@
 .econ-sub-tab.active{border-bottom-color:var(--accent);color:var(--accent-bright);font-weight:600}
 .rut-sub-tabs{--section-tab-tone:#eceff5}
 :is([data-theme="light"],[data-theme="grey"]) .rut-sub-tabs{--section-tab-tone:#1f2937}
-.ev-sub-puentes{--section-tab-tone:#f291c3}
-:is([data-theme="light"],[data-theme="grey"]) .ev-sub-puentes{--section-tab-tone:#b83276}
+.ev-sub-puentes{--section-tab-tone:var(--puente)}
 .ev-sub-timeoff{--section-tab-tone:var(--vacaciones)}
+.ev-sub-timeoff .tone-vac{color:var(--vacaciones)}.ev-sub-timeoff .tone-fest{color:var(--festivo)}
+.econ-sub-tab.ev-sub-timeoff.active{border-image:linear-gradient(90deg,var(--vacaciones) 50%,var(--festivo) 50%) 1}
 .rut-sub-tabs .econ-sub-tab,.econ-sub-tab.ev-sub-puentes,.econ-sub-tab.ev-sub-timeoff{color:var(--section-tab-tone);font-weight:600}
 .rut-sub-tabs .econ-sub-tab.active,.econ-sub-tab.ev-sub-puentes.active,.econ-sub-tab.ev-sub-timeoff.active{border-bottom-color:var(--section-tab-tone);background:color-mix(in srgb,var(--section-tab-tone) 10%,var(--surface))}
 .econ-sub-tab.est-casa{color:var(--text-dim)}

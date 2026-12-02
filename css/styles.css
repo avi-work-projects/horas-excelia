@@ -13,7 +13,7 @@
 --accent:#6c8cff;--accent-glow:#6c8cff33;--accent-bright:#8ca8ff;
 --sent:#1a3a2a;--sent-border:#2a5a3a;--sent-text:#5ae088;
 --falta:#3a3320;--falta-border:#6a5a2a;
---festivo:#ff6b6b;--vacaciones:#ffb347;--ausencia:#c084fc;--normal:#6c8cff;
+--festivo:#ff6b6b;--vacaciones:#ffb347;--puente:#f291c3;--ausencia:#c084fc;--normal:#6c8cff;
 --hour-7:#e2c447;--hour-8:#60a5fa;--hour-9:#34d399;--hour-65:#fb923c;
 --wm-wine:#cc9294;--c-orange:#fb923c;--c-red:#ff6b6b;--c-green:#34d399;--c-blue:#6c8cff;--c-purple:#c084fc;--c-yellow:#fbbf24;
 --radius:14px;--radius-sm:10px;
@@ -29,7 +29,7 @@
 --accent:#4d6ae8;--accent-glow:#4d6ae818;--accent-bright:#3858d8;
 --sent:#e8f5ee;--sent-border:#90d4ac;--sent-text:#1a7040;
 --falta:#fdf6e0;--falta-border:#e0c878;
---festivo:#d83030;--vacaciones:#c07800;--ausencia:#8030b8;--normal:#4d6ae8;
+--festivo:#d83030;--vacaciones:#c07800;--puente:#b83276;--ausencia:#8030b8;--normal:#4d6ae8;
 --hour-7:#8a6d00;--hour-8:#1d4ed8;--hour-9:#047857;--hour-65:#c2410c;
 --wm-wine:#6b1f20;--c-orange:#d05818;--c-red:#d83030;--c-green:#1a9060;--c-blue:#4d6ae8;--c-purple:#8030b8;--c-yellow:#a07000;
 --radius:14px;--radius-sm:10px;
@@ -444,9 +444,10 @@ input[type="checkbox"]:disabled{opacity:.4;cursor:default}
 .econ-sub-tab.active{border-bottom-color:var(--accent);color:var(--accent-bright);font-weight:600}
 .rut-sub-tabs{--section-tab-tone:#eceff5}
 :is([data-theme="light"],[data-theme="grey"]) .rut-sub-tabs{--section-tab-tone:#1f2937}
-.ev-sub-puentes{--section-tab-tone:#f291c3}
-:is([data-theme="light"],[data-theme="grey"]) .ev-sub-puentes{--section-tab-tone:#b83276}
+.ev-sub-puentes{--section-tab-tone:var(--puente)}
 .ev-sub-timeoff{--section-tab-tone:var(--vacaciones)}
+.ev-sub-timeoff .tone-vac{color:var(--vacaciones)}.ev-sub-timeoff .tone-fest{color:var(--festivo)}
+.econ-sub-tab.ev-sub-timeoff.active{border-image:linear-gradient(90deg,var(--vacaciones) 50%,var(--festivo) 50%) 1}
 .rut-sub-tabs .econ-sub-tab,.econ-sub-tab.ev-sub-puentes,.econ-sub-tab.ev-sub-timeoff{color:var(--section-tab-tone);font-weight:600}
 .rut-sub-tabs .econ-sub-tab.active,.econ-sub-tab.ev-sub-puentes.active,.econ-sub-tab.ev-sub-timeoff.active{border-bottom-color:var(--section-tab-tone);background:color-mix(in srgb,var(--section-tab-tone) 10%,var(--surface))}
 .econ-sub-tab.est-casa{color:var(--text-dim)}
@@ -1517,14 +1518,19 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .ev-annual-vt-btn.active{border-color:var(--accent);background:var(--accent-glow);color:var(--accent-bright)}
 /* ── Dropdown de vista anual ── */
 .ev-ann-vd-wrap{position:relative;flex:1}
-.ev-ann-vd-btn{display:flex;align-items:center;justify-content:center;width:100%;height:28px;border:1px solid var(--accent);border-radius:14px;background:var(--accent-glow);color:var(--accent-bright);font-size:.68rem;cursor:pointer;transition:all .15s;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-ann-vd-btn{display:flex;align-items:center;justify-content:center;width:100%;height:28px;border:1px solid color-mix(in srgb,var(--c-green) 55%,var(--border));border-radius:14px;background:color-mix(in srgb,var(--c-green) 9%,var(--surface));color:var(--c-green);font-weight:600;font-size:.68rem;cursor:pointer;transition:all .15s;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ev-ann-vd-btn .ev-tax-chevron{width:6px;height:6px;margin-left:7px;flex:none}
 .ev-ann-vd-menu{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:30;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;display:none;flex-direction:column;min-width:180px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .ev-ann-vd-menu.open{display:flex}
 .ev-ann-vd-opt{display:flex;align-items:center;padding:10px 14px;font-size:.72rem;color:var(--text-muted);text-align:left;background:none;border:none;cursor:pointer;border-bottom:1px solid var(--border);transition:background .1s}
 .ev-ann-vd-opt:last-child{border-bottom:none}
 .ev-ann-vd-opt:active,.ev-ann-vd-opt:hover{background:var(--surface2)}
-.ev-ann-vd-opt.active{color:var(--accent-bright);font-weight:600;background:var(--accent-glow)}
+.ev-ann-vd-opt.active{color:var(--text);font-weight:700;background:color-mix(in srgb,var(--vd-tone,var(--c-green)) 10%,var(--surface))}
+/* Cada opción con el color de lo que enseña: puentes, vacaciones, festivos. */
+.ev-vd-puentes{--vd-tone:var(--puente)}.ev-vd-vacaciones{--vd-tone:var(--vacaciones)}.ev-vd-festivos{--vd-tone:var(--festivo)}.ev-vd-fiestas{--vd-tone:var(--vacaciones)}.ev-vd-none{--vd-tone:var(--text-muted)}
+.ev-ann-vd-opt .line-icon,.ev-ann-vd-btn .line-icon{color:var(--vd-tone)}
+.ev-ann-vd-opt.ev-vd-fiestas .line-icon,.ev-ann-vd-btn.ev-vd-fiestas .line-icon{color:var(--festivo)}
+:is(.ev-ann-vd-opt,.ev-ann-vd-btn) .tone-vac{color:var(--vacaciones)}:is(.ev-ann-vd-opt,.ev-ann-vd-btn) .tone-fest{color:var(--festivo)}
 /* Linea que separa los chips de eventos grandes de los puntuales */
 .ev-filter-sep{width:1px;align-self:stretch;margin:2px 1px;background:var(--border-light);flex:0 0 auto}
 .ev-annual-filter-row{display:flex;gap:clamp(3px,1vw,6px);flex-wrap:nowrap;padding-bottom:2px}
@@ -4871,7 +4877,7 @@ body:has(#invoiceOv.open) .tasks-fab{visibility:hidden}
 --accent:#73536f;--accent-glow:#73536f18;--accent-bright:#60425d;
 --sent:#edf2e9;--sent-border:#becfba;--sent-text:#44674e;
 --falta:#f8eedb;--falta-border:#dbc49c;
---festivo:#ac514e;--vacaciones:#906b30;--ausencia:#73536f;--normal:#536f8a;
+--festivo:#ac514e;--vacaciones:#906b30;--puente:var(--birthday-tone);--ausencia:#73536f;--normal:#536f8a;
 --c-orange:#aa5d43;--c-red:#ac514e;--c-green:#466f62;--c-blue:#536f8a;--c-purple:#73536f;--c-yellow:#906b30;
 --home-tone:#aa5d43;--birthday-tone:#a3536e;--study-tone:#906b30;
 --household-tone:#536f8a;--calendar-tone:#466f62;--alarm-tone:#906b30;
@@ -4925,7 +4931,6 @@ body:has(#invoiceOv.open) .tasks-fab{visibility:hidden}
 [data-theme="grey"] .ev-week-sep{background:var(--surface3);color:var(--text)}
 [data-theme="grey"] .ev-week-sep.now{background:var(--accent);color:#fff}
 [data-theme="grey"] .rut-sub-tabs{--section-tab-tone:var(--text)}
-[data-theme="grey"] .ev-sub-puentes{--section-tab-tone:var(--birthday-tone)}
 [data-theme="grey"] input[type="checkbox"]{background:var(--surface);border-color:var(--border-light)}
 [data-theme="grey"] input[type="checkbox"]:checked{background:var(--chk,var(--accent));border-color:var(--chk,var(--accent))}
 [data-theme="grey"] .toast{box-shadow:0 4px 16px var(--shadow)}

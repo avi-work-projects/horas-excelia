@@ -11,7 +11,7 @@
 --accent:#73536f;--accent-glow:#73536f18;--accent-bright:#60425d;
 --sent:#edf2e9;--sent-border:#becfba;--sent-text:#44674e;
 --falta:#f8eedb;--falta-border:#dbc49c;
---festivo:#ac514e;--vacaciones:#906b30;--ausencia:#73536f;--normal:#536f8a;
+--festivo:#ac514e;--vacaciones:#906b30;--puente:var(--birthday-tone);--ausencia:#73536f;--normal:#536f8a;
 --c-orange:#aa5d43;--c-red:#ac514e;--c-green:#466f62;--c-blue:#536f8a;--c-purple:#73536f;--c-yellow:#906b30;
 --home-tone:#aa5d43;--birthday-tone:#a3536e;--study-tone:#906b30;
 --household-tone:#536f8a;--calendar-tone:#466f62;--alarm-tone:#906b30;
@@ -65,7 +65,6 @@
 [data-theme="grey"] .ev-week-sep{background:var(--surface3);color:var(--text)}
 [data-theme="grey"] .ev-week-sep.now{background:var(--accent);color:#fff}
 [data-theme="grey"] .rut-sub-tabs{--section-tab-tone:var(--text)}
-[data-theme="grey"] .ev-sub-puentes{--section-tab-tone:var(--birthday-tone)}
 [data-theme="grey"] input[type="checkbox"]{background:var(--surface);border-color:var(--border-light)}
 [data-theme="grey"] input[type="checkbox"]:checked{background:var(--chk,var(--accent));border-color:var(--chk,var(--accent))}
 [data-theme="grey"] .toast{box-shadow:0 4px 16px var(--shadow)}
