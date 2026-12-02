@@ -617,6 +617,8 @@
 .hip-vr-head .hip-vr-h{width:58px;text-align:center}
 .hip-vr-head .hip-vr-h:last-of-type{width:48px}
 .hip-vr-head .hip-vr-h-toggle{width:42px}
+/* Una vinculación apagada no es un error: OFF en gris, no en rojo. */
+.hip-vr .fiscal-onoff:not(.on){border-color:var(--border);background:var(--surface2);color:var(--text-muted)}
 /* Hipoteca — read-only fields */
 .hip-ro-row{display:flex;justify-content:space-between;align-items:center;padding:3px 0;font-size:.74rem}
 .hip-ro-lbl{color:var(--text-dim)}
