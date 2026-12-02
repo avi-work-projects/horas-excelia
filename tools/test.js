@@ -360,6 +360,7 @@ const REGLAS = [
       'excelia-invoice-status-v1': false, // estados derivados, nunca facturas ni credenciales
       'excelia-kairo-vpn-v1': false, // confirmación temporal de sesión, no estado real de red
       'excelia-home-edit-confirm-v1': false, // confirmación temporal de cambios de día
+      'excelia-view-restore-v1': false, // ventana abierta al recargar (sessionStorage, solo esta sesión)
       'excelia-calendar-exports-v1': 'calendarExports',
       'excelia-calendar-author-v1': 'calendarAuthor',
       'excelia-calendar-notes-v1': 'calendarNotes',

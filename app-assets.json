@@ -392,6 +392,10 @@
       "unit": false
     },
     {
+      "path": "js/view-restore.js",
+      "unit": false
+    },
+    {
       "path": "js/logo-popup.js",
       "unit": false
     },

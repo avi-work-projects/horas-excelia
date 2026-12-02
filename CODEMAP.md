@@ -527,6 +527,11 @@
 ### js/time-picker.js  _(145 líneas)_
 **Funciones:** timePickerInitial:2 · markPickerDrum:8 · timePickerDrum:16 · bindMinuteDrumMotion:22 · finish:27 · position:35 · coast:39 · release:62 · bindTimePickerDrum:73 · index:75 · mark:76 · move:80 · openTimePicker:90 · close:101 · escape:107 · save:116
 
+### js/view-restore.js  _(57 líneas)_
+**Estado global:** VIEW_RESTORE_KEY:6 · VIEW_RESTORE_MAX_AGE:7 · VIEW_RESTORE_WINDOWS:9
+
+**Funciones:** viewRestoreCurrent:19 · viewRestoreSave:29 · viewRestoreLoad:36 · viewRestoreApply:42
+
 ## CSS
 
 > `css/styles.css` se genera: editar las fuentes listadas a continuación.

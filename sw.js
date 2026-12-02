@@ -136,6 +136,7 @@ var ASSETS = [
   "./js/invoices-calendar.js",
   "./js/invoices-ui.js",
   "./js/init.js",
+  "./js/view-restore.js",
   "./js/logo-popup.js",
   "./js/import-preview.js",
   "./js/import-export.js",
