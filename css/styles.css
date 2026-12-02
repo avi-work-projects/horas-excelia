@@ -2205,6 +2205,8 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 #evAlarmOv .bd-alarm-marker-bell .bell-icon{width:20px;height:20px;margin:0;color:var(--text-muted)}
 #evAlarmOv .bd-alarm-marker-bell .bell-on{color:var(--c-green)}
 #evAlarmOv .bd-alarm-title{display:flex;align-items:center;justify-content:center}
+/* Calendario 1 mes: la barra fina que cruza una gruesa baja 5 px para pasar entera su borde inferior. */
+.ev-month-wrap .ev-bar-under{transform:translateY(5px)}
 
 /* Fuente: css/source/dialogs-responsive.css */
 /* ── LOGO POPUP ── */
@@ -3036,7 +3038,8 @@ body:has(#rutWkOv.open) .tasks-fab{visibility:hidden}
 }
 
 /* Separacion de siluetas incluso entre grosores distintos. */
-.ev-multi-bar:not(.ev-stepped-bar),.ev-annual-mbar:not(.ev-stepped-bar){box-shadow:0 0 0 1.5px var(--bg)}
+/* El borde de fondo separa barras que se solapan; una barra sola va directamente sobre el calendario. */
+.ev-multi-bar:not(.ev-stepped-bar):not(.ev-bar-alone),.ev-annual-mbar:not(.ev-stepped-bar):not(.ev-bar-alone){box-shadow:0 0 0 1.5px var(--bg)}
 .ev-multi-bar.ev-label-top:not(.ev-stepped-bar),.ev-annual-mbar.ev-label-top:not(.ev-stepped-bar){align-items:flex-start;padding-top:1px}
 
 .ev-sort-chip.active{border-color:var(--accent);background:var(--accent-glow);color:var(--accent-bright);font-weight:600}

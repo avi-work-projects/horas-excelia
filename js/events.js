@@ -631,6 +631,8 @@ function _evBarPast(it,week,today,inMonth){
   var percent=100*(elapsed-left)/(it.ce-it.cs+1-left-right);
   return {cls:' ev-part-past',style:';--ev-bar-past:'+percent.toFixed(4)+'%'};
 }
+/* Orden de grosor de las barras: decide cuál queda por debajo de cuál. */
+var EV_BAR_RANK={sm:1,md:2,lg:3};
 function _evSteppedBar(it,segments,annual,showTitle,week,today){
   var groups=[];
   segments.forEach(function(tr){
@@ -640,6 +642,24 @@ function _evSteppedBar(it,segments,annual,showTitle,week,today){
   });
   var titleGroup=groups.findIndex(function(g){return g[0].dentro;});
   if(titleGroup<0)titleGroup=0;
+  /* Un único contorno para toda la semana: cada trozo (dentro o fuera del mes)
+     enseña solo su parte con su propio viewBox. Así el cambio de alto en la
+     frontera del mes se redondea igual que dentro de la barra, sin escalón recto. */
+  var allFirst=segments[0],allLast=segments[segments.length-1];
+  var allLeft=it.halfL&&allFirst.cs===it.cs?.5:0,allRight=it.halfR&&allLast.ce===it.ce?.5:0;
+  var allDays=allLast.ce-allFirst.cs+1,allVisible=allDays-allLeft-allRight;
+  function wholeX(column){return Math.max(0,Math.min(1000,1000*(column-allFirst.cs-allLeft)/allVisible));}
+  var allPts=segments.map(function(tr){var extent=_evBarExtent(it.ev,tr,annual);return {x:wholeX(tr.cs),end:wholeX(tr.ce+1),top:10*extent.top,bottom:10*extent.bottom};});
+  var allVertices=[];
+  allPts.forEach(function(p){allVertices.push([p.x,p.top],[p.end,p.top]);});
+  allPts.slice().reverse().forEach(function(p){allVertices.push([p.end,p.bottom],[p.x,p.bottom]);});
+  var wholePath=_evRoundedOutline(allVertices,60/(annual?allDays:allVisible),annual?30:60,annual?allDays:allVisible,
+    it.starts&&allFirst.cs===it.cs,it.ends&&allLast.ce===it.ce,!annual&&!isEvMultiDayPlan(it.ev)?60:null);
+  /* El borde de fondo solo separa barras que se solapan; sobre el calendario no se dibuja. */
+  var haloPath='<path d="'+wholePath+'" fill="none" stroke="var(--bg)" stroke-width="4" vector-effect="non-scaling-stroke"/>';
+  var halo=segments.filter(function(tr){return tr.overlap;}).map(function(tr){
+    return '<g style="clip-path:inset(0 '+(100-wholeX(tr.ce+1)/10)+'% 0 '+(wholeX(tr.cs)/10)+'%)">'+haloPath+'</g>';
+  }).join('');
   return groups.map(function(g,gi){
     var first=g[0],last=g[g.length-1],days=last.ce-first.cs+1;
     var leftInset=it.halfL&&first.cs===it.cs?.5:0,rightInset=it.halfR&&last.ce===it.ce?.5:0;
@@ -652,11 +672,7 @@ function _evSteppedBar(it,segments,annual,showTitle,week,today){
       return {x:position(tr.cs),end:position(tr.ce+1),
         top:10*extent.top,bottom:10*extent.bottom};
     });
-    var vertices=[];
-    pts.forEach(function(p){vertices.push([p.x,p.top],[p.end,p.top]);});
-    pts.slice().reverse().forEach(function(p){vertices.push([p.end,p.bottom],[p.x,p.bottom]);});
-    var path=_evRoundedOutline(vertices,60/(annual?days:visibleDays),annual?30:60,annual?days:visibleDays,
-      it.starts&&first.cs===it.cs,it.ends&&last.ce===it.ce,!annual&&!isEvMultiDayPlan(it.ev)?60:null);
+    var x0=wholeX(first.cs),x1=wholeX(last.ce+1);
     var med=_evMitadesStyle({cs:first.cs,ce:last.ce,
       halfL:it.halfL&&first.cs===it.cs,halfR:it.halfR&&last.ce===it.ce});
     var label=pts.reduce(function(best,p){return p.end-p.x>best.end-best.x?p:best;},pts[0]);
@@ -664,15 +680,10 @@ function _evSteppedBar(it,segments,annual,showTitle,week,today){
     var commonBottom=Math.min.apply(null,pts.map(function(p){return p.bottom;}));
     /* El titulo aprovecha toda la longitud si existe una franja comun. */
     if(commonBottom-commonTop>=70)label={x:0,end:1000,top:commonTop,bottom:commonBottom};
-    var halo='<path d="'+path+'" fill="none" stroke="var(--bg)" stroke-width="4" vector-effect="non-scaling-stroke"/>';
-    if(evBarSize(it.ev)==='lg')halo=g.filter(function(tr){return tr.overlap;}).map(function(tr){
-      var left=position(tr.cs)/10,right=100-position(tr.ce+1)/10;
-      return '<g style="clip-path:inset(0 '+right+'% 0 '+left+'%)">'+halo+'</g>';
-    }).join('');
     var past=_evBarPast({cs:first.cs,ce:last.ce,halfL:it.halfL&&first.cs===it.cs,halfR:it.halfR&&last.ce===it.ce},week,today,first.dentro);
-    return '<div class="'+(annual?'ev-annual-mbar':'ev-multi-bar')+' ev-stepped-bar '+evBarSizeCls(it.ev)+(!annual&&!isEvMultiDayPlan(it.ev)?' ev-bar-day':'')+past.cls+'" data-id="'+it.ev.id+'"'
+    return '<div class="'+(annual?'ev-annual-mbar':'ev-multi-bar')+' ev-stepped-bar '+evBarSizeCls(it.ev)+(!annual&&it.under?' ev-bar-under':'')+(!annual&&!isEvMultiDayPlan(it.ev)?' ev-bar-day':'')+past.cls+'" data-id="'+it.ev.id+'"'
       +' style="grid-column:'+(first.cs+1)+'/'+(last.ce+2)+';grid-row:1;z-index:'+evBarZ(it.ev)+med+past.style+'">'
-      +'<svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">'+halo+'<path d="'+path+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(annual?1:1.5)+'" vector-effect="non-scaling-stroke"/></svg>'
+      +'<svg viewBox="'+x0+' 0 '+Math.max(1,x1-x0)+' 1000" preserveAspectRatio="none" aria-hidden="true"'+(groups.length>1?' style="clip-path:inset(-8px '+(gi<groups.length-1?0:-8)+'px -8px '+(gi>0?0:-8)+'px)"':'')+'>'+halo+'<path d="'+wholePath+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(annual?1:1.5)+'" vector-effect="non-scaling-stroke"/></svg>'
       +(showTitle&&gi===titleGroup?'<span title="'+escHtml(it.ev.title)+'" style="left:'+label.x/10+'%;width:'+(label.end-label.x)/10+'%;top:'+label.top/10+'%;height:'+(label.bottom-label.top)/10+'%;'+(it.labelTop?'align-content:start;padding-top:1px;':'')+'">'+escHtml(it.ev.title)+'</span>':'')+'</div>';
   }).join('');
 }
@@ -701,7 +712,7 @@ function _evMonthBarTitle(it,segments,showTitle,week,today,monthFirst,monthLast)
   var text='<span class="ev-month-title-text">'+escHtml(it.ev.title)+'</span>';
   if(singleTitle)text='<span class="ev-month-day-copy">'+text+'<span class="ev-month-title-overflow" aria-hidden="true" hidden>…</span></span>';
   var past=_evBarPast(it,week,today,true);
-  return '<div class="ev-month-title'+past.cls+(it.labelTop?' ev-label-top':'')+(shortTitle?' ev-title-short':'')+(!isEvMultiDayPlan(it.ev)?' ev-title-day':'')+'" data-title-for="'+escHtml(it.ev.id)+'" style="grid-column:'+(it.cs+1)+'/'+(it.ce+2)+';grid-row:1;z-index:'+evBarZ(it.ev)+_evMitadesStyle(it)+past.style+'">'
+  return '<div class="ev-month-title'+past.cls+(it.under?' ev-bar-under':'')+(it.labelTop?' ev-label-top':'')+(shortTitle?' ev-title-short':'')+(!isEvMultiDayPlan(it.ev)?' ev-title-day':'')+'" data-title-for="'+escHtml(it.ev.id)+'" style="grid-column:'+(it.cs+1)+'/'+(it.ce+2)+';grid-row:1;z-index:'+evBarZ(it.ev)+_evMitadesStyle(it)+past.style+'">'
     +'<span class="ev-month-title-label'+(optional?' ev-title-optional':'')+'" style="left:'+start+'%;width:'+(end-start)+'%;top:'+label.top+'%;height:'+(label.bottom-label.top)+'%">'+text+'</span></div>';
 }
 /* Ocultar una abreviatura solo si hay una continuación mayor dentro del mes

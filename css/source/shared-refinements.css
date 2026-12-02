@@ -47,7 +47,8 @@
 }
 
 /* Separacion de siluetas incluso entre grosores distintos. */
-.ev-multi-bar:not(.ev-stepped-bar),.ev-annual-mbar:not(.ev-stepped-bar){box-shadow:0 0 0 1.5px var(--bg)}
+/* El borde de fondo separa barras que se solapan; una barra sola va directamente sobre el calendario. */
+.ev-multi-bar:not(.ev-stepped-bar):not(.ev-bar-alone),.ev-annual-mbar:not(.ev-stepped-bar):not(.ev-bar-alone){box-shadow:0 0 0 1.5px var(--bg)}
 .ev-multi-bar.ev-label-top:not(.ev-stepped-bar),.ev-annual-mbar.ev-label-top:not(.ev-stepped-bar){align-items:flex-start;padding-top:1px}
 
 .ev-sort-chip.active{border-color:var(--accent);background:var(--accent-glow);color:var(--accent-bright);font-weight:600}

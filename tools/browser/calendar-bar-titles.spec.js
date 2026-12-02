@@ -19,9 +19,8 @@ for(const width of [320,400,440])test('Títulos cruzan el cambio de mes, capuch�
  expect(await month.locator('.ev-month-title-text').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
  const first=page.locator('.ev-multi-bar[data-id="month-split"]').first(),firstBox=await first.boundingBox();expect(text.x+text.width).toBeGreaterThan(firstBox.x+firstBox.width);
  const svg=first.locator('svg'),size=await svg.boundingBox(),path=await svg.locator(':scope > path[fill]:not([fill="none"])').getAttribute('d');
- const arc=path.match(/ A ([\d.]+) ([\d.]+)/);expect(arc).not.toBeNull();const ratio=Number(arc[1])*size.width/(Number(arc[2])*size.height);expect(ratio).toBeGreaterThan(.7);expect(ratio).toBeLessThan(1.3);
- const weekly=page.locator('.ev-month-title[data-title-for="week-split"]');await expect(weekly).toHaveCount(2);
- const stub=await weekly.first().locator('.ev-month-title-text').boundingBox(),clip=await weekly.first().locator('.ev-month-title-label').boundingBox();expect(stub.y).toBeGreaterThanOrEqual(clip.y+clip.height-.5);
+ const vb=(await svg.getAttribute('viewBox')).split(' ').map(Number);const arc=path.match(/ A ([\d.]+) ([\d.]+)/);expect(arc).not.toBeNull();const ratio=(Number(arc[1])*size.width/vb[2])/(Number(arc[2])*size.height/vb[3]);expect(ratio).toBeGreaterThan(.7);expect(ratio).toBeLessThan(1.3);
+ const weekly=page.locator('.ev-month-title[data-title-for="week-split"]');await expect(weekly).toHaveCount(1); // el trozo de medio día va sin título
  const full=await weekly.last().locator('.ev-month-title-text').boundingBox(),fullClip=await weekly.last().locator('.ev-month-title-label').boundingBox();expect(full.y).toBeLessThan(fullClip.y+fullClip.height);expect(full.x+full.width).toBeLessThanOrEqual(fullClip.x+fullClip.width+1);
  await expect(page.locator('.ev-month-title[data-title-for="one-day"] .ev-title-optional')).toHaveCount(0);
  await page.screenshot({path:info.outputPath('barras-'+width+'.png'),animations:'disabled'});

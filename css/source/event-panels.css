@@ -467,3 +467,5 @@
 #evAlarmOv .bd-alarm-marker-bell .bell-icon{width:20px;height:20px;margin:0;color:var(--text-muted)}
 #evAlarmOv .bd-alarm-marker-bell .bell-on{color:var(--c-green)}
 #evAlarmOv .bd-alarm-title{display:flex;align-items:center;justify-content:center}
+/* Calendario 1 mes: la barra fina que cruza una gruesa baja 5 px para pasar entera su borde inferior. */
+.ev-month-wrap .ev-bar-under{transform:translateY(5px)}
