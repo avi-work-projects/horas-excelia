@@ -545,7 +545,9 @@ function _evBarSegments(it,lista,inMonth){
     var active=lista.filter(function(b){
       return b.cs<=day&&b.ce>=day&&evBarSize(b.ev)===evBarSize(it.ev);
     }).sort(function(a,b){
-      return a.ev.start.localeCompare(b.ev.start)||String(a.ev.id).localeCompare(String(b.ev.id));
+      /* Monitoring va siempre en la línea de abajo (la última): así sigue
+         continua y las barras finas que coincidan se apilan encima. */
+      return (isMonitoring(a.ev)?1:0)-(isMonitoring(b.ev)?1:0)||a.ev.start.localeCompare(b.ev.start)||String(a.ev.id).localeCompare(String(b.ev.id));
     });
     var lanes=[],lane=0;
     active.forEach(function(b){

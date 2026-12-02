@@ -160,6 +160,8 @@ function renderEvForm(ev){
   });
   h+='<div class="ev-viaje-note">La hora es la de <b>salida</b>: desde Pr\u00f3ximos podr\u00e1s crear una alarma para cada trayecto.</div>';
   h+='</div>';
+  /* Monitoring: semana y días laborables en vez de fechas y trayectos */
+  h+='<div class="ev-field ev-monitoring-box" id="evFMonBox" style="display:'+(curType==='Monitoring'&&curKind==='grande'?'block':'none')+'"></div>';
   if(!isEdit)h+=lead;
   h+='</div><div class="ev-form-actions ev-event-form-actions"><button class="ev-btn primary" id="evFSave">Guardar</button></div>';
   h+='</div></div>';
@@ -200,7 +202,7 @@ function closeEvForm(){
 
 function evSuggestedTitle(type){
   if(type==='Actividad cultural')return '';
-  return evFixedSymbol(type)?type:({'Asturias':'Asturias','Ensayos boda':'Ensayo boda','Casa Rural':'Casa rural'}[type]||'');
+  return evFixedSymbol(type)?type:({'Asturias':'Asturias','Ensayos boda':'Ensayo boda','Casa Rural':'Casa rural','Monitoring':'Monitoring'}[type]||'');
 }
 function bindEvFormEvents(){
   var root=document.getElementById('evFWrap'),edit=EV_EDIT;
@@ -209,6 +211,7 @@ function bindEvFormEvents(){
     dates:edit&&Array.isArray(edit.dates)?edit.dates.slice():[],multiChanged:false,barSize:edit&&edit.barSize||null};
   Object.keys(EV_PICKER_GROUPS).forEach(function(k){if(edit&&evQuickSelection(getEvType(edit),EV_PICKER_GROUPS[k]))form.quickExtras[k]=getEvType(edit);});
   evFormRenderTypes(form,_evFormKind(form),root.querySelector('.ev-kind-picker').dataset.curType);
+  bindMonitoringField(form);
   bindEvTaxFields(form);_bindEvFormCategories(form);_bindEvFormAppearance(form);
   bindEvFormSchedule(form);_bindEvFormDetails(form);_bindEvFormActions(form);
 }

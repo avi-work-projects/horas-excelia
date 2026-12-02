@@ -1631,6 +1631,19 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .ev-type-picker .ev-quick-group .ev-color-swatch.selected .ev-type-name{font-weight:700;color:var(--picker-accent)}
 .ev-tax-chevron{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 4px 4px;flex-shrink:0;transition:transform .18s}
 [aria-expanded=true]>.ev-tax-chevron{transform:rotate(225deg);margin-bottom:0}
+/* Monitoring (v585): barra fina fucsia que late mientras avisa (desde el jueves
+   anterior hasta su último día). Con movimiento reducido, contorno fijo. */
+.ev-bar-monitoring.ev-bar-alert{animation:ev-monitoring-pulse 1.2s ease-in-out infinite}
+@keyframes ev-monitoring-pulse{0%,100%{opacity:1;filter:drop-shadow(0 0 3px var(--mon,#ff0f7b))}50%{opacity:.3;filter:none}}
+@media (prefers-reduced-motion:reduce){.ev-bar-monitoring.ev-bar-alert{animation:none;outline:1.5px solid var(--text);outline-offset:0}}
+/* Formulario de Monitoring: semana y días laborables */
+.ev-monitoring-week{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;box-sizing:border-box;padding:8px 14px;border:1px solid color-mix(in srgb,#ff0f7b 55%,var(--border));border-radius:12px;background:color-mix(in srgb,#ff0f7b 8%,var(--surface));color:var(--text);font:600 .82rem var(--font);cursor:pointer}
+.ev-monitoring-days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.ev-monitoring-days[hidden]{display:none}
+.ev-monitoring-day{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text-muted);font:inherit;cursor:pointer}
+.ev-monitoring-day b{font-size:.8rem}.ev-monitoring-day small{font-size:.66rem}
+.ev-monitoring-day.on{border-color:#ff0f7b;background:color-mix(in srgb,#ff0f7b 16%,var(--surface));color:var(--text)}
+.monitoring-week-icon i{display:block;width:26px;height:6px;border-radius:3px}
 
 /* Fuente: css/source/navigation-alarms.css */
 /* Shared overlay nav bar — nivel 1, siempre visible en lo alto del overlay */
@@ -2129,6 +2142,8 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .ev-form-writing,.ev-form-schedule{min-width:0;display:grid;grid-row:1/span 2;grid-template-rows:subgrid;gap:12px}
 .ev-form-writing{grid-column:1}
 .ev-form-schedule{grid-column:2}
+/* Monitoring elige semana y días en su propio bloque: el texto ocupa todo el ancho. */
+.ev-form-lead.no-schedule{grid-template-columns:minmax(0,1fr)}.ev-form-lead.no-schedule .ev-form-schedule{display:none}
 .ev-form-writing .ev-field{min-width:0;margin:0}
 .ev-form-writing .ev-field:last-child{margin-bottom:0}
 .ev-form-writing .ev-textarea{flex:1;height:auto;min-height:90px}
@@ -4594,6 +4609,18 @@ body:has(#evDetailOv.open .ev-car-sheet #evDRutSes) .toast{bottom:calc(56dvh + 1
 /* Planes de varios días */
 .home-reminder-plans .home-popup-item{background:var(--surface)}
 @media(max-width:360px){#homePopupContent{padding:12px}.home-reminder-meta{gap:6px}.home-reminder-when{font-size:.6rem}.home-reminder-row{gap:3px 8px}}
+/* Monitoring: primer panel, en fucsia y con un punto que late en la cabecera. */
+.home-reminder-monitoring{--group-tone:color-mix(in srgb,#ff0f7b 72%,var(--text))}
+.home-reminder-monitoring>h3>span{display:inline-flex;align-items:center;gap:8px}
+.home-monitoring-pulse{width:8px;height:8px;border-radius:50%;background:#ff0f7b;animation:home-pending-pulse 1.6s ease-in-out infinite}
+.home-monitoring-bar{display:block;width:22px;height:6px;border-radius:3px;background:#ff0f7b;animation:ev-monitoring-pulse 1.6s ease-in-out infinite}
+.home-monitoring-days{grid-column:2/-1;display:flex;gap:6px;margin:2px 0 4px}
+.home-monitoring-day{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;font-size:.66rem;font-weight:700;box-sizing:border-box}
+.home-monitoring-day.on{border:1px solid color-mix(in srgb,#ff0f7b 60%,var(--border));background:color-mix(in srgb,#ff0f7b 12%,var(--surface));color:var(--group-tone)}
+.home-monitoring-day.off{border:1px dashed var(--border);color:var(--text-muted)}
+.home-monitoring-day.done{opacity:.55}
+.home-monitoring-day.today{background:#ff0f7b;border-color:#ff0f7b;color:#fff}
+@media (prefers-reduced-motion:reduce){.home-monitoring-pulse,.home-monitoring-bar{animation:none}}
 
 /* Fuente: css/source/invoices.css */
 /* The two agenda links share their label, width and button style. */

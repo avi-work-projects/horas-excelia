@@ -4,7 +4,7 @@
    → Cambiar CACHE_VER en cada deploy para forzar actualización
    ============================================================ */
 
-var CACHE_VER = 'v585';
+var CACHE_VER = 'v586';
 var CACHE_NAME = 'horas-excelia-' + CACHE_VER;
 
 /* Generado desde app-assets.json: npm run assets */
@@ -27,6 +27,7 @@ var ASSETS = [
   "./js/home-hours.js",
   "./js/home-weeks.js",
   "./js/home-week-actions.js",
+  "./js/monitoring.js",
   "./js/home-week-doubt.js",
   "./js/history-back.js",
   "./js/hours-kairo.js",

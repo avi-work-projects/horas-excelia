@@ -388,6 +388,8 @@
 .ev-form-writing,.ev-form-schedule{min-width:0;display:grid;grid-row:1/span 2;grid-template-rows:subgrid;gap:12px}
 .ev-form-writing{grid-column:1}
 .ev-form-schedule{grid-column:2}
+/* Monitoring elige semana y días en su propio bloque: el texto ocupa todo el ancho. */
+.ev-form-lead.no-schedule{grid-template-columns:minmax(0,1fr)}.ev-form-lead.no-schedule .ev-form-schedule{display:none}
 .ev-form-writing .ev-field{min-width:0;margin:0}
 .ev-form-writing .ev-field:last-child{margin-bottom:0}
 .ev-form-writing .ev-textarea{flex:1;height:auto;min-height:90px}

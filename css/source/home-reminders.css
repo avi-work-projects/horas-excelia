@@ -100,3 +100,15 @@
 /* Planes de varios días */
 .home-reminder-plans .home-popup-item{background:var(--surface)}
 @media(max-width:360px){#homePopupContent{padding:12px}.home-reminder-meta{gap:6px}.home-reminder-when{font-size:.6rem}.home-reminder-row{gap:3px 8px}}
+/* Monitoring: primer panel, en fucsia y con un punto que late en la cabecera. */
+.home-reminder-monitoring{--group-tone:color-mix(in srgb,#ff0f7b 72%,var(--text))}
+.home-reminder-monitoring>h3>span{display:inline-flex;align-items:center;gap:8px}
+.home-monitoring-pulse{width:8px;height:8px;border-radius:50%;background:#ff0f7b;animation:home-pending-pulse 1.6s ease-in-out infinite}
+.home-monitoring-bar{display:block;width:22px;height:6px;border-radius:3px;background:#ff0f7b;animation:ev-monitoring-pulse 1.6s ease-in-out infinite}
+.home-monitoring-days{grid-column:2/-1;display:flex;gap:6px;margin:2px 0 4px}
+.home-monitoring-day{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;font-size:.66rem;font-weight:700;box-sizing:border-box}
+.home-monitoring-day.on{border:1px solid color-mix(in srgb,#ff0f7b 60%,var(--border));background:color-mix(in srgb,#ff0f7b 12%,var(--surface));color:var(--group-tone)}
+.home-monitoring-day.off{border:1px dashed var(--border);color:var(--text-muted)}
+.home-monitoring-day.done{opacity:.55}
+.home-monitoring-day.today{background:#ff0f7b;border-color:#ff0f7b;color:#fff}
+@media (prefers-reduced-motion:reduce){.home-monitoring-pulse,.home-monitoring-bar{animation:none}}

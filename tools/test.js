@@ -405,6 +405,7 @@ const REGLAS = [
       'excelia-theme-v1':          'theme',
       'excelia-action-style-v1':   'actionStyle',
       'excelia-week-doubts-v1':    'weekDoubts',
+      'excelia-monitoring-seen-v1':false,          // día en que Recordatorios ya avisó de Monitoring (estado de pantalla)
       /* A proposito FUERA del backup: */
       'excelia-macro-alarm-url':   false,   /* clave antigua, solo se lee como respaldo */
       'excelia-popup-dismissed':   false,   /* aviso de una sesion, no es un dato */

@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v585 — Recordatorios renovados (pruebas con fecha fija)';
+var APP_VERSION = 'v586 — Monitoring: turno semanal en fucsia que parpadea y avisa el primero';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

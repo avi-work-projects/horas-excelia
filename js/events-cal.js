@@ -149,8 +149,10 @@ function _renderEvCalMonth(opts){
            barra hasta el 4 de octubre se veria a todo color sobre unos dias en
            gris. */
         var trozos=_evBarSegments(it,wMulti,inMCols);
+        if(isMonitoring(ev))trozos=monitoringMergeParts(trozos);
         var title=_evMonthBarTitle(it,trozos,showT,wk,today,first,last);
-        if(trozos.some(function(tr){return tr.n>1||tr.n!==trozos[0].n||tr.lane!==trozos[0].lane||tr.overlap!==trozos[0].overlap;})){
+        /* Monitoring se pinta por trozos aunque comparta altura: así cada día lleva su relleno o su rayado. */
+        if(!isMonitoring(ev)&&trozos.some(function(tr){return tr.n>1||tr.n!==trozos[0].n||tr.lane!==trozos[0].lane||tr.overlap!==trozos[0].overlap;})){
           h+=_evSteppedBar(it,trozos,false,false,wk,today)+title;
           return;
         }
@@ -163,7 +165,7 @@ function _renderEvCalMonth(opts){
             halfL:it.halfL&&tr.cs===it.cs, halfR:it.halfR&&tr.ce===it.ce});
           var past=_evBarPast({cs:tr.cs,ce:tr.ce,halfL:it.halfL&&tr.cs===it.cs,halfR:it.halfR&&tr.ce===it.ce},wk,today,tr.dentro);
           h+='<div class="ev-multi-bar '+evBarSizeCls(ev)+(!tr.overlap?' ev-bar-alone':'')+(!isEvMultiDayPlan(ev)?' ev-bar-day':'')+sc+past.cls+(it.labelTop?' ev-label-top':'')+'" data-id="'+ev.id+'"'
-            +' style="grid-column:'+(tr.cs+1)+'/'+(tr.ce+2)+';grid-row:'+(it.row+1)+';z-index:'+evBarZ(ev)+';border:1.5px solid '+_evBarMutedColor(_dc,tr.dentro)+';background:'+_evBarMutedColor(fakeTrans(_dc,0.65),tr.dentro)+';color:#fff'+med+past.style+_evBarSegmentStyle(ev,tr,false)+'">'
+            +' style="grid-column:'+(tr.cs+1)+'/'+(tr.ce+2)+';grid-row:'+(it.row+1)+';z-index:'+evBarZ(ev)+';border:1.5px solid '+_evBarMutedColor(_dc,tr.dentro)+';background:'+_evBarMutedColor(fakeTrans(_dc,0.65),tr.dentro)+';color:#fff'+med+past.style+_evBarSegmentStyle(ev,tr,false)+monitoringBarStyle(ev,wk,tr.cs,tr.ce,tr.dentro)+'">'
             +'</div>';
         });
         h+=title;
@@ -297,7 +299,8 @@ function _renderEvMonthCard(m,yr,o){
         var dc=getEvDisplayColor(it.ev);
         var extra=o.barTitles?';font-size:.3rem;padding:0 3px':'';
         var parts=_evBarSegments(it,wMulti);
-        if(parts.some(function(tr){return tr.n>1||tr.n!==parts[0].n||tr.lane!==parts[0].lane||tr.overlap!==parts[0].overlap;})){
+        if(isMonitoring(it.ev))parts=monitoringMergeParts(parts);
+        if(!isMonitoring(it.ev)&&parts.some(function(tr){return tr.n>1||tr.n!==parts[0].n||tr.lane!==parts[0].lane||tr.overlap!==parts[0].overlap;})){
           h+=_evSteppedBar(it,parts,true,o.barTitles&&evBarSize(it.ev)!=='sm'&&(it.starts||it.cs===0),wk,today);
           return;
         }
@@ -312,7 +315,7 @@ function _renderEvMonthCard(m,yr,o){
             +' style="grid-column:'+(tr.cs+1)+'/'+(tr.ce+2)+';grid-row:1'
             +';z-index:'+evBarZ(it.ev)
             +';border:1px solid '+dc+';background:'+fakeTrans(dc,0.65)+extra+med+past.style
-            +_evBarSegmentStyle(it.ev,tr,true)+'">'+txt+'</div>';
+            +_evBarSegmentStyle(it.ev,tr,true)+monitoringBarStyle(it.ev,wk,tr.cs,tr.ce)+'">'+txt+'</div>';
         });
       });
       h+='</div>';

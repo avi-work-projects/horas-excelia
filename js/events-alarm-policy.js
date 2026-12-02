@@ -2,6 +2,8 @@
    de salida; una repetición se evalúa por ocurrencia, nunca por su primer día. */
 function evAlarmTargets(ev,ds){
   if(!ev||ev._rutSkip||ev.id.indexOf('ev-bday-vip-')===0)return [];
+  /* Monitoring: una alarma posible por cada día laborable del turno. */
+  if(typeof isMonitoring==='function'&&isMonitoring(ev))return monitoringDays(ev).map(function(day){return {ds:day,time:evStartTime(ev)||null,part:''};});
   var trips=getEvKind(ev)==='grande'?evTramos(ev):[];
   if(trips.length)return trips.map(function(tr){return {ds:tr.ds,time:tr.t.time||null,part:tr.k};});
   return [{ds:getEvKind(ev)==='grande'?ev.start:ds,time:evStartTime(ev),part:''}];
