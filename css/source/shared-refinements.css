@@ -820,8 +820,7 @@ body:has(#evTypeFilterOv.open,#evAlarmOv.open,#rutAdditionOv.open) .tasks-fab{vi
 #bdDetailOv .bday-detail-groups .bday-group-tag,#bdFormOv .bday-detail-groups .bday-group-tag{gap:6px;padding:4px 9px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-size:.72rem;font-weight:500}
 #bdDetailOv .bday-detail-groups .bday-group-tag::before,#bdFormOv .bday-detail-groups .bday-group-tag::before{content:"";width:7px;height:7px;border-radius:50%;flex:none;background:hsl(var(--group-hue) 55% 50%)}
 .bday-alarm-row{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px}
-.bday-alarm-row>.bell-icon{width:20px;height:20px;flex:none;color:color-mix(in srgb,var(--text-muted) 75%,var(--surface))}
-.bday-alarm-row.on>.bell-icon{color:var(--birthday-tone)}
+.bday-alarm-row>.ev-upcoming-bell{position:static;flex:none;font-size:1.25rem;line-height:1;opacity:1}
 .bday-detail-alarm-copy{flex:1;min-width:0;font-size:.78rem;color:var(--text-muted)}
 .bday-detail-alarm-copy strong{font-weight:700;color:var(--birthday-tone)}
 .bday-alarm-row.on .bday-detail-alarm-copy{color:var(--text)}

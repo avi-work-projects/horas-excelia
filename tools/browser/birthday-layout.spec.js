@@ -53,7 +53,7 @@ for(const width of [360,400,440])for(const theme of ['dark','light']){
   const title=await page.locator('#bdDetailOv h2').boundingBox(),panelBox=await sheet.boundingBox();expect(Math.abs(title.x+title.width/2-panelBox.x-panelBox.width/2)).toBeLessThan(1);
   const nameVip=await page.locator('.bd-detail-name').evaluate(el=>{const range=document.createRange();range.selectNodeContents(el.querySelector('.bday-name-tail').firstChild);const last=Array.from(range.getClientRects()).at(-1),icon=el.querySelector('img').getBoundingClientRect();return {gap:icon.x-last.right,y:icon.y,lastY:last.y};});expect(nameVip.gap).toBeLessThan(9);expect(nameVip.gap).toBeGreaterThanOrEqual(0);
   await expect(page.locator('#bdDetailOv .bd-panel-header #bdDAlarm')).toHaveCount(0);
-  await expect(page.locator('.bday-detail-alarm .bell-icon')).toBeVisible();
+  await expect(page.locator('.bday-detail-alarm .ev-upcoming-bell')).toBeVisible();
   const alarmBox=await page.locator('.bday-detail-alarm').boundingBox(),categoryBox=await page.locator('#bdDetailOv .bday-detail-groups').boundingBox();expect(alarmBox.y-categoryBox.y-categoryBox.height).toBeGreaterThanOrEqual(8);
   await expect(page.locator('#bdCategories .edit-pencil')).toBeVisible();await expect(page.locator('#bdCategories')).toHaveClass(/boda-cl-edit/);
   expect((await page.locator('#bdCategories').boundingBox()).width).toBe(24);

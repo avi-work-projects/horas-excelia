@@ -18,7 +18,7 @@ function renderBdayDetail(b){
   h+=renderBdayPersonGroups(b);
   if(hasAlarm){
     var alarmOn=isBdayAlarmSet(b);
-    h+='<section class="bday-detail-alarm" aria-label="Alarma"><div class="bday-alarm-row'+(alarmOn?' on':'')+'">'+bellIconHtml(alarmOn?'on':'off')+'<span class="bday-detail-alarm-copy"><strong>Alarma</strong> · '+(alarmOn?'Configurada':'Sin configurar')+'</span><button class="ev-btn" id="bdDAlarm">Configurar</button></div></section>';
+    h+='<section class="bday-detail-alarm" aria-label="Alarma"><div class="bday-alarm-row'+(alarmOn?' on':'')+'"><span class="ev-upcoming-bell'+(alarmOn?' set':'')+'" aria-hidden="true">&#128276;</span><span class="bday-detail-alarm-copy"><strong>Alarma</strong> · '+(alarmOn?'Configurada':'Sin configurar')+'</span><button class="ev-btn" id="bdDAlarm">Configurar</button></div></section>';
   }
   h+='</div>';
   h+='<footer class="bd-panel-footer ev-detail-actions"><button class="action-edit action-edit-text ev-btn ev-edit-orange" id="bdDEdit">'+editPencilHtml()+' Editar</button><button class="ev-btn danger" id="bdDDel">Eliminar</button></footer>';
