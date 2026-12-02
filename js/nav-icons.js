@@ -31,7 +31,8 @@ var LINE_ICON_PATHS={
  bridge:'<path d="M2 17h20M4 17c0-4.4 3.6-8 8-8s8 3.6 8 8M8 17v-5.5M12 17V9M16 17v-5.5"/>',
  umbrella:'<path d="M3 12a9 9 0 0 1 18 0zM12 12v6.5a2 2 0 0 1-4 0"/>',
  flag:'<path d="M5 21V4h12l-2.5 4 2.5 4H5"/>',
- cross:'<path d="M6 6l12 12M18 6 6 18"/>'
+ cross:'<path d="M6 6l12 12M18 6 6 18"/>',
+ reminders:'<rect x="6" y="3" width="14" height="18" rx="2"/><path d="M3.5 7.5h5M3.5 12h5M3.5 16.5h5M11.5 8h5.5M11.5 12h5.5"/>'
 };
 function lineIconHtml(key,cls){return '<svg class="line-icon'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+LINE_ICON_PATHS[key]+'</svg>';}
 function bellIconHtml(state){

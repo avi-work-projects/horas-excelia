@@ -51,7 +51,7 @@ test('panel único de cumpleaños y accesos compactos desde tareas y ajustes',as
     await page.locator('#tasksReminders').click();await expect(page.locator('#homePopup')).toBeVisible();
     await page.locator('#homePopupClose').click();await page.locator('#menuBtn').click();
     const theme=await page.locator('#themeBtn').boundingBox(),reminders=await page.locator('#settingsReminders').boundingBox();
-    await expect(page.locator('#settingsReminders')).toHaveText('Recordatorios');
+    await expect(page.locator('#settingsReminders')).toContainText('Recordatorios');
     expect(reminders.x).toBeGreaterThanOrEqual(theme.x+theme.width);expect(Math.abs(reminders.y-theme.y)).toBeLessThan(1);
     await page.screenshot({path:'test-results/ajustes-recordatorios-'+width+'.png',animations:'disabled'});
     await page.locator('#settingsReminders').click();await expect(page.locator('#dataMenu')).not.toHaveClass(/open/);

@@ -232,7 +232,7 @@ function bindBodasEvents(){
     },250);
   });
   var sortSel=document.getElementById('bodaPSort');
-  if(sortSel)sortSel.addEventListener('change',function(){BODA_PAREJAS_SORT=sortSel.value;refreshEvents();});
+  if(sortSel)sortSel.addEventListener('click',openBodaSortPicker);
   var addC=document.getElementById('bodaAddCouple');
   if(addC)addC.addEventListener('click',function(){openBodaCoupleForm(null);});
   /* Tarjeta de pareja: se despliega en su sitio y se vuelve a plegar al

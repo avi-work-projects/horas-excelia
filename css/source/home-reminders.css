@@ -2,7 +2,6 @@
    tintada (título en su color y dato a la derecha) y filas continuas con
    separadores. El color de cada grupo vive en la cabecera, el contorno y los
    símbolos, no en el fondo de las filas. Rojo solo para lo urgente. */
-.reminders-access{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex-shrink:0;width:90px;height:33px;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--c-yellow) 50%,var(--border));background:color-mix(in srgb,var(--c-yellow) 10%,var(--surface));color:var(--c-yellow);border-radius:10px;padding:6px 8px;font:600 .62rem var(--font);cursor:pointer}
 .home-popup-overlay{position:fixed;inset:0;z-index:400;background:#1f243466;align-items:center;justify-content:center;padding:12px}
 .home-popup{display:flex;flex-direction:column;width:100%;max-width:410px;height:min(790px,calc(100dvh - 24px));max-height:100%;overflow:hidden;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:22px;box-shadow:0 16px 48px var(--shadow)}
 /* Cabecera: título centrado, con un hueco a la izquierda del mismo ancho que Cerrar. */
@@ -84,7 +83,10 @@
 /* Acceso cruzado entre Recordatorios y Mis tareas: mismo botón, con el color de la ventana a la que lleva. */
 .home-tasks-button{--link-tone:var(--c-purple);display:inline-flex;align-items:center;justify-content:center;gap:5px;flex-shrink:0;background:var(--surface);border:1px solid color-mix(in srgb,var(--link-tone) 45%,var(--border));border-radius:9px;color:var(--link-tone);font:600 .66rem var(--font);padding:4px 9px;min-height:30px;cursor:pointer;white-space:nowrap}
 .home-tasks-button svg{width:16px;height:16px;flex-shrink:0;color:var(--link-tone)}
-.home-tasks-button.tasks-reminders-button{--link-tone:var(--c-yellow)}
+.home-tasks-button:is(.tasks-reminders-button,.settings-reminders-button){--link-tone:var(--c-yellow)}
+.home-tasks-button .line-icon{margin:0}
+.home-popup-title{display:flex;align-items:center;justify-content:center;gap:8px}
+.home-popup-title .line-icon{width:22px;height:22px;margin:0;color:var(--c-yellow)}
 .home-pending-body{display:block;color:var(--text)}
 .home-pending-tasks{padding:9px 12px 10px;font-size:.74rem}
 .home-pending-heading strong{font-size:.66rem;font-weight:600;color:var(--text-muted)}

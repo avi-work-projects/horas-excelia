@@ -151,7 +151,6 @@ function applyActionStyle(v){
   ACTION_STYLE=v==='filled'?'filled':'soft';
   document.documentElement.setAttribute('data-action-style',ACTION_STYLE);
   try{appStorage.setItem(ACTION_STYLE_KEY,ACTION_STYLE);}catch(e){}
-  document.querySelectorAll('[data-action-style-opt]').forEach(function(b){var on=b.dataset.actionStyleOpt===ACTION_STYLE;b.classList.toggle('on',on);b.setAttribute('aria-checked',String(on));});
 }
 function updateThemeBtn(){
   var btn=document.getElementById('themeBtn');

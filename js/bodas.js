@@ -466,9 +466,23 @@ function _bodaCmpFecha(x,y,desc){
   if(!y)return -1;
   return x<y?(desc?1:-1):x>y?(desc?-1:1):0;
 }
-/* Opciones del desplegable de orden; null equivale a «Recientes». */
-var BODA_PAREJAS_SORTS=[['boda','Boda ↑'],['boda-desc','Boda ↓'],['clase','1.ª clase ↑'],['clase-desc','1.ª clase ↓'],
-  ['az','A–Z'],['za','Z–A'],['new','Recientes'],['old','Antiguas']];
+/* Opciones del menú de orden: [valor, título en el menú, texto corto del botón]. null equivale a «new». */
+var BODA_PAREJAS_SORTS=[
+  ['boda','Bodas más antiguas primero','Boda: antiguas'],['boda-desc','Bodas más recientes primero','Boda: recientes'],
+  ['clase','Primera clase más antigua primero','1.ª clase: antiguas'],['clase-desc','Primera clase más reciente primero','1.ª clase: recientes'],
+  ['az','Orden alfabético','A–Z'],['za','Orden contraalfabético','Z–A'],
+  ['new','Añadidas más recientes primero','Añadidas: recientes'],['old','Añadidas más antiguas primero','Añadidas: antiguas']];
+function bodaSortOption(v){return BODA_PAREJAS_SORTS.find(function(o){return o[0]===(v||'new');})||BODA_PAREJAS_SORTS[0];}
+/* Menú propio (no el selector nativo): una ficha con una fila por orden. */
+function openBodaSortPicker(){
+  var cur=bodaSortOption(BODA_PAREJAS_SORT)[0];
+  var h='<div class="ev-detail-overlay" id="bodaSortOv"><div class="ev-detail-sheet"><div class="ev-detail-handle"></div><header class="bd-panel-header panel-header-centered"><button class="sy-back" id="bodaSortClose" aria-label="Volver">&#8592;</button><h2>Ordenar parejas</h2></header><div class="ev-bficha">';
+  BODA_PAREJAS_SORTS.forEach(function(o){h+='<button class="ev-bfila" data-sort="'+o[0]+'" aria-pressed="'+(o[0]===cur)+'"><span class="ev-bfila-lbl">'+o[1]+'</span><span class="ev-bfila-val boda-sort-check">'+(o[0]===cur?'&#10003;':'')+'</span></button>';});
+  h+='</div></div></div>';
+  var close=function(){cerrarPanel('bodaSortWrap','bodaSortOv');};
+  var w=abrirPanel('bodaSortWrap',h,{overlay:'bodaSortOv',alCerrar:close});w.querySelector('#bodaSortClose').onclick=close;
+  w.querySelectorAll('[data-sort]').forEach(function(btn){btn.onclick=function(){BODA_PAREJAS_SORT=btn.dataset.sort;close();refreshEvents();};});
+}
 /* «Faltan» solo se pinta en rojo si la boda llega en 30 días o menos. */
 function bodaFaltaUrgente(c){
   if(!c||!c.weddingDate)return false;
@@ -494,10 +508,8 @@ function _renderBodaParejas(){
     var count=BODA_COUPLES.filter(function(c){return bodaMatchesDate(c,BODA_PAREJAS_FILTER)&&bodaMatchesClasses(c,o[0]);}).length;
     h+='<button class="boda-chip'+(BODA_PAREJAS_CLASSES===o[0]?' active':'')+'" data-pclasses="'+o[0]+'" aria-pressed="'+(BODA_PAREJAS_CLASSES===o[0])+'">'+o[1]+'<b>'+count+'</b></button>';
   });
-  h+='</div><select class="ev-input boda-sort-select" id="bodaPSort" aria-label="Ordenar parejas">';
-  var _sel=BODA_PAREJAS_SORT||'new';
-  BODA_PAREJAS_SORTS.forEach(function(o){h+='<option value="'+o[0]+'"'+(o[0]===_sel?' selected':'')+'>'+o[1]+'</option>';});
-  h+='</select></div></div>';
+  var _sort=bodaSortOption(BODA_PAREJAS_SORT);
+  h+='</div><button type="button" class="boda-sort-btn" id="bodaPSort" aria-label="Ordenar parejas: '+_sort[1]+'"><span>'+_sort[2]+'</span><span class="ev-tax-chevron" aria-hidden="true"></span></button></div></div>';
   h+='<div class="boda-buscar-bar"><div class="bday-search-wrap boda-search"><input class="bday-search-input" id="bodaPSearch" type="text" '
     +'placeholder="Buscar pareja…" value="'+escHtml(BODA_PAREJAS_SEARCH)+'"></div><button class="bday-io-btn io-primaria boda-create-button" id="bodaAddCouple">+ Añadir pareja</button></div>';
   var _q=BODA_PAREJAS_SEARCH.trim().toLowerCase();

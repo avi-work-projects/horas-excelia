@@ -8,16 +8,11 @@ test.beforeEach(async({page})=>{
   await page.goto('/');
 });
 
-test('Ajustes: la rueda alterna Editar/Eliminar entre suave y relleno, se guarda y viaja en el backup',async({page})=>{
+test('Ajustes: sin rueda de estilo; Editar/Eliminar conservan el estilo guardado',async({page})=>{
   await expect(page.locator('html')).toHaveAttribute('data-action-style','soft');
   await page.locator('#menuBtn').click();
-  const box=page.locator('#settingsActionStyle');await expect(box).toBeHidden();
-  await page.locator('#settingsActionStyleBtn').click();await expect(box).toBeVisible();
-  await box.locator('[data-action-style-opt="filled"]').click();
-  await expect(page.locator('html')).toHaveAttribute('data-action-style','filled');
-  await expect(box.locator('[data-action-style-opt="filled"]')).toHaveAttribute('aria-checked','true');
-  expect(await page.evaluate(()=>appStorage.getItem('excelia-action-style-v1'))).toBe('filled');
-  await page.reload();await expect(page.locator('html')).toHaveAttribute('data-action-style','filled');
+  await expect(page.locator('#settingsActionStyleBtn')).toHaveCount(0);
+  await expect(page.locator('#settingsReminders .line-icon')).toBeVisible();
 });
 
 test('Elige tu Plan: Cumpleaños excluye a Romántico, pinta la tarta salvo en Cumple y se guarda',async({page})=>{

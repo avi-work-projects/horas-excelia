@@ -66,9 +66,10 @@ test('Parejas: orden en desplegable, «faltan» rojo solo con boda cercana y Eli
   await page.evaluate(()=>{BODA_COUPLES[1].weddingDate='2026-11-10';BODA_PAREJAS_FILTER='todas';BODA_PAREJAS_SORT='boda';BODA_SUBTAB='parejas';saveBodas();refreshEvents(false);});
   const names=page.locator('.boda-card .boda-name');
   await expect(names).toHaveText(['Pareja Antigua','Pareja Actual']);
-  await page.locator('#bodaPSort').selectOption('za');
+  await page.locator('#bodaPSort').click();await expect(page.locator('#bodaSortOv [data-sort]')).toHaveCount(8);
+  await page.locator('#bodaSortOv [data-sort="za"]').click();await expect(page.locator('#bodaPSort')).toContainText('Z–A');
   await expect(names).toHaveText(['Pareja Antigua','Pareja Actual']);
-  await page.locator('#bodaPSort').selectOption('az');
+  await page.locator('#bodaPSort').click();await page.locator('#bodaSortOv [data-sort="az"]').click();
   await expect(names).toHaveText(['Pareja Actual','Pareja Antigua']);
   await expect(page.locator('.boda-falta.urgente')).toHaveText('faltan 2');
   await page.evaluate(()=>{BODA_COUPLES[1].weddingDate='2026-12-12';refreshEvents(false);});
