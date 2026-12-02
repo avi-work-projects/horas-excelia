@@ -14,7 +14,7 @@
 .sy-puente-days-row{display:flex;gap:3px;flex-wrap:wrap;padding:8px;border-radius:var(--radius-sm);border:2px solid #f472b6;background:rgba(244,114,182,.05);margin-top:8px}
 .sy-puente-day-cell{flex:1;min-width:36px;max-width:52px;padding:5px 3px;border-radius:6px;background:var(--surface2);display:flex;flex-direction:column;align-items:center;gap:2px}
 .sy-puente-day-dn{font-size:.58rem;color:var(--text-dim);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-.sy-puente-day-date{font-family:var(--mono);font-size:.68rem;color:var(--text);font-weight:600}
+.sy-puente-day-date{font-variant-numeric:tabular-nums;font-size:.68rem;color:var(--text);font-weight:600}
 .sy-puente-day-tag{font-size:.46rem;padding:1px 4px;border-radius:3px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-top:1px}
 .sy-puente-day-tag.festivo{background:rgba(255,107,107,.18);color:var(--festivo)}
 .sy-puente-day-tag.vacaciones{background:rgba(255,179,71,.18);color:var(--vacaciones)}
@@ -75,7 +75,7 @@
 /* ── ALARM MANAGEMENT OVERLAY ── */
 /* ── MACRO URL EN MENÚ ── */
 .macro-section{padding:6px 12px 4px;border-top:1px solid var(--border);margin-top:4px}
-.macro-section-lbl{font-size:.62rem;color:var(--text-dim);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.macro-section-lbl{font-size:.8rem;color:var(--text-dim);font-weight:700;margin-bottom:5px}
 .macro-url-input{display:block;width:100%;padding:6px 9px;border:1px solid var(--border);border-radius:7px;background:var(--surface2);color:var(--text);font-size:.68rem;font-family:var(--mono);margin-bottom:5px;outline:none;overflow:hidden;text-overflow:ellipsis}
 .macro-url-input::placeholder{color:var(--text-dim);opacity:.7}
 .macro-url-input:focus{border-color:var(--accent)}

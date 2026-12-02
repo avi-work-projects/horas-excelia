@@ -271,10 +271,10 @@
 
 **Funciones:** evPickerHas:8 · evPickerMoreIcon:9 · evQuickSelection:10 · renderEvQuickPlans:13 · evFormBadge:21 · renderEvPlanFlags:22 · paintEvRomanticSymbols:28 · bindEvPlanFlags:35 · sync:37 · bindEvRomanticField:45 · updateEvQuickPlan:50 · evFormRenderTypes:55 · renderEvPlanOptions:62 · closeEvPlanPicker:69 · evPlanPickerKey:75 · openEvPlanPicker:78 · renderEvCultureFields:108 · bindEvCultureFields:112
 
-### js/events-render.js  _(652 líneas)_
+### js/events-render.js  _(654 líneas)_
 **Estado global:** EV_LIST_TYPES:223
 
-**Funciones:** renderEvListItem:11 · fd2:15 · evUpcomingCompare:44 · renderEvUpcoming:47 (!177) · fd2:54 · renderEvItem:55 · renderEvPanel:106 · occurrenceKey:133 · evListInYear:224 · renderEvByTypes:239 · coincide:259 · renderEvMonthsView:304 · _evWeekLanes:315 · assign:318 · evWeekTravelRow:333 · renderEvWeek:353 (!133) · hexA:357 · renderEvYearHeader:486 · renderEvContent:496 (!156)
+**Funciones:** renderEvListItem:11 · fd2:15 · evUpcomingCompare:44 · renderEvUpcoming:47 (!177) · fd2:54 · renderEvItem:55 · renderEvPanel:106 · occurrenceKey:133 · evListInYear:224 · renderEvByTypes:239 · coincide:259 · renderEvMonthsView:304 · _evWeekLanes:315 · assign:318 · evWeekTravelRow:333 · renderEvWeek:353 (!133) · hexA:357 · renderEvYearHeader:486 · renderEvContent:496 (!158)
 
 ### js/events-routines.js  _(63 líneas)_
 **Funciones:** evActiveRoutines:2 · evRoutineChoice:6 · renderEvRoutineChoices:9 · bindEvRoutineChoices:13 · choose:14 · close:21 · rutPlanFixedSession:27 · openEvRoutineSession:46 · week:49
@@ -410,10 +410,10 @@
 
 **Funciones:** kairoVpnConfirmed:11 · rememberKairoVpn:17 · forgetKairoVpn:21 · done:40 · ensureKairoConnection:47 · cancel:54 · ready:55 · mobileWebhookBase:79 · requestMobileMode:89 · mobileModesHtml:107 · initSettingsConnection:112 · linkedBase:115 · paint:116 · say:117 · openMobileConnection:129 · notify:141 · buttons:147 · schedule:151 · foreground:182 · back:190
 
-### js/nav-icons.js  _(85 líneas)_
+### js/nav-icons.js  _(89 líneas)_
 **Estado global:** NAV_ICON_STYLE:2 · NAV_MAIN_ITEMS:4 · NAV_ICON_PATHS:11 · LINE_ICON_PATHS:22
 
-**Funciones:** lineIconHtml:32 · bellIconHtml:33 · navIconHtml:36 · applyNavIconStyle:42 · openNavIconPicker:49 · closeNavIconPicker:70 · bindNavIconStyle:71 · initMainNavigation:77 · bdaySymbolHtml:82
+**Funciones:** lineIconHtml:36 · bellIconHtml:37 · navIconHtml:40 · applyNavIconStyle:46 · openNavIconPicker:53 · closeNavIconPicker:74 · bindNavIconStyle:75 · initMainNavigation:81 · bdaySymbolHtml:86
 
 ### js/personal-cards.js  _(66 líneas)_
 **Estado global:** PERSONAL_CARDS_KEY:3 · PERSONAL_CARDS_OPEN:4
@@ -654,7 +654,7 @@
 **Rangos por prefijo de clase:**
 .bd-detail:155-161 · .bday-add:108-109 · .bday-alarm:158-158 · .bday-badge:18-27 · .bday-buscar:70-72 · .bday-calendar:7-29 · .bday-cancel:55-56 · .bday-cell:11-111 · .bday-day:160-164 · .bday-detail:147-147 · .bday-filter:151-153 · .bday-group:132-154 · .bday-hdr:6-6 · .bday-header:30-39 · .bday-io:76-92 · .bday-list:42-66 · .bday-month:41-41 · .bday-num:15-15 · .bday-person:150-150 · .bday-search:73-75 · .bday-symbol:2-2 · .bday-upcoming:3-107 · .bday-vip:32-53 · .bday-week:8-10 · .data-btn:5-5 · .ev-btn:4-4 · .ev-cell:112-129 · .ev-io:78-78 · .io-peligro:83-91 · .io-primaria:82-89 · .vip-no:50-51
 
-### css/source/event-calendar.css  _(405 líneas)_
+### css/source/event-calendar.css  _(406 líneas)_
 
 **Secciones:**
 
@@ -693,14 +693,14 @@
 - Diagonales en anual/quad: attachment:fixed para que el patrón sea continuo entre celdas:276
 - Festivos/vac en vista anual: borde brillante + relleno suave por día individual:294
 - Dropdown de vista anual:301
-- Linea que separa los chips de eventos grandes de los puntuales:310
-- Planes: cuatro accesos y cuadrícula ampliada con confirmación fija.:335
-- Romántico y Cumpleaños, uno al lado del otro.:355
-- La selección pertenece al grupo; el símbolo conserva su color propio.:380
-- Selección rápida visible sin alterar los colores de cada símbolo.:400
+- Linea que separa los chips de eventos grandes de los puntuales:311
+- Planes: cuatro accesos y cuadrícula ampliada con confirmación fija.:336
+- Romántico y Cumpleaños, uno al lado del otro.:356
+- La selección pertenece al grupo; el símbolo conserva su color propio.:381
+- Selección rápida visible sin alterar los colores de cada símbolo.:401
 
 **Rangos por prefijo de clase:**
-.color-row:118-122 · .dp-actions:240-241 · .dp-counter:227-228 · .dp-day:235-239 · .dp-days:234-234 · .dp-grid:229-229 · .dp-handle:222-222 · .dp-hdr:223-223 · .dp-mhdr:232-233 · .dp-mname:231-231 · .dp-month:230-230 · .dp-overlay:217-221 · .dp-sheet:219-220 · .dp-title:224-224 · .dp-yearnav:225-226 · .ev-ann:273-309 · .ev-annual:19-331 · .ev-barsize:190-199 · .ev-birthday:360-360 · .ev-category:95-114 · .ev-chip:317-317 · .ev-color:108-138 · .ev-dates:212-214 · .ev-detail:140-340 · .ev-edit:264-270 · .ev-filter:311-332 · .ev-hora:23-23 · .ev-io:271-271 · .ev-management:184-378 · .ev-otros:188-188 · .ev-picker:376-376 · .ev-plan:336-382 · .ev-quad:259-259 · .ev-quick:384-398 · .ev-romantic:348-353 · .ev-sep:46-46 · .ev-shape:200-207 · .ev-tax:391-403 · .ev-type:89-402 · .ev-up:8-21 · .ev-upcoming:6-45 · .ev-viaje:24-32 · .ev-wk:33-87 · .sy-body:51-51 · .sy-puente:2-262
+.color-row:118-122 · .dp-actions:240-241 · .dp-counter:227-228 · .dp-day:235-239 · .dp-days:234-234 · .dp-grid:229-229 · .dp-handle:222-222 · .dp-hdr:223-223 · .dp-mhdr:232-233 · .dp-mname:231-231 · .dp-month:230-230 · .dp-overlay:217-221 · .dp-sheet:219-220 · .dp-title:224-224 · .dp-yearnav:225-226 · .ev-ann:273-310 · .ev-annual:19-332 · .ev-barsize:190-199 · .ev-birthday:361-361 · .ev-category:95-114 · .ev-chip:318-318 · .ev-color:108-138 · .ev-dates:212-214 · .ev-detail:140-341 · .ev-edit:264-270 · .ev-filter:312-333 · .ev-hora:23-23 · .ev-io:271-271 · .ev-management:184-379 · .ev-otros:188-188 · .ev-picker:377-377 · .ev-plan:337-383 · .ev-quad:259-259 · .ev-quick:385-399 · .ev-romantic:349-354 · .ev-sep:46-46 · .ev-shape:200-207 · .ev-tax:392-404 · .ev-type:89-403 · .ev-up:8-21 · .ev-upcoming:6-45 · .ev-viaje:24-32 · .ev-wk:33-87 · .sy-body:51-51 · .sy-puente:2-262
 
 ### css/source/navigation-alarms.css  _(101 líneas)_
 
@@ -722,7 +722,7 @@
 **Rangos por prefijo de clase:**
 .bd-alarm:26-74 · .bd-detail:93-100 · .bday-hdr:6-6 · .bday-upcoming:24-24 · .bday-vip:23-23 · .ev-alarm:49-55 · .ev-hdr:7-7 · .ev-upcoming:29-32 · .macro-section:77-78 · .macro-url:79-81 · .nav-bar:3-91 · .overlay-nav:2-4 · .sy-puente:14-21 · .sy-tab:9-12
 
-### css/source/event-panels.css  _(454 líneas)_
+### css/source/event-panels.css  _(458 líneas)_
 
 **Secciones:**
 
@@ -751,16 +751,17 @@
 - Events list view:202
 - Event form overlay (inside eventsOverlay):216
 - Flechas de carrusel: mantener el padding, fuente y borde heredados de .ev-btn.:240
-- Event detail:268
-- El color del título depende de la familia; el símbolo conserva su identidad.:276
-- Fichas de consulta: jerarquía común, datos legibles y controles discretos.:284
-- Consulta compacta: fecha y estado comparten fila; el carrusel no cambia de alto.:321
-- Formulario de evento: marco fijo, texto a la izquierda y agenda a la derecha.:370
-- Solo el contenido de la ficha acompaña el dedo.:410
-- Las etiquetas comparten la línea de Título/Notas; solo el dato ocupa la tarjeta.:419
+- Crear alarma: mismo formato que Editar evento (relleno o suave según el estilo elegido), en el color de su ventana.:266
+- Event detail:272
+- El color del título depende de la familia; el símbolo conserva su identidad.:280
+- Fichas de consulta: jerarquía común, datos legibles y controles discretos.:288
+- Consulta compacta: fecha y estado comparten fila; el carrusel no cambia de alto.:325
+- Formulario de evento: marco fijo, texto a la izquierda y agenda a la derecha.:374
+- Solo el contenido de la ficha acompaña el dedo.:414
+- Las etiquetas comparten la línea de Título/Notas; solo el dato ocupa la tarjeta.:423
 
 **Rangos por prefijo de clase:**
-.data-btn:2-2 · .ev-alarm:452-452 · .ev-ann:89-91 · .ev-annual:153-175 · .ev-badge:201-201 · .ev-badges:54-54 · .ev-bar:125-125 · .ev-bars:47-47 · .ev-bright:148-190 · .ev-btn:239-251 · .ev-car:69-428 · .ev-category:423-426 · .ev-cell:161-197 · .ev-char:228-228 · .ev-checkbox:233-233 · .ev-chip:106-106 · .ev-colors:229-229 · .ev-date:230-230 · .ev-day:57-116 · .ev-delete:429-429 · .ev-detail:253-430 · .ev-edit:244-245 · .ev-event:372-378 · .ev-field:222-223 · .ev-fixed:379-385 · .ev-form:217-408 · .ev-hdr:3-5 · .ev-input:224-225 · .ev-io:266-267 · .ev-kind:427-427 · .ev-large:356-363 · .ev-list:14-215 · .ev-main:6-6 · .ev-management:304-306 · .ev-month:22-147 · .ev-multi:51-169 · .ev-num:199-199 · .ev-otros:67-121 · .ev-part:178-178 · .ev-pending:34-45 · .ev-puente:157-157 · .ev-quad:192-193 · .ev-repeat:234-234 · .ev-routine:431-431 · .ev-rut:112-433 · .ev-schedule:401-422 · .ev-stepped:150-152 · .ev-textarea:226-227 · .ev-title:131-145 · .ev-toggle:231-232 · .ev-types:17-19 · .ev-view:4-8 · .ev-wd:236-237 · .ev-week:28-155 · .ev-weekday:235-235 · .rut-marker:108-111 · .rut-week:438-440 · .rut-wpick:441-445 · .swipe-content:436-436 · .sy-body:435-435
+.data-btn:2-2 · .ev-alarm:267-456 · .ev-ann:89-91 · .ev-annual:153-175 · .ev-badge:201-201 · .ev-badges:54-54 · .ev-bar:125-125 · .ev-bars:47-47 · .ev-bright:148-190 · .ev-btn:239-251 · .ev-car:69-432 · .ev-category:427-430 · .ev-cell:161-197 · .ev-char:228-228 · .ev-checkbox:233-233 · .ev-chip:106-106 · .ev-colors:229-229 · .ev-date:230-230 · .ev-day:57-116 · .ev-delete:433-433 · .ev-detail:253-434 · .ev-edit:244-245 · .ev-event:376-382 · .ev-field:222-223 · .ev-fixed:383-389 · .ev-form:217-412 · .ev-hdr:3-5 · .ev-input:224-225 · .ev-io:270-271 · .ev-kind:431-431 · .ev-large:360-367 · .ev-list:14-215 · .ev-main:6-6 · .ev-management:308-310 · .ev-month:22-147 · .ev-multi:51-169 · .ev-num:199-199 · .ev-otros:67-121 · .ev-part:178-178 · .ev-pending:34-45 · .ev-puente:157-157 · .ev-quad:192-193 · .ev-repeat:234-234 · .ev-routine:435-435 · .ev-rut:112-437 · .ev-schedule:405-426 · .ev-stepped:150-152 · .ev-textarea:226-227 · .ev-title:131-145 · .ev-toggle:231-232 · .ev-types:17-19 · .ev-view:4-8 · .ev-wd:236-237 · .ev-week:28-155 · .ev-weekday:235-235 · .rut-marker:108-111 · .rut-week:442-444 · .rut-wpick:445-449 · .swipe-content:440-440 · .sy-body:439-439
 
 ### css/source/dialogs-responsive.css  _(159 líneas)_
 

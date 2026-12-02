@@ -308,7 +308,7 @@ function renderSummaryPuentesBody(year){
         return freeDays>=2;
       });
     }
-    h+='<div class="sy-section"><div class="sy-section-title">Puentes (3+ d\u00edas seguidos)</div>';
+    h+='<div class="sy-section"><div class="sy-section-title">Puentes (3 d\u00edas seguidos o m\u00e1s)</div>';
     if(puentesList.length===0){h+='<div class="sy-note">No hay puentes marcados para este a\u00f1o.</div>';}
     else{
       puentesList.forEach(function(seq){
@@ -331,7 +331,7 @@ function renderSummaryPuentesBody(year){
         h+='<div class="sy-puente-range">'+fdd(first)+' &#8594; '+fdd(last)+'</div>';
         h+='<div style="display:flex;align-items:center;gap:6px">';
         h+='<div class="sy-puente-count">'+nDays+' d\u00edas</div>';
-        h+='<button class="sy-puente-goto" data-ds="'+dk(first)+'">&#128197;</button>';
+        h+='<button class="sy-puente-goto" data-ds="'+dk(first)+'" aria-label="Ver en el calendario">'+lineIconHtml('calendar')+'</button>';
         h+='</div>';
         h+='</div>';
         h+='<div class="sy-puente-comp">'+parts.join(' + ')+'</div>';
@@ -356,7 +356,7 @@ function renderSummaryPuentesBody(year){
             } else {
               dateStr=ev.start.slice(8,10)+'/'+ev.start.slice(5,7)+' &#8594; '+ev.end.slice(8,10)+'/'+ev.end.slice(5,7);
             }
-            h+='<div class="sy-puente-ev" data-id="'+ev.id+'" style="cursor:pointer"><span>&#128197;&nbsp;'+escHtml(ev.title)+'</span><span class="sy-puente-ev-date">'+dateStr+'</span></div>';
+            h+='<div class="sy-puente-ev" data-id="'+ev.id+'" style="cursor:pointer"><span>'+lineIconHtml('calendar')+escHtml(ev.title)+'</span><span class="sy-puente-ev-date">'+dateStr+'</span></div>';
           });
           h+='</div>';
         }

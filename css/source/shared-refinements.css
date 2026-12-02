@@ -215,7 +215,7 @@ button.action-edit.action-edit-text:active{background:#f97316!important}
 .rut-addition-new,.rut-addition-agenda{margin-top:22px}
 .rut-addition-new>h3,.rut-agenda-heading h3{font-size:.78rem;font-weight:600;margin:0;color:var(--text-muted)}
 .rut-recovery-origin{border-left:3px solid #ec168c;border-radius:8px;background:var(--surface2);padding:12px;display:flex;flex-direction:column;gap:7px}
-.rut-recovery-origin>span{font-size:.66rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em}
+.rut-recovery-origin>span{font-weight:700;font-size:.8rem;color:var(--text-muted);}
 .rut-recovery-origin>div{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.85rem}
 .rut-recovery-origin b{font-family:var(--mono)}
 .rut-recovery-origin small{font-size:.68rem;color:var(--text-muted)}

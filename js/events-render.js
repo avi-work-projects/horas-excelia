@@ -566,14 +566,16 @@ function renderEvContent(){
     var _typeShort=EV_FILTER_SHORT;
     var _typeColor=EV_FILTER_COLOR;
     h+='<div class="ev-annual-controls">';
-    var _vdLabels={'puentes':'\uD83D\uDDD3 Puentes','fiestas':'\uD83D\uDCC5 Vac + Festivos','vacaciones':'\uD83C\uDFD6 Solo Vacaciones','festivos':'\uD83C\uDF8C Solo Festivos','none':'\u2715 Nada'};
+    var _vdIcons={puentes:'bridge',fiestas:'calendar',vacaciones:'umbrella',festivos:'flag',none:'cross'};
+    var _vdLabels={'puentes':'Puentes','fiestas':'Vac + Festivos','vacaciones':'Solo Vacaciones','festivos':'Solo Festivos','none':'Nada'};
+    Object.keys(_vdLabels).forEach(function(k){_vdLabels[k]=lineIconHtml(_vdIcons[k])+_vdLabels[k];});
     var _curVdLabel=_vdLabels[EV_ANNUAL_VIEW]||_vdLabels['none'];
     h+='<div class="ev-annual-view-toggle">';
     h+='<button class="action-edit ev-ann-edit-btn'+(EV_EDIT_MODE?' active':'')+'" id="evAnnEditBtn" title="Modo edici\u00f3n">'+editPencilHtml()+'</button>';
     h+='<div class="ev-ann-vd-wrap" id="evAnnVdWrap">';
-    h+='<button class="ev-ann-vd-btn" id="evAnnVdBtn">'+_curVdLabel+' \u25be</button>';
+    h+='<button class="ev-ann-vd-btn" id="evAnnVdBtn">'+_curVdLabel+'<span class="ev-tax-chevron" aria-hidden="true"></span></button>';
     h+='<div class="ev-ann-vd-menu" id="evAnnVdMenu">';
-    [['puentes','\uD83D\uDDD3 Solo Puentes'],['fiestas','\uD83D\uDCC5 Vac + festivos'],['vacaciones','\uD83C\uDFD6 Solo Vacaciones'],['festivos','\uD83C\uDF8C Solo Festivos'],['none','\u2715 No Ver Nada']].forEach(function(opt){
+    [['puentes','Solo Puentes'],['fiestas','Vac + Festivos'],['vacaciones','Solo Vacaciones'],['festivos','Solo Festivos'],['none','No Ver Nada']].forEach(function(opt){opt[1]=lineIconHtml(_vdIcons[opt[0]])+opt[1];
       var active=EV_ANNUAL_VIEW===opt[0];
       h+='<button class="ev-ann-vd-opt'+(active?' active':'')+'" data-view="'+opt[0]+'">'+opt[1]+'</button>';
     });

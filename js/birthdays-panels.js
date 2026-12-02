@@ -64,7 +64,7 @@ function renderBdayAlarmPanel(b){
     h+='<button class="bd-alarm-count-btn'+(cnt===1?' active':'')+'" data-cnt="1" id="bdAlarmCount1">1 alarma</button>';
     h+='<button class="bd-alarm-count-btn'+(cnt===2?' active':'')+'" data-cnt="2" id="bdAlarmCount2">2 alarmas</button>';
   }
-  h+='<button class="ev-btn primary bd-alarm-create-btn" id="bdAlarmCreate">&#128276; Crear alarma'+(hasCount&&cnt===2?'s':'')+'</button>';
+  h+='<button class="ev-btn primary bd-alarm-create-btn ev-alarm-create" id="bdAlarmCreate">&#128276; Crear alarma'+(hasCount&&cnt===2?'s':'')+'</button>';
   h+='</div>';
   // VIP toggle
   h+='<div class="bd-alarm-vip-row">';

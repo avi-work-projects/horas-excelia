@@ -257,7 +257,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 /* ── SHARED BODY ── */
 .sy-body{flex:1;min-height:0;overflow-y:auto;padding:16px 16px 40px;display:flex;flex-direction:column;gap:16px}
 .sy-section{display:flex;flex-direction:column;gap:10px}
-.sy-section-title{font-size:.68rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em}
+.sy-section-title{font-size:.8rem;font-weight:700;color:var(--text-muted)}
 .sy-cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .sy-cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .sy-spain-note{font-size:.78rem;color:var(--text-muted);margin-bottom:8px;line-height:1.4}
@@ -296,7 +296,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .sy-list-tag.vacaciones{background:rgba(255,179,71,.15);color:var(--vacaciones)}
 .sy-puente{display:flex;flex-direction:column;gap:3px;padding:12px 14px;background:var(--surface);border:1px solid rgba(244,114,182,.35);border-left:3px solid #f472b6;border-radius:var(--radius-sm)}
 .sy-puente-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
-.sy-puente-range{font-family:var(--mono);font-size:.82rem;font-weight:600;color:var(--text)}
+.sy-puente-range{font-variant-numeric:tabular-nums;font-size:.82rem;font-weight:600;color:var(--text)}
 .sy-puente-count{font-size:.68rem;font-weight:700;color:#f472b6;background:rgba(244,114,182,.12);padding:2px 8px;border-radius:10px;border:1px solid rgba(244,114,182,.3);text-align:center}
 .sy-puente-comp{font-size:.7rem;color:var(--text-dim);margin-top:2px}
 .sy-suelto{display:flex;flex-direction:column;gap:3px;padding:10px 14px;background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.3);border-left:3px solid #fbbf24;border-radius:var(--radius-sm)}
@@ -406,7 +406,7 @@ input[type="checkbox"]:disabled{opacity:.4;cursor:default}
 .sy-sublbl{font-size:.62rem;color:var(--text-dim);font-family:var(--mono);margin-top:2px;letter-spacing:-.01em}
 .econ-annual{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;display:flex;flex-direction:column;gap:10px;margin-bottom:8px}
 .econ-avg-section{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:14px}
-.econ-avg-title{font-size:.62rem;font-weight:600;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.econ-avg-title{font-size:.8rem;font-weight:700;color:var(--text-dim);margin-bottom:8px}
 .econ-avg-grid{display:grid;grid-template-columns:auto auto 1fr auto auto;row-gap:6px;column-gap:6px;align-items:center;padding-inline:12px}
 .econ-avg-item{display:none}
 .econ-avg-lbl{color:var(--text-muted);white-space:nowrap;flex-shrink:0}
@@ -639,7 +639,7 @@ input[type="checkbox"]:disabled{opacity:.4;cursor:default}
 .analisis-cards{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 /* Bloques de la Subrogación */
 .sub-block{margin-top:12px;padding:8px 10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm)}
-.sub-block-title{font-size:.68rem;font-weight:700;color:var(--accent-bright);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid var(--border)}
+.sub-block-title{font-size:.8rem;font-weight:700;color:var(--accent-bright);margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid var(--border)}
 .sub-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 0;font-size:.72rem;color:var(--text-muted);line-height:1.3}
 .sub-row span{flex:1;min-width:0}
 .sub-row b{font-family:var(--mono);font-weight:700;color:var(--text);white-space:nowrap}
@@ -686,7 +686,7 @@ input[type="checkbox"]:disabled{opacity:.4;cursor:default}
 .fiscal-body{padding:16px;gap:12px}
 .fiscal-section{margin-bottom:18px}
 .fiscal-body .fiscal-section{padding:14px;margin-bottom:0;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
-.fiscal-section-title{font-size:.65rem;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--border)}
+.fiscal-section-title{font-size:.8rem;font-weight:700;color:var(--text-dim);margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--border)}
 .fiscal-body .fiscal-section-title{font-size:.8rem;color:var(--text-muted);text-transform:none;letter-spacing:normal;margin-bottom:10px;padding-bottom:8px;border-bottom:0;box-shadow:0 1px 0 var(--border)}
 .fiscal-radio-row{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
 .fiscal-radio-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--radius-sm);border:1px solid var(--border);cursor:pointer;font-size:.84rem;transition:all .15s;-webkit-user-select:none;user-select:none}
@@ -756,7 +756,7 @@ input[type="checkbox"]:disabled{opacity:.4;cursor:default}
 .econ-irpf-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;margin-top:4px}
 .econ-irpf-block{padding:12px 14px;border-bottom:1px solid var(--border)}
 .econ-irpf-block:last-child{border-bottom:none}
-.econ-irpf-block-title{font-size:.62rem;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.econ-irpf-block-title{font-size:.8rem;font-weight:700;color:var(--text-dim);margin-bottom:8px}
 .econ-irpf-flow{display:flex;flex-direction:column;gap:5px}
 .econ-irpf-flow-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:.82rem;padding:3px 6px;border-radius:5px}
 .econ-irpf-flow-row.econ-irpf-minus .econ-irpf-flow-lbl{color:var(--text-dim)}
@@ -807,7 +807,7 @@ input[type="checkbox"]:disabled{opacity:.4;cursor:default}
 .econ-irpf-flow-result-sub{font-size:.62rem;color:var(--text-dim);margin-top:4px;font-style:italic}
 /* Desglose item-por-item del Ahorro por desgravaciones (ordenado desc) */
 .econ-ahorro-desglose{margin:6px 0 12px 18px;padding:8px 10px;background:var(--surface2);border-radius:var(--radius-sm);border:1px solid var(--border-light)}
-.econ-ahorro-desglose-title{font-size:.65rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;font-weight:600}
+.econ-ahorro-desglose-title{font-size:.8rem;color:var(--text-dim);margin-bottom:6px;font-weight:700}
 .econ-ahorro-desglose-rows{display:flex;flex-direction:column;gap:4px}
 .econ-ahorro-desglose-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 8px;align-items:baseline;font-size:.7rem;padding:4px 0;border-bottom:1px dotted var(--border-light)}
 .econ-ahorro-desglose-row:last-child{border-bottom:none}
@@ -835,7 +835,7 @@ input[type="checkbox"]:disabled{opacity:.4;cursor:default}
 .econ-donut-total{font-size:.72rem;color:var(--text-muted);margin-top:4px;font-family:var(--mono)}
 /* Breakdown del sector seleccionado (IRPF/IVA dentro de Impuestos, etc.) */
 .econ-donut-bd-group{margin-top:8px;padding:8px 10px;background:var(--surface2);border-radius:var(--radius-sm);border:1px solid var(--border);text-align:left}
-.econ-donut-bd-title{font-size:.65rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.econ-donut-bd-title{font-weight:700;font-size:.8rem;color:var(--text-dim);margin-bottom:6px}
 .econ-donut-bd-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:3px 0;font-size:.7rem}
 .econ-donut-bd-lbl{color:var(--text-muted);flex:1;min-width:0}
 .econ-donut-bd-amt{font-family:var(--mono);white-space:nowrap}
@@ -887,7 +887,7 @@ input[type="checkbox"]:disabled{opacity:.4;cursor:default}
 .fiscal-desgrav-eff{font-size:.72rem;color:var(--c-green);font-family:var(--mono)}
 .fiscal-desgrav-eff.capped{color:var(--c-orange)}
 .fiscal-desgrav-total{padding:8px 10px;border-radius:var(--radius-sm);background:var(--accent-glow);border:1px solid rgba(192,132,252,.3);font-size:.82rem;color:var(--accent-bright);margin-bottom:10px}
-.fiscal-desgrav-group-title{font-size:.68rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;padding:10px 0 5px;border-top:1px solid var(--border);margin-top:4px}
+.fiscal-desgrav-group-title{font-weight:700;font-size:.8rem;color:var(--text-dim);padding:10px 0 5px;border-top:1px solid var(--border);margin-top:4px}
 .fiscal-desgrav-group-title.quota{color:var(--c-orange)}
 .fiscal-desgrav-from-gasto{font-size:.75rem;color:var(--accent-bright);font-family:var(--mono);background:var(--accent-glow);border-radius:5px;padding:2px 7px;word-break:break-word}
 .fiscal-desgrav-link{cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px}
@@ -951,7 +951,7 @@ input[type="checkbox"]:disabled{opacity:.4;cursor:default}
 .fiscal-vinc-cost{display:flex;align-items:center;gap:8px;padding:4px 0 0 24px}
 .fiscal-despacho-result{padding:12px 14px;border-radius:var(--radius-sm);background:var(--surface2);border:1px solid var(--border);margin-top:4px}
 .fiscal-despacho-result.active{border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.05)}
-.fiscal-despacho-result-title{font-size:.72rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.fiscal-despacho-result-title{font-weight:700;font-size:.8rem;color:var(--text-dim);margin-bottom:4px}
 .fiscal-despacho-result-val{font-family:var(--mono);font-size:1.1rem;font-weight:700;color:var(--c-green)}
 .fiscal-despacho-breakdown{margin-top:8px;border-top:1px solid var(--border);padding-top:8px;display:flex;flex-direction:column;gap:3px}
 .fiscal-despacho-comp{font-size:.68rem;color:var(--text-dim)}
@@ -1258,7 +1258,7 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .ev-viaje-campos .ev-viaje-modo{flex:1;min-width:0}
 .ev-viaje-cond{margin-top:7px}
 .ev-viaje-note{font-size:.62rem;color:var(--text-dim);margin-top:9px;line-height:1.4}
-.ev-wk-multi-trans{font-size:.58rem;color:var(--text-muted);margin-top:1px;font-family:var(--mono)}
+.ev-wk-multi-trans{font-size:.58rem;color:var(--text-muted);margin-top:1px;font-variant-numeric:tabular-nums}
 .ev-upcoming-color{width:14px;height:14px;border-radius:3px;flex-shrink:0}
 .ev-upcoming-info{flex:1;min-width:0}
 .ev-upcoming-title{font-size:.88rem;font-weight:600;word-wrap:break-word;overflow-wrap:break-word;line-height:1.2}
@@ -1528,10 +1528,11 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .ev-annual-vt-btn.active{border-color:var(--accent);background:var(--accent-glow);color:var(--accent-bright)}
 /* ── Dropdown de vista anual ── */
 .ev-ann-vd-wrap{position:relative;flex:1}
-.ev-ann-vd-btn{width:100%;height:28px;border:1px solid var(--accent);border-radius:14px;background:var(--accent-glow);color:var(--accent-bright);font-size:.68rem;cursor:pointer;transition:all .15s;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-ann-vd-btn{display:flex;align-items:center;justify-content:center;width:100%;height:28px;border:1px solid var(--accent);border-radius:14px;background:var(--accent-glow);color:var(--accent-bright);font-size:.68rem;cursor:pointer;transition:all .15s;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-ann-vd-btn .ev-tax-chevron{width:6px;height:6px;margin-left:7px;flex:none}
 .ev-ann-vd-menu{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:30;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;display:none;flex-direction:column;min-width:180px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .ev-ann-vd-menu.open{display:flex}
-.ev-ann-vd-opt{padding:10px 14px;font-size:.72rem;color:var(--text-muted);text-align:left;background:none;border:none;cursor:pointer;border-bottom:1px solid var(--border);transition:background .1s}
+.ev-ann-vd-opt{display:flex;align-items:center;padding:10px 14px;font-size:.72rem;color:var(--text-muted);text-align:left;background:none;border:none;cursor:pointer;border-bottom:1px solid var(--border);transition:background .1s}
 .ev-ann-vd-opt:last-child{border-bottom:none}
 .ev-ann-vd-opt:active,.ev-ann-vd-opt:hover{background:var(--surface2)}
 .ev-ann-vd-opt.active{color:var(--accent-bright);font-weight:600;background:var(--accent-glow)}
@@ -1648,7 +1649,7 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .sy-puente-days-row{display:flex;gap:3px;flex-wrap:wrap;padding:8px;border-radius:var(--radius-sm);border:2px solid #f472b6;background:rgba(244,114,182,.05);margin-top:8px}
 .sy-puente-day-cell{flex:1;min-width:36px;max-width:52px;padding:5px 3px;border-radius:6px;background:var(--surface2);display:flex;flex-direction:column;align-items:center;gap:2px}
 .sy-puente-day-dn{font-size:.58rem;color:var(--text-dim);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-.sy-puente-day-date{font-family:var(--mono);font-size:.68rem;color:var(--text);font-weight:600}
+.sy-puente-day-date{font-variant-numeric:tabular-nums;font-size:.68rem;color:var(--text);font-weight:600}
 .sy-puente-day-tag{font-size:.46rem;padding:1px 4px;border-radius:3px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-top:1px}
 .sy-puente-day-tag.festivo{background:rgba(255,107,107,.18);color:var(--festivo)}
 .sy-puente-day-tag.vacaciones{background:rgba(255,179,71,.18);color:var(--vacaciones)}
@@ -1709,7 +1710,7 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 /* ── ALARM MANAGEMENT OVERLAY ── */
 /* ── MACRO URL EN MENÚ ── */
 .macro-section{padding:6px 12px 4px;border-top:1px solid var(--border);margin-top:4px}
-.macro-section-lbl{font-size:.62rem;color:var(--text-dim);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.macro-section-lbl{font-size:.8rem;color:var(--text-dim);font-weight:700;margin-bottom:5px}
 .macro-url-input{display:block;width:100%;padding:6px 9px;border:1px solid var(--border);border-radius:7px;background:var(--surface2);color:var(--text);font-size:.68rem;font-family:var(--mono);margin-bottom:5px;outline:none;overflow:hidden;text-overflow:ellipsis}
 .macro-url-input::placeholder{color:var(--text-dim);opacity:.7}
 .macro-url-input:focus{border-color:var(--accent)}
@@ -1999,6 +2000,10 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 [data-theme="dark"][data-action-style="filled"] .ev-detail-actions>.ev-btn.danger{background:#c0392f;border-color:#c0392f}
 [data-theme="grey"][data-action-style="filled"] .ev-detail-actions>.ev-btn.danger{background:var(--c-red);border-color:var(--c-red)}
 [data-theme="dark"][data-action-style="soft"] .ev-edit-orange{color:#fdba74 !important}
+/* Crear alarma: mismo formato que Editar evento (relleno o suave según el estilo elegido), en el color de su ventana. */
+.ev-alarm-create{--create-tone:var(--c-green);background:var(--create-tone) !important;color:#fff !important;border-color:var(--create-tone) !important}
+#bdAlarmOv .ev-alarm-create{--create-tone:var(--birthday-tone)}
+[data-action-style="soft"][data-action-style] .ev-alarm-create{background:color-mix(in srgb,var(--create-tone) 12%,var(--surface)) !important;color:var(--create-tone) !important;border:1.5px solid color-mix(in srgb,var(--create-tone) 60%,transparent) !important}
 .ev-io-row{display:flex;gap:8px;margin-top:8px}
 .ev-io-btn:active{background:var(--surface3)}
 /* Event detail */
@@ -2424,8 +2429,8 @@ button.stats-metric{cursor:pointer}
 .boda-iss-main em{font-style:normal;font-size:.64rem;color:var(--text-dim)}
 /* Estadisticas */
 .boda-stat-note{font-size:.62rem;color:var(--text-dim);text-align:center}
-.boda-stat-t{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);margin-top:6px}
-.boda-stat-t em{font-style:normal;font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-dim)}
+.boda-stat-t{font-size:.8rem;font-weight:700;color:var(--text-muted);margin-top:6px}
+.boda-stat-t em{font-style:normal;font-weight:400;color:var(--text-dim)}
 /* Barras horizontales de reparto (componente generico: hBarRows) */
 .hbar-rows{display:flex;flex-direction:column;gap:5px}
 .hbar-row{display:flex;align-items:center;gap:8px;font-size:.7rem}
@@ -2596,10 +2601,10 @@ button.stats-metric{cursor:pointer}
 .boda-det-btn:active{background:var(--surface3)}
 .boda-det-actions{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .boda-det-actions .ev-btn{width:100%}
-.boda-det-list-t{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-dim);margin:12px 0 4px}
+.boda-det-list-t{font-size:.8rem;font-weight:700;color:var(--text-dim);margin:12px 0 4px}
 .boda-det-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--border)}
 .boda-det-day{flex:1;font-size:.75rem;color:var(--text)}
-.boda-cpk-t{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text-dim);margin:10px 0 4px}
+.boda-cpk-t{font-size:.8rem;font-weight:700;color:var(--text-dim);margin:10px 0 4px}
 .boda-cpk-t span{font-weight:400;text-transform:none;letter-spacing:0}
 .boda-cpk-row{display:flex;align-items:center;gap:8px;width:100%;padding:9px 10px;margin-bottom:5px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface2);color:var(--text);cursor:pointer;text-align:left}
 .boda-cpk-row.sel{border-color:var(--accent-bright);background:var(--accent-glow)}
@@ -3173,7 +3178,7 @@ button.action-edit.action-edit-text:active{background:#f97316!important}
 .rut-addition-new,.rut-addition-agenda{margin-top:22px}
 .rut-addition-new>h3,.rut-agenda-heading h3{font-size:.78rem;font-weight:600;margin:0;color:var(--text-muted)}
 .rut-recovery-origin{border-left:3px solid #ec168c;border-radius:8px;background:var(--surface2);padding:12px;display:flex;flex-direction:column;gap:7px}
-.rut-recovery-origin>span{font-size:.66rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em}
+.rut-recovery-origin>span{font-weight:700;font-size:.8rem;color:var(--text-muted);}
 .rut-recovery-origin>div{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.85rem}
 .rut-recovery-origin b{font-family:var(--mono)}
 .rut-recovery-origin small{font-size:.68rem;color:var(--text-muted)}
@@ -4363,7 +4368,7 @@ body:has(#energyAnalysisOverlay.open){overflow:hidden}
 .rut-weekdays{display:flex;align-items:center;gap:3px}
 .rut-day{width:20px;height:20px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.58rem;color:var(--text-dim)}
 .rut-day.on{font-weight:700}
-.rut-hora{margin-left:auto;font-family:var(--mono);font-size:.68rem;color:var(--text-muted)}
+.rut-hora{margin-left:auto;font-variant-numeric:tabular-nums;font-size:.68rem;color:var(--text-muted)}
 .rut-hora-varias{font-style:italic}
 .rut-hora-fixed{padding:5px 7px;border-radius:7px;background:var(--surface2)}
 .rut-time-range{display:inline-flex;gap:2px;align-items:baseline;white-space:nowrap;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--text);font-weight:600}

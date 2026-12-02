@@ -477,7 +477,7 @@ function renderEvAlarmPanel(ev,firstDate){
   h+='<div class="bd-alarm-time"><input id="evAlarmH" type="number" min="0" max="23" value="'+_evT.h+'"><span class="bd-alarm-time-sep">:</span><input id="evAlarmM" type="number" min="0" max="59" value="'+String(_evT.m).padStart(2,'0')+'"></div>';
   h+='</div>';
   h+='<div class="ev-form-actions">';
-  h+='<button class="ev-btn primary" id="evAlarmCreate">&#128276; Crear alarma</button>';
+  h+='<button class="ev-btn primary ev-alarm-create" id="evAlarmCreate">&#128276; Crear alarma</button>';
   h+='<button class="action-edit action-edit-text ev-btn ev-edit-orange" id="evAlarmEdit">'+editPencilHtml()+' '+(ev._rut?'Editar rutina':'Editar evento')+'</button>';
   h+='</div></div></div>';
   return h;

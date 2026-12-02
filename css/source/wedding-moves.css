@@ -46,8 +46,8 @@
 .boda-iss-main em{font-style:normal;font-size:.64rem;color:var(--text-dim)}
 /* Estadisticas */
 .boda-stat-note{font-size:.62rem;color:var(--text-dim);text-align:center}
-.boda-stat-t{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);margin-top:6px}
-.boda-stat-t em{font-style:normal;font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-dim)}
+.boda-stat-t{font-size:.8rem;font-weight:700;color:var(--text-muted);margin-top:6px}
+.boda-stat-t em{font-style:normal;font-weight:400;color:var(--text-dim)}
 /* Barras horizontales de reparto (componente generico: hBarRows) */
 .hbar-rows{display:flex;flex-direction:column;gap:5px}
 .hbar-row{display:flex;align-items:center;gap:8px;font-size:.7rem}
@@ -218,10 +218,10 @@
 .boda-det-btn:active{background:var(--surface3)}
 .boda-det-actions{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .boda-det-actions .ev-btn{width:100%}
-.boda-det-list-t{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-dim);margin:12px 0 4px}
+.boda-det-list-t{font-size:.8rem;font-weight:700;color:var(--text-dim);margin:12px 0 4px}
 .boda-det-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--border)}
 .boda-det-day{flex:1;font-size:.75rem;color:var(--text)}
-.boda-cpk-t{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text-dim);margin:10px 0 4px}
+.boda-cpk-t{font-size:.8rem;font-weight:700;color:var(--text-dim);margin:10px 0 4px}
 .boda-cpk-t span{font-weight:400;text-transform:none;letter-spacing:0}
 .boda-cpk-row{display:flex;align-items:center;gap:8px;width:100%;padding:9px 10px;margin-bottom:5px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface2);color:var(--text);cursor:pointer;text-align:left}
 .boda-cpk-row.sel{border-color:var(--accent-bright);background:var(--accent-glow)}

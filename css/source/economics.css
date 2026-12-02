@@ -24,7 +24,7 @@
 .sy-sublbl{font-size:.62rem;color:var(--text-dim);font-family:var(--mono);margin-top:2px;letter-spacing:-.01em}
 .econ-annual{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;display:flex;flex-direction:column;gap:10px;margin-bottom:8px}
 .econ-avg-section{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:14px}
-.econ-avg-title{font-size:.62rem;font-weight:600;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.econ-avg-title{font-size:.8rem;font-weight:700;color:var(--text-dim);margin-bottom:8px}
 .econ-avg-grid{display:grid;grid-template-columns:auto auto 1fr auto auto;row-gap:6px;column-gap:6px;align-items:center;padding-inline:12px}
 .econ-avg-item{display:none}
 .econ-avg-lbl{color:var(--text-muted);white-space:nowrap;flex-shrink:0}
@@ -257,7 +257,7 @@
 .analisis-cards{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 /* Bloques de la Subrogación */
 .sub-block{margin-top:12px;padding:8px 10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm)}
-.sub-block-title{font-size:.68rem;font-weight:700;color:var(--accent-bright);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid var(--border)}
+.sub-block-title{font-size:.8rem;font-weight:700;color:var(--accent-bright);margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid var(--border)}
 .sub-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 0;font-size:.72rem;color:var(--text-muted);line-height:1.3}
 .sub-row span{flex:1;min-width:0}
 .sub-row b{font-family:var(--mono);font-weight:700;color:var(--text);white-space:nowrap}
@@ -304,7 +304,7 @@
 .fiscal-body{padding:16px;gap:12px}
 .fiscal-section{margin-bottom:18px}
 .fiscal-body .fiscal-section{padding:14px;margin-bottom:0;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
-.fiscal-section-title{font-size:.65rem;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--border)}
+.fiscal-section-title{font-size:.8rem;font-weight:700;color:var(--text-dim);margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--border)}
 .fiscal-body .fiscal-section-title{font-size:.8rem;color:var(--text-muted);text-transform:none;letter-spacing:normal;margin-bottom:10px;padding-bottom:8px;border-bottom:0;box-shadow:0 1px 0 var(--border)}
 .fiscal-radio-row{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
 .fiscal-radio-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--radius-sm);border:1px solid var(--border);cursor:pointer;font-size:.84rem;transition:all .15s;-webkit-user-select:none;user-select:none}
@@ -374,7 +374,7 @@
 .econ-irpf-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;margin-top:4px}
 .econ-irpf-block{padding:12px 14px;border-bottom:1px solid var(--border)}
 .econ-irpf-block:last-child{border-bottom:none}
-.econ-irpf-block-title{font-size:.62rem;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.econ-irpf-block-title{font-size:.8rem;font-weight:700;color:var(--text-dim);margin-bottom:8px}
 .econ-irpf-flow{display:flex;flex-direction:column;gap:5px}
 .econ-irpf-flow-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:.82rem;padding:3px 6px;border-radius:5px}
 .econ-irpf-flow-row.econ-irpf-minus .econ-irpf-flow-lbl{color:var(--text-dim)}
@@ -425,7 +425,7 @@
 .econ-irpf-flow-result-sub{font-size:.62rem;color:var(--text-dim);margin-top:4px;font-style:italic}
 /* Desglose item-por-item del Ahorro por desgravaciones (ordenado desc) */
 .econ-ahorro-desglose{margin:6px 0 12px 18px;padding:8px 10px;background:var(--surface2);border-radius:var(--radius-sm);border:1px solid var(--border-light)}
-.econ-ahorro-desglose-title{font-size:.65rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;font-weight:600}
+.econ-ahorro-desglose-title{font-size:.8rem;color:var(--text-dim);margin-bottom:6px;font-weight:700}
 .econ-ahorro-desglose-rows{display:flex;flex-direction:column;gap:4px}
 .econ-ahorro-desglose-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 8px;align-items:baseline;font-size:.7rem;padding:4px 0;border-bottom:1px dotted var(--border-light)}
 .econ-ahorro-desglose-row:last-child{border-bottom:none}
@@ -453,7 +453,7 @@
 .econ-donut-total{font-size:.72rem;color:var(--text-muted);margin-top:4px;font-family:var(--mono)}
 /* Breakdown del sector seleccionado (IRPF/IVA dentro de Impuestos, etc.) */
 .econ-donut-bd-group{margin-top:8px;padding:8px 10px;background:var(--surface2);border-radius:var(--radius-sm);border:1px solid var(--border);text-align:left}
-.econ-donut-bd-title{font-size:.65rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.econ-donut-bd-title{font-weight:700;font-size:.8rem;color:var(--text-dim);margin-bottom:6px}
 .econ-donut-bd-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:3px 0;font-size:.7rem}
 .econ-donut-bd-lbl{color:var(--text-muted);flex:1;min-width:0}
 .econ-donut-bd-amt{font-family:var(--mono);white-space:nowrap}
@@ -505,7 +505,7 @@
 .fiscal-desgrav-eff{font-size:.72rem;color:var(--c-green);font-family:var(--mono)}
 .fiscal-desgrav-eff.capped{color:var(--c-orange)}
 .fiscal-desgrav-total{padding:8px 10px;border-radius:var(--radius-sm);background:var(--accent-glow);border:1px solid rgba(192,132,252,.3);font-size:.82rem;color:var(--accent-bright);margin-bottom:10px}
-.fiscal-desgrav-group-title{font-size:.68rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;padding:10px 0 5px;border-top:1px solid var(--border);margin-top:4px}
+.fiscal-desgrav-group-title{font-weight:700;font-size:.8rem;color:var(--text-dim);padding:10px 0 5px;border-top:1px solid var(--border);margin-top:4px}
 .fiscal-desgrav-group-title.quota{color:var(--c-orange)}
 .fiscal-desgrav-from-gasto{font-size:.75rem;color:var(--accent-bright);font-family:var(--mono);background:var(--accent-glow);border-radius:5px;padding:2px 7px;word-break:break-word}
 .fiscal-desgrav-link{cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px}
@@ -569,7 +569,7 @@
 .fiscal-vinc-cost{display:flex;align-items:center;gap:8px;padding:4px 0 0 24px}
 .fiscal-despacho-result{padding:12px 14px;border-radius:var(--radius-sm);background:var(--surface2);border:1px solid var(--border);margin-top:4px}
 .fiscal-despacho-result.active{border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.05)}
-.fiscal-despacho-result-title{font-size:.72rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.fiscal-despacho-result-title{font-weight:700;font-size:.8rem;color:var(--text-dim);margin-bottom:4px}
 .fiscal-despacho-result-val{font-family:var(--mono);font-size:1.1rem;font-weight:700;color:var(--c-green)}
 .fiscal-despacho-breakdown{margin-top:8px;border-top:1px solid var(--border);padding-top:8px;display:flex;flex-direction:column;gap:3px}
 .fiscal-despacho-comp{font-size:.68rem;color:var(--text-dim)}

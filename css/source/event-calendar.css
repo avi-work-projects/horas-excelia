@@ -30,7 +30,7 @@
 .ev-viaje-campos .ev-viaje-modo{flex:1;min-width:0}
 .ev-viaje-cond{margin-top:7px}
 .ev-viaje-note{font-size:.62rem;color:var(--text-dim);margin-top:9px;line-height:1.4}
-.ev-wk-multi-trans{font-size:.58rem;color:var(--text-muted);margin-top:1px;font-family:var(--mono)}
+.ev-wk-multi-trans{font-size:.58rem;color:var(--text-muted);margin-top:1px;font-variant-numeric:tabular-nums}
 .ev-upcoming-color{width:14px;height:14px;border-radius:3px;flex-shrink:0}
 .ev-upcoming-info{flex:1;min-width:0}
 .ev-upcoming-title{font-size:.88rem;font-weight:600;word-wrap:break-word;overflow-wrap:break-word;line-height:1.2}
@@ -300,10 +300,11 @@
 .ev-annual-vt-btn.active{border-color:var(--accent);background:var(--accent-glow);color:var(--accent-bright)}
 /* ── Dropdown de vista anual ── */
 .ev-ann-vd-wrap{position:relative;flex:1}
-.ev-ann-vd-btn{width:100%;height:28px;border:1px solid var(--accent);border-radius:14px;background:var(--accent-glow);color:var(--accent-bright);font-size:.68rem;cursor:pointer;transition:all .15s;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-ann-vd-btn{display:flex;align-items:center;justify-content:center;width:100%;height:28px;border:1px solid var(--accent);border-radius:14px;background:var(--accent-glow);color:var(--accent-bright);font-size:.68rem;cursor:pointer;transition:all .15s;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-ann-vd-btn .ev-tax-chevron{width:6px;height:6px;margin-left:7px;flex:none}
 .ev-ann-vd-menu{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:30;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;display:none;flex-direction:column;min-width:180px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .ev-ann-vd-menu.open{display:flex}
-.ev-ann-vd-opt{padding:10px 14px;font-size:.72rem;color:var(--text-muted);text-align:left;background:none;border:none;cursor:pointer;border-bottom:1px solid var(--border);transition:background .1s}
+.ev-ann-vd-opt{display:flex;align-items:center;padding:10px 14px;font-size:.72rem;color:var(--text-muted);text-align:left;background:none;border:none;cursor:pointer;border-bottom:1px solid var(--border);transition:background .1s}
 .ev-ann-vd-opt:last-child{border-bottom:none}
 .ev-ann-vd-opt:active,.ev-ann-vd-opt:hover{background:var(--surface2)}
 .ev-ann-vd-opt.active{color:var(--accent-bright);font-weight:600;background:var(--accent-glow)}
