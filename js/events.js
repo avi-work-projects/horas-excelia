@@ -633,6 +633,16 @@ function _evBarPast(it,week,today,inMonth){
 }
 /* Orden de grosor de las barras: decide cuál queda por debajo de cuál. */
 var EV_BAR_RANK={sm:1,md:2,lg:3};
+/* ¿La barra «it» queda encima de otra más gruesa y la toca de verdad? Coinciden en
+   algún día y sus franjas verticales se solapan; compartir días sin tocarse no cuenta. */
+function _evBarOverThicker(it,lista,annual){
+  return lista.some(function(other){
+    if(other===it||EV_BAR_RANK[evBarSize(other.ev)]<=EV_BAR_RANK[evBarSize(it.ev)]||other.cs>it.ce||other.ce<it.cs)return false;
+    var mine=_evBarSegments(it,lista,null),theirs=_evBarSegments(other,lista,null);
+    return mine.some(function(a){var ea=_evBarExtent(it.ev,a,annual);
+      return theirs.some(function(b){if(b.ce<a.cs||b.cs>a.ce)return false;var eb=_evBarExtent(other.ev,b,annual);return Math.min(ea.bottom,eb.bottom)-Math.max(ea.top,eb.top)>0;});});
+  });
+}
 function _evSteppedBar(it,segments,annual,showTitle,week,today){
   var groups=[];
   segments.forEach(function(tr){

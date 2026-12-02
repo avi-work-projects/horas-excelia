@@ -58,7 +58,7 @@ function _renderEvCalMonth(opts){
       it.row=0;
       it.labelTop=evBarSize(it.ev)==='lg'&&wMulti.some(function(other){return evBarSize(other.ev)==='md'&&other.cs<=it.ce&&other.ce>=it.cs;});
       /* Una barra más fina encima de otra más gruesa baja un poco para cruzar del todo su borde inferior. */
-      it.under=wMulti.some(function(other){return other!==it&&EV_BAR_RANK[evBarSize(other.ev)]>EV_BAR_RANK[evBarSize(it.ev)]&&other.cs<=it.ce&&other.ce>=it.cs;});
+      it.under=_evBarOverThicker(it,wMulti,false);
     });
     _evMarcarMitades(wMulti,true);
     var activeRows=0;wMulti.forEach(function(it){if(it.row>=0)activeRows=Math.max(activeRows,it.row+1);});
@@ -221,7 +221,7 @@ function _renderEvMonthCard(m,yr,o){
     wMulti.forEach(function(it){
       it.row=0;
       it.labelTop=evBarSize(it.ev)==='lg'&&wMulti.some(function(other){return evBarSize(other.ev)==='md'&&other.cs<=it.ce&&other.ce>=it.cs;});
-      it.under=wMulti.some(function(other){return other!==it&&EV_BAR_RANK[evBarSize(other.ev)]>EV_BAR_RANK[evBarSize(it.ev)]&&other.cs<=it.ce&&other.ce>=it.cs;});
+      it.under=_evBarOverThicker(it,wMulti,true);
     });
     _evMarcarMitades(wMulti);
     h+='<div class="ev-annual-week-outer">';
