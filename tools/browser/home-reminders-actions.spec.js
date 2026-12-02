@@ -43,7 +43,7 @@ test('panel único de cumpleaños y accesos compactos desde tareas y ajustes',as
   for(const width of [320,400]){
     await page.setViewportSize({width,height:880});
     await page.locator('#homeTasksOpen').click();await expect(page.locator('#tasksReminders')).toBeInViewport();
-    await expect(page.locator('#tasksReminders')).toHaveText('Recordatorios');
+    await expect(page.locator('#tasksReminders')).toContainText('Recordatorios');
     const actions=await page.locator('.tasks-header').evaluate(el=>({overflow:el.scrollWidth>el.clientWidth,close:el.querySelector('#tasksClose').getBoundingClientRect().right,reminders:el.querySelector('#tasksReminders').getBoundingClientRect().right}));
     expect(actions.overflow).toBe(false);expect(actions.reminders).toBeLessThan(actions.close);
     await expect(page.locator('#tasksOverlay')).toHaveCSS('opacity','1');

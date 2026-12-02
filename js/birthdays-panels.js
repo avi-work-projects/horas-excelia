@@ -16,7 +16,10 @@ function renderBdayDetail(b){
   h+='<header class="bd-panel-header"><button class="sy-back" id="bdDClose" aria-label="Volver">←</button><h2>Cumpleaños</h2></header>';
   h+='<div class="bd-panel-body"><div class="bday-person-summary"><div class="bd-detail-name"><span>'+displayName+'</span></div><div class="bday-detail-meta"><div class="bd-detail-date">'+b.day+' de '+MN[b.month-1]+'</div></div><div class="bday-detail-countdown"><div class="bd-detail-lbl">'+lbl+'</div>'+renderBdayVipToggle('bdDVip',b.vip)+'</div></div>';
   h+=renderBdayPersonGroups(b);
-  if(hasAlarm)h+='<section class="bday-detail-alarm bd-alarm-marker-row" aria-label="Alarma"><span class="ev-upcoming-bell'+(isBdayAlarmSet(b)?' set':'')+'" aria-hidden="true">&#128276;</span><div class="bday-detail-alarm-copy"><strong>Alarma</strong><span>'+(isBdayAlarmSet(b)?'Configurada':'Sin configurar')+'</span></div><button class="ev-btn" id="bdDAlarm">Configurar</button></section>';
+  if(hasAlarm){
+    var alarmOn=isBdayAlarmSet(b);
+    h+='<section class="bday-detail-alarm" aria-label="Alarma"><div class="bday-alarm-row'+(alarmOn?' on':'')+'">'+bellIconHtml(alarmOn?'on':'off')+'<span class="bday-detail-alarm-copy"><strong>Alarma</strong> · '+(alarmOn?'Configurada':'Sin configurar')+'</span><button class="ev-btn" id="bdDAlarm">Configurar</button></div></section>';
+  }
   h+='</div>';
   h+='<footer class="bd-panel-footer ev-detail-actions"><button class="action-edit action-edit-text ev-btn ev-edit-orange" id="bdDEdit">'+editPencilHtml()+' Editar</button><button class="ev-btn danger" id="bdDDel">Eliminar</button></footer>';
   h+='</div></div>';
@@ -263,11 +266,10 @@ function renderBdayForm(b,prefillDay,prefillMonth){
   var vip=isEdit?!!b.vip:false;
   var h='<div class="bd-form-overlay" id="bdFormOv"><div class="bd-form-sheet">';
   h+='<div class="bd-form-handle"></div>';
-  h+='<header class="bd-panel-header">';
-  h+='<button class="sy-back" id="bdFClose">&#8592;</button>';
-  h+='<div style="flex:1;font-size:.9rem;font-weight:600;text-align:center">'+(isEdit?'Editar cumplea\u00f1os':'Nuevo cumplea\u00f1os')+'</div>';
-  if(isEdit)h+='<button class="ev-btn danger" id="bdFDel" style="flex:none;padding:6px 12px;font-size:.75rem">Eliminar</button>';
-  else h+='<div style="width:60px"></div>';
+  h+='<header class="bd-panel-header panel-header-centered bday-form-header">';
+  h+='<button class="sy-back" id="bdFClose" aria-label="Volver">&#8592;</button>';
+  h+='<h2>'+(isEdit?'Editar cumplea\u00f1os':'Nuevo cumplea\u00f1os')+'</h2>';
+  if(isEdit)h+='<button class="ev-btn danger" id="bdFDel">Eliminar</button>';
   h+='</header><div class="bd-panel-body">';
   h+='<section class="bday-form-panel"><div class="ev-field"><label>Nombre</label>';
   h+='<div class="bday-form-name-row"><input class="ev-input" id="bdFName" type="text" maxlength="60" placeholder="Nombre completo" value="'+escHtml(name)+'">'+renderBdayVipToggle('bdFVip',vip)+'</div></div>';

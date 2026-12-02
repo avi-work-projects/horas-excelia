@@ -17,7 +17,7 @@ test('etiquetas: selección previa, borrador, cancelar y guardar sin alterar VIP
  await page.screenshot({path:info.outputPath('editar-etiquetas.png')});
  await page.locator('#bdEditGroups').click();expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('excelia-bdays-v1')))).toEqual([{name:'Ana',day:11,month:10,categories:[],vip:true},{name:'Luis',day:12,month:10,categories:['Amigos Baile','Familia']}]);
  await ana.click();await expect(page.locator('#bdDVip')).toBeVisible();const vip=await page.locator('#bdDVip').boundingBox(),days=await page.locator('.bd-detail-lbl').boundingBox();expect(Math.abs(vip.y+vip.height/2-days.y-days.height/2)).toBeLessThan(2);
- const colors=await page.locator('#bdDetailOv').evaluate(e=>['.bday-detail-alarm','.bday-detail-groups'].map(s=>getComputedStyle(e.querySelector(s)).backgroundColor));expect(colors[0]).not.toBe(colors[1]);
+ const colors=await page.locator('#bdDetailOv').evaluate(e=>['.bday-detail-alarm','.bday-detail-groups'].map(s=>getComputedStyle(e.querySelector(s)).backgroundColor));expect(colors[0]).toBe(colors[1]);
  await page.screenshot({path:info.outputPath('detalle.png')});
 });
 test('filtros múltiples conservan panel y tono, sin recortes ni botones inferiores',async({page},info)=>{

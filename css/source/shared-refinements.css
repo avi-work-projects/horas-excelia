@@ -706,11 +706,7 @@ body:has(#bdDateOv.open) .tasks-fab{visibility:hidden}
 #bdDetailOv .bday-person-summary,#bdDetailOv .bday-detail-groups,#bdDetailOv .bday-detail-alarm{padding:8px 10px;margin:0 0 8px;border:1px solid var(--border);border-radius:12px;box-shadow:none;background:var(--surface2)}
 #bdDetailOv .bday-person-summary{background:var(--surface)}
 #bdDetailOv .bd-panel-footer{box-shadow:none;padding-top:2px}
-#bdDetailOv .bday-detail-alarm{display:flex;align-items:center;gap:8px}
-.bday-detail-alarm>svg,.bday-detail-alarm>img{width:24px;height:24px;flex:none;color:var(--birthday-tone)}
 .bday-detail-alarm-copy{flex:1;min-width:0;font-size:.75rem}
-.bday-detail-alarm-copy strong,.bday-detail-alarm-copy span{display:block}
-.bday-detail-alarm-copy span{font-size:.67rem;color:var(--text-muted);margin-top:3px}
 #bdDetailOv #bdDAlarm{width:auto;min-height:36px;padding:6px 10px}
 #bdDetailOv .bday-category-button,#bdFormOv .bday-category-button{width:32px;height:32px;min-height:32px;border-radius:6px;font-size:.85rem;display:flex;align-items:center;justify-content:center}
 .bday-list-name{line-height:24px}
@@ -741,8 +737,6 @@ body:has(#bdAlarmOv.open) .tasks-fab{visibility:hidden}
 
 /* Cumpleaños: resumen abierto y paneles blancos con acento suave. */
 #bdDetailOv .bday-person-summary{border:0;background:none;padding:2px 0 8px;box-shadow:none}
-#bdDetailOv .bday-detail-groups,#bdFormOv .bday-detail-groups{background:color-mix(in srgb,var(--birthday-tone) 5%,var(--surface));border-color:color-mix(in srgb,var(--birthday-tone) 25%,var(--border))}
-#bdDetailOv .bday-detail-alarm,#bdFormOv .bday-form-panel{background:var(--surface);border-color:color-mix(in srgb,var(--birthday-tone) 16%,var(--border))}
 #bdFormOv .bday-form-panel .ev-date-row{margin-top:10px}
 .bday-month-section .bday-list-item{padding-top:10px;padding-bottom:12px;min-height:50px}
 
@@ -750,7 +744,6 @@ body:has(#bdAlarmOv.open) .tasks-fab{visibility:hidden}
 .export-folder-sheet p{font-size:.8rem;line-height:1.5;margin:0;color:var(--text-muted)}
 .export-folder-sheet .ev-btn{min-height:40px}
 
-#bdDetailOv .bday-detail-alarm{padding:8px 10px;border:1px solid color-mix(in srgb,var(--birthday-tone) 25%,var(--border));background:color-mix(in srgb,var(--birthday-tone) 5%,var(--surface));box-shadow:none}
 .export-folder-sheet .ev-btn:not(.primary){color:var(--text);background:var(--surface2);border:1px solid var(--border)}
 body:has(#exportFolderOv.open) .tasks-fab{visibility:hidden}
 
@@ -761,7 +754,6 @@ body:has(#exportFolderOv.open) .tasks-fab{visibility:hidden}
 #bdDetailOv .bday-category-heading{margin-bottom:12px}
 #bdDetailOv .bd-panel-footer{margin-top:0;padding-top:6px}
 #bdDetailOv .bday-detail-alarm{margin-bottom:0}
-.bday-detail-alarm>.ev-upcoming-bell{position:static;font-size:1.3rem;flex:none}
 .ev-alarm-info{background:color-mix(in srgb,var(--event-tone) 8%,var(--surface));color:var(--text);border:1px solid color-mix(in srgb,var(--event-tone) 40%,var(--border));box-shadow:none}
 .ev-alarm-info-f{color:var(--event-tone)}
 .ev-btn.rut-skip-action{background:color-mix(in srgb,var(--c-red) 10%,var(--surface));color:var(--c-red);border:1px solid color-mix(in srgb,var(--c-red) 45%,var(--border))}
@@ -803,7 +795,6 @@ body:has(#exportChoiceOv.open) .tasks-fab,body:has(#rutDoneOv.open) .tasks-fab{v
 .ev-list-category span{font-size:.65rem;border:1px solid color-mix(in srgb,var(--event-tone) 40%,var(--border));background:color-mix(in srgb,var(--event-tone) 7%,var(--surface));border-radius:5px;padding:2px 5px}
 
 body:has(#evTypeFilterOv.open,#evAlarmOv.open,#rutAdditionOv.open) .tasks-fab{visibility:hidden}
-#bdDetailOv .bday-detail-alarm>.ev-upcoming-bell{opacity:1}
 .ev-filter-category-group summary{background:none;padding:4px 34px!important}
 .ev-filter-category-group{flex-shrink:0}
 
@@ -817,7 +808,30 @@ body:has(#evTypeFilterOv.open,#evAlarmOv.open,#rutAdditionOv.open) .tasks-fab{vi
 .bday-detail-countdown{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #bdDetailOv .bday-detail-countdown .bd-detail-lbl{margin:0}
 #bdDetailOv .bday-detail-countdown .bday-person-vip{height:28px;margin:0}
-#bdDetailOv .bday-detail-alarm{background:color-mix(in srgb,#3688a8 10%,var(--surface));border-color:color-mix(in srgb,#3688a8 45%,var(--border))}
+/* Ficha y formulario de cumpleaños (v586): paneles blancos con cabecera tintada, como Recordatorios.
+   El tono de cumpleaños solo va en cabecera, contorno y símbolos; las categorías son neutras con un punto de su color. */
+#bdDetailOv,#bdFormOv{--bd-panel-line:color-mix(in srgb,var(--birthday-tone) 30%,var(--border))}
+#bdDetailOv .bday-detail-groups,#bdFormOv .bday-detail-groups,#bdDetailOv .bday-detail-alarm,#bdFormOv .bday-form-panel{margin:0 0 8px;border:1px solid var(--bd-panel-line);border-radius:12px;background:var(--surface);box-shadow:none}
+#bdDetailOv .bday-detail-groups,#bdFormOv .bday-detail-groups,#bdDetailOv .bday-detail-alarm{padding:0;overflow:hidden}
+#bdDetailOv .bday-category-heading,#bdFormOv .bday-category-heading{justify-content:space-between;min-height:32px;margin:0;padding:4px 8px 4px 12px;box-sizing:border-box;background:color-mix(in srgb,var(--birthday-tone) 9%,var(--surface));box-shadow:0 1px 0 var(--bd-panel-line)}
+#bdDetailOv .bday-category-heading h3,#bdFormOv .bday-category-heading h3{font-size:.78rem;font-weight:700;color:var(--birthday-tone)}
+#bdDetailOv .bday-detail-groups .bday-person-groups,#bdFormOv .bday-detail-groups .bday-person-groups{gap:6px;margin:0;padding:10px 12px 12px}
+#bdDetailOv .bday-detail-groups .bday-no-category,#bdFormOv .bday-detail-groups .bday-no-category{padding:0}
+#bdDetailOv .bday-detail-groups .bday-group-tag,#bdFormOv .bday-detail-groups .bday-group-tag{gap:6px;padding:4px 9px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-size:.72rem;font-weight:500}
+#bdDetailOv .bday-detail-groups .bday-group-tag::before,#bdFormOv .bday-detail-groups .bday-group-tag::before{content:"";width:7px;height:7px;border-radius:50%;flex:none;background:hsl(var(--group-hue) 55% 50%)}
+.bday-alarm-row{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px}
+.bday-alarm-row>.bell-icon{width:20px;height:20px;flex:none;color:color-mix(in srgb,var(--text-muted) 75%,var(--surface))}
+.bday-alarm-row.on>.bell-icon{color:var(--birthday-tone)}
+.bday-detail-alarm-copy{flex:1;min-width:0;font-size:.78rem;color:var(--text-muted)}
+.bday-detail-alarm-copy strong{font-weight:700;color:var(--birthday-tone)}
+.bday-alarm-row.on .bday-detail-alarm-copy{color:var(--text)}
+#bdDetailOv #bdDAlarm{flex:none;width:auto;min-height:32px;padding:5px 12px;border:1px solid color-mix(in srgb,var(--birthday-tone) 50%,var(--border));background:var(--surface);color:var(--birthday-tone);font-weight:600}
+#bdDetailOv .bday-person-summary .bd-detail-lbl{background:none;padding:0;font-weight:600}
+#bdFormOv #bdFSave{background:var(--birthday-tone);border-color:var(--birthday-tone);color:var(--surface)}
+#bdFormOv .bday-form-header{grid-template-columns:76px minmax(0,1fr) 76px;align-items:center}
+#bdFormOv .bday-form-header h2{font-size:.9rem;font-weight:600;margin:0}
+#bdFormOv .bday-form-header #bdFDel{justify-self:end;flex:none;padding:6px 12px;font-size:.75rem}
+#bdFormOv .bday-date-error:empty{min-height:0}
 /* Todos: búsqueda y categoría a ancho completo, ordenación segmentada. */
 .ev-list-tools{display:flex;flex-direction:column;gap:10px}
 .ev-list-tools>.ev-types-select{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:none;width:100%;height:auto;min-height:40px;white-space:normal;text-align:left}

@@ -81,9 +81,10 @@
 /* Pendientes: tareas y avisos */
 .home-pending-header{padding-right:8px}
 /* Mis tareas conserva su morado (el de la ventana de tareas): texto, icono, flecha y círculos. */
-.home-tasks-button{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:var(--surface);border:1px solid color-mix(in srgb,var(--c-purple) 45%,var(--border));border-radius:9px;color:var(--c-purple);font:600 .66rem var(--font);padding:4px 9px;min-height:30px;cursor:pointer;white-space:nowrap}
-.home-tasks-button svg{width:16px;height:16px;flex-shrink:0;color:var(--c-purple)}
-.home-tasks-button>span:last-child{color:var(--c-purple)}
+/* Acceso cruzado entre Recordatorios y Mis tareas: mismo botón, con el color de la ventana a la que lleva. */
+.home-tasks-button{--link-tone:var(--c-purple);display:inline-flex;align-items:center;justify-content:center;gap:5px;flex-shrink:0;background:var(--surface);border:1px solid color-mix(in srgb,var(--link-tone) 45%,var(--border));border-radius:9px;color:var(--link-tone);font:600 .66rem var(--font);padding:4px 9px;min-height:30px;cursor:pointer;white-space:nowrap}
+.home-tasks-button svg{width:16px;height:16px;flex-shrink:0;color:var(--link-tone)}
+.home-tasks-button.tasks-reminders-button{--link-tone:var(--c-yellow)}
 .home-pending-body{display:block;color:var(--text)}
 .home-pending-tasks{padding:9px 12px 10px;font-size:.74rem}
 .home-pending-heading strong{font-size:.66rem;font-weight:600;color:var(--text-muted)}

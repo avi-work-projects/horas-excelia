@@ -9,9 +9,8 @@ test.beforeEach(async({page})=>{
 });
 for(const width of [320,400,440])test(`Tareas: tamaño compartido y selección desde tarjeta, texto y teclado ${width}`,async({page},info)=>{
  await page.setViewportSize({width,height:880});
- await page.locator('#menuBtn').click();const settings=await page.locator('#settingsReminders').boundingBox();await page.locator('#menuBtn').click();
  await page.evaluate(()=>tasksCreate('Tarjeta de prueba'));await page.locator('#tasksFab').click();
- const reminders=await page.locator('#tasksReminders').boundingBox();expect(reminders.width).toBe(settings.width);expect(reminders.height).toBe(settings.height);
+ await expect(page.locator('#tasksReminders')).toHaveClass(/home-tasks-button/);expect((await page.locator('#tasksReminders').boundingBox()).height).toBe(30);
  expect(await page.locator('.tasks-header').evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
  const row=page.locator('.task-row').filter({has:page.getByRole('button',{name:'Tarjeta de prueba',exact:true})}),check=row.locator('input[type=checkbox]'),title=row.locator('.task-title');
  await row.click({position:{x:3,y:3}});await expect(check).toBeChecked();await expect(title).toHaveAttribute('aria-pressed','true');await expect(row.locator('.task-editor')).toHaveCount(0);

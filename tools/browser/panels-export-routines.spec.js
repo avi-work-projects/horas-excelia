@@ -16,7 +16,7 @@ test('cumpleaños: volver sin intervalo, tamaño por contenido y espacio entre c
  expect(await page.evaluate(()=>{document.getElementById('bdFClose').click();return !!document.querySelector('#bdDetailOv.open')&&!document.getElementById('bdFWrap');})).toBe(true);
  await page.locator('#bdDAlarm').click();
  expect(await page.evaluate(()=>{document.getElementById('bdAlarmClose').click();return !!document.querySelector('#bdDetailOv.open')&&!document.getElementById('bdAlarmWrap');})).toBe(true);
- const spacing=await page.locator('#bdDetailOv').evaluate(el=>({font:parseFloat(getComputedStyle(el.querySelector('.bd-detail-name')).fontSize),gap:el.querySelector('.bday-person-groups').getBoundingClientRect().top-el.querySelector('.bday-category-heading').getBoundingClientRect().bottom,scroll:el.querySelector('.bd-panel-body').scrollHeight-el.querySelector('.bd-panel-body').clientHeight}));
+ const spacing=await page.locator('#bdDetailOv').evaluate(el=>({font:parseFloat(getComputedStyle(el.querySelector('.bd-detail-name')).fontSize),gap:el.querySelector('.bday-person-groups .bday-group-tag').getBoundingClientRect().top-el.querySelector('.bday-category-heading').getBoundingClientRect().bottom,scroll:el.querySelector('.bd-panel-body').scrollHeight-el.querySelector('.bd-panel-body').clientHeight}));
  expect(spacing.font).toBeGreaterThan(16);expect(spacing.gap).toBeGreaterThanOrEqual(10);expect(spacing.scroll).toBeLessThan(2);
  await page.locator('#bdDClose').click();await page.locator('.bday-list-item[data-bday-idx="1"]').click();await expect(page.locator('#bdDetailOv')).toBeVisible();expect((await page.locator('#bdDetailOv .bd-detail-sheet').boundingBox()).height).toBeLessThan(height);
 });
