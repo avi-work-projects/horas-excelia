@@ -136,7 +136,8 @@
 .ev-detail-overlay.time-picker-overlay{position:fixed;z-index:20000}
 .time-picker-overlay.open{justify-content:center}
 .time-picker-sheet{max-width:440px}
-.time-picker-sheet h2{text-align:center;font-size:1.15rem;margin:12px 0 22px}
+.time-picker-sheet .time-picker-head{margin:6px 0 18px}
+.time-picker-sheet h2{text-align:center;font-size:1.15rem;margin:0}
 .time-picker-drums{display:flex;align-items:center;justify-content:center;gap:20px;margin-bottom:26px}
 .time-picker-label{display:block;text-align:center;font-size:.76rem;color:var(--text-dim);margin-bottom:8px}
 .time-picker-drums>b{font-family:var(--mono);font-size:1.7rem;padding-top:22px}
@@ -156,3 +157,6 @@
 .ev-kind-symbols .ev-kind-bar{width:21px;height:7px;border-radius:3px;border:1px solid #0008}
 #evFTypePicker .ev-category-single.chosen{background:color-mix(in srgb,var(--category-tone) 11%,var(--surface))}
 #evFTypePicker .ev-category-single>.ev-color-swatch.selected{background:transparent!important;box-shadow:none}
+/* Formularios pequeños (catálogos de Bodas, eliminar o cancelar clases): cabecera con ← y título centrado. */
+.ev-form-sheet>.ev-sheet-head{margin:0 0 14px}
+.ev-sheet-head h2{font-size:.95rem;margin:0}

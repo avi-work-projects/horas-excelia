@@ -161,6 +161,10 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .sheet-handle{width:36px;height:4px;border-radius:2px;background:var(--border-light);margin:0 auto 18px}
 .sheet-title{font-size:.92rem;font-weight:600;margin-bottom:4px;text-align:center}
 .sheet-subtitle{font-size:.75rem;color:var(--text-muted);text-align:center;margin-bottom:18px}
+/* Cabecera del tipo de día: ← a la izquierda y título centrado en todo el ancho. */
+.sheet-head{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:center;gap:8px;margin-bottom:14px}
+.sheet-head .sy-back{width:36px;height:36px;margin:0}
+.sheet-head .sheet-subtitle{margin-bottom:0}
 .sheet-options{display:flex;flex-direction:column;gap:8px}
 .sheet-option{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface2);cursor:pointer;transition:all .12s;-webkit-user-select:none;user-select:none}
 .sheet-option:active{background:var(--surface3);transform:scale(.98)}

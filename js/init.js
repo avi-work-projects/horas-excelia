@@ -352,6 +352,7 @@
   });
 
   /* ── Tema visual: botón en menú ── */
+  var _sheetBack=document.getElementById('sheetBack');if(_sheetBack)_sheetBack.addEventListener('click',closeSheet);
   var _g16=document.getElementById('themeBtn'); if(_g16)_g16.addEventListener('click',function(e){
     e.stopPropagation();
     cycleTheme();

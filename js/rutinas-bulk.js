@@ -37,7 +37,7 @@ function bindRutHistorySelection(wrap,r){
 function openRutBulkConfirm(r,keys,action){
   if(!keys.length)return;
   var pause=action==='pause',deleting=action==='delete',session=pause&&rutSessionByKey(r,keys[0]);
-  var h='<div class="ev-form-overlay" id="rutBulkOv"><div class="ev-form-sheet" role="dialog" aria-modal="true"><div class="ev-form-handle"></div><h3>'+(pause?'Pausa temporal':deleting?'Eliminar clases':'Cancelar clases')+'</h3>';
+  var h='<div class="ev-form-overlay" id="rutBulkOv"><div class="ev-form-sheet" role="dialog" aria-modal="true"><div class="ev-form-handle"></div><header class="bd-panel-header panel-header-centered ev-sheet-head"><button type="button" class="sy-back" id="rutBulkBack" aria-label="Volver">&#8592;</button><h2>'+(pause?'Pausa temporal':deleting?'Eliminar clases':'Cancelar clases')+'</h2></header>';
   if(pause){
     h+='<p class="sy-note">Última clase: '+_rutFmt(session.ds)+' · '+session.time+'. La pausa empieza al día siguiente. Las sesiones anteriores se conservan.</p><label class="energy-field">Fecha de vuelta<input id="rutPauseReturn" type="date" min="'+rutOffsetDate(session.ds,2)+'"></label><p id="rutPausePreview" class="sy-note"></p>';
 
@@ -46,7 +46,7 @@ function openRutBulkConfirm(r,keys,action){
     if(deleting&&(r.extraSessions||[]).some(function(s){return keys.indexOf(s.recoveryOf)>=0&&keys.indexOf(s.id)<0;}))h+='<p class="sy-note warn">Las recuperaciones vinculadas que no hayas seleccionado se conservarán como clases extra.</p>';
   }
   h+='<div class="ev-form-actions"><button class="ev-btn" id="rutBulkBack">Volver</button><button class="ev-btn '+(deleting?'danger':'primary')+'" id="rutBulkConfirm">'+(pause?'Guardar pausa':'Confirmar')+'</button></div></div></div>';
-  var close=function(){cerrarPanel('rutBulkWrap','rutBulkOv');},wrap=abrirPanel('rutBulkWrap',h,{overlay:'rutBulkOv',alCerrar:close});
+  var close=function(){cerrarPanel('rutBulkWrap','rutBulkOv');},wrap=abrirPanel('rutBulkWrap',h,{overlay:'rutBulkOv',alCerrar:close});wrap.querySelector('#rutBulkBack').onclick=close;
   wrap.querySelector('#rutBulkBack').onclick=close;
   if(pause)wrap.querySelector('#rutPauseReturn').onchange=function(e){
     var last=e.target.value,count=validIsoDate(last)?rutHistorySessions(r,rutOffsetDate(session.ds,1),rutOffsetDate(last,-1)).filter(function(x){return !x.skip;}):[];

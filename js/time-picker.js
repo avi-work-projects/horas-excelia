@@ -120,11 +120,11 @@ function openTimePicker(input){
   }
   var optional=input.hasAttribute('data-time-optional')||input.id==='evFTime'||input.id==='evFEndTime'||input.classList.contains('ev-viaje-time');
   var h='<div class="ev-detail-overlay time-picker-overlay" id="timePickerOv"><section class="ev-detail-sheet time-picker-sheet" role="dialog" aria-modal="true" aria-labelledby="timePickerTitle">';
-  h+='<div class="ev-detail-handle"></div><h2 id="timePickerTitle">Elegir hora</h2><div class="time-picker-drums">'+timePickerDrum('timePickerHours',24,'Horas')+'<b>:</b>'+timePickerDrum('timePickerMinutes',minuteCount,'Minutos',minuteValues)+'</div>';
+  h+='<div class="ev-detail-handle"></div><header class="bd-panel-header panel-header-centered time-picker-head"><button type="button" class="sy-back" id="timePickerBack" aria-label="Volver">&#8592;</button><h2 id="timePickerTitle">Elegir hora</h2></header><div class="time-picker-drums">'+timePickerDrum('timePickerHours',24,'Horas')+'<b>:</b>'+timePickerDrum('timePickerMinutes',minuteCount,'Minutos',minuteValues)+'</div>';
   h+='<div class="ev-detail-actions"><button class="ev-btn" id="timePickerCancel">Cancelar</button>'+(optional?'<button class="ev-btn" id="timePickerClear">Sin hora</button>':'')+'<button class="ev-btn primary" id="timePickerSave">Guardar</button></div></section></div>';
   var wrap=abrirPanel('timePickerWrap',h,{contenedor:document.body,overlay:'timePickerOv',alCerrar:close});
   NAV_BACK=close;document.addEventListener('keydown',escape);
-  wrap.querySelector('#timePickerCancel').onclick=close;
+  wrap.querySelector('#timePickerCancel').onclick=close;wrap.querySelector('#timePickerBack').onclick=close;
   var clear=wrap.querySelector('#timePickerClear');if(clear)clear.onclick=function(){save('');};
   // Medir las ruedas cuando el panel ya es visible, antes de permitir guardar.
   var saveButton=wrap.querySelector('#timePickerSave');saveButton.disabled=true;

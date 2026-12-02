@@ -151,7 +151,7 @@ function bindBodaConfig(){
 
 function openBodaCatalogForm(kind,id){
   var item=BODA_CONFIG[kind].find(function(x){return (x.id||x.k)===id;})||{};
-  var h='<div class="ev-form-overlay" id="bodaCatalogOv"><div class="ev-form-sheet"><h3>'+(id?'Editar':'Añadir')+' '+({packs:'pack',durations:'duración',places:'sala'})[kind]+'</h3>';
+  var h='<div class="ev-form-overlay" id="bodaCatalogOv"><div class="ev-form-sheet"><header class="bd-panel-header panel-header-centered ev-sheet-head"><button type="button" class="sy-back" id="bodaCatalogBack" aria-label="Volver">&#8592;</button><h2>'+(id?'Editar':'Añadir')+' '+({packs:'pack',durations:'duración',places:'sala'})[kind]+'</h2></header>';
   if(kind!=='durations')h+='<label class="ev-field">Nombre<input class="ev-input" id="bodaCatalogName" maxlength="60" value="'+escHtml(item.name||item.n||'')+'"></label>';
   if(kind==='places')h+='<label class="ev-field">Descripción<input class="ev-input" id="bodaCatalogDesc" maxlength="150" value="'+escHtml(item.d||'')+'"></label>';
   else h+='<label class="ev-field">'+(kind==='packs'?'Clases incluidas':'Minutos')+'<input class="ev-input" id="bodaCatalogNumber" type="number" min="1" max="'+(kind==='packs'?100:480)+'" value="'+(kind==='packs'?(item.classes||4):(item.minutes||60))+'"></label>';
@@ -159,7 +159,7 @@ function openBodaCatalogForm(kind,id){
   h+='<div class="ev-form-actions"><button class="ev-btn" id="bodaCatalogCancel">Cancelar</button><button class="ev-btn primary" id="bodaCatalogSave">Guardar</button></div></div></div>';
   var w=abrirPanel('bodaCatalogWrap',h,{overlay:'bodaCatalogOv',alCerrar:function(){cerrarPanel('bodaCatalogWrap','bodaCatalogOv');}});
   var del=w.querySelector('#bodaCatalogDelete');if(del)del.onclick=function(){if(!confirm('¿Eliminar esta opción sin referencias?'))return;try{bodaDeleteCatalogItem(kind,id);cerrarPanel('bodaCatalogWrap','bodaCatalogOv');openBodaConfig();}catch(e){showToast(e.message,'error');}};
-  w.querySelector('#bodaCatalogCancel').onclick=function(){cerrarPanel('bodaCatalogWrap','bodaCatalogOv');};
+  w.querySelector('#bodaCatalogCancel').onclick=w.querySelector('#bodaCatalogBack').onclick=function(){cerrarPanel('bodaCatalogWrap','bodaCatalogOv');};
   w.querySelector('#bodaCatalogSave').onclick=function(){
     var n=w.querySelector('#bodaCatalogNumber'),name=w.querySelector('#bodaCatalogName');
     if(name&&!name.value.trim()){showToast('Introduce un nombre','error');return;}
