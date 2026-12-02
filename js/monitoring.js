@@ -31,19 +31,26 @@ function monitoringActive(ev,today){
 /* Fondo de un tramo de barra: la barra cubre la semana entera (L–V); los días
    con turno van en el color pleno y los que no, rayados sin relleno. «dentro»
    es un booleano para todo el tramo o una lista por columna (inMCols): así los
-   días del mes vecino se apagan sin partir la barra. */
-function monitoringBarStyle(ev,wk,cs,ce,dentro){
+   días del mes vecino se apagan sin partir la barra. Los días pasados se apagan
+   igual, aquí y no con el velo común (monitoringBarVeil): el velo cubre desde la
+   izquierda y, sobre un día del mes vecino ya apagado, lo dejaba casi blanco. */
+function monitoringBarStyle(ev,wk,cs,ce,dentro,today){
   if(!isMonitoring(ev)||!wk)return '';
   var days=monitoringDays(ev),n=ce-cs+1,base=getEvDisplayColor(ev),stops=[];
   function inside(c){return Array.isArray(dentro)?dentro[c]!==false:dentro!==false;}
+  function lit(c){return inside(c)&&!(today&&wk[c]&&wk[c]<today);}
   var any=false;for(var k=cs;k<=ce;k++)any=any||inside(k);
   var color=any?base:_evBarMutedColor(base,false);
   for(var c=cs;c<=ce;c++){
     var on=!!wk[c]&&days.indexOf(evDk(wk[c]))>=0,a=((c-cs)/n*100).toFixed(3),b=((c-cs+1)/n*100).toFixed(3);
-    stops.push((on?_evBarMutedColor(base,inside(c)):'transparent')+' '+a+'% '+b+'%');
+    stops.push((on?_evBarMutedColor(base,lit(c)):'transparent')+' '+a+'% '+b+'%');
   }
-  return ';background:linear-gradient(90deg,'+stops.join(',')+'),repeating-linear-gradient(135deg,'+fakeTrans(color,.55)+' 0 2px,transparent 2px 5px);border-color:'+color+';--mon:'+color;
+  /* Día sin turno: tinte suave del color con rayas finas, como un hueco de la misma barra. */
+  var stripe='color-mix(in srgb, '+color+' 42%, var(--bg))',ground='color-mix(in srgb, '+color+' 12%, var(--bg))';
+  return ';background:linear-gradient(90deg,'+stops.join(',')+'),repeating-linear-gradient(45deg,'+stripe+' 0 1.2px,'+ground+' 1.2px 4.5px);border-color:'+color+';--mon:'+color;
 }
+/* Monitoring apaga sus días pasados en su propio fondo: sin el velo común. */
+function monitoringBarVeil(ev,past){return isMonitoring(ev)?{cls:'',style:'',pct:0}:past;}
 /* Monitoring va siempre en la línea de abajo, así que sus trozos de una semana
    miden lo mismo: se dibuja como una sola pieza, también cuando la semana cruza
    de mes (los días del mes vecino se apagan en su fondo, monitoringBarStyle).

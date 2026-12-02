@@ -104,8 +104,20 @@ function bodaScrollBarChart(items,labelOf,color,label){
   return '<div class="boda-scroll-wrap" data-swipe-lock><span class="boda-record-tag"><i aria-hidden="true"></i>Récord '+max+'</span>'
     +'<div class="boda-scroll-chart" role="img" aria-label="'+escHtml(label)+'. Récord: '+max+'" tabindex="0" data-focus="'+focus+'" data-slot="'+slot+'">'+svg+'</div></div>';
 }
+/* Con pocos meses el gráfico dejaba un hueco a la derecha: se completa con los
+   meses venideros a cero hasta llenar el ancho (y al menos uno tras el actual,
+   para que se vea la línea de hoy). La serie de datos no cambia. */
+var BODA_MONTHS_MIN=12;
+function bodaPadMonths(months){
+  var out=months.slice();if(!out.length)return out;
+  while(out.length<BODA_MONTHS_MIN||out[out.length-1].current){
+    var p=out[out.length-1],y=p.month===11?p.year+1:p.year,m=(p.month+1)%12;
+    out.push({key:y+'-'+String(m+1).padStart(2,'0'),year:y,month:m,value:0,current:false,future:true,done:null});
+  }
+  return out;
+}
 function renderBodaHistoryCharts(all,today){
-  var months=bodaMonthSeries(all,today),weeks=bodaWeekSeries(all,today);
+  var months=bodaPadMonths(bodaMonthSeries(all,today)),weeks=bodaWeekSeries(all,today);
   var h=renderStatsCard('Clases por mes',bodaScrollBarChart(months,function(it,i){return [MN_SHORT[it.month],it.month===0||i===0?String(it.year):''];},'#c08a5a','Clases por mes desde la primera clase'));
   h+=renderStatsCard('Clases por semana',bodaScrollBarChart(weeks,function(it,i){var prev=weeks[i-1];return [it.key.slice(8)+'/'+it.key.slice(5,7),!prev||prev.key.slice(0,4)!==it.key.slice(0,4)?it.key.slice(0,4):''];},'#e879a8','Clases por semana desde la primera clase'));
   return h;

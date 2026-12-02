@@ -1806,9 +1806,10 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .ev-pending-outline:has(.ev-fade-down)>:is(.ev-pending-left,.ev-pending-right){bottom:18px}
 .ev-pending-outline:has(.ev-fade-up)>:is(.ev-pending-left,.ev-pending-right){top:18px}
 .ev-pending-outline>.ev-fade-l{left:0}.ev-pending-outline>.ev-fade-r{right:0}
-/* El escalón tiene un giro exterior a la izquierda y uno interior junto a hoy. */
-.ev-pending-outline>.ev-pending-step-edge{left:0;top:0;width:calc(var(--ev-pending-step) * (100% - 4px) / 7 - 4px);height:8px;border-width:2px 0 0 2px;border-radius:6px 0 0 0}
-.ev-pending-outline>.ev-pending-turn-edge{left:-6px;bottom:-2px;width:8px;height:8px;border-width:0 2px 2px 0;border-radius:0 0 6px 0}
+/* El escalón tiene un giro exterior a la izquierda y uno interior junto a hoy. Va 1 px más abajo
+   que el borde de la semana: así tapa entero el borde superior de los días y no asoma un pico gris en el giro. */
+.ev-pending-outline>.ev-pending-step-edge{left:0;top:1px;width:calc(var(--ev-pending-step) * (100% - 4px) / 7 - 4px);height:8px;border-width:2px 0 0 2px;border-radius:6px 0 0 0}
+.ev-pending-outline>.ev-pending-turn-edge{left:-6px;bottom:-3px;width:8px;height:8px;border-width:0 2px 2px 0;border-radius:0 0 6px 0}
 /* Barras multi-día: 65% de la celda, centradas verticalmente, encima de números */
 .ev-bars-row{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;position:absolute;top:19px;left:0;right:0;bottom:4px;z-index:3;pointer-events:none;grid-auto-rows:1fr;align-items:center}
 /* La geometria de las barras se calcula por tramo en _evBarSegmentStyle:
@@ -1893,6 +1894,8 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 /* Barra fina: letra algo menor y sin interlineado extra, para no tocar los bordes. */
 .ev-month-title.ev-title-thin{font-size:.44rem}
 .ev-title-thin .ev-month-title-label{line-height:1}
+/* En la barra fina el texto es más alto que la barra: recortar solo a lo ancho, para no cortar la «g» o la «p». */
+.ev-title-thin :is(.ev-month-title-label,.ev-month-title-text){overflow:clip visible}
 .ev-month-title.past-bar,.ev-month-title.ev-part-past{color:color-mix(in srgb,#fff 40%,var(--bg))}
 .ev-month-title.ev-part-past{mask-image:none}
 .ev-month-title-label{position:absolute;display:flex;align-items:center;box-sizing:border-box;padding:0 6px;overflow:hidden;white-space:nowrap;line-height:1.1}
@@ -3721,7 +3724,7 @@ body:has(#bdDateOv.open) .tasks-fab{visibility:hidden}
 #bdFormOv .bday-form-name-row .bday-person-vip{flex:none;gap:4px;margin:0}
 #bdFormOv .bday-form-name-row .bday-person-vip img{width:32px}
 .bday-group-tools summary{color:var(--birthday-tone);border-color:color-mix(in srgb,var(--birthday-tone) 50%,var(--border));background:color-mix(in srgb,var(--birthday-tone) 9%,var(--surface))}
-.app-update-fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:380;width:48px;height:48px;padding:0;border:1.5px solid var(--home-tone);border-radius:17px;background:var(--home-tone);color:#fff;box-shadow:0 4px 15px #21163a33;display:grid;place-items:center;cursor:pointer}
+.app-update-fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:380;width:48px;height:48px;padding:0;border:1.5px solid color-mix(in srgb,var(--home-tone) 55%,#fff);border-radius:17px;background:var(--home-tone);color:#fff;box-shadow:0 4px 15px #21163a33;display:grid;place-items:center;cursor:pointer}
 .app-update-fab svg{width:27px;height:27px;flex:none}
 .app-update-fab:focus-visible{outline:2px solid var(--text);outline-offset:3px}
 
