@@ -148,8 +148,10 @@ body:has(#energyAnalysisOverlay.open){overflow:hidden}
 .rut-day.on{font-weight:700}
 .rut-hora{margin-left:auto;font-variant-numeric:tabular-nums;font-size:.68rem;color:var(--text-muted)}
 .rut-hora-varias{font-style:italic}
-.rut-hora-fixed{padding:5px 7px;border-radius:7px;background:var(--surface2)}
-.rut-time-range{display:inline-flex;gap:2px;align-items:baseline;white-space:nowrap;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--text);font-weight:600}
+.rut-hora-fixed{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+.rut-hora-ic{width:16px;height:16px;flex:none;color:#1f2937}
+:is([data-theme="dark"]) .rut-hora-ic{color:#eceff5}
+.rut-time-range{display:inline-flex;gap:4px;align-items:baseline;white-space:nowrap;font-family:var(--font);font-variant-numeric:tabular-nums;font-size:.82rem;color:var(--text);font-weight:700}
 .rut-card-icon{display:flex;align-items:center;justify-content:center;width:22px;height:22px;flex-shrink:0}
 .rut-card-icon svg{display:block;width:22px;height:22px}
 .rut-routine-card .rut-name{font-size:.78rem}

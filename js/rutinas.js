@@ -294,7 +294,8 @@ function _renderRutSchedule(r,ds){
   }
   h+='</div>';
   h+=rutTieneHorarios(cfg)?'<span class="rut-hora rut-hora-varias">horario por día</span>'
-    :'<span class="rut-hora rut-hora-fixed">'+_rutTimeRange(cfg.time,cfg.dur)+'</span>';
+    /* v608 (opción B de Ángel): hora en caja blanca con reloj, como los campos de elegir. */
+    :'<span class="rut-hora rut-hora-fixed">'+lineIconHtml('clock','rut-hora-ic')+_rutTimeRange(cfg.time,cfg.dur)+'</span>';
   return h+'</div>';
 }
 function _renderRutLista(){
@@ -328,7 +329,7 @@ function _renderRutLista(){
       h+='<div class="rut-card-ft"><span class="rut-vacio">Aún sin sesiones pasadas</span></div>';
     }
     h+='<div class="rut-card-actions"><button class="ev-btn" '+(r.flex?'data-rplan':'data-rweek')+'="'+escHtml(r.id)+'">'
-      +(r.flex?'Planificar sesiones':'Cambiar (desde) una semana concreta')+'</button>'
+      +(r.flex?'Planificar sesiones':'Cambiar una semana')+'</button>'
       +'<button class="ev-btn" data-rhistory="'+escHtml(r.id)+'">Consultar histórico</button>'
       +'<button class="ev-btn" data-rextra="'+escHtml(r.id)+'">Añadir clase extra</button></div>';
     h+='</div>';

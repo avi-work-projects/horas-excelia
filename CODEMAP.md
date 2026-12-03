@@ -474,10 +474,10 @@
 ### js/rutinas-sessions.js  _(131 líneas)_
 **Funciones:** rutSessionsOn:3 · rutSessionByKey:9 · rutRecoveryFor:14 · rutSessionTag:15 · rutRecoveryNote:20 · rutRecoveryHtml:24 · rutDoneCandidate:30 · rutChangeFromDetail:40 · apply:42 · close:48 · rutValidateAddition:55 · rutAddSession:60 · rutValidateExtraSessions:80 · rutSaveSessionChange:96 · rutDeleteSession:103 · openRutSessionDelete:117 · close:124
 
-### js/rutinas.js  _(587 líneas)_
-**Estado global:** RUT_SK:20 · RUTINAS:21 · RUT_SUGERENCIAS:28 · RUT_DUR_DEFAULT:33 · RUT_TIME_DEFAULT:34 · RUT_DN:35 · RUT_DN_LARGO:36 · RUT_SUBTAB:266 · RUT_WEEK_SEL:373 · RUT_WEEK_CAL:374
+### js/rutinas.js  _(588 líneas)_
+**Estado global:** RUT_SK:20 · RUTINAS:21 · RUT_SUGERENCIAS:28 · RUT_DUR_DEFAULT:33 · RUT_TIME_DEFAULT:34 · RUT_DN:35 · RUT_DN_LARGO:36 · RUT_SUBTAB:266 · RUT_WEEK_SEL:374 · RUT_WEEK_CAL:375
 
-**Funciones:** saveRutinas:25 · rutMarkerHtml:39 · rutMarkerGroups:47 · rutDayMarkersHtml:54 · rutById:59 · rutWeekKey:64 · rutTimeOfDay:73 · rutTieneHorarios:78 · rutScheduleOn:86 · rutScheduleCopy:91 · rutDurationOn:95 · rutChangeFrom:100 · rutChangeWeek:124 · update:128 · rutWeekCfg:140 · rutSuspendedOn:151 · rutDiaLleno:161 · rutOccursOn:165 · rutIsSkipped:176 · rutToggleSkip:177 · rutFin:197 · rutEventsOn:205 · rutEventFromId:222 · rutSessions:231 · rutStats:245 · rutProximas:259 · renderRutinasBody:269 · _rutTimeRange:282 · _renderRutSchedule:286 · _renderRutLista:300 · _rutFmt:339 · _rutFmtCorto:340 · _renderRutStats:346 · openRutWeek:375 · _rutWeekPick:384 · back:408 · rutDayTimesHtml:439 · _rutWeekRender:442 (!97) · paintTimes:482 · closeRutWeek:539 · openRutSesion:542 · closeRutSesion:546 · bindRutinasEvents:549
+**Funciones:** saveRutinas:25 · rutMarkerHtml:39 · rutMarkerGroups:47 · rutDayMarkersHtml:54 · rutById:59 · rutWeekKey:64 · rutTimeOfDay:73 · rutTieneHorarios:78 · rutScheduleOn:86 · rutScheduleCopy:91 · rutDurationOn:95 · rutChangeFrom:100 · rutChangeWeek:124 · update:128 · rutWeekCfg:140 · rutSuspendedOn:151 · rutDiaLleno:161 · rutOccursOn:165 · rutIsSkipped:176 · rutToggleSkip:177 · rutFin:197 · rutEventsOn:205 · rutEventFromId:222 · rutSessions:231 · rutStats:245 · rutProximas:259 · renderRutinasBody:269 · _rutTimeRange:282 · _renderRutSchedule:286 · _renderRutLista:301 · _rutFmt:340 · _rutFmtCorto:341 · _renderRutStats:347 · openRutWeek:376 · _rutWeekPick:385 · back:409 · rutDayTimesHtml:440 · _rutWeekRender:443 (!97) · paintTimes:483 · closeRutWeek:540 · openRutSesion:543 · closeRutSesion:547 · bindRutinasEvents:550
 
 ### js/settings-menu.js  _(124 líneas)_
 **Estado global:** SETTINGS_MENU_ANCHOR:3 · SETTINGS_MENU_BACK:4 · SETTINGS_EDITOR_MODES:5
@@ -994,7 +994,7 @@
 **Rangos por prefijo de clase:**
 .hours-calendar:33-37 · .hours-check:4-5 · .hours-home:2-56 · .hours-job:7-7 · .hours-pending:13-14 · .hours-review:27-32 · .hours-verified:15-15 · .hours-week:19-20 · .kairo-vpn:70-73 · .mobile-connection:42-55 · .mobile-kairo:50-50 · .mobile-modes:47-54 · .settings-connection:57-66 · .week-actions:16-18 · .week-badge:11-11 · .week-card:68-69 · .week-info:9-26
 
-### css/source/energy-refinements.css  _(289 líneas)_
+### css/source/energy-refinements.css  _(291 líneas)_
 
 **Secciones:**
 
@@ -1008,16 +1008,16 @@
 - Filas de parejas: controles compactos, columnas alineadas.:96
 - Navegación: la misma geometría en Home y en las ventanas.:133
 - Tarjetas compactas: días visibles y un único estilo para inicio y fin.:144
-- Selección por fondo en las subpestañas de Eventos; cada una conserva su tono.:162
-- El rótulo del grupo queda a 12 px de su primera tarjeta, como en Próximos de Cumpleaños (16 de gap − 4).:169
-- Histórico: esquinas opacas incluso cuando la cabecera queda fija.:198
-- El selector de día conserva marco y seis huecos semanales al cambiar de mes.:263
-- El ancho del nombre del mes no desplaza las flechas compartidas.:278
-- Deshacer acompaña a la ficha de sesión sin tapar sus controles de estado.:281
-- Coste sin cobertura calculable: explicación en lugar de un gráfico vacío.:285
+- Selección por fondo en las subpestañas de Eventos; cada una conserva su tono.:164
+- El rótulo del grupo queda a 12 px de su primera tarjeta, como en Próximos de Cumpleaños (16 de gap − 4).:171
+- Histórico: esquinas opacas incluso cuando la cabecera queda fija.:200
+- El selector de día conserva marco y seis huecos semanales al cambiar de mes.:265
+- El ancho del nombre del mes no desplaza las flechas compartidas.:280
+- Deshacer acompaña a la ficha de sesión sin tapar sus controles de estado.:283
+- Coste sin cobertura calculable: explicación en lugar de un gráfico vacío.:287
 
 **Rangos por prefijo de clase:**
-.boda-asg:101-280 · .boda-det:97-100 · .boda-last:15-18 · .contact-shortcuts:206-209 · .data-actions:134-135 · .energy-bar:86-86 · .energy-caption:2-2 · .energy-choice:12-12 · .energy-compare:128-128 · .energy-contract:4-5 · .energy-cost:82-288 · .energy-coverage:73-73 · .energy-extremes:69-69 · .energy-fee:36-37 · .energy-field:7-7 · .energy-fields:9-9 · .energy-info:57-59 · .energy-inline:79-79 · .energy-legend:87-87 · .energy-metric:120-122 · .energy-metrics:119-119 · .energy-overview:61-63 · .energy-period:64-67 · .energy-price:180-185 · .energy-range:88-88 · .energy-reconciliation:72-72 · .energy-scenario:129-129 · .energy-section:56-56 · .energy-supplier:70-123 · .energy-table:3-3 · .energy-tabs:39-50 · .energy-tariff:75-181 · .energy-tax:68-126 · .energy-vat:124-124 · .energy-window:25-118 · .energy-year:6-94 · .ev-btn:141-141 · .ev-cell:274-275 · .ev-day:276-276 · .ev-io:131-131 · .ev-main:159-160 · .ev-order:231-243 · .ev-routine:227-229 · .ev-routines:221-225 · .ev-stat:210-210 · .ev-stats:211-217 · .ev-type:226-226 · .ev-up:252-261 · .ev-upcoming:168-174 · .ev-wk:16-173 · .imp-mode:108-108 · .imp-preview:109-113 · .nav-bar:136-136 · .rut-addition:246-273 · .rut-bulk:191-196 · .rut-card:153-205 · .rut-day:142-148 · .rut-days:145-145 · .rut-dpick:140-271 · .rut-history:187-202 · .rut-hora:149-151 · .rut-month:195-195 · .rut-recovery:139-139 · .rut-routine:155-155 · .rut-session:138-138 · .rut-time:152-152 · .rut-weekdays:146-146 · .sy-body:166-166 · .sy-hdr:255-255
+.boda-asg:101-282 · .boda-det:97-100 · .boda-last:15-18 · .contact-shortcuts:208-211 · .data-actions:134-135 · .energy-bar:86-86 · .energy-caption:2-2 · .energy-choice:12-12 · .energy-compare:128-128 · .energy-contract:4-5 · .energy-cost:82-290 · .energy-coverage:73-73 · .energy-extremes:69-69 · .energy-fee:36-37 · .energy-field:7-7 · .energy-fields:9-9 · .energy-info:57-59 · .energy-inline:79-79 · .energy-legend:87-87 · .energy-metric:120-122 · .energy-metrics:119-119 · .energy-overview:61-63 · .energy-period:64-67 · .energy-price:182-187 · .energy-range:88-88 · .energy-reconciliation:72-72 · .energy-scenario:129-129 · .energy-section:56-56 · .energy-supplier:70-123 · .energy-table:3-3 · .energy-tabs:39-50 · .energy-tariff:75-183 · .energy-tax:68-126 · .energy-vat:124-124 · .energy-window:25-118 · .energy-year:6-94 · .ev-btn:141-141 · .ev-cell:276-277 · .ev-day:278-278 · .ev-io:131-131 · .ev-main:161-162 · .ev-order:233-245 · .ev-routine:229-231 · .ev-routines:223-227 · .ev-stat:212-212 · .ev-stats:213-219 · .ev-type:228-228 · .ev-up:254-263 · .ev-upcoming:170-176 · .ev-wk:16-175 · .imp-mode:108-108 · .imp-preview:109-113 · .nav-bar:136-136 · .rut-addition:248-275 · .rut-bulk:193-198 · .rut-card:155-207 · .rut-day:142-148 · .rut-days:145-145 · .rut-dpick:140-273 · .rut-history:189-204 · .rut-hora:149-152 · .rut-month:197-197 · .rut-recovery:139-139 · .rut-routine:157-157 · .rut-session:138-138 · .rut-time:154-154 · .rut-weekdays:146-146 · .sy-body:168-168 · .sy-hdr:257-257
 
 ### css/source/home-reminders.css  _(118 líneas)_
 

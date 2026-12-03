@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v607 — Símbolos de transporte junto a la hora en la ficha';
+var APP_VERSION = 'v608 — Hora de las rutinas en caja blanca con reloj';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){
