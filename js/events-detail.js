@@ -62,7 +62,7 @@ function renderEvTripCard(ev){
     var k=tr.t.modo,mode=k&&k!=='ninguno'?EV_TRANSPORTES.find(function(t){return t.k===k;}):null;
     var sub=evDetailDayText(tr.ds)+(k==='coche'&&tr.t.conductor?' · conduce '+escHtml(tr.t.conductor):'');
     h+='<div class="ev-drow ev-trip-row"><span class="ev-drow-lbl">'+lineIconHtml(tr.lbl==='Ida'?'trip-out':'trip-back','ev-drow-ic')+'<span>'+tr.lbl+'<small>'+sub+'</small></span></span>'
-      +'<span class="ev-trip-mode">'+(mode?evTransportSvg(k):'')+'</span>'
+      +'<span class="ev-trip-mode">'+evTransportIconHtml(mode)+'</span>'
       +'<span class="ev-drow-val ev-trip-time">'+(tr.t.time||'—')+'<small>'+(mode?mode.l:'Sin transporte')+'</small></span></div>';
   });
   return h+'</section>';

@@ -4,7 +4,7 @@
    → Cambiar CACHE_VER en cada deploy para forzar actualización
    ============================================================ */
 
-var CACHE_VER = 'v602';
+var CACHE_VER = 'v603';
 var CACHE_NAME = 'horas-excelia-' + CACHE_VER;
 
 /* Generado desde app-assets.json: npm run assets */
@@ -146,6 +146,10 @@ var ASSETS = [
   "./manifest.json",
   "./logo.png",
   "./kairo-wordmark.png",
+  "./assets/transporte/tren.svg",
+  "./assets/transporte/autobus.svg",
+  "./assets/transporte/coche.svg",
+  "./assets/transporte/avion.svg",
   "./css/asturias-cross.svg",
   "./css/wedding-moves.png",
   "./VIP.png",

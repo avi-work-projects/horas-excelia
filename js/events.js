@@ -874,24 +874,16 @@ function _evCancelRemove(id){_panelCancelarBorrado(id);}
    Las rutinas y las clases de boda mantienen su hora donde estaba; estas
    funciones leen de donde corresponda para que el resto del codigo no tenga
    que saberlo. */
-/* Medios de transporte dibujados (v597), con contorno y rellenos como los símbolos de planes. */
-var EV_TRANSPORT_SYMBOLS={
-  tren:'<path d="M-4,5.5 L-6,9 M4,5.5 L6,9 M-7,9 H7" fill="none" STROKE/><rect x="-6.5" y="-8.5" width="13" height="14" rx="3.2" fill="#e8590c" STROKE/><rect x="-4.6" y="-6.6" width="9.2" height="5.2" rx="1.2" fill="#a5d8ff" STROKE/><circle cx="-3.4" cy="2" r="1.2" fill="#ffe066" STROKE/><circle cx="3.4" cy="2" r="1.2" fill="#ffe066" STROKE/>',
-  bus:'<rect x="-6" y="5" width="3" height="3.6" rx=".8" fill="#343a40" STROKE/><rect x="3" y="5" width="3" height="3.6" rx=".8" fill="#343a40" STROKE/><rect x="-7.2" y="-8.6" width="14.4" height="14.4" rx="2.6" fill="#fcc419" STROKE/><rect x="-5.4" y="-6.6" width="10.8" height="5.6" rx="1" fill="#a5d8ff" STROKE/><path d="M-3,2.6 H3" fill="none" STROKE/><circle cx="-4.4" cy="2.6" r="1" fill="#fff" STROKE/><circle cx="4.4" cy="2.6" r="1" fill="#fff" STROKE/>',
-  coche:'<path d="M-9.4,4 V0.4 L-6.6,-0.7 L-4,-6 H3.8 L6.8,-0.7 L9.4,0.4 V4 Z" fill="#228be6" STROKE/><path d="M-3,-4.5 H3 L5,-1 H-4.9 Z" fill="#e7f5ff" STROKE/><circle cx="-5" cy="4.4" r="2.5" fill="#343a40" STROKE/><circle cx="5" cy="4.4" r="2.5" fill="#343a40" STROKE/><circle cx="-5" cy="4.4" r=".8" fill="#ced4da"/><circle cx="5" cy="4.4" r=".8" fill="#ced4da"/>',
-  avion:'<path d="M0,-9.6 C1.4,-9.6 1.7,-7.2 1.7,-5.2 V-1.2 L9.2,3.4 V5.6 L1.7,3.1 V6.4 L4.2,8.4 V9.6 L0,8.7 L-4.2,9.6 V8.4 L-1.7,6.4 V3.1 L-9.2,5.6 V3.4 L-1.7,-1.2 V-5.2 C-1.7,-7.2 -1.4,-9.6 0,-9.6 Z" fill="#f8f9fa" STROKE/><path d="M-1.7,-1.2 L-9.2,3.4 V5.6 L-1.7,3.1 Z M1.7,-1.2 L9.2,3.4 V5.6 L1.7,3.1 Z" fill="#4dabf7" STROKE/><path d="M-0.9,-6.6 Q0,-7.8 0.9,-6.6 V-5.4 H-0.9 Z" fill="#1c7ed6"/>'
-};
-function evTransportSvg(k){
-  var inner=EV_TRANSPORT_SYMBOLS[k];if(!inner)return '';
-  return '<svg class="ev-transport-svg" viewBox="-10 -10 20 20" aria-hidden="true">'+inner.split('STROKE').join('stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"')+'</svg>';
-}
 var EV_TRANSPORTES = [
   {k:'ninguno',l:'Ninguno',e:''},
-  {k:'tren',  l:'Tren',    e:'\ud83d\ude86'},
-  {k:'bus',   l:'Autobús', e:'\ud83d\ude8c'},
-  {k:'coche', l:'Coche',   e:'\ud83d\ude97'},
-  {k:'avion', l:'Avión',   e:'\u2708'}
+  {k:'tren',  l:'Tren',    e:'\ud83d\ude86',icono:'assets/transporte/tren.svg'},
+  {k:'bus',   l:'Autobús', e:'\ud83d\ude8c',icono:'assets/transporte/autobus.svg'},
+  {k:'coche', l:'Coche',   e:'\ud83d\ude97',icono:'assets/transporte/coche.svg'},
+  {k:'avion', l:'Avión',   e:'\u2708',icono:'assets/transporte/avion.svg'}
 ];
+function evTransportIconHtml(medio){
+  return medio&&medio.icono?'<img class="ev-transport-svg" src="'+medio.icono+'" alt="">':'';
+}
 var EV_TRANS_EMOJI = (function(){var o={};EV_TRANSPORTES.forEach(function(t){o[t.k]=t.e;});return o;})();
 /* Hora de inicio de un evento, venga de donde venga */
 function evStartTime(ev){
