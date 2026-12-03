@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="-10 -10 20 20">
-  <path d="M-3.6 4.1 L-6.4 8.25 M3.6 4.1 L6.4 8.25 M-5.7 7.25 H5.7" fill="#000" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M-6.45 -3.8 Q-6.45 -8.25 -2.35 -8.25 H2.35 Q6.45 -8.25 6.45 -3.8 V1.95 Q6.45 4.85 3.35 4.85 H-3.35 Q-6.45 4.85 -6.45 1.95 Z" fill="#e8590c" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <rect x="-4.45" y="-5.95" width="8.9" height="4.85" rx="1.25" fill="#a5d8ff" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="-3.35" cy="1.95" r="1.45" fill="#ffe066" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="3.35" cy="1.95" r="1.45" fill="#ffe066" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M-3.85 4.1 L-6.15 8.5 M3.85 4.1 L6.15 8.5 M-5.45 7.15 H5.45" fill="#000" stroke="#000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 -8.45 C3.9 -8.45 5.85 -7.3 6.25 -4.25 L6.7 1.25 Q6.85 3.35 4.9 4.35 Q3.35 5.2 0 5.45 Q-3.35 5.2 -4.9 4.35 Q-6.85 3.35 -6.7 1.25 L-6.25 -4.25 C-5.85 -7.3 -3.9 -8.45 0 -8.45 Z" fill="#e8590c" stroke="#000" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M-4.95 -4.15 Q-4.9 -5.85 -3.35 -6.05 Q0 -6.45 3.35 -6.05 Q4.9 -5.85 4.95 -4.15 L5.05 -1.6 Q5.1 -.7 4.05 -.55 Q0 .05 -4.05 -.55 Q-5.1 -.7 -5.05 -1.6 Z" fill="#a5d8ff" stroke="#000" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="-3.9" cy="2.15" r="1.15" fill="#ffe066" stroke="#000" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="3.9" cy="2.15" r="1.15" fill="#ffe066" stroke="#000" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>
