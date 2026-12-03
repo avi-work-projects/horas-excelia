@@ -1,0 +1,34 @@
+/* Cajas de formulario (v597): una base común. Para escribir, solo el texto; para
+   elegir (.pick-field), símbolo + valor + chevrón. El tono es el de cada ventana. */
+:root{--form-tone:var(--accent);--form-tone-ink:#fff}
+:is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"]{--form-tone:#eceff5;--form-tone-ink:#1f2937}
+:is([data-theme="light"],[data-theme="grey"]) :is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"]{--form-tone:#1f2937;--form-tone-ink:#fff}
+.bd-form-overlay{--form-tone:var(--birthday-tone)}
+.ev-detail-overlay[id^="boda"]{--form-tone:var(--wm-wine)}
+:is(.ev-form-overlay,.ev-detail-overlay,.bd-form-overlay){--form-line:color-mix(in srgb,var(--form-tone) 26%,var(--border));--form-soft:color-mix(in srgb,var(--form-tone) 8%,var(--surface))}
+
+:is(.ev-form-overlay,.ev-detail-overlay,.bd-form-overlay) :is(.ev-input,.ev-textarea){background-color:var(--surface);border:1px solid var(--form-line);color:var(--text);font-weight:600}
+:is(.ev-form-overlay,.ev-detail-overlay,.bd-form-overlay) :is(.ev-input,.ev-textarea)::placeholder{color:var(--text-dim);font-weight:500}
+:is(.ev-form-overlay,.ev-detail-overlay,.bd-form-overlay) :is(.ev-input,.ev-textarea):focus{border-color:var(--form-tone);box-shadow:0 0 0 3px color-mix(in srgb,var(--form-tone) 14%,transparent)}
+:is(.ev-form-overlay,.ev-detail-overlay,.bd-form-overlay) select.ev-input{appearance:none;-webkit-appearance:none;padding-right:30px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px}
+:is(.ev-form-overlay,.ev-detail-overlay,.bd-form-overlay) .ev-bficha{background:var(--surface);border-color:var(--form-line)}
+
+.pick-field{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-width:0;min-height:42px;padding:0 12px;box-sizing:border-box;border:1px solid var(--form-line,var(--border));border-radius:var(--radius-sm);background:var(--surface);color:var(--text);cursor:pointer}
+.pick-field .pick-icon{width:18px;height:18px;flex:none;color:var(--form-tone)}
+.pick-field>input.ev-input{flex:1;width:auto;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--text);font:600 .9rem var(--font);font-variant-numeric:tabular-nums;cursor:pointer}
+.pick-field>input.ev-input:focus{border:0;box-shadow:none}
+.pick-field>input.ev-input::placeholder{color:var(--text-muted);font-weight:500}
+.pick-field>.ev-tax-chevron{color:var(--text-muted);margin-right:2px}
+.pick-field input[type="date"]::-webkit-calendar-picker-indicator{display:none}
+.pick-field:has(input:focus-visible){outline:2px solid var(--form-tone);outline-offset:2px}
+.pick-field:has(input:disabled){background:var(--surface2);cursor:default;opacity:.65}
+/* Número que se escribe (Duración): valor centrado con su unidad. */
+.pick-field.pick-unit{justify-content:center;gap:6px;cursor:text}
+.pick-unit>input.ev-input{flex:none;width:auto;field-sizing:content;min-width:2ch;max-width:6ch;text-align:right;cursor:text;-moz-appearance:textfield}
+.pick-unit>input.ev-input::-webkit-inner-spin-button,.pick-unit>input.ev-input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.pick-unit-label{font:500 .78rem var(--font);color:var(--text-muted)}
+.pick-field.pick-unit:has(input:focus){border-color:var(--form-tone);box-shadow:0 0 0 3px color-mix(in srgb,var(--form-tone) 14%,transparent);outline:0}
+
+/* Rutinas: lo elegido y Guardar van en el tono de su pestaña. */
+:is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"] .ev-btn.primary{background:var(--form-tone);border-color:var(--form-tone);color:var(--form-tone-ink)}
+:is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"] .ev-btn:is([data-rmode],[data-rperiod]):not(.primary){background:var(--surface);border:1px solid var(--form-line);color:var(--text-muted)}

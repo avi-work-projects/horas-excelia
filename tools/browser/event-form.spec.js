@@ -43,7 +43,7 @@ test('cambiar de clase conserva trayectos sin hora y no ofrece repetición',asyn
   await pickCategory(page,'Otros');
   await expect(page.locator('#evFTitle')).toHaveValue('Viaje de prueba');
   await page.locator('.ev-viaje-chk[data-tramo="ida"]').check();
-  await page.locator('.ev-viaje-modo[data-tramo="ida"]').selectOption('coche');
+  await page.locator('.ev-viaje-modo-btn[data-tramo="ida"][data-modo="coche"]').click();
   await page.locator('.ev-viaje-tramo[data-tramo="ida"] .ev-viaje-cond').fill('Conductor de prueba');
   await page.locator('.ev-viaje-chk[data-tramo="vuelta"]').check();
   await chooseTime(page,'.ev-viaje-tramo[data-tramo="vuelta"] .ev-viaje-time','18:30');

@@ -96,8 +96,8 @@ function renderRutForm(r){
   }
   h+='</div></div>';
   h+='<div class="ev-date-row">';
-  h+='<div><label>Hora</label><input class="ev-input" id="rutFTime" type="text" readonly data-time-picker data-time-quarter aria-haspopup="dialog" placeholder="Sin hora" value="'+(isEdit?(r.time||RUT_TIME_DEFAULT):RUT_TIME_DEFAULT)+'"></div>';
-  h+='<div><label>Duración (min)</label><input class="ev-input" id="rutFDur" type="number" min="15" max="480" step="15" value="'+(isEdit?(r.dur||RUT_DUR_DEFAULT):RUT_DUR_DEFAULT)+'"></div>';
+  h+='<div><label>Hora</label>'+pickFieldOpen('clock')+'<input class="ev-input" id="rutFTime" type="text" readonly data-time-picker data-time-quarter aria-haspopup="dialog" placeholder="Sin hora" value="'+(isEdit?(r.time||RUT_TIME_DEFAULT):RUT_TIME_DEFAULT)+'">'+PICK_FIELD_CLOSE+'</div>';
+  h+='<div><label>Duración</label>'+unitFieldOpen()+'<input class="ev-input" id="rutFDur" type="number" min="15" max="480" step="15" value="'+(isEdit?(r.dur||RUT_DUR_DEFAULT):RUT_DUR_DEFAULT)+'">'+unitFieldClose('min')+'</div>';
   h+='</div>';
   /* Horario por dia: se despliega con el conmutador y pone una hora por cada
      dia marcado. Los dias que coinciden con la hora general no se guardan. */
@@ -106,7 +106,7 @@ function renderRutForm(r){
   h+='<label class="excl-item"><input type="checkbox" id="rutFPorDia"'+(_varias?' checked':'')+'> Horario distinto seg\u00fan el d\u00eda</label>';
   h+='<div class="rut-hpd-rows" id="rutFHoras" style="display:'+(_varias?'block':'none')+'"></div>';
   h+='</div>';
-  if(!isEdit)h+='<div class="ev-field"><label>Desde</label><input class="ev-input" id="rutFStart" type="date" value="'+evDk(new Date())+'"></div>';
+  if(!isEdit)h+='<div class="ev-field"><label>Desde</label>'+pickFieldOpen('calendar')+'<input class="ev-input" id="rutFStart" type="date" value="'+evDk(new Date())+'">'+PICK_FIELD_CLOSE+'</div>';
   }
   var _ic=isEdit?rutIconOf(r):'gen';
   if(!locked){
@@ -129,8 +129,8 @@ function renderRutForm(r){
     h+='<div class="ev-field rut-susp-box">';
     h+='<label>⏸ Pausar temporalmente</label>';
     h+='<div class="ev-date-row">';
-    h+='<div><label>Desde</label><input class="ev-input" id="rutFSuspFrom" type="date" value="'+(susp?r.suspend.from:'')+'"></div>';
-    h+='<div><label>Hasta <span class="ev-note-scope">(vacío = indefinida)</span></label><input class="ev-input" id="rutFSuspTo" type="date" value="'+(susp&&r.suspend.to?r.suspend.to:'')+'"></div>';
+    h+='<div><label>Desde</label>'+pickFieldOpen('calendar')+'<input class="ev-input" id="rutFSuspFrom" type="date" value="'+(susp?r.suspend.from:'')+'">'+PICK_FIELD_CLOSE+'</div>';
+    h+='<div><label>Hasta <span class="ev-note-scope">(vacío = indefinida)</span></label>'+pickFieldOpen('calendar')+'<input class="ev-input" id="rutFSuspTo" type="date" value="'+(susp&&r.suspend.to?r.suspend.to:'')+'">'+PICK_FIELD_CLOSE+'</div>';
     h+='</div>';
     if(susp)h+='<button type="button" class="ev-btn" id="rutFSuspClear" style="margin-top:6px">Reanudar ahora</button>';
     h+='</div>';

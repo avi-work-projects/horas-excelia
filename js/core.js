@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v596 — Estado de semanas con símbolo y avisos en su bandeja';
+var APP_VERSION = 'v597 — Cajas de formulario unificadas e Ida y vuelta con símbolos';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

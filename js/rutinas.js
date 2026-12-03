@@ -437,7 +437,7 @@ function _rutWeekPick(r,opts){
   }
 }
 function rutDayTimesHtml(days,times,base){
-  return [1,2,3,4,5,6,0].filter(function(d){return days.indexOf(d)!==-1;}).map(function(d){return '<div class="rut-hpd-row"><span>'+RUT_DN_LARGO[d]+'</span><input class="ev-input" type="text" readonly data-time-picker data-time-quarter aria-haspopup="dialog" aria-label="Hora del '+RUT_DN_LARGO[d].toLowerCase()+'" placeholder="Sin hora" data-wd="'+d+'" value="'+escHtml(times[d]||base)+'"></div>';}).join('')||'<div class="rut-vacio">Marca antes los días de la semana</div>';
+  return [1,2,3,4,5,6,0].filter(function(d){return days.indexOf(d)!==-1;}).map(function(d){return '<div class="rut-hpd-row"><span>'+RUT_DN_LARGO[d]+'</span>'+pickFieldOpen('clock')+'<input class="ev-input" type="text" readonly data-time-picker data-time-quarter aria-haspopup="dialog" aria-label="Hora del '+RUT_DN_LARGO[d].toLowerCase()+'" placeholder="Sin hora" data-wd="'+d+'" value="'+escHtml(times[d]||base)+'">'+PICK_FIELD_CLOSE+'</div>';}).join('')||'<div class="rut-vacio">Marca antes los días de la semana</div>';
 }
 function _rutWeekRender(r){
   var wk=RUT_WEEK_SEL;
@@ -467,8 +467,8 @@ function _rutWeekRender(r){
   }
   h+='</div></div>';
   h+='<div class="ev-date-row rut-week-fields"><div class="ev-field"><label for="rutWkTime" id="rutWkTimeLabel">'+(separate?'Hora por defecto':'Hora')+'</label>';
-  h+='<input class="ev-input" id="rutWkTime" type="text" readonly data-time-picker data-time-quarter aria-haspopup="dialog" placeholder="Sin hora" value="'+hora+'"></div>';
-  h+='<div class="ev-field"><label for="rutWkDur">Duración (min)</label><input class="ev-input" id="rutWkDur" type="number" min="15" max="480" step="15" value="'+effective.dur+'"></div></div>';
+  h+=''+pickFieldOpen('clock')+'<input class="ev-input" id="rutWkTime" type="text" readonly data-time-picker data-time-quarter aria-haspopup="dialog" placeholder="Sin hora" value="'+hora+'">'+PICK_FIELD_CLOSE+'</div>';
+  h+='<div class="ev-field"><label for="rutWkDur">Duración</label>'+unitFieldOpen()+'<input class="ev-input" id="rutWkDur" type="number" min="15" max="480" step="15" value="'+effective.dur+'">'+unitFieldClose('min')+'</div></div>';
   h+='<div class="rut-week-time-options"><label class="rut-week-option"><input type="checkbox" id="rutWkPerDay"'+(separate?' checked':'')+'><span><strong>Horario distinto según el día</strong></span></label><div class="rut-hpd-rows" id="rutWkTimes"'+(separate?'':' hidden')+'>'+rutDayTimesHtml(dias,dayTimes,hora)+'</div></div>';
   /* Alcance: un conmutador de dos opciones; los títulos bastan, sin explicaciones. */
   h+='<div class="rut-week-scope rut-scope-switch" role="radiogroup" aria-label="Aplicar el cambio">'

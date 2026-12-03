@@ -328,6 +328,8 @@ input[type="checkbox"]:disabled{opacity:.4;cursor:default}
 :is([data-theme="light"],[data-theme="grey"]) input[type="checkbox"]{background:#fff;border-color:#c3c7d4}
 :is([data-theme="light"],[data-theme="grey"]) input[type="checkbox"]:checked{background:var(--chk,var(--accent));border-color:var(--chk,var(--accent))}
 .excl-item{display:flex;align-items:center;gap:7px;font-size:.78rem;color:var(--text-muted);cursor:pointer;-webkit-user-select:none;user-select:none}
+/* La letra queda óptimamente 1 px por encima del centro de su caja: la casilla sube lo mismo. */
+.excl-item>input[type="checkbox"]{translate:0 -1px}
 /* Month summary breakdown */
 .ms-breakdown>span{display:flex}
 .ms-breakdown{font-size:.72rem;color:var(--text-dim);margin-top:0;line-height:1.6}

@@ -4,7 +4,7 @@ function evFormLegacyDays(ev,kind){
 }
 function evFormDateLabel(ds){return validIsoDate(ds)?ds.slice(8)+'/'+ds.slice(5,7):'Elegir';}
 function evFormScheduleControl(id,label,value,date,disabled){
-  return '<div class="ev-schedule-field"><label data-schedule-label for="'+id+'">'+label+'</label><label class="ev-schedule-control'+(disabled?' disabled':'')+'" data-schedule="'+id+'"><strong data-schedule-value>'+escHtml(date?evFormDateLabel(value):value||'Sin hora')+'</strong><input class="ev-input ev-schedule-input" id="'+id+'" aria-label="'+label+'" type="'+(date?'date':'text')+'"'+(date?'':' readonly data-time-picker aria-haspopup="dialog"')+' value="'+escHtml(value)+'"'+(disabled?' disabled':'')+'></label></div>';
+  return '<div class="ev-schedule-field"><label data-schedule-label for="'+id+'">'+label+'</label><label class="ev-schedule-control'+(disabled?' disabled':'')+'" data-schedule="'+id+'">'+lineIconHtml(date?'calendar':'clock','pick-icon')+'<strong data-schedule-value>'+escHtml(date?evFormDateLabel(value):value||'Sin hora')+'</strong><input class="ev-input ev-schedule-input" id="'+id+'" aria-label="'+label+'" type="'+(date?'date':'text')+'"'+(date?'':' readonly data-time-picker aria-haspopup="dialog"')+' value="'+escHtml(value)+'"'+(disabled?' disabled':'')+'></label></div>';
 }
 function renderEvFormLead(ev,showDayNote){
   var kind=ev?getEvKind(ev):'puntual',start=ev?ev.start:evDk(new Date()),end=ev&&ev.end||start;

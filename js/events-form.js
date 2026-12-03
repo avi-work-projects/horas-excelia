@@ -145,26 +145,26 @@ function renderEvForm(ev){
   var _vj=(isEdit&&ev.viaje)?ev.viaje:{};
   h+='<div class="ev-field ev-viaje-box" id="evFViajeBox" style="display:'
     +(curKind==='grande'?'block':'none')+'">';
-  h+='<label>\ud83d\ude86 Ida y vuelta <span class="ev-note-scope">(opcional)</span></label>';
-  [['ida','Ida'],['vuelta','Vuelta']].forEach(function(tr){
-    var d=_vj[tr[0]]||{};
-    var on=!!_vj[tr[0]];
+  /* Ida y vuelta (v597): un interruptor por trayecto; hora de salida y medio con símbolos dibujados. */
+  h+='<div class="ev-viaje-card"><div class="ev-viaje-title">Ida y vuelta</div>';
+  [['ida','Ida','trip-out'],['vuelta','Vuelta','trip-back']].forEach(function(tr){
+    var d=_vj[tr[0]]||{},on=!!_vj[tr[0]],modo=d.modo||'tren';
     h+='<div class="ev-viaje-tramo'+(on?' on':'')+'" data-tramo="'+tr[0]+'">';
-    h+='<label class="excl-item ev-viaje-hd"><input type="checkbox" class="ev-viaje-chk" data-tramo="'
-      +tr[0]+'"'+(on?' checked':'')+'> <b>'+tr[1]+'</b></label>';
+    h+='<label class="ev-viaje-hd"><span class="ev-viaje-arrow">'+lineIconHtml(tr[2])+'</span><span class="ev-viaje-name">'+tr[1]+'</span><input type="checkbox" role="switch" class="boda-switch ev-viaje-chk" data-tramo="'+tr[0]+'" aria-label="'+tr[1]+'"'+(on?' checked':'')+'></label>';
     h+='<div class="ev-viaje-campos" style="display:'+(on?'flex':'none')+'">';
-    h+='<input class="ev-input ev-viaje-time" data-tramo="'+tr[0]+'" type="text" readonly data-time-picker aria-haspopup="dialog" placeholder="Sin hora" value="'+(d.time||'')+'">';
-    h+='<select class="ev-input ev-viaje-modo" data-tramo="'+tr[0]+'">';
+    h+=pickFieldOpen('clock')+'<input class="ev-input ev-viaje-time" data-tramo="'+tr[0]+'" type="text" readonly data-time-picker aria-haspopup="dialog" placeholder="Hora de salida" value="'+(d.time||'')+'">'+PICK_FIELD_CLOSE;
+    h+='<input type="hidden" class="ev-viaje-modo" data-tramo="'+tr[0]+'" value="'+escHtml(modo)+'">';
+    h+='<div class="ev-viaje-modos" role="radiogroup" aria-label="Medio de transporte">';
     EV_TRANSPORTES.forEach(function(m){
-      h+='<option value="'+m.k+'"'+((d.modo||'tren')===m.k?' selected':'')+'>'+m.e+' '+m.l+'</option>';
+      if(m.k==='ninguno')return;
+      h+='<button type="button" class="ev-viaje-modo-btn'+(modo===m.k?' on':'')+'" role="radio" aria-checked="'+(modo===m.k)+'" data-tramo="'+tr[0]+'" data-modo="'+m.k+'">'+evTransportSvg(m.k)+'<span>'+m.l+'</span></button>';
     });
-    h+='</select>';
-    h+='</div>';
-    h+='<input class="ev-input ev-viaje-cond" data-tramo="'+tr[0]+'" type="text" maxlength="30" placeholder="Quien conduce" value="'
-      +escHtml(d.conductor||'')+'" style="display:'+((on&&d.modo==='coche')?'block':'none')+'">';
+    h+='</div></div>';
+    h+='<input class="ev-input ev-viaje-cond" data-tramo="'+tr[0]+'" type="text" maxlength="30" placeholder="Quién conduce" value="'
+      +escHtml(d.conductor||'')+'" style="display:'+((on&&modo==='coche')?'block':'none')+'">';
     h+='</div>';
   });
-  h+='<div class="ev-viaje-note">La hora es la de <b>salida</b>: desde Pr\u00f3ximos podr\u00e1s crear una alarma para cada trayecto.</div>';
+  h+='</div>';
   h+='</div>';
   /* Monitoring: semana y días laborables en vez de fechas y trayectos */
   h+='<div class="ev-field ev-monitoring-box" id="evFMonBox" style="display:'+(curType==='Monitoring'&&curKind==='grande'?'block':'none')+'"></div>';

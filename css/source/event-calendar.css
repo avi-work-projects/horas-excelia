@@ -21,15 +21,23 @@
 .ev-up-filters{padding:2px 2px 8px}
 /* Horas del evento y transporte de ida/vuelta */
 .ev-hora-row{margin-top:2px}
-.ev-viaje-box{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px}
-.ev-viaje-tramo{border-top:1px solid var(--border);padding:8px 0 2px;margin-top:6px}
-.ev-viaje-tramo:first-of-type{border-top:none;margin-top:2px;padding-top:2px}
-.ev-viaje-hd{font-size:.78rem;color:var(--text)}
-.ev-viaje-campos{display:flex;gap:8px;margin-top:7px}
-.ev-viaje-campos .ev-viaje-time{flex:0 0 40%}
-.ev-viaje-campos .ev-viaje-modo{flex:1;min-width:0}
-.ev-viaje-cond{margin-top:7px}
-.ev-viaje-note{font-size:.62rem;color:var(--text-dim);margin-top:9px;line-height:1.4}
+/* Ida y vuelta (v597): una ficha con un interruptor por trayecto. */
+.ev-viaje-box{margin-bottom:12px}
+.ev-viaje-card{border:1px solid var(--form-line,var(--border));border-radius:12px;background:var(--surface);overflow:hidden}
+.ev-viaje-title{padding:10px 12px 0;font:600 .78rem var(--font);color:var(--text-muted)}
+.ev-viaje-tramo{display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px}
+.ev-viaje-tramo+.ev-viaje-tramo{border-top:1px solid var(--border)}
+.ev-viaje-hd{display:flex;align-items:center;gap:10px;cursor:pointer}
+.ev-viaje-arrow{display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border-radius:8px;background:var(--form-soft);color:var(--form-tone)}
+.ev-viaje-arrow .line-icon{width:17px;height:17px}
+.ev-viaje-name{flex:1;font:600 .9rem var(--font);color:var(--text)}
+#eventsOverlay .ev-viaje-hd input.boda-switch{color:var(--form-tone)}
+.ev-viaje-campos{flex-direction:column;gap:8px}
+.ev-viaje-modos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ev-viaje-modo-btn{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:7px 2px 6px;border:1px solid var(--form-line,var(--border));border-radius:10px;background:var(--surface);color:var(--text-muted);font:600 .62rem var(--font);cursor:pointer}
+.ev-viaje-modo-btn.on{border:1.5px solid var(--form-tone);background:var(--form-soft);color:var(--text)}
+.ev-viaje-modo-btn:focus-visible{outline:2px solid var(--form-tone);outline-offset:2px}
+.ev-transport-svg{width:26px;height:26px;display:block}
 .ev-wk-multi-trans{font-size:.58rem;color:var(--text-muted);margin-top:1px;font-variant-numeric:tabular-nums}
 .ev-upcoming-color{width:14px;height:14px;border-radius:3px;flex-shrink:0}
 .ev-upcoming-info{flex:1;min-width:0}
@@ -198,9 +206,9 @@
 .ev-barsize-demo.ev-bar-sm{height:4px}
 .ev-barsize-opt.selected .ev-barsize-demo{background:var(--accent-bright)}
 .ev-shape-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
-.ev-shape-opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:10px 4px;background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;color:var(--text);font-size:.65rem;transition:all .15s;min-height:38px}
+.ev-shape-opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:10px 4px;background:var(--surface);border:1px solid var(--form-line,var(--border));border-radius:var(--radius-sm);cursor:pointer;color:var(--text);font-size:.65rem;transition:all .15s;min-height:38px}
 .ev-shape-opt:hover{border-color:var(--accent)}
-.ev-shape-opt.selected{border-color:var(--accent-bright);background:var(--accent-glow);box-shadow:0 0 0 1px var(--accent-bright)}
+.ev-shape-opt.selected{border:1.5px solid var(--form-tone);background:var(--form-soft,var(--accent-glow));box-shadow:none}
 /* Previews del formulario: mismo SVG que los calendarios (borde uniforme) */
 .ev-shape-preview{display:inline-block;width:20px;height:20px;flex-shrink:0;position:relative;line-height:0}
 .ev-shape-preview svg{display:block;width:100%;height:100%;overflow:visible}

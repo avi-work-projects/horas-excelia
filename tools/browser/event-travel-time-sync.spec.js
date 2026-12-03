@@ -20,8 +20,8 @@ test('inicio e ida, fin y vuelta se sincronizan en ambos sentidos y Ninguno cons
   await chooseTime(page,'.ev-viaje-time[data-tramo="ida"]','15:00');await expect(page.locator('#evFTime')).toHaveValue('15:00');
   await chooseTime(page,'.ev-viaje-time[data-tramo="vuelta"]','19:30');await expect(page.locator('#evFEndTime')).toHaveValue('19:30');
   await toDetails(page);await chooseTime(page,'#evFTime','16:00');await expect(page.locator('.ev-viaje-time[data-tramo="ida"]')).toHaveValue('16:00');
-  await page.locator('.ev-viaje-modo[data-tramo="ida"]').selectOption('coche');await page.locator('.ev-viaje-cond[data-tramo="ida"]').fill('Persona ficticia');
-  await page.locator('.ev-viaje-modo[data-tramo="ida"]').selectOption('ninguno');await page.locator('.ev-viaje-modo[data-tramo="vuelta"]').selectOption('ninguno');
+  await page.locator('.ev-viaje-modo-btn[data-tramo="ida"][data-modo="coche"]').click();await page.locator('.ev-viaje-cond[data-tramo="ida"]').fill('Persona ficticia');
+  /* v597: tocar el medio elegido lo deja en «ninguno». */await page.locator('.ev-viaje-modo-btn[data-tramo="ida"][data-modo="coche"]').click();await page.locator('.ev-viaje-modo-btn[data-tramo="vuelta"][data-modo="tren"]').click();
   await expect(page.locator('.ev-viaje-cond[data-tramo="ida"]')).toBeHidden();
   await page.locator('#evFViajeBox').screenshot({path:info.outputPath('trayectos-sin-transporte.png')});
   await toDetails(page);await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);
@@ -44,7 +44,7 @@ test('editar un evento antiguo presenta las horas usadas en calendario sin escri
 test('un grande puede guardar solo la vuelta y un transporte Ninguno',async({page})=>{
   await page.locator('.ev-viaje-chk[data-tramo="vuelta"]').check();
   await chooseTime(page,'.ev-viaje-time[data-tramo="vuelta"]','18:30');
-  await page.locator('.ev-viaje-modo[data-tramo="vuelta"]').selectOption('ninguno');
+  await page.locator('.ev-viaje-modo-btn[data-tramo="vuelta"][data-modo="tren"]').click();
   await toDetails(page);await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);
   expect(await page.evaluate(()=>EVENTS[0])).toMatchObject({endTime:'18:30',viaje:{vuelta:{time:'18:30',modo:'ninguno'}}});
   expect(await page.evaluate(()=>EVENTS[0].time)).toBeUndefined();

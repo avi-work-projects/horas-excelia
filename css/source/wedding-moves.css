@@ -157,10 +157,6 @@
 .boda-dia-row{display:flex;align-items:center;gap:8px}
 .boda-dia-row .ev-input{flex:1;min-width:0}
 .boda-dia-row .ev-input:disabled{opacity:.4}
-.boda-multi-btn{flex:0 0 auto;font-family:var(--font);font-size:.7rem;font-weight:600;
-  padding:8px 10px;border-radius:var(--radius-sm);border:1px solid var(--border);
-  background:var(--surface2);color:var(--text-muted);cursor:pointer;white-space:nowrap}
-.boda-multi-btn.on{background:var(--wm-wine);border-color:var(--wm-wine);color:var(--io-primary-ink,#fff)}
 .boda-mini-btn.boda-day-add{border-color:var(--wm-wine);color:var(--wm-wine);background:color-mix(in srgb,var(--wm-wine) 8%,var(--surface))}
 .boda-multi-lista{margin-top:6px;font-size:.64rem;line-height:1.5;color:var(--text-muted)}
 .boda-multi-x{font-family:var(--font);font-size:.62rem;color:var(--c-orange);
@@ -335,6 +331,9 @@
 .ev-bfila.warn .ev-bfila-val{color:#e0a83c;font-weight:600}
 :is([data-theme="light"],[data-theme="grey"]) .ev-bfila.warn{background:rgba(212,148,31,.12)}
 :is([data-theme="light"],[data-theme="grey"]) .ev-bfila.warn .ev-bfila-val{color:#8a5c05}
+/* Varios días: fila de la ficha del día; con días elegidos el dato va en granate. */
+.boda-multi-btn .ev-bfila-val{display:inline-flex;align-items:center;gap:8px;color:var(--text-muted);font-weight:600}
+.boda-multi-btn.on .ev-bfila-val{color:var(--wm-wine)}
 .ev-bver{flex:0 0 auto;margin-left:6px;padding:3px 9px;border-radius:10px;font-size:.66rem;font-weight:700;cursor:pointer;border:1.5px solid var(--accent);background:var(--accent-glow);color:var(--accent-bright)}
 /* Los tres botones de la pareja, en una sola linea */
 .boda-det-actions-row{flex-direction:row;gap:6px}

@@ -330,6 +330,8 @@ input[type="checkbox"]:disabled{opacity:.4;cursor:default}
 :is([data-theme="light"],[data-theme="grey"]) input[type="checkbox"]{background:#fff;border-color:#c3c7d4}
 :is([data-theme="light"],[data-theme="grey"]) input[type="checkbox"]:checked{background:var(--chk,var(--accent));border-color:var(--chk,var(--accent))}
 .excl-item{display:flex;align-items:center;gap:7px;font-size:.78rem;color:var(--text-muted);cursor:pointer;-webkit-user-select:none;user-select:none}
+/* La letra queda óptimamente 1 px por encima del centro de su caja: la casilla sube lo mismo. */
+.excl-item>input[type="checkbox"]{translate:0 -1px}
 /* Month summary breakdown */
 .ms-breakdown>span{display:flex}
 .ms-breakdown{font-size:.72rem;color:var(--text-dim);margin-top:0;line-height:1.6}
@@ -1247,15 +1249,23 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .ev-up-filters{padding:2px 2px 8px}
 /* Horas del evento y transporte de ida/vuelta */
 .ev-hora-row{margin-top:2px}
-.ev-viaje-box{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px}
-.ev-viaje-tramo{border-top:1px solid var(--border);padding:8px 0 2px;margin-top:6px}
-.ev-viaje-tramo:first-of-type{border-top:none;margin-top:2px;padding-top:2px}
-.ev-viaje-hd{font-size:.78rem;color:var(--text)}
-.ev-viaje-campos{display:flex;gap:8px;margin-top:7px}
-.ev-viaje-campos .ev-viaje-time{flex:0 0 40%}
-.ev-viaje-campos .ev-viaje-modo{flex:1;min-width:0}
-.ev-viaje-cond{margin-top:7px}
-.ev-viaje-note{font-size:.62rem;color:var(--text-dim);margin-top:9px;line-height:1.4}
+/* Ida y vuelta (v597): una ficha con un interruptor por trayecto. */
+.ev-viaje-box{margin-bottom:12px}
+.ev-viaje-card{border:1px solid var(--form-line,var(--border));border-radius:12px;background:var(--surface);overflow:hidden}
+.ev-viaje-title{padding:10px 12px 0;font:600 .78rem var(--font);color:var(--text-muted)}
+.ev-viaje-tramo{display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px}
+.ev-viaje-tramo+.ev-viaje-tramo{border-top:1px solid var(--border)}
+.ev-viaje-hd{display:flex;align-items:center;gap:10px;cursor:pointer}
+.ev-viaje-arrow{display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border-radius:8px;background:var(--form-soft);color:var(--form-tone)}
+.ev-viaje-arrow .line-icon{width:17px;height:17px}
+.ev-viaje-name{flex:1;font:600 .9rem var(--font);color:var(--text)}
+#eventsOverlay .ev-viaje-hd input.boda-switch{color:var(--form-tone)}
+.ev-viaje-campos{flex-direction:column;gap:8px}
+.ev-viaje-modos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ev-viaje-modo-btn{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:7px 2px 6px;border:1px solid var(--form-line,var(--border));border-radius:10px;background:var(--surface);color:var(--text-muted);font:600 .62rem var(--font);cursor:pointer}
+.ev-viaje-modo-btn.on{border:1.5px solid var(--form-tone);background:var(--form-soft);color:var(--text)}
+.ev-viaje-modo-btn:focus-visible{outline:2px solid var(--form-tone);outline-offset:2px}
+.ev-transport-svg{width:26px;height:26px;display:block}
 .ev-wk-multi-trans{font-size:.58rem;color:var(--text-muted);margin-top:1px;font-variant-numeric:tabular-nums}
 .ev-upcoming-color{width:14px;height:14px;border-radius:3px;flex-shrink:0}
 .ev-upcoming-info{flex:1;min-width:0}
@@ -1424,9 +1434,9 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .ev-barsize-demo.ev-bar-sm{height:4px}
 .ev-barsize-opt.selected .ev-barsize-demo{background:var(--accent-bright)}
 .ev-shape-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
-.ev-shape-opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:10px 4px;background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;color:var(--text);font-size:.65rem;transition:all .15s;min-height:38px}
+.ev-shape-opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:10px 4px;background:var(--surface);border:1px solid var(--form-line,var(--border));border-radius:var(--radius-sm);cursor:pointer;color:var(--text);font-size:.65rem;transition:all .15s;min-height:38px}
 .ev-shape-opt:hover{border-color:var(--accent)}
-.ev-shape-opt.selected{border-color:var(--accent-bright);background:var(--accent-glow);box-shadow:0 0 0 1px var(--accent-bright)}
+.ev-shape-opt.selected{border:1.5px solid var(--form-tone);background:var(--form-soft,var(--accent-glow));box-shadow:none}
 /* Previews del formulario: mismo SVG que los calendarios (borde uniforme) */
 .ev-shape-preview{display:inline-block;width:20px;height:20px;flex-shrink:0;position:relative;line-height:0}
 .ev-shape-preview svg{display:block;width:100%;height:100%;overflow:visible}
@@ -2183,7 +2193,10 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .ev-form-schedule{grid-column:2}
 /* Monitoring elige semana y días en su propio bloque: el texto ocupa todo el ancho. */
 .ev-form-lead.no-schedule{grid-template-columns:minmax(0,1fr)}.ev-form-lead.no-schedule .ev-form-schedule{display:none}
-.ev-form-writing .ev-field{min-width:0;margin:0}
+.ev-form-writing .ev-field{min-width:0;margin:0;gap:6px}
+/* Las etiquetas de las dos columnas miden lo mismo: Título y Notas comparten bordes con Hora y Día. */
+.ev-form-lead :is(.ev-form-writing .ev-field>label,.ev-schedule-field>[data-schedule-label]){display:block;height:16px;line-height:16px;margin:0;padding:0}
+.ev-form-writing #evFTitle{flex:1;min-height:0}
 .ev-form-writing .ev-field:last-child{margin-bottom:0}
 .ev-form-writing .ev-textarea{flex:1;height:auto;min-height:90px}
 .ev-form-counter{font-weight:400;color:var(--text-dim);font-size:.6rem}
@@ -2193,15 +2206,16 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .ev-form-multiday small{font-size:.59rem;font-weight:400;white-space:nowrap}
 .ev-form-multiday:disabled{background:var(--surface2);border-color:var(--border);color:var(--text-dim);cursor:default;opacity:.65}
 .ev-form-multiday:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.ev-schedule-control{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-width:0;min-height:0;padding:8px 2px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--border));border-radius:12px;background:color-mix(in srgb,var(--accent) 7%,var(--surface));cursor:pointer;text-align:center}
+.ev-schedule-control{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-width:0;min-height:0;padding:8px 2px;border:1px solid var(--form-line,var(--border));border-radius:12px;background:var(--surface);cursor:pointer;text-align:center}
 .ev-schedule-control>span{font-size:.6rem;font-weight:500;line-height:1.2;color:var(--text-muted)}
-.ev-schedule-control>strong{font-family:var(--mono);font-size:.74rem;font-weight:600;color:var(--text)}
+.ev-schedule-control>strong{font-family:var(--font);font-size:.8rem;font-weight:600;color:var(--text)}
+.ev-schedule-control>.pick-icon{width:15px;height:15px;flex:none;color:var(--form-tone)}
 #evFormOv .ev-schedule-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;cursor:pointer}
 .ev-schedule-control.disabled{background:var(--surface2);border-color:var(--border);cursor:default}
-.ev-schedule-control.disabled>span,.ev-schedule-control.disabled>strong{color:var(--text-dim);opacity:.65}
-.ev-schedule-control:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.ev-schedule-control.disabled>:is(span,strong,.pick-icon){color:var(--text-dim);opacity:.65}
+.ev-schedule-control:has(input:focus-visible){outline:2px solid var(--form-tone);outline-offset:2px}
 .ev-form-legacy{margin:0 0 14px;font-size:.65rem}
-@media(max-width:360px){.ev-form-lead{grid-template-columns:minmax(0,1fr) 120px;gap:9px}.ev-schedule-control>strong{font-size:.69rem}}
+@media(max-width:360px){.ev-form-lead{grid-template-columns:minmax(0,1fr) 120px;gap:9px}.ev-schedule-control>strong{font-size:.74rem}}
 /* Solo el contenido de la ficha acompaña el dedo. */
 .ev-detail-sheet.ev-detail-modern.ev-car-sheet{height:64dvh;min-height:64dvh;max-height:90dvh;overflow:hidden}
 .ev-car-sheet>.ev-detail-handle,.ev-car-sheet>.ev-detail-toolbar,.ev-car-sheet>.ev-car-nav{flex-shrink:0}
@@ -2606,10 +2620,6 @@ button.stats-metric{cursor:pointer}
 .boda-dia-row{display:flex;align-items:center;gap:8px}
 .boda-dia-row .ev-input{flex:1;min-width:0}
 .boda-dia-row .ev-input:disabled{opacity:.4}
-.boda-multi-btn{flex:0 0 auto;font-family:var(--font);font-size:.7rem;font-weight:600;
-  padding:8px 10px;border-radius:var(--radius-sm);border:1px solid var(--border);
-  background:var(--surface2);color:var(--text-muted);cursor:pointer;white-space:nowrap}
-.boda-multi-btn.on{background:var(--wm-wine);border-color:var(--wm-wine);color:var(--io-primary-ink,#fff)}
 .boda-mini-btn.boda-day-add{border-color:var(--wm-wine);color:var(--wm-wine);background:color-mix(in srgb,var(--wm-wine) 8%,var(--surface))}
 .boda-multi-lista{margin-top:6px;font-size:.64rem;line-height:1.5;color:var(--text-muted)}
 .boda-multi-x{font-family:var(--font);font-size:.62rem;color:var(--c-orange);
@@ -2784,6 +2794,9 @@ button.stats-metric{cursor:pointer}
 .ev-bfila.warn .ev-bfila-val{color:#e0a83c;font-weight:600}
 :is([data-theme="light"],[data-theme="grey"]) .ev-bfila.warn{background:rgba(212,148,31,.12)}
 :is([data-theme="light"],[data-theme="grey"]) .ev-bfila.warn .ev-bfila-val{color:#8a5c05}
+/* Varios días: fila de la ficha del día; con días elegidos el dato va en granate. */
+.boda-multi-btn .ev-bfila-val{display:inline-flex;align-items:center;gap:8px;color:var(--text-muted);font-weight:600}
+.boda-multi-btn.on .ev-bfila-val{color:var(--wm-wine)}
 .ev-bver{flex:0 0 auto;margin-left:6px;padding:3px 9px;border-radius:10px;font-size:.66rem;font-weight:700;cursor:pointer;border:1.5px solid var(--accent);background:var(--accent-glow);color:var(--accent-bright)}
 /* Los tres botones de la pareja, en una sola linea */
 .boda-det-actions-row{flex-direction:row;gap:6px}
@@ -2901,13 +2914,13 @@ button.boda-sum-part{cursor:pointer}
 .rut-hpd-rows{margin-top:8px;display:flex;flex-direction:column;gap:6px}
 .rut-hpd-row{display:flex;align-items:center;gap:10px}
 .rut-hpd-row span{flex:1;font-size:.76rem;color:var(--text-muted)}
-.rut-hpd-row .ev-input{flex:0 0 46%}
+.rut-hpd-row .pick-field{flex:0 0 46%;width:auto}
 /* Selector de icono de rutina */
 .rut-icon-row{display:flex;gap:6px}
-.rut-icon-opt{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 5px;background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;cursor:pointer;color:var(--text-muted)}
+.rut-icon-opt{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 5px;background:var(--surface);border:1px solid var(--form-line,var(--border));border-radius:10px;cursor:pointer;color:var(--text-muted)}
 .rut-icon-opt svg{width:26px;height:26px}
 .rut-icon-opt span{font-size:.58rem;font-weight:600}
-.rut-icon-opt.on{border-color:var(--accent);background:var(--accent-glow);color:var(--text)}
+.rut-icon-opt.on{border:1.5px solid var(--form-tone);background:var(--form-soft,var(--accent-glow));color:var(--text)}
 .rut-sec{display:flex;flex-direction:column;gap:8px}
 .rut-flex-choice,.rut-plan-row{display:flex;gap:8px}
 #rutFormOv [hidden]{display:none!important}
@@ -2984,8 +2997,8 @@ body:has(#rutPlanOv.open) .tasks-fab{visibility:hidden}
 .rut-sug-btn i{width:12px;height:12px;border-radius:50%;display:inline-block;flex-shrink:0}
 .rut-sug-btn span{margin-left:auto;font-size:.64rem;color:var(--text-dim);font-family:var(--mono)}
 .rut-days-pick{display:flex;gap:5px;margin-top:4px}
-.rut-day-btn{flex:1;padding:9px 0;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--surface2);color:var(--text-muted);font-size:.72rem;cursor:pointer;font-family:var(--font)}
-.rut-day-btn.on{border-color:var(--accent-bright);background:var(--accent-glow);color:var(--accent-bright);font-weight:700}
+.rut-day-btn{flex:1;padding:9px 0;border-radius:var(--radius-sm);border:1px solid var(--form-line,var(--border));background:var(--surface);color:var(--text-muted);font-size:.72rem;cursor:pointer;font-family:var(--font)}
+.rut-day-btn.on{border-color:var(--form-tone);background:var(--form-tone);color:var(--form-tone-ink);font-weight:700}
 .rut-susp-box{border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px;background:var(--surface)}
 .rut-hist{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
 .rut-hist-i{font-size:.6rem;font-family:var(--mono);padding:3px 6px;border-radius:6px;border:1px solid var(--c-green);background:rgba(52,211,153,.12);color:var(--c-green);cursor:pointer}
@@ -3012,18 +3025,18 @@ body:has(#rutPlanOv.open) .tasks-fab{visibility:hidden}
 .rut-week-fields{gap:12px}
 .rut-week-fields .ev-field{min-width:0;margin:0;gap:7px}
 .rut-week-body .ev-input{min-height:44px;font-size:.88rem;font-family:var(--font);font-variant-numeric:tabular-nums}
-.rut-week-option{display:flex;align-items:flex-start;gap:12px;padding:13px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);cursor:pointer;color:var(--accent)}
-.rut-week-option:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+.rut-week-option{display:flex;align-items:flex-start;gap:12px;padding:13px 12px;border:1px solid var(--form-line,var(--border));border-radius:12px;background:var(--surface);cursor:pointer;color:var(--form-tone)}
+.rut-week-option:has(input:checked){border-color:var(--form-tone);background:var(--form-soft)}
 .rut-week-option:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
-.rut-week-option input[type="checkbox"]{--chk:var(--accent);flex:0 0 20px;margin:1px 0 0}
+.rut-week-option input[type="checkbox"]{--chk:var(--form-tone);flex:0 0 20px;margin:1px 0 0}
 .rut-week-option>span{min-width:0;display:flex;flex-direction:column;gap:5px}
 .rut-week-option strong{font-size:.76rem;font-weight:600;line-height:1.4;color:var(--text)}
 .rut-week-option small{font-size:.7rem;line-height:1.5;color:var(--text-muted)}
 /* Alcance del cambio: conmutador segmentado «Solo esta semana | Desde esta semana». */
-.rut-scope-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--border);border-radius:12px;background:var(--surface2)}
+.rut-scope-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--form-line,var(--border));border-radius:12px;background:var(--form-soft,var(--surface2))}
 .rut-scope-opt{position:relative;display:flex;align-items:center;justify-content:center;min-height:40px;padding:0 6px;border-radius:9px;color:var(--text-muted);font-size:.76rem;font-weight:600;text-align:center;cursor:pointer}
 .rut-scope-opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.rut-scope-opt:has(input:checked){background:var(--surface);color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 1px 3px #0001}
+.rut-scope-opt:has(input:checked){background:var(--form-tone);color:var(--form-tone-ink);box-shadow:none}
 .rut-scope-opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
 .rut-week-body .rut-hpd-rows{gap:8px;margin-top:12px;padding:0 2px}
 .rut-week-body .rut-hpd-row{gap:14px}
@@ -3189,7 +3202,6 @@ button.action-edit.active,button.action-edit:active{background:rgba(251,146,60,.
 
 .boda-date-ficha input[type="date"]{flex:1;min-width:0;width:0;text-align:right;font-weight:700;border:0;background:transparent;padding:0;color:var(--text);font-size:.78rem}
 .boda-date-ficha input[type="date"]::-webkit-datetime-edit{text-align:right}
-.boda-date-ficha .boda-multi-btn{margin:0 10px 10px;max-width:calc(100% - 20px)}
 #bodaTeachersOv #bodaTeacherName{margin-top:12px}
 
 .wm-logo-title{color:#b98760}
@@ -3303,7 +3315,7 @@ button.action-edit.action-edit-text:active{background:#f97316!important}
 #rutFormOv .ev-form-sheet > .ev-field{margin-bottom:22px;gap:8px}
 #rutFormOv .ev-form-sheet > .ev-date-row{margin-bottom:18px;gap:14px}
 #rutFormOv .ev-date-row > div{display:flex;flex-direction:column;gap:8px;min-width:0}
-#rutFormOv label:not(.excl-item){font-size:.78rem;font-weight:600;color:var(--text-muted);line-height:1.4}
+#rutFormOv label:not(.excl-item):not(.pick-field){font-size:.78rem;font-weight:600;color:var(--text-muted);line-height:1.4}
 #rutFormOv .rut-hpd{margin-top:16px}
 #rutFormOv .sy-note{margin:0 0 24px;line-height:1.5}
 #rutFormOv .rut-susp-box{padding:16px;margin-top:6px;gap:14px}
@@ -4965,6 +4977,42 @@ body:has(#invoiceOv.open) .tasks-fab{visibility:hidden}
 .invoice-month-summary[open]>.invoice-filename{margin-top:10px}
 .invoice-calendar + .invoice-days{padding:8px 12px}
 @media(max-height:800px){.invoice-calendar td{height:29px}.invoice-calendar th{height:16px}.invoice-calendar-legend{margin:3px 0 5px}.invoice-calendar-delivery{padding-top:5px}}
+
+/* Fuente: css/source/form-fields.css */
+/* Cajas de formulario (v597): una base común. Para escribir, solo el texto; para
+   elegir (.pick-field), símbolo + valor + chevrón. El tono es el de cada ventana. */
+:root{--form-tone:var(--accent);--form-tone-ink:#fff}
+:is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"]{--form-tone:#eceff5;--form-tone-ink:#1f2937}
+:is([data-theme="light"],[data-theme="grey"]) :is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"]{--form-tone:#1f2937;--form-tone-ink:#fff}
+.bd-form-overlay{--form-tone:var(--birthday-tone)}
+.ev-detail-overlay[id^="boda"]{--form-tone:var(--wm-wine)}
+:is(.ev-form-overlay,.ev-detail-overlay,.bd-form-overlay){--form-line:color-mix(in srgb,var(--form-tone) 26%,var(--border));--form-soft:color-mix(in srgb,var(--form-tone) 8%,var(--surface))}
+
+:is(.ev-form-overlay,.ev-detail-overlay,.bd-form-overlay) :is(.ev-input,.ev-textarea){background-color:var(--surface);border:1px solid var(--form-line);color:var(--text);font-weight:600}
+:is(.ev-form-overlay,.ev-detail-overlay,.bd-form-overlay) :is(.ev-input,.ev-textarea)::placeholder{color:var(--text-dim);font-weight:500}
+:is(.ev-form-overlay,.ev-detail-overlay,.bd-form-overlay) :is(.ev-input,.ev-textarea):focus{border-color:var(--form-tone);box-shadow:0 0 0 3px color-mix(in srgb,var(--form-tone) 14%,transparent)}
+:is(.ev-form-overlay,.ev-detail-overlay,.bd-form-overlay) select.ev-input{appearance:none;-webkit-appearance:none;padding-right:30px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px}
+:is(.ev-form-overlay,.ev-detail-overlay,.bd-form-overlay) .ev-bficha{background:var(--surface);border-color:var(--form-line)}
+
+.pick-field{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-width:0;min-height:42px;padding:0 12px;box-sizing:border-box;border:1px solid var(--form-line,var(--border));border-radius:var(--radius-sm);background:var(--surface);color:var(--text);cursor:pointer}
+.pick-field .pick-icon{width:18px;height:18px;flex:none;color:var(--form-tone)}
+.pick-field>input.ev-input{flex:1;width:auto;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--text);font:600 .9rem var(--font);font-variant-numeric:tabular-nums;cursor:pointer}
+.pick-field>input.ev-input:focus{border:0;box-shadow:none}
+.pick-field>input.ev-input::placeholder{color:var(--text-muted);font-weight:500}
+.pick-field>.ev-tax-chevron{color:var(--text-muted);margin-right:2px}
+.pick-field input[type="date"]::-webkit-calendar-picker-indicator{display:none}
+.pick-field:has(input:focus-visible){outline:2px solid var(--form-tone);outline-offset:2px}
+.pick-field:has(input:disabled){background:var(--surface2);cursor:default;opacity:.65}
+/* Número que se escribe (Duración): valor centrado con su unidad. */
+.pick-field.pick-unit{justify-content:center;gap:6px;cursor:text}
+.pick-unit>input.ev-input{flex:none;width:auto;field-sizing:content;min-width:2ch;max-width:6ch;text-align:right;cursor:text;-moz-appearance:textfield}
+.pick-unit>input.ev-input::-webkit-inner-spin-button,.pick-unit>input.ev-input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.pick-unit-label{font:500 .78rem var(--font);color:var(--text-muted)}
+.pick-field.pick-unit:has(input:focus){border-color:var(--form-tone);box-shadow:0 0 0 3px color-mix(in srgb,var(--form-tone) 14%,transparent);outline:0}
+
+/* Rutinas: lo elegido y Guardar van en el tono de su pestaña. */
+:is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"] .ev-btn.primary{background:var(--form-tone);border-color:var(--form-tone);color:var(--form-tone-ink)}
+:is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"] .ev-btn:is([data-rmode],[data-rperiod]):not(.primary){background:var(--surface);border:1px solid var(--form-line);color:var(--text-muted)}
 
 /* Fuente: css/source/theme-cream.css */
 /* Tema Crema: marfil, ciruela, eucalipto, arcilla y azul pizarra.

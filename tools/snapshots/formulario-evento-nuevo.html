@@ -34,6 +34,10 @@
 <div class="ev-schedule-field">
 <label data-schedule-label for="evFTime">Hora</label>
 <label class="ev-schedule-control" data-schedule="evFTime">
+<svg class="line-icon pick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9"/>
+<path d="M12 7v5l3 2"/>
+</svg>
 <strong data-schedule-value>Sin hora</strong>
 <input class="ev-input ev-schedule-input" id="evFTime" aria-label="Hora" type="text" readonly data-time-picker aria-haspopup="dialog" value="">
 </label>
@@ -41,6 +45,10 @@
 <div class="ev-schedule-field">
 <label data-schedule-label for="evFEndTime">Hora fin</label>
 <label class="ev-schedule-control disabled" data-schedule="evFEndTime">
+<svg class="line-icon pick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9"/>
+<path d="M12 7v5l3 2"/>
+</svg>
 <strong data-schedule-value>Sin hora</strong>
 <input class="ev-input ev-schedule-input" id="evFEndTime" aria-label="Hora fin" type="text" readonly data-time-picker aria-haspopup="dialog" value="" disabled>
 </label>
@@ -50,6 +58,10 @@
 <div class="ev-schedule-field">
 <label data-schedule-label for="evFStart">Día</label>
 <label class="ev-schedule-control" data-schedule="evFStart">
+<svg class="line-icon pick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="3" y="5" width="18" height="16" rx="3"/>
+<path d="M7 3v4m10-4v4M3 10h18"/>
+</svg>
 <strong data-schedule-value>21/08</strong>
 <input class="ev-input ev-schedule-input" id="evFStart" aria-label="Día" type="date" value="2026-08-21">
 </label>
@@ -57,6 +69,10 @@
 <div class="ev-schedule-field">
 <label data-schedule-label for="evFEnd">Día fin</label>
 <label class="ev-schedule-control disabled" data-schedule="evFEnd">
+<svg class="line-icon pick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="3" y="5" width="18" height="16" rx="3"/>
+<path d="M7 3v4m10-4v4M3 10h18"/>
+</svg>
 <strong data-schedule-value>21/08</strong>
 <input class="ev-input ev-schedule-input" id="evFEnd" aria-label="Día fin" type="date" value="2026-08-21" disabled>
 </label>
@@ -626,41 +642,143 @@
 </div>
 </div>
 <div class="ev-field ev-viaje-box" id="evFViajeBox" style="display:none">
-<label>🚆 Ida y vuelta <span class="ev-note-scope">(opcional)</span>
-</label>
+<div class="ev-viaje-card">
+<div class="ev-viaje-title">Ida y vuelta</div>
 <div class="ev-viaje-tramo" data-tramo="ida">
-<label class="excl-item ev-viaje-hd">
-<input type="checkbox" class="ev-viaje-chk" data-tramo="ida"> <b>Ida</b>
+<label class="ev-viaje-hd">
+<span class="ev-viaje-arrow">
+<svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 12h15m-5-5 5 5-5 5"/>
+</svg>
+</span>
+<span class="ev-viaje-name">Ida</span>
+<input type="checkbox" role="switch" class="boda-switch ev-viaje-chk" data-tramo="ida" aria-label="Ida">
 </label>
 <div class="ev-viaje-campos" style="display:none">
-<input class="ev-input ev-viaje-time" data-tramo="ida" type="text" readonly data-time-picker aria-haspopup="dialog" placeholder="Sin hora" value="">
-<select class="ev-input ev-viaje-modo" data-tramo="ida">
-<option value="ninguno"> Ninguno</option>
-<option value="tren" selected>🚆 Tren</option>
-<option value="bus">🚌 Autobús</option>
-<option value="coche">🚗 Coche</option>
-<option value="avion">✈ Avión</option>
-</select>
+<label class="pick-field">
+<svg class="line-icon pick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9"/>
+<path d="M12 7v5l3 2"/>
+</svg>
+<input class="ev-input ev-viaje-time" data-tramo="ida" type="text" readonly data-time-picker aria-haspopup="dialog" placeholder="Hora de salida" value="">
+<span class="ev-tax-chevron" aria-hidden="true">
+</span>
+</label>
+<input type="hidden" class="ev-viaje-modo" data-tramo="ida" value="tren">
+<div class="ev-viaje-modos" role="radiogroup" aria-label="Medio de transporte">
+<button type="button" class="ev-viaje-modo-btn on" role="radio" aria-checked="true" data-tramo="ida" data-modo="tren">
+<svg class="ev-transport-svg" viewBox="-10 -10 20 20" aria-hidden="true">
+<path d="M-4,5.5 L-6,9 M4,5.5 L6,9 M-7,9 H7" fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-6.5" y="-8.5" width="13" height="14" rx="3.2" fill="#e8590c" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-4.6" y="-6.6" width="9.2" height="5.2" rx="1.2" fill="#a5d8ff" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-3.4" cy="2" r="1.2" fill="#ffe066" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="3.4" cy="2" r="1.2" fill="#ffe066" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
+<span>Tren</span>
+</button>
+<button type="button" class="ev-viaje-modo-btn" role="radio" aria-checked="false" data-tramo="ida" data-modo="bus">
+<svg class="ev-transport-svg" viewBox="-10 -10 20 20" aria-hidden="true">
+<rect x="-6" y="5" width="3" height="3.6" rx=".8" fill="#343a40" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="3" y="5" width="3" height="3.6" rx=".8" fill="#343a40" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-7.2" y="-8.6" width="14.4" height="14.4" rx="2.6" fill="#fcc419" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-5.4" y="-6.6" width="10.8" height="5.6" rx="1" fill="#a5d8ff" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-3,2.6 H3" fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-4.4" cy="2.6" r="1" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="4.4" cy="2.6" r="1" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
+<span>Autobús</span>
+</button>
+<button type="button" class="ev-viaje-modo-btn" role="radio" aria-checked="false" data-tramo="ida" data-modo="coche">
+<svg class="ev-transport-svg" viewBox="-10 -10 20 20" aria-hidden="true">
+<path d="M-9.4,4 V0.4 L-6.6,-0.7 L-4,-6 H3.8 L6.8,-0.7 L9.4,0.4 V4 Z" fill="#228be6" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-3,-4.5 H3 L5,-1 H-4.9 Z" fill="#e7f5ff" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-5" cy="4.4" r="2.5" fill="#343a40" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="5" cy="4.4" r="2.5" fill="#343a40" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-5" cy="4.4" r=".8" fill="#ced4da"/>
+<circle cx="5" cy="4.4" r=".8" fill="#ced4da"/>
+</svg>
+<span>Coche</span>
+</button>
+<button type="button" class="ev-viaje-modo-btn" role="radio" aria-checked="false" data-tramo="ida" data-modo="avion">
+<svg class="ev-transport-svg" viewBox="-10 -10 20 20" aria-hidden="true">
+<path d="M0,-9.6 C1.4,-9.6 1.7,-7.2 1.7,-5.2 V-1.2 L9.2,3.4 V5.6 L1.7,3.1 V6.4 L4.2,8.4 V9.6 L0,8.7 L-4.2,9.6 V8.4 L-1.7,6.4 V3.1 L-9.2,5.6 V3.4 L-1.7,-1.2 V-5.2 C-1.7,-7.2 -1.4,-9.6 0,-9.6 Z" fill="#f8f9fa" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-1.7,-1.2 L-9.2,3.4 V5.6 L-1.7,3.1 Z M1.7,-1.2 L9.2,3.4 V5.6 L1.7,3.1 Z" fill="#4dabf7" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-0.9,-6.6 Q0,-7.8 0.9,-6.6 V-5.4 H-0.9 Z" fill="#1c7ed6"/>
+</svg>
+<span>Avión</span>
+</button>
 </div>
-<input class="ev-input ev-viaje-cond" data-tramo="ida" type="text" maxlength="30" placeholder="Quien conduce" value="" style="display:none">
+</div>
+<input class="ev-input ev-viaje-cond" data-tramo="ida" type="text" maxlength="30" placeholder="Quién conduce" value="" style="display:none">
 </div>
 <div class="ev-viaje-tramo" data-tramo="vuelta">
-<label class="excl-item ev-viaje-hd">
-<input type="checkbox" class="ev-viaje-chk" data-tramo="vuelta"> <b>Vuelta</b>
+<label class="ev-viaje-hd">
+<span class="ev-viaje-arrow">
+<svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M20 12H5m5-5-5 5 5 5"/>
+</svg>
+</span>
+<span class="ev-viaje-name">Vuelta</span>
+<input type="checkbox" role="switch" class="boda-switch ev-viaje-chk" data-tramo="vuelta" aria-label="Vuelta">
 </label>
 <div class="ev-viaje-campos" style="display:none">
-<input class="ev-input ev-viaje-time" data-tramo="vuelta" type="text" readonly data-time-picker aria-haspopup="dialog" placeholder="Sin hora" value="">
-<select class="ev-input ev-viaje-modo" data-tramo="vuelta">
-<option value="ninguno"> Ninguno</option>
-<option value="tren" selected>🚆 Tren</option>
-<option value="bus">🚌 Autobús</option>
-<option value="coche">🚗 Coche</option>
-<option value="avion">✈ Avión</option>
-</select>
+<label class="pick-field">
+<svg class="line-icon pick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9"/>
+<path d="M12 7v5l3 2"/>
+</svg>
+<input class="ev-input ev-viaje-time" data-tramo="vuelta" type="text" readonly data-time-picker aria-haspopup="dialog" placeholder="Hora de salida" value="">
+<span class="ev-tax-chevron" aria-hidden="true">
+</span>
+</label>
+<input type="hidden" class="ev-viaje-modo" data-tramo="vuelta" value="tren">
+<div class="ev-viaje-modos" role="radiogroup" aria-label="Medio de transporte">
+<button type="button" class="ev-viaje-modo-btn on" role="radio" aria-checked="true" data-tramo="vuelta" data-modo="tren">
+<svg class="ev-transport-svg" viewBox="-10 -10 20 20" aria-hidden="true">
+<path d="M-4,5.5 L-6,9 M4,5.5 L6,9 M-7,9 H7" fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-6.5" y="-8.5" width="13" height="14" rx="3.2" fill="#e8590c" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-4.6" y="-6.6" width="9.2" height="5.2" rx="1.2" fill="#a5d8ff" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-3.4" cy="2" r="1.2" fill="#ffe066" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="3.4" cy="2" r="1.2" fill="#ffe066" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
+<span>Tren</span>
+</button>
+<button type="button" class="ev-viaje-modo-btn" role="radio" aria-checked="false" data-tramo="vuelta" data-modo="bus">
+<svg class="ev-transport-svg" viewBox="-10 -10 20 20" aria-hidden="true">
+<rect x="-6" y="5" width="3" height="3.6" rx=".8" fill="#343a40" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="3" y="5" width="3" height="3.6" rx=".8" fill="#343a40" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-7.2" y="-8.6" width="14.4" height="14.4" rx="2.6" fill="#fcc419" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-5.4" y="-6.6" width="10.8" height="5.6" rx="1" fill="#a5d8ff" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-3,2.6 H3" fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-4.4" cy="2.6" r="1" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="4.4" cy="2.6" r="1" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
+<span>Autobús</span>
+</button>
+<button type="button" class="ev-viaje-modo-btn" role="radio" aria-checked="false" data-tramo="vuelta" data-modo="coche">
+<svg class="ev-transport-svg" viewBox="-10 -10 20 20" aria-hidden="true">
+<path d="M-9.4,4 V0.4 L-6.6,-0.7 L-4,-6 H3.8 L6.8,-0.7 L9.4,0.4 V4 Z" fill="#228be6" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-3,-4.5 H3 L5,-1 H-4.9 Z" fill="#e7f5ff" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-5" cy="4.4" r="2.5" fill="#343a40" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="5" cy="4.4" r="2.5" fill="#343a40" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-5" cy="4.4" r=".8" fill="#ced4da"/>
+<circle cx="5" cy="4.4" r=".8" fill="#ced4da"/>
+</svg>
+<span>Coche</span>
+</button>
+<button type="button" class="ev-viaje-modo-btn" role="radio" aria-checked="false" data-tramo="vuelta" data-modo="avion">
+<svg class="ev-transport-svg" viewBox="-10 -10 20 20" aria-hidden="true">
+<path d="M0,-9.6 C1.4,-9.6 1.7,-7.2 1.7,-5.2 V-1.2 L9.2,3.4 V5.6 L1.7,3.1 V6.4 L4.2,8.4 V9.6 L0,8.7 L-4.2,9.6 V8.4 L-1.7,6.4 V3.1 L-9.2,5.6 V3.4 L-1.7,-1.2 V-5.2 C-1.7,-7.2 -1.4,-9.6 0,-9.6 Z" fill="#f8f9fa" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-1.7,-1.2 L-9.2,3.4 V5.6 L-1.7,3.1 Z M1.7,-1.2 L9.2,3.4 V5.6 L1.7,3.1 Z" fill="#4dabf7" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-0.9,-6.6 Q0,-7.8 0.9,-6.6 V-5.4 H-0.9 Z" fill="#1c7ed6"/>
+</svg>
+<span>Avión</span>
+</button>
 </div>
-<input class="ev-input ev-viaje-cond" data-tramo="vuelta" type="text" maxlength="30" placeholder="Quien conduce" value="" style="display:none">
 </div>
-<div class="ev-viaje-note">La hora es la de <b>salida</b>: desde Próximos podrás crear una alarma para cada trayecto.</div>
+<input class="ev-input ev-viaje-cond" data-tramo="vuelta" type="text" maxlength="30" placeholder="Quién conduce" value="" style="display:none">
+</div>
+</div>
 </div>
 <div class="ev-field ev-monitoring-box" id="evFMonBox" style="display:none">
 </div>

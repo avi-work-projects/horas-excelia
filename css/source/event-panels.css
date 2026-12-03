@@ -427,7 +427,10 @@
 .ev-form-schedule{grid-column:2}
 /* Monitoring elige semana y días en su propio bloque: el texto ocupa todo el ancho. */
 .ev-form-lead.no-schedule{grid-template-columns:minmax(0,1fr)}.ev-form-lead.no-schedule .ev-form-schedule{display:none}
-.ev-form-writing .ev-field{min-width:0;margin:0}
+.ev-form-writing .ev-field{min-width:0;margin:0;gap:6px}
+/* Las etiquetas de las dos columnas miden lo mismo: Título y Notas comparten bordes con Hora y Día. */
+.ev-form-lead :is(.ev-form-writing .ev-field>label,.ev-schedule-field>[data-schedule-label]){display:block;height:16px;line-height:16px;margin:0;padding:0}
+.ev-form-writing #evFTitle{flex:1;min-height:0}
 .ev-form-writing .ev-field:last-child{margin-bottom:0}
 .ev-form-writing .ev-textarea{flex:1;height:auto;min-height:90px}
 .ev-form-counter{font-weight:400;color:var(--text-dim);font-size:.6rem}
@@ -437,15 +440,16 @@
 .ev-form-multiday small{font-size:.59rem;font-weight:400;white-space:nowrap}
 .ev-form-multiday:disabled{background:var(--surface2);border-color:var(--border);color:var(--text-dim);cursor:default;opacity:.65}
 .ev-form-multiday:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.ev-schedule-control{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-width:0;min-height:0;padding:8px 2px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--border));border-radius:12px;background:color-mix(in srgb,var(--accent) 7%,var(--surface));cursor:pointer;text-align:center}
+.ev-schedule-control{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-width:0;min-height:0;padding:8px 2px;border:1px solid var(--form-line,var(--border));border-radius:12px;background:var(--surface);cursor:pointer;text-align:center}
 .ev-schedule-control>span{font-size:.6rem;font-weight:500;line-height:1.2;color:var(--text-muted)}
-.ev-schedule-control>strong{font-family:var(--mono);font-size:.74rem;font-weight:600;color:var(--text)}
+.ev-schedule-control>strong{font-family:var(--font);font-size:.8rem;font-weight:600;color:var(--text)}
+.ev-schedule-control>.pick-icon{width:15px;height:15px;flex:none;color:var(--form-tone)}
 #evFormOv .ev-schedule-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;cursor:pointer}
 .ev-schedule-control.disabled{background:var(--surface2);border-color:var(--border);cursor:default}
-.ev-schedule-control.disabled>span,.ev-schedule-control.disabled>strong{color:var(--text-dim);opacity:.65}
-.ev-schedule-control:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.ev-schedule-control.disabled>:is(span,strong,.pick-icon){color:var(--text-dim);opacity:.65}
+.ev-schedule-control:has(input:focus-visible){outline:2px solid var(--form-tone);outline-offset:2px}
 .ev-form-legacy{margin:0 0 14px;font-size:.65rem}
-@media(max-width:360px){.ev-form-lead{grid-template-columns:minmax(0,1fr) 120px;gap:9px}.ev-schedule-control>strong{font-size:.69rem}}
+@media(max-width:360px){.ev-form-lead{grid-template-columns:minmax(0,1fr) 120px;gap:9px}.ev-schedule-control>strong{font-size:.74rem}}
 /* Solo el contenido de la ficha acompaña el dedo. */
 .ev-detail-sheet.ev-detail-modern.ev-car-sheet{height:64dvh;min-height:64dvh;max-height:90dvh;overflow:hidden}
 .ev-car-sheet>.ev-detail-handle,.ev-car-sheet>.ev-detail-toolbar,.ev-car-sheet>.ev-car-nav{flex-shrink:0}

@@ -47,8 +47,9 @@ function _bodaFormRender(){
 
   h+='<input class="ev-input" id="bodaFormDia" type="date" value="'+F.ds+'"'+(_multi?' disabled':'')+'>';
   h+='</label>';
-  if(F.nuevo)h+='<button type="button" class="boda-multi-btn'+(_multi?' on':'')+'" id="bodaFormMulti">'
-    +(_multi?(_multi.length+' días'):'Varios días')+'</button>';
+  /* Varios días (v597): una fila más de la ficha, como Hora, Sala o Pareja. */
+  if(F.nuevo)h+='<button type="button" class="ev-bfila boda-multi-btn'+(_multi?' on':'')+'" id="bodaFormMulti"><span class="ev-bfila-lbl">'+lineIconHtml('calendar','wm-icon')+'Varios días</span>'
+    +'<span class="ev-bfila-val">'+(_multi?(_multi.length+' días'):'Elegir')+'<span class="ev-tax-chevron" aria-hidden="true"></span></span></button>';
   if(_multi){
     h+='<div class="boda-multi-lista">'+_multi.map(function(d){return _bodaFmtCorto(d);}).join(' \u00b7 ')
       +' <button type="button" class="boda-multi-x" id="bodaFormMultiX">quitar</button></div>';

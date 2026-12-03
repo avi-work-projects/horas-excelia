@@ -87,7 +87,14 @@ function _bindEvFormDetails(form){
     var input=_evFormEl(form,ids[0]),count=_evFormEl(form,ids[1]);
     if(input&&count)input.addEventListener('input',function(){count.textContent=input.value.length+'/200';});
   });
-  _evFormAll(form,'.ev-viaje-chk,.ev-viaje-modo').forEach(function(el){el.addEventListener('change',function(){_evFormTravelUI(form,el.dataset.tramo);});});
+  _evFormAll(form,'.ev-viaje-chk').forEach(function(el){el.addEventListener('change',function(){_evFormTravelUI(form,el.dataset.tramo);});});
+  /* Medio de transporte: botones con símbolo sobre un campo oculto; tocar el elegido lo quita. */
+  _evFormAll(form,'.ev-viaje-modo-btn').forEach(function(btn){btn.addEventListener('click',function(){
+    var box=btn.closest('.ev-viaje-tramo'),input=box.querySelector('.ev-viaje-modo'),next=input.value===btn.dataset.modo?'ninguno':btn.dataset.modo;
+    input.value=next;
+    box.querySelectorAll('.ev-viaje-modo-btn').forEach(function(b){var on=b.dataset.modo===next;b.classList.toggle('on',on);b.setAttribute('aria-checked',String(on));});
+    _evFormTravelUI(form,btn.dataset.tramo);
+  });});
 }
 
 /* ── Dos pasos: categoría y datos (v594) ───────────────────── */

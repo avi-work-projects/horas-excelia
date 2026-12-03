@@ -1,3 +1,10 @@
+/* Campos de elegir (v597): símbolo + el propio input + chevrón. El input sigue
+   siendo el que leen los formularios; la etiqueta solo lo viste y reenvía el toque. */
+function pickFieldOpen(icon,cls){return '<label class="pick-field'+(cls?' '+cls:'')+'">'+(icon?lineIconHtml(icon,'pick-icon'):'');}
+var PICK_FIELD_CLOSE='<span class="ev-tax-chevron" aria-hidden="true"></span></label>';
+/* Número que se escribe, centrado y con su unidad detrás (Duración). */
+function unitFieldOpen(){return '<label class="pick-field pick-unit">';}
+function unitFieldClose(unit){return '<span class="pick-unit-label">'+escHtml(unit)+'</span></label>';}
 /* Referencias de planes: solo ordenación e inicio del selector, nunca persistencia. */
 function timePickerInitial(input){
   if(input.value)return input.value;
@@ -141,4 +148,10 @@ document.addEventListener('click',function(e){
 },true);
 document.addEventListener('keydown',function(e){
   if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-time-picker]')){e.preventDefault();openTimePicker(e.target);}
+});
+/* Fecha dentro de un campo de elegir: todo el campo abre el calendario del sistema. */
+document.addEventListener('click',function(e){
+  var field=e.target.closest('.pick-field');if(!field)return;
+  var input=field.querySelector('input[type="date"]');if(!input||input.disabled||typeof input.showPicker!=='function')return;
+  e.preventDefault();try{input.showPicker();}catch(err){input.focus();}
 });

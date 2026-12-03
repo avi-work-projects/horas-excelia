@@ -19,6 +19,7 @@
     "css/source/invoices.css",
     "css/source/home-status.css",
     "css/source/invoices-calendar.css",
+    "css/source/form-fields.css",
     "css/source/theme-cream.css"
   ],
   "styles": [
