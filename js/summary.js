@@ -172,6 +172,40 @@ function computePuentes(year){
 }
 
 /* ── Standalone body renderers (used by economics & events overlays) ── */
+/* Días por día de la semana (v602): de cada lunes…viernes del año, cuántos se trabajan
+   (pasados y por trabajar) y cuántos caen en vacaciones, festivos o bajas. Festivos y
+   vacaciones cuentan como trabajados si no están quitados, igual que el resto de la pestaña. */
+function computeSummaryWeekdays(year){
+  var today=new Date();today.setHours(0,0,0,0);
+  var rows=[0,1,2,3,4].map(function(){return {past:0,fut:0,vac:0,fest:0,aus:0,total:0};});
+  for(var d=new Date(year,0,1);d.getFullYear()===year;d.setDate(d.getDate()+1)){
+    var w=d.getDay();if(w<1||w>5)continue;
+    var r=rows[w-1],t=dayT(d);r.total++;
+    if(t==='vacaciones')r.vac++;else if(t==='festivo')r.fest++;else if(t==='ausencia')r.aus++;
+    else if(dayH(d)>0){if(d<=today)r.past++;else r.fut++;}
+  }
+  rows.forEach(function(r){r.count=r.past+r.fut+(EXCL_FEST?0:r.fest)+(EXCL_VAC?0:r.vac);});
+  return rows;
+}
+function renderSummaryWeekdays(year,title){
+  var rows=computeSummaryWeekdays(year),names=['Lunes','Martes','Miércoles','Jueves','Viernes'];
+  var max=Math.max.apply(null,rows.map(function(r){return r.total;}))||1;
+  function seg(n,cls){return n?'<i class="sy-wd-seg '+cls+'" style="flex:'+n+'"></i>':'';}
+  var most=0,least=0;rows.forEach(function(r,i){if(r.count>rows[most].count)most=i;if(r.count<rows[least].count)least=i;});
+  var free=rows[0].vac+rows[0].fest+rows[4].vac+rows[4].fest;
+  var h='<div class="sy-section sy-weekdays"><div class="sy-section-title">'+title+' por día de la semana</div>';
+  h+='<div class="sy-wd-legend"><span><i class="sy-wd-past"></i>Trabajados</span><span><i class="sy-wd-fut"></i>Por trabajar</span><span><i class="sy-wd-vac"></i>Vacaciones</span><span><i class="sy-wd-fest"></i>Festivos</span>'+(rows.some(function(r){return r.aus;})?'<span><i class="sy-wd-aus"></i>Bajas</span>':'')+'</div>';
+  rows.forEach(function(r,i){
+    h+='<div class="sy-wd-row"><span class="sy-wd-name">'+names[i]+'</span><span class="sy-wd-bar" style="width:'+(r.total/max*100)+'%">'
+      +seg(r.past,'sy-wd-past')+seg(r.fut,'sy-wd-fut')+seg(r.vac,'sy-wd-vac')+seg(r.fest,'sy-wd-fest')+seg(r.aus,'sy-wd-aus')
+      +'</span><span class="sy-wd-num"><b>'+r.count+'</b><small>de '+r.total+'</small></span></div>';
+  });
+  h+='<div class="sy-cards3" style="margin-top:10px">';
+  h+='<div class="sy-card"><div class="sy-val-sm">'+names[most]+'</div><div class="sy-lbl">El que más<br>trabajas</div></div>';
+  h+='<div class="sy-card"><div class="sy-val-sm">'+names[least]+'</div><div class="sy-lbl">El que menos<br>trabajas</div></div>';
+  h+='<div class="sy-card"><div class="sy-val-sm">'+free+'</div><div class="sy-lbl">Libres en<br>lunes o viernes</div></div>';
+  return h+'</div></div>';
+}
 function renderSummaryWorkBody(year){
   var s=computeYearlySummary(year);
   var festPend=Math.max(0,FEST_REQUIRED-s.festTotal);
@@ -239,6 +273,7 @@ function renderSummaryWorkBody(year){
     h+='</div>';
     h+='<div class="sy-chart">'+barChart3(s.mDays,s.mDaysP,MN_SHORT,'#34d399',cm)+'</div>';
     h+='</div>';
+    h+=renderSummaryWeekdays(year,dtTitle);
 
     // Horas trabajadas (al final)
     h+='<div class="sy-section"><div class="sy-section-title">'+htTitle+'</div><div class="sy-cards3">';

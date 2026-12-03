@@ -252,6 +252,22 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .sy-section{display:flex;flex-direction:column;gap:10px}
 .sy-section-title{font-size:.8rem;font-weight:700;color:var(--text-muted)}
 .sy-cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+/* Días por día de la semana (v602) */
+.sy-wd-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 10px;font:500 .7rem var(--font);color:var(--text-muted)}
+.sy-wd-legend span{display:inline-flex;align-items:center;gap:5px}
+.sy-wd-legend i{width:10px;height:10px;border-radius:3px}
+.sy-wd-row{display:grid;grid-template-columns:74px 1fr 52px;align-items:center;gap:8px;min-height:34px}
+.sy-wd-name{font:600 .8rem var(--font);color:var(--text)}
+.sy-wd-bar{display:flex;height:16px;border-radius:5px;overflow:hidden;background:var(--surface2)}
+.sy-wd-seg{display:block;height:100%}
+.sy-wd-past{background:#34d399}
+.sy-wd-fut{background:color-mix(in srgb,#34d399 35%,var(--surface))}
+.sy-wd-vac{background:var(--vacaciones)}
+.sy-wd-fest{background:var(--festivo)}
+.sy-wd-aus{background:var(--text-dim)}
+.sy-wd-num{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
+.sy-wd-num b{font:700 .9rem var(--font);color:var(--text)}
+.sy-wd-num small{font:500 .66rem var(--font);color:var(--text-muted)}
 .sy-cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .sy-spain-note{font-size:.78rem;color:var(--text-muted);margin-bottom:8px;line-height:1.4}
 .sy-spain-note b{color:var(--text)}
