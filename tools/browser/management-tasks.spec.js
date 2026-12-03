@@ -50,7 +50,7 @@ test('modelo fiscal: título, otro modelo y persistencia al editar',async({page}
  await toCategory(page);await page.locator('#evFTaxTrigger').click();await page.locator('[data-tax="other"]').click();await page.locator('#evFTaxOther').fill('130');await expect(page.locator('#evFTitle')).toHaveValue('Presentar Modelo 130');
  await toDetails(page);await page.locator('#evFTitle').fill('Mi presentación');await toCategory(page);await page.locator('#evFTaxOther').fill('111');await expect(page.locator('#evFTitle')).toHaveValue('Mi presentación');
  await toDetails(page);await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);await page.locator('#evViewCal').click();await page.locator('.ev-shape-tax-form').click();
- await expect(page.locator('#evDWrap')).toContainText('Modelo 111');await page.locator('#evDEdit').click();await expect(page.locator('#evFTaxModel')).toHaveValue('other');await expect(page.locator('#evFTaxOther')).toHaveValue('111');
+ /* v600: el modelo es una fila de la ficha. */await expect(page.locator('#evDWrap .ev-drow').filter({hasText:'Modelo'})).toContainText('111');await page.locator('#evDEdit').click();await expect(page.locator('#evFTaxModel')).toHaveValue('other');await expect(page.locator('#evFTaxOther')).toHaveValue('111');
 });
 
 test('selección compartida: genéricos, acentos y nombre elegido fuera de accesos rápidos',async({page})=>{
