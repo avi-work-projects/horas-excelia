@@ -30,7 +30,6 @@ function renderBdayDetail(b){
 function renderBdayAlarmPanel(b){
   var dl=daysUntil(b.month,b.day);
   var lbl=dl===0?'\u00a1Hoy!':dl===1?'Ma\u00f1ana':dl>0?'en '+dl+' d\u00edas':'Hace '+Math.abs(dl)+' d\u00edas';
-  var color=getBdayColor(b);
   var isSet=isBdayAlarmSet(b);
   var isToday=(dl===0);
   var cnt=isToday?1:(b.vip?BDAY_ALARM_COUNT:1);
@@ -40,53 +39,38 @@ function renderBdayAlarmPanel(b){
   if(!isToday&&bdDate<today)bdDate.setFullYear(bdYear+1);
   var prevDate=new Date(bdDate);prevDate.setDate(prevDate.getDate()-1);
   function fmtDate(d){return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');}
-  var h='<div class="bd-alarm-overlay" id="bdAlarmOv"><div class="bd-alarm-sheet">';
-  h+='<div class="bd-alarm-handle"></div>';
-  h+='<div class="bd-alarm-hdr">';
-  h+='<button class="sy-back" id="bdAlarmClose">&#8592;</button>';
-  h+='<div class="bd-alarm-title">&#128276; Alarma Cumplea\u00f1os</div>';
-  h+='<div style="width:36px"></div>';
-  h+='</div>';
-  h+='<div class="bd-alarm-info" style="border-color:'+color+'44;background:'+color+'11">';
-  h+='<div class="bd-alarm-name" style="color:'+color+'">'+(b.vip?'<img src="./VIP.png" class="bday-vip-img" alt="VIP"> ':'')+bdName(b.name)+'</div>';
-  h+='<div class="bd-alarm-date">'+b.day+' de '+MN[b.month-1]+' \u00b7 '+lbl+'</div>';
-  h+='</div>';
-  // Permanent 3-zone alarm marker
-  h+='<label class="bd-alarm-marker-row" for="bdAlarmMark">';
-  h+='<span class="bd-alarm-marker-text">Marcar como configurada</span>';
-  h+='<span class="bd-alarm-marker-bell">'+(isSet?'&#128276;':'&#128277;')+'</span>';
-  h+='<input type="checkbox" role="switch" class="boda-switch" id="bdAlarmMark"'+(isSet?' checked':'')+'>';
-  h+='</label>';
-  // Count toggle + Create button in same row
+  /* v599: fichas como Editar clase/pareja. Panel del nombre con cabecera tintada; VIP y
+     «Marcar como configurada» con interruptor; conmutador 1|2 alarmas; filas de hora;
+     Editar y Crear abajo. Todo en el tono de cumpleaños (--birthday-tone). */
+  function dayLbl(d){return d.toLocaleDateString('es-ES',{weekday:'long'})+' '+fmtDate(d);}
   var hasCount=!isToday&&b.vip;
-  h+='<div class="bd-alarm-count-row'+(hasCount?'':' bd-alarm-count-single')+'">';
+  var h='<div class="bd-alarm-overlay" id="bdAlarmOv"><div class="bd-alarm-sheet bda-sheet">';
+  h+='<div class="bd-alarm-handle"></div>';
+  h+='<header class="bd-panel-header panel-header-centered bda-head"><button class="sy-back" id="bdAlarmClose" aria-label="Volver">&#8592;</button><h2>&#128276; Alarma de cumpleaños</h2><span></span></header>';
+  h+='<div class="bda-body">';
+  h+='<section class="bda-card"><div class="bda-card-hd">'+(b.vip?'<img src="./VIP.png" class="bday-vip-img" alt="VIP">':'')+'<b>'+bdName(b.name)+'</b></div>';
+  h+='<div class="bda-card-bd">'+b.day+' de '+MN[b.month-1].toLowerCase()+' <span>· '+lbl+'</span></div></section>';
+  h+='<section class="bda-ficha">';
+  h+='<label class="bda-row" for="bdAlarmVip"><span class="bda-lbl"><img src="./VIP.png" class="bday-vip-img bda-vip" alt=""> VIP</span><input type="checkbox" role="switch" class="boda-switch" id="bdAlarmVip"'+(b.vip?' checked':'')+'></label>';
+  h+='<label class="bda-row" for="bdAlarmMark"><span class="bda-lbl"><span class="bd-alarm-marker-bell">'+(isSet?'&#128276;':'&#128277;')+'</span> Marcar como configurada</span><input type="checkbox" role="switch" class="boda-switch" id="bdAlarmMark"'+(isSet?' checked':'')+'></label>';
+  h+='</section>';
   if(hasCount){
-    h+='<button class="bd-alarm-count-btn'+(cnt===1?' active':'')+'" data-cnt="1" id="bdAlarmCount1">1 alarma</button>';
-    h+='<button class="bd-alarm-count-btn'+(cnt===2?' active':'')+'" data-cnt="2" id="bdAlarmCount2">2 alarmas</button>';
+    h+='<div class="bda-seg" role="radiogroup" aria-label="Número de alarmas">';
+    h+='<button type="button" class="bd-alarm-count-btn'+(cnt===1?' active':'')+'" data-cnt="1" id="bdAlarmCount1" role="radio" aria-checked="'+(cnt===1)+'">1 alarma</button>';
+    h+='<button type="button" class="bd-alarm-count-btn'+(cnt===2?' active':'')+'" data-cnt="2" id="bdAlarmCount2" role="radio" aria-checked="'+(cnt===2)+'">2 alarmas</button>';
+    h+='</div>';
   }
-  h+='<button class="ev-btn primary bd-alarm-create-btn ev-alarm-create" id="bdAlarmCreate">&#128276; Crear alarma'+(hasCount&&cnt===2?'s':'')+'</button>';
-  h+='</div>';
-  // VIP toggle
-  h+='<div class="bd-alarm-vip-row">';
-  h+='<label class="bd-alarm-vip-lbl"><input type="checkbox" id="bdAlarmVip"'+(b.vip?' checked':'')+' style="--chk:#fbbf24"> <img src="./VIP.png" class="bday-vip-img" alt="VIP" style="height:2.2em;margin-left:2px;vertical-align:middle"></label>';
-  h+='</div>';
-  // Alarm fields
-  h+='<div id="bdAlarmFields">';
   var defaultH=isToday?18:9;
   var _bdT2=typeof nextAlarmTime==='function'?nextAlarmTime(isToday?today:bdDate,defaultH,2):{h:defaultH,m:2};
   var _bdT1=typeof nextAlarmTime==='function'?nextAlarmTime(prevDate,23,57):{h:23,m:57};
+  h+='<section class="bda-ficha" id="bdAlarmFields">';
   if(!isToday&&cnt===2){
-    h+='<div class="bd-alarm-row">';
-    h+='<span class="bd-alarm-row-lbl">\uD83C\uDF19 V\u00edspera<br><span style="font-size:.65rem;opacity:.7">'+fmtDate(prevDate)+'</span></span>';
-    h+=bdAlarmTimeField('bdAlarmT1',_bdT1);
-    h+='</div>';
+    h+='<div class="bda-row"><span class="bda-lbl2"><span>🌙 Víspera</span><small>'+dayLbl(prevDate)+'</small></span>'+bdAlarmTimeField('bdAlarmT1',_bdT1)+'</div>';
   }
-  h+='<div class="bd-alarm-row">';
-  h+='<span class="bd-alarm-row-lbl">\uD83C\uDF89 Cumplea\u00f1os<br><span style="font-size:.65rem;opacity:.7">'+fmtDate(isToday?today:bdDate)+'</span></span>';
-  h+=bdAlarmTimeField('bdAlarmT2',_bdT2);
-  h+='</div>';
-  h+='</div>';
-  h+='<div class="ev-form-actions" style="margin-top:12px"><button class="action-edit action-edit-text ev-btn ev-edit-orange" id="bdAlarmEdit">'+editPencilHtml()+' Editar cumplea\u00f1os</button></div>';
+  h+='<div class="bda-row"><span class="bda-lbl2"><span>🎉 Cumpleaños</span><small>'+dayLbl(isToday?today:bdDate)+'</small></span>'+bdAlarmTimeField('bdAlarmT2',_bdT2)+'</div>';
+  h+='</section></div>';
+  h+='<footer class="bda-foot"><button class="action-edit action-edit-text ev-btn ev-edit-orange" id="bdAlarmEdit">'+editPencilHtml()+' Editar</button>';
+  h+='<button class="ev-btn primary bda-create" id="bdAlarmCreate">&#128276; Crear alarma'+(hasCount&&cnt===2?'s':'')+'</button></footer>';
   h+='</div></div>';
   return h;
 }

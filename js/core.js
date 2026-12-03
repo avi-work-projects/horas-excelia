@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v598 — Horas de clase y alarma con el selector común y botones oscuros';
+var APP_VERSION = 'v599 — Alarma de cumpleaños en fichas, Nuevo evento en verde y resumen bajo las semanas';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){
@@ -375,6 +375,21 @@ function homeSubmissionStatus(year,month){
   var pending=scope.filter(function(week){return !['sent','scheduled','unrecorded'].includes(states[week.key]);});
   return {remote:remote,states:states,counts:counts,known:known,review:counts.review>0,missing:pending.filter(function(week){return !week.extra;}).length,extras:pending.filter(function(week){return week.extra;}),unrecorded:counts.unrecorded,complete:pending.length===0&&counts.unrecorded===0};
 }
+/* El resumen de horas va dentro de Correos cuando no queda nada que hacer (al día, sin registro o
+   mes cerrado); si no, al final de las semanas (v599, como antes de R8). Una sola decisión para los dos. */
+function homeSubmissionShowsSummary(year,month,state){
+  var count=state.missing+state.extras.length,unknown=state.unrecorded>0&&!count&&!state.review;
+  return unknown||homePeriodMode(year,month)==='closed'||state.complete;
+}
+/* Resumen al final de las semanas: se crea, se repinta o se quita según el estado de Correos. */
+function paintHomeMonthFoot(container,state){
+  state=state||homeSubmissionStatus(CY,CM);
+  var foot=container.querySelector(':scope>.home-month-foot');
+  if(homeSubmissionShowsSummary(CY,CM,state)){if(foot)foot.remove();return;}
+  var html='<div class="month-summary home-month-foot">'+renderHomeMonthSummary(homeMonthHours(CY,CM))+'</div>';
+  if(foot)replaceIfChanged(foot,html);
+  else container.insertAdjacentHTML('beforeend',html);
+}
 function renderHomeSubmissionStatus(year,month,state){
   state=state||homeSubmissionStatus(year,month);
   var closed=homePeriodMode(year,month)==='closed',count=state.missing+state.extras.length;
@@ -388,8 +403,8 @@ function renderHomeSubmissionStatus(year,month,state){
   else if(!state.complete&&!unknown)detail='<details class="home-pending-note"><summary><span>'+count+(count===1?' semana pendiente':' semanas pendientes')+' por programar</span></summary><p>Se incluyen las 2 que hay que programar del mes siguiente.</p></details>';
   var head=homePanelHead('mail',title,state.complete?'✓':unknown?'—':'!');
   var copy=detail?'<div class="home-submission-copy home-panel-copy"><div class="home-submission-detail">'+detail+'</div></div>':'';
-  var showSummary=unknown||closed||state.complete;
-  var action=unknown||closed||state.complete?'':homePanelAction(changed?'edit-mail':'schedule',state.review?(changed?'Modificar':'Revisar'):'Programar',state.review?(changed?'envíos':'incidencias'):'pendientes','data-hours-review');
+  var showSummary=homeSubmissionShowsSummary(year,month,state);
+  var action=showSummary?'':homePanelAction(changed?'edit-mail':'schedule',state.review?(changed?'Modificar':'Revisar'):'Programar',state.review?(changed?'envíos':'incidencias'):'pendientes','data-hours-review');
   /* Con resumen, este va centrado bajo la cabecera con su ancho de siempre. */
   var body='<div class="home-submission-body'+(showSummary?'':' summaryless home-panel-row')+'">'+copy+(showSummary?'<div class="month-summary home-summary-compact">'+renderHomeMonthSummary(homeMonthHours(year,month))+'</div>':action)+'</div>';
   return '<section class="home-submission home-panel '+(urgent?'urgent ':'')+(state.complete?'complete':unknown?'unknown':'pending')+'" aria-label="Correos y horas del mes">'+head+body+renderHoursAccess(state)+'</section>';
@@ -612,6 +627,7 @@ function buildHomeCalendar(c){
 
     renderHomeWeekActions(card,wkey);c.appendChild(card);
   });
+  paintHomeMonthFoot(c,submission);
 
 }
 

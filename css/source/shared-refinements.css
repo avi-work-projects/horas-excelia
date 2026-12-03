@@ -188,7 +188,7 @@ button.action-edit.action-edit-text:active{background:#f97316!important}
 #eventsOverlay label:has(#syPuentesLibresChk){color:#d870a5}
 #eventsOverlay label:has(#evTypesPast),#eventsOverlay label:has(#syExclPastChk),#eventsOverlay label:has(#bodaShowPast){color:var(--text-muted)}
 #eventsOverlay label:has(#bodaShowClosed){color:var(--wm-wine)}
-#eventsOverlay label:has(.bday-up-vip),#eventsOverlay label:has(#bdAlarmVip){color:var(--c-yellow)}
+#eventsOverlay label:has(.bday-up-vip){color:var(--c-yellow)}
 .wm-logo-check{width:30px;height:15px}
 .rut-hpd{margin-top:12px}
 .rut-week-forward{margin:16px 0 10px}
@@ -725,7 +725,6 @@ body:has(#bdDateOv.open) .tasks-fab{visibility:hidden}
 .bday-month-section .bday-list-item:last-child,.bday-month-section .bday-before-today{box-shadow:none}
 .bday-month-section .bday-today-item{border-top:0}
 
-#bdAlarmOv .bd-alarm-vip-row{border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface2);margin-bottom:8px}
 body:has(#bdAlarmOv.open) .tasks-fab{visibility:hidden}
 
 /* Controles de cumpleaños: aire en los bordes y símbolos sin alterar las filas. */

@@ -207,7 +207,7 @@ function paintHoursStatus(){
   var container=document.getElementById('weeksContainer');if(!container)return;
   paintHomeSyncDate();
   if(typeof paintHomeInvoiceStatus==='function')paintHomeInvoiceStatus();
-  var summary=container.querySelector('.home-submission');if(summary)replaceIfChanged(summary,renderHomeSubmissionStatus(CY,CM));
+  var summary=container.querySelector('.home-submission'),state=homeSubmissionStatus(CY,CM);if(summary){replaceIfChanged(summary,renderHomeSubmissionStatus(CY,CM,state));paintHomeMonthFoot(container,state);}
   container.querySelectorAll('.week-card[data-week]').forEach(function(card){
     var key=card.dataset.week,state=homeMailState(key,CY,CM),covered=homeWeekCovered(key),open=homeWeekUnlocked(key),badge=card.querySelector('.hours-week-badge,.hours-unrecorded');
     card.dataset.mailState=state;card.classList.toggle('sent',covered&&!open);

@@ -19,7 +19,9 @@
 <div class="ev-form-writing">
 <div class="ev-field">
 <label for="evFTitle">Título</label>
-<input class="ev-input" id="evFTitle" type="text" maxlength="80" placeholder="Nombre del evento" value="Viaje que acaba">
+<label class="ev-title-box">
+<textarea class="ev-title-text" id="evFTitle" rows="1" maxlength="80" placeholder="Nombre del evento" enterkeyhint="done">Viaje que acaba</textarea>
+</label>
 </div>
 <div class="ev-field">
 <label for="evFNote">Notas <span id="evCharCnt" class="ev-form-counter">0/200</span>
@@ -37,7 +39,7 @@
 <circle cx="12" cy="12" r="9"/>
 <path d="M12 7v5l3 2"/>
 </svg>
-<strong data-schedule-value>Sin hora</strong>
+<strong data-schedule-value>—</strong>
 <input class="ev-input ev-schedule-input" id="evFTime" aria-label="Hora" type="text" readonly data-time-picker aria-haspopup="dialog" value="">
 </label>
 </div>
@@ -48,7 +50,7 @@
 <circle cx="12" cy="12" r="9"/>
 <path d="M12 7v5l3 2"/>
 </svg>
-<strong data-schedule-value>Sin hora</strong>
+<strong data-schedule-value>—</strong>
 <input class="ev-input ev-schedule-input" id="evFEndTime" aria-label="Hora fin" type="text" readonly data-time-picker aria-haspopup="dialog" value="">
 </label>
 </div>
@@ -80,7 +82,7 @@
 </div>
 </div>
 <div class="ev-form-cat-step">
-<div class="ev-field">
+<div class="ev-field ev-cat-card">
 <label>Clase de evento</label>
 <div class="ev-kind-picker" data-cur-kind="grande" data-cur-type="Viaje">
 <button type="button" class="ev-kind-btn" data-kind="puntual">
@@ -115,11 +117,13 @@
 </i>
 <i class="ev-kind-bar" style="background:#8b5e34">
 </i>
+<i class="ev-kind-bar ev-kind-bar-thin" style="background:#ff0f7b">
+</i>
 </span>
 </button>
 </div>
 </div>
-<div class="ev-field">
+<div class="ev-field ev-cat-card">
 <label>Categoría</label>
 <div class="ev-type-picker" id="evFTypePicker">
 <section class="ev-category-group ev-category-single chosen" style="--category-tone:#38bdf8" aria-label="Viaje">

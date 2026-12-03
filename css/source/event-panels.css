@@ -401,7 +401,8 @@
 #evFormOv .ev-event-form-sheet,.ev-form-sheet.ev-fixed-form-sheet{height:90dvh;max-height:90dvh;display:flex;flex-direction:column;padding:8px 0 0;overflow:hidden}
 .ev-event-form-sheet>.ev-form-handle,.ev-event-form-header,.ev-event-form-actions{flex-shrink:0}
 #evFormOv .ev-event-form-header{grid-template-columns:64px minmax(0,1fr) 64px;padding:0 20px 12px;margin:0;box-shadow:0 1px 0 var(--border)}
-.ev-event-form-header h2{min-width:0;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+/* v599: un título largo se ve en dos líneas; más allá, «…». */
+.ev-event-form-header h2{min-width:0;font-size:.9rem;line-height:1.2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;margin:0}
 .ev-event-form-header #evFDel{padding:6px 4px;font-size:.65rem}
 .ev-event-form-body{flex:1;min-height:0;overflow-y:auto;padding:16px 20px 20px;overscroll-behavior:contain}
 #evFormOv .ev-event-form-actions{margin:0;padding:12px 20px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -1px 0 var(--border);background:var(--surface)}
@@ -413,7 +414,7 @@
 .ev-form-cat-summary{--category-tone:var(--text-muted);display:flex;align-items:center;gap:9px;width:100%;box-sizing:border-box;margin:0 0 14px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--category-tone) 45%,var(--border));border-radius:10px;background:color-mix(in srgb,var(--category-tone) 9%,var(--surface));color:var(--text);font:600 .8rem var(--font);text-align:left;cursor:pointer}
 .ev-form-cat-dot{flex:none;width:12px;height:12px;border-radius:3px;background:var(--category-tone)}
 .ev-form-cat-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ev-form-cat-change{flex:none;color:var(--category-tone);font-weight:700;font-size:.74rem}
+.ev-form-cat-change{flex:none;color:var(--text-muted);font-weight:700;font-size:.74rem}
 .ev-form-cat-summary:focus-visible{outline:2px solid var(--category-tone);outline-offset:2px}
 .ev-fixed-form-sheet>.ev-form-handle,.ev-fixed-form-header,.ev-fixed-form-actions{flex-shrink:0}
 .ev-fixed-form-sheet .ev-fixed-form-header{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;padding:0 20px 12px;box-shadow:0 1px 0 var(--border)}
@@ -431,8 +432,12 @@
 .ev-form-lead.no-schedule{grid-template-columns:minmax(0,1fr)}.ev-form-lead.no-schedule .ev-form-schedule{display:none}
 .ev-form-writing .ev-field{min-width:0;margin:0;gap:6px}
 /* Las etiquetas de las dos columnas miden lo mismo: Título y Notas comparten bordes con Hora y Día. */
-.ev-form-lead :is(.ev-form-writing .ev-field>label,.ev-schedule-field>[data-schedule-label]){display:block;height:16px;line-height:16px;margin:0;padding:0}
-.ev-form-writing #evFTitle{flex:1;min-height:0}
+.ev-form-lead :is(.ev-form-writing .ev-field>label:not(.ev-title-box),.ev-schedule-field>[data-schedule-label]){display:block;height:16px;line-height:16px;margin:0;padding:0}
+/* v599: Título en una caja que admite dos líneas (textarea sin saltos), centrado como Hora. */
+.ev-form-writing .ev-title-box{flex:1;min-height:0;display:flex;align-items:center;padding:4px 10px;box-sizing:border-box;border:1px solid var(--form-line,var(--border));border-radius:var(--radius-sm);background:var(--surface);cursor:text}
+.ev-form-writing .ev-title-box:has(textarea:focus){border-color:var(--form-tone);box-shadow:0 0 0 3px color-mix(in srgb,var(--form-tone) 14%,transparent)}
+.ev-title-text{flex:1;min-width:0;margin:0;padding:0;border:0;outline:0;background:none;resize:none;color:var(--text);font:600 .86rem/1.22 var(--font);field-sizing:content;max-height:2.44em;overflow-y:auto;scrollbar-width:none}
+.ev-title-text::placeholder{color:var(--text-dim);font-weight:500}
 .ev-form-writing .ev-field:last-child{margin-bottom:0}
 .ev-form-writing .ev-textarea{flex:1;height:auto;min-height:90px}
 .ev-form-counter{font-weight:400;color:var(--text-dim);font-size:.6rem}

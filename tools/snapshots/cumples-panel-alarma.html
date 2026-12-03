@@ -1,37 +1,43 @@
 <div class="bd-alarm-overlay" id="bdAlarmOv">
-<div class="bd-alarm-sheet">
+<div class="bd-alarm-sheet bda-sheet">
 <div class="bd-alarm-handle">
 </div>
-<div class="bd-alarm-hdr">
-<button class="sy-back" id="bdAlarmClose">&#8592;</button>
-<div class="bd-alarm-title">&#128276; Alarma Cumpleaños</div>
-<div style="width:36px">
+<header class="bd-panel-header panel-header-centered bda-head">
+<button class="sy-back" id="bdAlarmClose" aria-label="Volver">&#8592;</button>
+<h2>&#128276; Alarma de cumpleaños</h2>
+<span>
+</span>
+</header>
+<div class="bda-body">
+<section class="bda-card">
+<div class="bda-card-hd">
+<img src="./VIP.png" class="bday-vip-img" alt="VIP">
+<b>Ana Pruebas</b>
 </div>
+<div class="bda-card-bd">26 de agosto <span>· en 5 días</span>
 </div>
-<div class="bd-alarm-info" style="border-color:#6c8cff44;background:#6c8cff11">
-<div class="bd-alarm-name" style="color:#6c8cff">
-<img src="./VIP.png" class="bday-vip-img" alt="VIP"> Ana Pruebas</div>
-<div class="bd-alarm-date">26 de Agosto · en 5 días</div>
-</div>
-<label class="bd-alarm-marker-row" for="bdAlarmMark">
-<span class="bd-alarm-marker-text">Marcar como configurada</span>
-<span class="bd-alarm-marker-bell">&#128277;</span>
+</section>
+<section class="bda-ficha">
+<label class="bda-row" for="bdAlarmVip">
+<span class="bda-lbl">
+<img src="./VIP.png" class="bday-vip-img bda-vip" alt=""> VIP</span>
+<input type="checkbox" role="switch" class="boda-switch" id="bdAlarmVip" checked>
+</label>
+<label class="bda-row" for="bdAlarmMark">
+<span class="bda-lbl">
+<span class="bd-alarm-marker-bell">&#128277;</span> Marcar como configurada</span>
 <input type="checkbox" role="switch" class="boda-switch" id="bdAlarmMark">
 </label>
-<div class="bd-alarm-count-row">
-<button class="bd-alarm-count-btn" data-cnt="1" id="bdAlarmCount1">1 alarma</button>
-<button class="bd-alarm-count-btn active" data-cnt="2" id="bdAlarmCount2">2 alarmas</button>
-<button class="ev-btn primary bd-alarm-create-btn ev-alarm-create" id="bdAlarmCreate">&#128276; Crear alarmas</button>
+</section>
+<div class="bda-seg" role="radiogroup" aria-label="Número de alarmas">
+<button type="button" class="bd-alarm-count-btn" data-cnt="1" id="bdAlarmCount1" role="radio" aria-checked="false">1 alarma</button>
+<button type="button" class="bd-alarm-count-btn active" data-cnt="2" id="bdAlarmCount2" role="radio" aria-checked="true">2 alarmas</button>
 </div>
-<div class="bd-alarm-vip-row">
-<label class="bd-alarm-vip-lbl">
-<input type="checkbox" id="bdAlarmVip" checked style="--chk:#fbbf24"> <img src="./VIP.png" class="bday-vip-img" alt="VIP" style="height:2.2em;margin-left:2px;vertical-align:middle">
-</label>
-</div>
-<div id="bdAlarmFields">
-<div class="bd-alarm-row">
-<span class="bd-alarm-row-lbl">🌙 Víspera<br>
-<span style="font-size:.65rem;opacity:.7">25/08</span>
+<section class="bda-ficha" id="bdAlarmFields">
+<div class="bda-row">
+<span class="bda-lbl2">
+<span>🌙 Víspera</span>
+<small>martes 25/08</small>
 </span>
 <label class="pick-field bd-alarm-time">
 <svg class="line-icon pick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -43,9 +49,10 @@
 </span>
 </label>
 </div>
-<div class="bd-alarm-row">
-<span class="bd-alarm-row-lbl">🎉 Cumpleaños<br>
-<span style="font-size:.65rem;opacity:.7">26/08</span>
+<div class="bda-row">
+<span class="bda-lbl2">
+<span>🎉 Cumpleaños</span>
+<small>miércoles 26/08</small>
 </span>
 <label class="pick-field bd-alarm-time">
 <svg class="line-icon pick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -57,12 +64,14 @@
 </span>
 </label>
 </div>
+</section>
 </div>
-<div class="ev-form-actions" style="margin-top:12px">
+<footer class="bda-foot">
 <button class="action-edit action-edit-text ev-btn ev-edit-orange" id="bdAlarmEdit">
 <svg class="edit-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="m16 3 5 5L8 21H3v-5L16 3Zm-2 2 5 5"/>
-</svg> Editar cumpleaños</button>
-</div>
+</svg> Editar</button>
+<button class="ev-btn primary bda-create" id="bdAlarmCreate">&#128276; Crear alarmas</button>
+</footer>
 </div>
 </div>

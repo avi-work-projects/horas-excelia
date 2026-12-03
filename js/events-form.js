@@ -83,14 +83,14 @@ function renderEvForm(ev){
     h+='<textarea class="ev-textarea" id="evFDayNote" maxlength="200" placeholder="Solo para este d\u00eda...">'+escHtml(dayNote)+'</textarea></div>';
   }
   /* Paso 1: selector de clase + categoria */
-  h+='<div class="ev-form-cat-step"><div class="ev-field"><label>Clase de evento</label>';
+  h+='<div class="ev-form-cat-step"><div class="ev-field ev-cat-card"><label>Clase de evento</label>';
   h+='<div class="ev-kind-picker" data-cur-kind="'+curKind+'" data-cur-type="'+escHtml(curType)+'">';
   ['puntual','grande'].forEach(function(k){
     h+='<button type="button" class="ev-kind-btn'+(k===curKind?' selected':'')+'" data-kind="'+k+'">'
       +'<b>'+(k==='puntual'?'Puntual':'Grande')+'</b>'+renderEvKindSymbols(k)+'</button>';
   });
   h+='</div></div>';
-  h+='<div class="ev-field"><label>Categor\u00eda</label><div class="ev-type-picker" id="evFTypePicker">';
+  h+='<div class="ev-field ev-cat-card"><label>Categor\u00eda</label><div class="ev-type-picker" id="evFTypePicker">';
   h+=_renderEvTypeSwatches(curKind,curType,null,evPlanBadge(ev));
   h+='</div></div>';
   h+=renderEvTaxFields(ev);
@@ -185,6 +185,8 @@ function openEvForm(ev,prefillDate,container){
      y una sola pulsacion de Guardar dispararia dos veces. */
   var wrap=abrirPanel('evFWrap',renderEvForm(ev),
     {contenedor:ov,overlay:'evFormOv',alCerrar:closeEvForm});
+  /* v599: abierto desde Calendario 1 mes, el formulario toma su verde (tono, botones y lo elegido). */
+  var fov=document.getElementById('evFormOv');if(fov)fov.classList.toggle('ev-form-cal',!container&&EV_VIEW==='cal');
   if(prefillDate&&!ev){
     setTimeout(function(){
       var si=document.getElementById('evFStart');

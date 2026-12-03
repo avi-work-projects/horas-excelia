@@ -42,7 +42,11 @@ function _bindEvFormTypes(form){
   });
 }
 function _bindEvFormCategories(form){
-  _evFormEl(form,'evFTitle').addEventListener('input',function(){form.autoTitle=null;_evFormUpdateHeading(form);});
+  /* v599: el título es un textarea de dos líneas, pero sigue siendo una sola línea de texto: sin saltos. */
+  var titleEl=_evFormEl(form,'evFTitle');
+  titleEl.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();titleEl.blur();}});
+  titleEl.addEventListener('blur',function(){titleEl.scrollTop=0;});
+  titleEl.addEventListener('input',function(){if(/[\r\n]/.test(titleEl.value))titleEl.value=titleEl.value.replace(/[\r\n]+/g,' ');form.autoTitle=null;_evFormUpdateHeading(form);});
   _bindEvFormTypes(form);
   var selected=form.root.querySelector('#evFTypePicker .ev-color-swatch.selected');
   _evFormTypeUI(form,_evFormKind(form),selected?selected.dataset.type:form.root.querySelector('.ev-kind-picker').dataset.curType);

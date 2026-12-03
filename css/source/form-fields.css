@@ -5,6 +5,8 @@
 :is([data-theme="light"],[data-theme="grey"]) :is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"]{--form-tone:#1f2937;--form-tone-ink:#fff}
 .bd-form-overlay{--form-tone:var(--birthday-tone)}
 .ev-detail-overlay[id^="boda"]{--form-tone:var(--wm-wine)}
+/* v599: formulario de evento abierto desde Calendario 1 mes, en su verde. */
+#evFormOv.ev-form-cal{--form-tone:#65a367;--accent:#65a367;--accent-bright:#65a367;--accent-glow:color-mix(in srgb,#65a367 12%,transparent)}
 :is(.ev-form-overlay,.ev-detail-overlay,.bd-form-overlay){--form-line:color-mix(in srgb,var(--form-tone) 26%,var(--border));--form-soft:color-mix(in srgb,var(--form-tone) 8%,var(--surface))}
 
 :is(.ev-form-overlay,.ev-detail-overlay,.bd-form-overlay) :is(.ev-input,.ev-textarea){background-color:var(--surface);border:1px solid var(--form-line);color:var(--text);font-weight:600}
