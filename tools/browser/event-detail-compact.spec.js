@@ -35,6 +35,6 @@ for(const width of [360,400])test(`fichas compactas del calendario ${width}`,asy
  await expect(page.locator('.tasks-fab')).toBeHidden();
  await expect(page.locator('[data-bcampo="pareja"]')).toBeInViewport();await expect(page.locator('#evDEdit')).toBeInViewport();
  await page.screenshot({path:testInfo.outputPath('ensayo.png'),animations:'disabled'});
- await page.locator('[data-bcampo="hora"]').click();await expect(page.locator('#bodaTpOv')).toBeVisible();
+ await page.locator('[data-bcampo="hora"]').click();await expect(page.locator('#timePickerOv')).toBeVisible();await expect(page.locator('#timePickerTitle')).toHaveText('Hora de la clase');
 });
 

@@ -78,12 +78,12 @@ function renderBdayAlarmPanel(b){
   if(!isToday&&cnt===2){
     h+='<div class="bd-alarm-row">';
     h+='<span class="bd-alarm-row-lbl">\uD83C\uDF19 V\u00edspera<br><span style="font-size:.65rem;opacity:.7">'+fmtDate(prevDate)+'</span></span>';
-    h+='<div class="bd-alarm-time"><input id="bdAlarmH1" type="number" min="0" max="23" value="'+_bdT1.h+'"><span class="bd-alarm-time-sep">:</span><input id="bdAlarmM1" type="number" min="0" max="59" value="'+String(_bdT1.m).padStart(2,'0')+'"></div>';
+    h+=bdAlarmTimeField('bdAlarmT1',_bdT1);
     h+='</div>';
   }
   h+='<div class="bd-alarm-row">';
   h+='<span class="bd-alarm-row-lbl">\uD83C\uDF89 Cumplea\u00f1os<br><span style="font-size:.65rem;opacity:.7">'+fmtDate(isToday?today:bdDate)+'</span></span>';
-  h+='<div class="bd-alarm-time"><input id="bdAlarmH2" type="number" min="0" max="23" value="'+_bdT2.h+'"><span class="bd-alarm-time-sep">:</span><input id="bdAlarmM2" type="number" min="0" max="59" value="'+String(_bdT2.m).padStart(2,'0')+'"></div>';
+  h+=bdAlarmTimeField('bdAlarmT2',_bdT2);
   h+='</div>';
   h+='</div>';
   h+='<div class="ev-form-actions" style="margin-top:12px"><button class="action-edit action-edit-text ev-btn ev-edit-orange" id="bdAlarmEdit">'+editPencilHtml()+' Editar cumplea\u00f1os</button></div>';
@@ -91,6 +91,14 @@ function renderBdayAlarmPanel(b){
   return h;
 }
 
+/* Hora de cada alarma (v598): el mismo campo de elegir y selector de ruedas que el resto de la app. */
+function bdAlarmTimeField(id,t){
+  return pickFieldOpen('clock','bd-alarm-time')+'<input class="ev-input" id="'+id+'" type="text" readonly data-time-picker aria-haspopup="dialog" value="'+String(t.h).padStart(2,'0')+':'+String(t.m).padStart(2,'0')+'">'+PICK_FIELD_CLOSE;
+}
+function bdAlarmTimeRead(id,fh,fm){
+  var p=((document.getElementById(id)||{}).value||'').split(':'),hh=parseInt(p[0],10),mm=parseInt(p[1],10);
+  return [isNaN(hh)?fh:Math.min(23,Math.max(0,hh)),isNaN(mm)?fm:Math.min(59,Math.max(0,mm))];
+}
 function openBdayAlarm(b,onBack){
   if(!bdayCanSetAlarm(b)){showToast('Solo puedes configurar alarmas para cumpleaños en los próximos 14 días','error');return;}
   abrirPanel('bdAlarmWrap',renderBdayAlarmPanel(b),{
@@ -185,20 +193,14 @@ function bindBdayAlarmEvents(b,onBack,back){
     if(!isToday&&bdDate2<today2)bdDate2.setFullYear(bdYear2+1);
     var prevDate2=new Date(bdDate2);prevDate2.setDate(prevDate2.getDate()-1);
     // Read birthday alarm time
-    var h2r=parseInt(document.getElementById('bdAlarmH2').value,10);
-    var h2=isNaN(h2r)?(isToday?18:9):Math.min(23,Math.max(0,h2r));
-    var m2r=parseInt(document.getElementById('bdAlarmM2').value,10);
-    var m2=isNaN(m2r)?2:Math.min(59,Math.max(0,m2r));
+    var t2=bdAlarmTimeRead('bdAlarmT2',isToday?18:9,2),h2=t2[0],m2=t2[1];
     var msgDay='Cumple '+tc(b.name)+'! '+String(b.day).padStart(2,'0')+'/'+String(b.month).padStart(2,'0');
     var base=normalizeMacroBase(alarmUrl);
     var dayBd=(isToday?today2:bdDate2).getDay()+1;
     var url2=base+'/generar_alarma2?alarmH='+h2+'&alarmM='+m2+'&alarmMsg='+encodeURIComponent(msgDay)+'&alarmDays='+dayBd;
     var h1=23,m1=57,msgPrev='',dayPrev=0,url1='';
     if(_cnt===2){
-      var h1r=parseInt(document.getElementById('bdAlarmH1').value,10);
-      h1=isNaN(h1r)?23:Math.min(23,Math.max(0,h1r));
-      var m1r=parseInt(document.getElementById('bdAlarmM1').value,10);
-      m1=isNaN(m1r)?57:Math.min(59,Math.max(0,m1r));
+      var t1=bdAlarmTimeRead('bdAlarmT1',23,57);h1=t1[0];m1=t1[1];
       msgPrev='\u23f0 Ma\u00f1ana cumple '+tc(b.name)+' '+String(b.day).padStart(2,'0')+'/'+String(b.month).padStart(2,'0');
       dayPrev=prevDate2.getDay()+1;
       url1=base+'/generar_alarma1?alarmH='+h1+'&alarmM='+m1+'&alarmMsg='+encodeURIComponent(msgPrev)+'&alarmDays='+dayPrev;
@@ -218,15 +220,6 @@ function bindBdayAlarmEvents(b,onBack,back){
     } else {
       requestMacroAlarm(url2).then(onOk).catch(onErr);
     }
-  });
-
-  // Zero-pad minute inputs on blur
-  ['bdAlarmM1','bdAlarmM2'].forEach(function(id){
-    var inp=document.getElementById(id);
-    if(inp)inp.addEventListener('blur',function(){
-      var v=parseInt(this.value,10);
-      if(!isNaN(v)&&v>=0&&v<=59)this.value=String(v).padStart(2,'0');
-    });
   });
 }
 

@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v597 — Cajas de formulario unificadas e Ida y vuelta con símbolos';
+var APP_VERSION = 'v598 — Horas de clase y alarma con el selector común y botones oscuros';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

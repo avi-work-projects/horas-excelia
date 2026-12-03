@@ -24,8 +24,8 @@
 
 **Funciones:** bdayNormalizeGroup:7 · bdayGroups:14 · bdayGroupCatalog:15 · bdayGroupHue:17 · bdayGroupTags:18 · bdayGroupMatch:19 · bdayGroupChips:20 · renderBdayGroupTools:21 · bdayGroupFilterLabel:29 · renderBdayGroupPickerFields:30 · renderBdayGroupFields:31 · renderBdayPersonGroups:32 · bindBdayCategoryButton:33 · openBdayCategoryPicker:37 · close:38 · bdayReadGroupFields:45 · updateBdayGroupStatus:46 · bindBdayGroupTools:57 · bdaySaveGroupDraft:64 · cancelBdayGroupEdit:70 · openBdayGroupEdit:71 · close:72 · bindBdayGroupEdit:81 · toggleBdayGroupPerson:89
 
-### js/birthdays-panels.js  _(346 líneas)_
-**Funciones:** bdaySwitchPanel:1 · renderBdayNameVip:6 · updateBdayNameVip:7 · renderBdayVipToggle:8 · renderBdayDetail:9 · renderBdayAlarmPanel:30 · fmtDate:42 · openBdayAlarm:94 · back:99 · _bdRefreshBoth:103 · closeBdayAlarm:108 · bindBdayAlarmEvents:110 (!124) · fmtD:206 · rememberDay:209 · onOk:210 · onErr:211 · renderBdayForm:234 · openBdayDetail:261 · savePerson:265 · closeBdayDetail:281 · openBdayForm:284 · back:285 · closeBdayForm:294 · deleteBdayPerson:298 · persist:301 · bindBdayDateFields:304 · update:306 · openBdayDatePicker:318 · close:319 · index:335 · mark:336 · select:337
+### js/birthdays-panels.js  _(339 líneas)_
+**Funciones:** bdaySwitchPanel:1 · renderBdayNameVip:6 · updateBdayNameVip:7 · renderBdayVipToggle:8 · renderBdayDetail:9 · renderBdayAlarmPanel:30 · fmtDate:42 · bdAlarmTimeField:95 · bdAlarmTimeRead:98 · openBdayAlarm:102 · back:107 · _bdRefreshBoth:111 · closeBdayAlarm:116 · bindBdayAlarmEvents:118 (!109) · fmtD:208 · rememberDay:211 · onOk:212 · onErr:213 · renderBdayForm:227 · openBdayDetail:254 · savePerson:258 · closeBdayDetail:274 · openBdayForm:277 · back:278 · closeBdayForm:287 · deleteBdayPerson:291 · persist:294 · bindBdayDateFields:297 · update:299 · openBdayDatePicker:311 · close:312 · index:328 · mark:329 · select:330
 
 ### js/birthdays-render.js  _(248 líneas)_
 **Estado global:** DN7:95
@@ -47,10 +47,10 @@
 
 **Funciones:** bodaWedHint:2 · renderBodaCoupleForm:7 · openBodaCoupleForm:47 · closeBodaCoupleForm:101 · bodaRefreshRow:105 · bodaCalRefresh:137 · bodaCalMove:143 · bindBodaCalendar:150 · selectDay:165 · toggleCouple:170 · bindBodasEvents:181 (!167) · _guardaPendientes:200 · findClass:282 · bodaMatchesDate:348 · bodaMatchesClasses:354 · renderBodasBody:360
 
-### js/bodas-class-form.js  _(351 líneas)_
-**Estado global:** BODA_FORM:1 · BODA_TIME_H:228
+### js/bodas-class-form.js  _(276 líneas)_
+**Estado global:** BODA_FORM:1
 
-**Funciones:** openBodaClaseForm:2 · bodaDuplicarClase:24 · _bodaFormRender:33 (!143) · closeBodaClaseForm:176 · openBodaCouplePicker:183 · row:194 · apply:211 · closeBodaCouplePicker:225 · openBodaTimePicker:231 (!84) · drum:240 · setDrum:263 · mark:271 · drumVal:275 · readManual:295 · closeBodaTimePicker:315 · openBodaDurationPicker:319 · close:324 · bodaTeachersLabel:329 · openBodaTeachersPicker:332 · close:338
+**Funciones:** openBodaClaseForm:2 · bodaDuplicarClase:24 · _bodaFormRender:33 (!143) · closeBodaClaseForm:176 · openBodaCouplePicker:183 · row:194 · apply:211 · closeBodaCouplePicker:225 · openBodaTimePicker:228 · closeBodaTimePicker:240 · openBodaDurationPicker:244 · close:249 · bodaTeachersLabel:254 · openBodaTeachersPicker:257 · close:263
 
 ### js/bodas-config.js  _(174 líneas)_
 **Estado global:** BODA_CONFIG_SK:2 · BODA_CONFIG:3
@@ -536,7 +536,7 @@
 
 **Funciones:** tasksValidate:5 · tasksValidTimestamp:20 · tasksNormalize:21 · tasksData:33 · tasksSave:38 · tasksMigrate:39 · tasksMerge:44 · tasksItems:50 · tasksPendingRows:54 · tasksNeedsDateChoice:55 · tasksCreate:58 · tasksChange:63 · tasksMoveCompleted:80 · tasksUndoMove:85 · tasksMove:90 · tasksReminder:97 · tasksReminderSeen:101
 
-### js/time-picker.js  _(158 líneas)_
+### js/time-picker.js  _(160 líneas)_
 **Estado global:** PICK_FIELD_CLOSE:4
 
 **Funciones:** pickFieldOpen:3 · unitFieldOpen:6 · unitFieldClose:7 · timePickerInitial:9 · markPickerDrum:15 · timePickerDrum:23 · bindMinuteDrumMotion:29 · finish:34 · position:42 · coast:46 · release:69 · bindTimePickerDrum:80 · index:82 · mark:83 · move:87 · openTimePicker:97 · close:108 · escape:114 · save:123
@@ -728,7 +728,7 @@
 **Rangos por prefijo de clase:**
 .color-row:126-130 · .dp-actions:248-249 · .dp-counter:235-236 · .dp-day:243-247 · .dp-days:242-242 · .dp-grid:237-237 · .dp-handle:230-230 · .dp-hdr:231-231 · .dp-mhdr:240-241 · .dp-mname:239-239 · .dp-month:238-238 · .dp-overlay:225-229 · .dp-sheet:227-228 · .dp-title:232-232 · .dp-yearnav:233-234 · .ev-ann:281-322 · .ev-annual:19-345 · .ev-bar:422-422 · .ev-barsize:198-207 · .ev-birthday:374-374 · .ev-category:103-122 · .ev-chip:331-331 · .ev-color:116-146 · .ev-dates:220-222 · .ev-detail:148-354 · .ev-edit:272-278 · .ev-filter:325-346 · .ev-hora:23-23 · .ev-io:279-279 · .ev-management:192-392 · .ev-monitoring:428-433 · .ev-otros:196-196 · .ev-picker:390-390 · .ev-plan:350-396 · .ev-quad:267-267 · .ev-quick:398-412 · .ev-romantic:362-367 · .ev-sep:54-54 · .ev-shape:208-215 · .ev-tax:405-417 · .ev-title:423-423 · .ev-transport:40-40 · .ev-type:97-416 · .ev-up:8-21 · .ev-upcoming:6-53 · .ev-vd:320-320 · .ev-viaje:25-39 · .ev-wk:41-95 · .monitoring-week:434-434 · .sy-body:59-59 · .sy-puente:2-270
 
-### css/source/navigation-alarms.css  _(101 líneas)_
+### css/source/navigation-alarms.css  _(99 líneas)_
 
 **Secciones:**
 
@@ -739,16 +739,17 @@
 - VIP BIRTHDAYS:22
 - BIRTHDAY + EVENT ALARM PANEL:25
 - Campana de alarma en items de próximos (bday + eventos):28
-- 3-ZONE ALARM MARKER:66
-- ALARM MANAGEMENT OVERLAY:75
-- MACRO URL EN MENÚ:76
-- Feat 4: Nav-bar emoji alignment:82
-- Birthday detail / form overlays:92
+- v598: hora de cada alarma como campo de elegir (.pick-field), ancho justo para «23:57».:60
+- 3-ZONE ALARM MARKER:64
+- ALARM MANAGEMENT OVERLAY:73
+- MACRO URL EN MENÚ:74
+- Feat 4: Nav-bar emoji alignment:80
+- Birthday detail / form overlays:90
 
 **Rangos por prefijo de clase:**
-.bd-alarm:26-74 · .bd-detail:93-100 · .bday-hdr:6-6 · .bday-upcoming:24-24 · .bday-vip:23-23 · .ev-alarm:49-55 · .ev-hdr:7-7 · .ev-upcoming:29-32 · .macro-section:77-78 · .macro-url:79-81 · .nav-bar:3-91 · .overlay-nav:2-4 · .sy-puente:14-21 · .sy-tab:9-12
+.bd-alarm:26-72 · .bd-detail:91-98 · .bday-hdr:6-6 · .bday-upcoming:24-24 · .bday-vip:23-23 · .ev-alarm:49-55 · .ev-hdr:7-7 · .ev-upcoming:29-32 · .macro-section:75-76 · .macro-url:77-79 · .nav-bar:3-89 · .overlay-nav:2-4 · .pick-field:61-61 · .sy-puente:14-21 · .sy-tab:9-12
 
-### css/source/event-panels.css  _(504 líneas)_
+### css/source/event-panels.css  _(506 líneas)_
 
 **Secciones:**
 
@@ -781,22 +782,23 @@
 - ev-badge: z-index:4 > ev-bars-row z-index:3 → los badges 1-día quedan encima de barras multi-día:224
 - Events list view:226
 - Event form overlay (inside eventsOverlay):240
-- Flechas de carrusel: mantener el padding, fuente y borde heredados de .ev-btn.:264
-- Crear alarma: mismo formato que Editar evento (relleno o suave según el estilo elegido), en el color de su ventana.:290
-- Event detail:296
-- El color del título depende de la familia; el símbolo conserva su identidad.:304
-- Fichas de consulta: jerarquía común, datos legibles y controles discretos.:312
-- Consulta compacta: fecha y estado comparten fila; el carrusel no cambia de alto.:349
-- Formulario de evento: marco fijo, texto a la izquierda y agenda a la derecha.:398
-- Monitoring elige semana y días en su propio bloque: el texto ocupa todo el ancho.:428
-- Las etiquetas de las dos columnas miden lo mismo: Título y Notas comparten bordes con Hora y Día.:431
-- Solo el contenido de la ficha acompaña el dedo.:453
-- Las etiquetas comparten la línea de Título/Notas; solo el dato ocupa la tarjeta.:462
-- Alarma evento: campanas dibujadas (bellIconHtml) en título, estado, hora y Crear alarma.:496
-- Estado: sin configurar, gris y tachada; configurada, rellena en amarillo con una transición suave.:499
+- v598: en oscuro, el botón secundario sin variante no queda con el gris claro del navegador. Misma especificidad que .ev-btn: cualquier variante posterior manda.:264
+- Flechas de carrusel: mantener el padding, fuente y borde heredados de .ev-btn.:266
+- Crear alarma: mismo formato que Editar evento (relleno o suave según el estilo elegido), en el color de su ventana.:292
+- Event detail:298
+- El color del título depende de la familia; el símbolo conserva su identidad.:306
+- Fichas de consulta: jerarquía común, datos legibles y controles discretos.:314
+- Consulta compacta: fecha y estado comparten fila; el carrusel no cambia de alto.:351
+- Formulario de evento: marco fijo, texto a la izquierda y agenda a la derecha.:400
+- Monitoring elige semana y días en su propio bloque: el texto ocupa todo el ancho.:430
+- Las etiquetas de las dos columnas miden lo mismo: Título y Notas comparten bordes con Hora y Día.:433
+- Solo el contenido de la ficha acompaña el dedo.:455
+- Las etiquetas comparten la línea de Título/Notas; solo el dato ocupa la tarjeta.:464
+- Alarma evento: campanas dibujadas (bellIconHtml) en título, estado, hora y Crear alarma.:498
+- Estado: sin configurar, gris y tachada; configurada, rellena en amarillo con una transición suave.:501
 
 **Rangos por prefijo de clase:**
-.data-btn:2-2 · .ev-alarm:291-495 · .ev-ann:100-102 · .ev-annual:173-193 · .ev-badge:225-225 · .ev-badges:65-65 · .ev-bar:136-136 · .ev-bars:58-58 · .ev-bright:166-214 · .ev-btn:263-275 · .ev-car:80-471 · .ev-category:466-469 · .ev-cell:181-221 · .ev-char:252-252 · .ev-checkbox:257-257 · .ev-chip:117-117 · .ev-colors:253-253 · .ev-date:254-254 · .ev-day:68-127 · .ev-delete:472-472 · .ev-detail:277-473 · .ev-edit:268-269 · .ev-event:400-410 · .ev-field:246-247 · .ev-fixed:416-422 · .ev-form:241-451 · .ev-hdr:3-5 · .ev-input:248-249 · .ev-io:294-295 · .ev-kind:470-470 · .ev-large:384-391 · .ev-list:14-239 · .ev-main:6-6 · .ev-management:332-334 · .ev-month:22-165 · .ev-multi:62-167 · .ev-num:223-223 · .ev-otros:78-132 · .ev-pending:37-56 · .ev-puente:177-177 · .ev-quad:216-217 · .ev-repeat:258-258 · .ev-routine:474-474 · .ev-rut:123-476 · .ev-schedule:443-465 · .ev-stepped:168-202 · .ev-textarea:250-251 · .ev-title:140-163 · .ev-toggle:255-256 · .ev-types:17-19 · .ev-view:4-8 · .ev-wd:260-261 · .ev-week:30-175 · .ev-weekday:259-259 · .rut-marker:119-122 · .rut-week:481-483 · .rut-wpick:484-488 · .swipe-content:479-479 · .sy-body:478-478
+.data-btn:2-2 · .ev-alarm:293-497 · .ev-ann:100-102 · .ev-annual:173-193 · .ev-badge:225-225 · .ev-badges:65-65 · .ev-bar:136-136 · .ev-bars:58-58 · .ev-bright:166-214 · .ev-btn:263-277 · .ev-car:80-473 · .ev-category:468-471 · .ev-cell:181-221 · .ev-char:252-252 · .ev-checkbox:257-257 · .ev-chip:117-117 · .ev-colors:253-253 · .ev-date:254-254 · .ev-day:68-127 · .ev-delete:474-474 · .ev-detail:279-475 · .ev-edit:270-271 · .ev-event:402-412 · .ev-field:246-247 · .ev-fixed:418-424 · .ev-form:241-453 · .ev-hdr:3-5 · .ev-input:248-249 · .ev-io:296-297 · .ev-kind:472-472 · .ev-large:386-393 · .ev-list:14-239 · .ev-main:6-6 · .ev-management:334-336 · .ev-month:22-165 · .ev-multi:62-167 · .ev-num:223-223 · .ev-otros:78-132 · .ev-pending:37-56 · .ev-puente:177-177 · .ev-quad:216-217 · .ev-repeat:258-258 · .ev-routine:476-476 · .ev-rut:123-478 · .ev-schedule:445-467 · .ev-stepped:168-202 · .ev-textarea:250-251 · .ev-title:140-163 · .ev-toggle:255-256 · .ev-types:17-19 · .ev-view:4-8 · .ev-wd:260-261 · .ev-week:30-175 · .ev-weekday:259-259 · .rut-marker:119-122 · .rut-week:483-485 · .rut-wpick:486-490 · .swipe-content:481-481 · .sy-body:480-480
 
 ### css/source/dialogs-responsive.css  _(163 líneas)_
 
@@ -828,7 +830,7 @@
 **Rangos por prefijo de clase:**
 .stats-empty:23-23 · .stats-head:7-8 · .stats-list:24-25 · .stats-metric:11-14 · .stats-metrics:9-10 · .stats-note:15-15 · .stats-section:6-26 · .stats-stack:2-5 · .stats-table:18-22
 
-### css/source/wedding-moves.css  _(448 líneas)_
+### css/source/wedding-moves.css  _(444 líneas)_
 
 **Secciones:**
 
@@ -860,24 +862,24 @@
 - Seleccionada: contorno fino alrededor de toda la fila, sin tapar el aspa.:278
 - Dia resaltado al pulsar una pareja en la leyenda:286
 - Medible antes de abrir: colocar las ruedas sin mostrar su posición inicial.:292
-- Ficha del dia: alto fijo para que no baile al pasar de un evento a otro:314
-- Sin esto los hijos se encogen y el texto se derrama sobre los botones:316
-- etiqueta al minimo: el nombre de la pareja necesita el resto:325
-- el color de la pareja va en un punto, no tinendo el nombre:328
-- Varios días: fila de la ficha del día; con días elegidos el dato va en granate.:334
-- Los tres botones de la pareja, en una sola linea:338
-- Buscador y boton de anadir en la misma fila:341
-- Tarjeta de pareja desplegada en su sitio (antes era un modal):358
-- Asignar clases: accesos a las próximas clases libres en una fila deslizable.:370
-- Estadísticas: histórico deslizable y récords.:376
-- Gráficos de Estadísticas: el gesto horizontal nunca cambia de subpestaña (data-swipe-lock).:377
-- Estadísticas (v565): filtro por año y mapa de día × franja.:392
-- Resumen compacto (v566): una fila por tema y el año en un desplegable.:393
-- Editar pareja (v571): fichas de filas como Editar clase y un solo acento granate.:419
-- Etiquetas de la ficha de pareja algo mayores que las de las fichas compactas.:433
+- Ficha del dia: alto fijo para que no baile al pasar de un evento a otro:310
+- Sin esto los hijos se encogen y el texto se derrama sobre los botones:312
+- etiqueta al minimo: el nombre de la pareja necesita el resto:321
+- el color de la pareja va en un punto, no tinendo el nombre:324
+- Varios días: fila de la ficha del día; con días elegidos el dato va en granate.:330
+- Los tres botones de la pareja, en una sola linea:334
+- Buscador y boton de anadir en la misma fila:337
+- Tarjeta de pareja desplegada en su sitio (antes era un modal):354
+- Asignar clases: accesos a las próximas clases libres en una fila deslizable.:366
+- Estadísticas: histórico deslizable y récords.:372
+- Gráficos de Estadísticas: el gesto horizontal nunca cambia de subpestaña (data-swipe-lock).:373
+- Estadísticas (v565): filtro por año y mapa de día × franja.:388
+- Resumen compacto (v566): una fila por tema y el año en un desplegable.:389
+- Editar pareja (v571): fichas de filas como Editar clase y un solo acento granate.:415
+- Etiquetas de la ficha de pareja algo mayores que las de las fichas compactas.:429
 
 **Rangos por prefijo de clase:**
-.boda-actions:203-203 · .boda-add:20-205 · .boda-asg:229-438 · .boda-buscar:342-344 · .boda-cal:254-291 · .boda-card:109-361 · .boda-cform:368-440 · .boda-chip:106-108 · .boda-chips:105-105 · .boda-cl:165-202 · .boda-class:88-164 · .boda-controls:66-66 · .boda-couple:150-152 · .boda-cpk:220-228 · .boda-create:17-23 · .boda-date:204-432 · .boda-day:82-130 · .boda-det:211-340 · .boda-dia:157-159 · .boda-distribution:26-28 · .boda-dot:113-113 · .boda-falta:120-121 · .boda-filters:69-69 · .boda-fsel:70-73 · .boda-ftoggles:74-75 · .boda-hd:198-200 · .boda-heat:412-417 · .boda-inp:145-145 · .boda-iss:44-46 · .boda-issue:31-42 · .boda-issues:30-30 · .boda-legend:206-210 · .boda-mini:160-193 · .boda-mode:58-60 · .boda-multi:161-336 · .boda-name:114-426 · .boda-ok:126-126 · .boda-pack:441-447 · .boda-pfilters:346-347 · .boda-place:153-175 · .boda-prog:116-117 · .boda-record:379-390 · .boda-records:384-384 · .boda-ro:166-174 · .boda-save:102-103 · .boda-savebar:98-101 · .boda-scroll:378-383 · .boda-search:345-345 · .boda-sec:12-25 · .boda-see:24-24 · .boda-sobra:127-127 · .boda-sort:348-357 · .boda-stat:48-50 · .boda-stats:394-394 · .boda-sticky:8-10 · .boda-sum:62-405 · .boda-summary:61-61 · .boda-swap:135-142 · .boda-switch:435-435 · .boda-time:146-146 · .boda-tp:295-298 · .boda-wed:115-431 · .boda-year:406-411 · .ev-alarm:181-187 · .ev-bficha:321-321 · .ev-bfila:322-331 · .ev-bpunto:329-329 · .ev-bver:337-337 · .ev-car:317-318 · .ev-detail:315-315 · .ev-upcoming:177-179 · .ev-wk:189-191 · .hbar-lbl:54-54 · .hbar-row:53-53 · .hbar-rows:52-52 · .hbar-track:55-56 · .hbar-val:57-57 · .line-icon:436-436 · .rut-wpick:308-313 · .sy-body:5-11
+.boda-actions:203-203 · .boda-add:20-205 · .boda-asg:229-434 · .boda-buscar:338-340 · .boda-cal:254-291 · .boda-card:109-357 · .boda-cform:364-436 · .boda-chip:106-108 · .boda-chips:105-105 · .boda-cl:165-202 · .boda-class:88-164 · .boda-controls:66-66 · .boda-couple:150-152 · .boda-cpk:220-228 · .boda-create:17-23 · .boda-date:204-428 · .boda-day:82-130 · .boda-det:211-336 · .boda-dia:157-159 · .boda-distribution:26-28 · .boda-dot:113-113 · .boda-falta:120-121 · .boda-filters:69-69 · .boda-fsel:70-73 · .boda-ftoggles:74-75 · .boda-hd:198-200 · .boda-heat:408-413 · .boda-inp:145-145 · .boda-iss:44-46 · .boda-issue:31-42 · .boda-issues:30-30 · .boda-legend:206-210 · .boda-mini:160-193 · .boda-mode:58-60 · .boda-multi:161-332 · .boda-name:114-422 · .boda-ok:126-126 · .boda-pack:437-443 · .boda-pfilters:342-343 · .boda-place:153-175 · .boda-prog:116-117 · .boda-record:375-386 · .boda-records:380-380 · .boda-ro:166-174 · .boda-save:102-103 · .boda-savebar:98-101 · .boda-scroll:374-379 · .boda-search:341-341 · .boda-sec:12-25 · .boda-see:24-24 · .boda-sobra:127-127 · .boda-sort:344-353 · .boda-stat:48-50 · .boda-stats:390-390 · .boda-sticky:8-10 · .boda-sum:62-401 · .boda-summary:61-61 · .boda-swap:135-142 · .boda-switch:431-431 · .boda-time:146-146 · .boda-wed:115-427 · .boda-year:402-407 · .ev-alarm:181-187 · .ev-bficha:317-317 · .ev-bfila:318-327 · .ev-bpunto:325-325 · .ev-bver:333-333 · .ev-car:313-314 · .ev-detail:311-311 · .ev-upcoming:177-179 · .ev-wk:189-191 · .hbar-lbl:54-54 · .hbar-row:53-53 · .hbar-rows:52-52 · .hbar-track:55-56 · .hbar-val:57-57 · .line-icon:432-432 · .rut-wpick:304-309 · .sy-body:5-11
 
 ### css/source/routines.css  _(138 líneas)_
 

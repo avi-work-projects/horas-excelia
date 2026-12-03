@@ -224,95 +224,20 @@ function openBodaCouplePicker(ev,opts){
 }
 function closeBodaCouplePicker(){bodaCloseSheet('bodaCpkWrap','bodaCpkOv');}
 
-/* ══ Modal: hora (ruedas de horas y minutos + entrada manual) ══ */
-var BODA_TIME_H = 19, BODA_TIME_M = 0;
-var _BODA_HOURS=[],_BODA_MINS=[0,15,30,45];
-(function(){for(var i=7;i<=23;i++)_BODA_HOURS.push(i);})();
+/* ══ Hora de una clase (v598): el selector común de la app, en cuartos, con «Sin hora» y el tono de Wedding Moves ══ */
 function openBodaTimePicker(ev,opts){
   var t=(typeof bodaEff==='function'?bodaEff(ev).time:(ev.boda&&ev.boda.time))||BODA_DEFAULT_TIME;
-  BODA_TIME_H=parseInt(t.slice(0,2),10);BODA_TIME_M=parseInt(t.slice(3,5),10);
-  if(isNaN(BODA_TIME_H))BODA_TIME_H=19;
-  if(isNaN(BODA_TIME_M))BODA_TIME_M=0;
-  var minuteCycle=_BODA_MINS.slice();
-  if(minuteCycle.indexOf(BODA_TIME_M)<0)minuteCycle.push(BODA_TIME_M);
-  minuteCycle.sort(function(a,b){return a-b;});
-  var minuteValues=[];for(var cycle=0;cycle<5;cycle++)minuteValues=minuteValues.concat(minuteCycle);
-  function drum(id,vals,sel){
-    var s='<div class="drum-wrap"><div class="drum-picker boda-drum" id="'+id+'">';
-    s+='<div style="height:44px"></div>';
-    vals.forEach(function(v){s+='<div class="drum-picker-item" data-val="'+v+'">'+String(v).padStart(2,'0')+'</div>';});
-    s+='<div style="height:44px"></div></div><div class="drum-sel-lines"></div></div>';
-    return s;
-  }
-  var h='<div class="ev-detail-overlay" id="bodaTpOv"><div class="ev-detail-sheet">';
-  h+='<div class="ev-detail-handle"></div>';
-  h+='<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">';
-  h+='<button class="sy-back" id="bodaTpClose">&#8592;</button>';
-  h+='<div style="flex:1;font-size:.88rem;font-weight:600;text-align:center">Hora de la clase</div>';
-  h+='<div style="width:36px"></div></div>';
-  h+='<div class="boda-tp-drums">'+drum('bodaTpH',_BODA_HOURS)+'<span class="boda-tp-sep">:</span>'+drum('bodaTpM',minuteValues)+'</div>';
-  h+='<div class="boda-tp-manual"><span>o escríbela:</span>';
-  h+='<input type="number" id="bodaTpHi" min="0" max="23" value="'+BODA_TIME_H+'">';
-  h+='<b>:</b><input type="number" id="bodaTpMi" min="0" max="59" step="15" value="'+String(BODA_TIME_M).padStart(2,'0')+'"></div>';
-  h+='<div class="ev-detail-actions">';
-  h+='<button class="ev-btn" id="bodaTpNone">Sin hora</button>';
-  h+='<button class="ev-btn primary" id="bodaTpSave">Guardar</button>';
-  h+='</div></div></div>';
-  bodaOpenSheet('bodaTpWrap','bodaTpOv',h,closeBodaTimePicker);
-  var IH=44;
-  function setDrum(id,vals,val){
-    var d=document.getElementById(id);if(!d)return;
-    var i=vals.indexOf(val);if(i<0)i=0;
-    if(id==='bodaTpM')i+=2*minuteCycle.length;
-    d.style.scrollSnapType='none';
-    d.scrollTop=i*IH;mark(d);
-    d.style.scrollSnapType='';
-  }
-  function mark(d){
-    var idx=Math.round(d.scrollTop/IH);
-    markPickerDrum(d,idx);
-  }
-  function drumVal(id,vals){
-    var d=document.getElementById(id);if(!d)return vals[0];
-    return vals[Math.max(0,Math.min(vals.length-1,Math.round(d.scrollTop/IH)))];
-  }
-  ['bodaTpH','bodaTpM'].forEach(function(id){
-    var d=document.getElementById(id);
-    d.addEventListener('scroll',function(){
-      mark(d);
-      var hi=document.getElementById('bodaTpHi'),mi=document.getElementById('bodaTpMi');
-      if(id==='bodaTpH')hi.value=drumVal('bodaTpH',_BODA_HOURS);
-      else mi.value=String(drumVal('bodaTpM',minuteValues)).padStart(2,'0');
-    },{passive:true});
-  });
-  // Preparar las ruedas antes del primer frame de apertura, sin salto visible.
-  setDrum('bodaTpH',_BODA_HOURS,BODA_TIME_H);
-  setDrum('bodaTpM',minuteValues,BODA_TIME_M);
-  /* Entrada manual: manda sobre las ruedas */
-  var manual=false;
-  document.getElementById('bodaTpHi').addEventListener('input',function(){manual=true;});
-  document.getElementById('bodaTpMi').addEventListener('input',function(){manual=true;});
-  function readManual(){
-    var hh=parseInt(document.getElementById('bodaTpHi').value,10);
-    var mm=parseInt(document.getElementById('bodaTpMi').value,10);
-    if(isNaN(hh))hh=19;if(isNaN(mm))mm=0;
-    return [Math.max(0,Math.min(23,hh)),Math.max(0,Math.min(59,mm))];
-  }
-  document.getElementById('bodaTpClose').addEventListener('click',closeBodaTimePicker);
-  document.getElementById('bodaTpNone').addEventListener('click',function(){
-    bodaAplicarCampo(ev,'time',null,opts);
-    closeBodaTimePicker();bodaTrasElegir(ev,opts);
-  });
-  document.getElementById('bodaTpSave').addEventListener('click',function(){
-    var hh,mm;
-    if(manual){var r=readManual();hh=r[0];mm=r[1];}
-    else{hh=drumVal('bodaTpH',_BODA_HOURS);mm=drumVal('bodaTpM',minuteValues);}
-    bodaAplicarCampo(ev,'time',String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'),opts);
-    closeBodaTimePicker();
+  var input=document.createElement('input');
+  input.type='text';input.value=t;
+  input.setAttribute('data-time-quarter','');input.setAttribute('data-time-optional','');
+  input.setAttribute('data-time-title','Hora de la clase');input.setAttribute('data-time-class','tp-boda');
+  input.addEventListener('change',function(){
+    bodaAplicarCampo(ev,'time',input.value||null,opts);
     bodaTrasElegir(ev,opts);
   });
+  openTimePicker(input);
 }
-function closeBodaTimePicker(){bodaCloseSheet('bodaTpWrap','bodaTpOv');}
+function closeBodaTimePicker(){var c=document.getElementById('timePickerCancel');if(c)c.click();}
 
 /* ── Formulario de pareja ── */
 

@@ -56,21 +56,18 @@ test('rutina flexible: cupo del primer mes, sesiones pasadas y conservación al 
  expect(saved.flex.monthTargets).toEqual({'2026-09':3});
 });
 
-test('hora sin definir: ruedas preparadas antes de abrir y sin guardar al cancelar',async({page})=>{
+test('hora sin definir: ruedas en 19:00 y sin guardar al cancelar',async({page})=>{
  await page.addInitScript(()=>sessionStorage.setItem('excelia-popup-dismissed','1'));
  await page.goto('/');await page.locator('#eventsBtn').click();
- const positions=await page.evaluate(async()=>{
-  const ev={id:'picker-test',boda:{time:null}},frames=[];
-  openBodaTimePicker(ev,{directo:true});
-  for(let i=0;i<15;i++){
-   frames.push([document.getElementById('bodaTpH').scrollTop,document.getElementById('bodaTpM').scrollTop]);
-   await new Promise(requestAnimationFrame);
-  }
-  closeBodaTimePicker();
-  return {frames,time:ev.boda.time};
- });
- for(const [h,m] of positions.frames){expect(Math.abs(h-528)).toBeLessThan(2);expect(Math.abs(m-352)).toBeLessThan(2);}
- expect(positions.time).toBeNull();
+ await page.evaluate(()=>{window._tpEv={id:'picker-test',boda:{time:null}};openBodaTimePicker(window._tpEv,{directo:true});});
+ /* v598: selector común de la app, en cuartos y con el título de la clase. */
+ await expect(page.locator('#timePickerSave')).toBeEnabled();
+ await expect(page.locator('#timePickerTitle')).toHaveText('Hora de la clase');
+ await expect(page.locator('#timePickerHours')).toHaveAttribute('aria-valuenow','19');
+ await expect(page.locator('#timePickerMinutes')).toHaveAttribute('aria-valuenow','0');
+ await expect(page.locator('#timePickerClear')).toBeVisible();
+ await page.locator('#timePickerCancel').click();await expect(page.locator('#timePickerWrap')).toHaveCount(0);
+ expect(await page.evaluate(()=>window._tpEv.boda.time)).toBeNull();
 });
 
 test('estudio energético: cinco pestañas, IVA, año y consulta sin edición',async({page})=>{

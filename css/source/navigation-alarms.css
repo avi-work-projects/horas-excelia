@@ -57,10 +57,8 @@
 .bd-alarm-date{font-size:.75rem;color:var(--text-muted);font-family:var(--mono)}
 .bd-alarm-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--radius-sm);background:var(--surface2);border:1px solid var(--border);margin-bottom:8px}
 .bd-alarm-row-lbl{font-size:.72rem;color:var(--text-muted);flex:1}
-.bd-alarm-time{display:flex;align-items:center;gap:4px}
-.bd-alarm-time input{width:46px;padding:5px 4px;text-align:center;font-family:var(--mono);font-size:.9rem;font-weight:600;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);-webkit-appearance:none;appearance:none}
-.bd-alarm-time input:focus{outline:none;border-color:var(--accent)}
-.bd-alarm-time-sep{font-family:var(--mono);font-size:1rem;font-weight:700;color:var(--accent-bright);user-select:none}
+/* v598: hora de cada alarma como campo de elegir (.pick-field), ancho justo para «23:57». */
+.pick-field.bd-alarm-time{width:124px;flex:none}
 .bd-alarm-set-badge{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:var(--radius-sm);background:rgba(90,224,136,.1);border:1px solid rgba(90,224,136,.3);color:var(--sent-text);font-size:.8rem;font-weight:600;margin-bottom:8px}
 .bd-alarm-unmark-btn{background:var(--sent);border:1px solid var(--sent-border);border-radius:8px;padding:5px 12px;font-size:.72rem;color:var(--sent-text);cursor:pointer;margin-left:auto;flex-shrink:0;font-weight:600}
 /* ── 3-ZONE ALARM MARKER ── */

@@ -58,15 +58,15 @@ assign.BODA_CLOSED={'2026-09-26':1};assign.BODA_ASSIGN.sel={'2026-09-26':1};node
 assert.equal(assign.EVENTS.length,5);assert.equal(assign.EVENTS[0].boda.coupleId,'p');assert.equal(assign.EVENTS[0].boda.time,null);assert.ok(!assign.bodaIsClosed('2026-09-26'));
 console.log('Asignación: cancelar aviso, liberar con hora, reabrir y reutilizar hueco lleno OK');
 
-const picker=cargarApp({});const controls={};let pickerHtml='',chosen=null;
-picker.bodaOpenSheet=(a,b,html)=>{pickerHtml=html;};picker.closeBodaTimePicker=()=>{};picker.bodaTrasElegir=()=>{};
-picker.bodaAplicarCampo=(ev,key,value)=>{chosen=value;};
-// No ejecutar temporizadores: la hora debe estar lista en el primer render.
-picker.setTimeout=()=>0;
-picker.document.getElementById=id=>controls[id]||(controls[id]={style:{},scrollTop:0,value:'',querySelectorAll:()=>[],addEventListener:(name,fn)=>{controls[id][name]=fn;}});
+const picker=cargarApp({});let chosen,opened=null;
+/* v598: la hora de una clase usa el selector común (openTimePicker) con un campo propio. */
+picker.bodaTrasElegir=()=>{};picker.bodaAplicarCampo=(ev,key,value)=>{chosen=value;};
+picker.document.createElement=()=>{const el={attrs:{},on:{},value:'',setAttribute(k,v){this.attrs[k]=v;},addEventListener(n,fn){this.on[n]=fn;}};return el;};
+picker.openTimePicker=input=>{opened=input;};
 picker.openBodaTimePicker({boda:{time:null}});
-assert.equal(controls.bodaTpH.scrollTop,12*44);assert.equal(controls.bodaTpM.scrollTop,8*44);
-assert.equal((pickerHtml.match(/data-val="45"/g)||[]).length,5);
-controls.bodaTpM.scrollTop=7*44;controls.bodaTpSave.click();assert.equal(chosen,'19:45');
-picker.openBodaTimePicker({boda:{time:'18:37'}});controls.bodaTpSave.click();assert.equal(chosen,'18:37');
-console.log('Selector horario: 19:00, cinco ciclos y conservación de minutos manuales OK');
+assert.equal(opened.value,'19:00');assert.ok('data-time-quarter' in opened.attrs);assert.ok('data-time-optional' in opened.attrs);
+assert.equal(opened.attrs['data-time-title'],'Hora de la clase');
+opened.value='19:45';opened.on.change();assert.equal(chosen,'19:45');
+picker.openBodaTimePicker({boda:{time:'18:37'}});assert.equal(opened.value,'18:37');
+opened.value='';opened.on.change();assert.equal(chosen,null);
+console.log('Selector horario: 19:00 por defecto, cuartos, minutos guardados y «Sin hora» OK');

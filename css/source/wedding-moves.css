@@ -11,9 +11,9 @@
 .sy-body:has(> .boda-sticky-hd:first-child){padding-top:0!important}
 .boda-sec{display:flex;flex-direction:column;gap:8px}
 /* Acento de acciones propio; los botones compartidos conservan su color por defecto fuera de Bodas. */
-.boda-sec,:is(.ev-detail-overlay,.ev-form-overlay)[id^="boda"]{--io-primary:var(--wm-wine);--io-primary-ink:#fff;--accent:var(--wm-wine);--accent-bright:var(--wm-wine);--accent-glow:color-mix(in srgb,var(--wm-wine) 12%,transparent)}
-[data-theme="dark"] :is(.boda-sec,.ev-detail-overlay[id^="boda"],.ev-form-overlay[id^="boda"]){--io-primary-ink:#231719}
-.boda-sec .ev-btn.primary,:is(.ev-detail-overlay,.ev-form-overlay)[id^="boda"] .ev-btn.primary,.boda-sec .boda-save-ok{color:var(--io-primary-ink)}
+.boda-sec,:is(.ev-detail-overlay,.ev-form-overlay)[id^="boda"],.time-picker-overlay.tp-boda{--io-primary:var(--wm-wine);--io-primary-ink:#fff;--accent:var(--wm-wine);--accent-bright:var(--wm-wine);--accent-glow:color-mix(in srgb,var(--wm-wine) 12%,transparent)}
+[data-theme="dark"] :is(.boda-sec,.ev-detail-overlay[id^="boda"],.ev-form-overlay[id^="boda"],.time-picker-overlay.tp-boda){--io-primary-ink:#231719}
+.boda-sec .ev-btn.primary,:is(.ev-detail-overlay,.ev-form-overlay)[id^="boda"] .ev-btn.primary,.time-picker-overlay.tp-boda .ev-btn.primary,.boda-sec .boda-save-ok{color:var(--io-primary-ink)}
 .boda-create-button{--io-primary:color-mix(in srgb,var(--wm-wine) 10%,var(--surface));--io-primary-border:color-mix(in srgb,var(--wm-wine) 35%,var(--border));--io-primary-ink:var(--wm-wine);}
 .boda-create-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0}
 .boda-create-actions .bday-io-btn{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:40px;padding:4px 8px;font-size:.72rem;line-height:1.2;white-space:nowrap}
@@ -292,10 +292,6 @@
 /* Medible antes de abrir: colocar las ruedas sin mostrar su posición inicial. */
 #bodaTpOv{display:flex;align-items:flex-end;visibility:hidden}
 #bodaTpOv.open{visibility:visible}
-.boda-tp-drums{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 12px}
-.boda-tp-sep{font-size:1.6rem;font-weight:700;color:var(--text-dim)}
-.boda-tp-manual{display:flex;align-items:center;justify-content:center;gap:6px;font-size:.72rem;color:var(--text-muted)}
-.boda-tp-manual input{width:56px;text-align:center;font-family:var(--mono);font-size:.9rem;padding:5px;border-radius:6px;border:1px solid var(--border);background:var(--surface2);color:var(--text)}
 
 /* Negro en tema claro; en oscuro el negro no se veria, asi que va su
    equivalente neutro claro (mismo papel: el color sin color). */
