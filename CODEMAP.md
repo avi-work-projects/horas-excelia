@@ -492,10 +492,10 @@
 ### js/statistics-ui.js  _(8 líneas)_
 **Funciones:** renderStatsCard:2 · renderStatsMetrics:5
 
-### js/summary.js  _(613 líneas)_
-**Estado global:** FEST_REQUIRED:5 · VAC_STORAGE_KEY:6 · VAC_ENTITLEMENT:7 · SUMMARY_YEAR:11 · SY_EXCL_PAST:12 · SY_PUENTES_LIBRES:13 · SUMMARY_TAB:14 · VAC_YEAR_KEY:16 · VAC_BY_YEAR:17 · SPAIN_AVG:258 · DN7S:282
+### js/summary.js  _(648 líneas)_
+**Estado global:** FEST_REQUIRED:5 · VAC_STORAGE_KEY:6 · VAC_ENTITLEMENT:7 · SUMMARY_YEAR:11 · SY_EXCL_PAST:12 · SY_PUENTES_LIBRES:13 · SUMMARY_TAB:14 · VAC_YEAR_KEY:16 · VAC_BY_YEAR:17 · SPAIN_AVG:293 · DN7S:317
 
-**Funciones:** vacEntitlementForYear:18 · saveVacEntitlement:21 · fhY:27 · fdY:28 · computeYearlySummary:30 · barChart3:104 · computePuentes:131 · isNWD:141 · typeOf:142 · renderSummaryWorkBody:175 (!101) · fmtSigned:263 · renderSummaryPuentesBody:276 (!94) · fdd:283 · renderSummaryTimeOffBody:370 (!92) · fdd:376 · bindSummaryWorkBodyEvents:462 · bindSummaryPuentesBodyEvents:472 · bindSummaryTimeOffBodyEvents:497 · renderSummaryContent:503 · closeSummary:524 · bindSummaryEvents:530 (!83)
+**Funciones:** vacEntitlementForYear:18 · saveVacEntitlement:21 · fhY:27 · fdY:28 · computeYearlySummary:30 · barChart3:104 · computePuentes:131 · isNWD:141 · typeOf:142 · computeSummaryWeekdays:178 · renderSummaryWeekdays:190 · seg:193 · renderSummaryWorkBody:209 (!102) · fmtSigned:298 · renderSummaryPuentesBody:311 (!94) · fdd:318 · renderSummaryTimeOffBody:405 (!92) · fdd:411 · bindSummaryWorkBodyEvents:497 · bindSummaryPuentesBodyEvents:507 · bindSummaryTimeOffBodyEvents:532 · renderSummaryContent:538 · closeSummary:559 · bindSummaryEvents:565 (!83)
 
 ### js/swipe-content.js  _(42 líneas)_
 **Estado global:** SWIPE_PREVIEW_STYLES:2 · SWIPE_PREVIEW_SHEET:3 · SWIPE_CONTENT_GAP:5 · SWIPE_FIXED_SELECTOR:7
@@ -550,7 +550,7 @@
 
 > `css/styles.css` se genera: editar las fuentes listadas a continuación.
 
-### css/source/base.css  _(339 líneas)_
+### css/source/base.css  _(355 líneas)_
 
 **Secciones:**
 
@@ -577,15 +577,16 @@
 - OVERLAY BASE (summary, econ, bday, events):231
 - SHARED OVERLAY HEADER:236
 - SHARED BODY:250
-- En Proximos la cabecera de semana manda sobre las de dia: va en pastilla:299
-- Vacaciones config:305
-- Quitar festivos/vacaciones checkboxes:309
-- La letra queda óptimamente 1 px por encima del centro de su caja: la casilla sube lo mismo.:331
-- Month summary breakdown:333
-- Ausencia list tag:337
+- Días por día de la semana (v602):255
+- En Proximos la cabecera de semana manda sobre las de dia: va en pastilla:315
+- Vacaciones config:321
+- Quitar festivos/vacaciones checkboxes:325
+- La letra queda óptimamente 1 px por encima del centro de su caja: la casilla sube lo mismo.:347
+- Month summary breakdown:349
+- Ausencia list tag:353
 
 **Rangos por prefijo de clase:**
-.action-btn:149-153 · .app-logo:50-50 · .app-version:114-114 · .bd-export:247-247 · .bottom-sheet:159-162 · .btn-icon:89-89 · .csv-export:61-62 · .data-actions:85-85 · .data-btn:86-101 · .data-menu:103-109 · .day-cell:127-229 · .day-date:132-132 · .day-hours:133-133 · .day-name:131-131 · .day-status:140-140 · .days-grid:126-126 · .default-hours:57-67 · .edit-pencil:65-65 · .ev-dot:145-145 · .ev-dots:144-144 · .ev-upcoming:304-304 · .ev-week:300-301 · .excl-item:330-332 · .excl-row:310-310 · .full-overlay:232-233 · .header:46-48 · .header-brand:49-49 · .hour-chip:76-77 · .hour-chips:75-75 · .hour-picker:73-74 · .hours-chip:70-71 · .hours-chips:69-69 · .hours-control:56-56 · .hours-label:68-68 · .hours-panel:72-72 · .ico-doc:63-63 · .ico-exportar:248-248 · .month-nav:51-53 · .month-stat:79-82 · .month-summary:78-78 · .ms-breakdown:334-335 · .ms-hrs:84-84 · .ms-label:83-83 · .ms-num:80-80 · .ms-sep:336-336 · .option-dot:174-178 · .option-hours:181-181 · .option-info:179-179 · .option-label:180-180 · .overlay:157-158 · .sent-badge:123-123 · .settings-quick:110-112 · .sheet-handle:163-163 · .sheet-head:167-169 · .sheet-option:171-173 · .sheet-options:170-170 · .sheet-subtitle:165-165 · .sheet-title:164-164 · .sw-upd:198-198 · .sy-body:251-251 · .sy-card:262-269 · .sy-cards3:254-254 · .sy-cards4:255-255 · .sy-chart:280-280 · .sy-hdr:241-241 · .sy-header:237-240 · .sy-lbl:271-271 · .sy-list:284-338 · .sy-month:298-298 · .sy-note:281-283 · .sy-pdf:245-246 · .sy-puente:290-294 · .sy-section:252-253 · .sy-spain:256-261 · .sy-suelto:295-297 · .sy-table:272-276 · .sy-td:277-277 · .sy-tr:278-279 · .sy-val:267-270 · .sy-year:238-244 · .toast:184-203 · .toast-undo:200-200 · .vac-config:306-308 · .week-actions:148-148 · .week-card:118-216 · .week-header:120-120 · .week-info:121-122 · .week-total:124-124 · .weeks-container:117-117
+.action-btn:149-153 · .app-logo:50-50 · .app-version:114-114 · .bd-export:247-247 · .bottom-sheet:159-162 · .btn-icon:89-89 · .csv-export:61-62 · .data-actions:85-85 · .data-btn:86-101 · .data-menu:103-109 · .day-cell:127-229 · .day-date:132-132 · .day-hours:133-133 · .day-name:131-131 · .day-status:140-140 · .days-grid:126-126 · .default-hours:57-67 · .edit-pencil:65-65 · .ev-dot:145-145 · .ev-dots:144-144 · .ev-upcoming:320-320 · .ev-week:316-317 · .excl-item:346-348 · .excl-row:326-326 · .full-overlay:232-233 · .header:46-48 · .header-brand:49-49 · .hour-chip:76-77 · .hour-chips:75-75 · .hour-picker:73-74 · .hours-chip:70-71 · .hours-chips:69-69 · .hours-control:56-56 · .hours-label:68-68 · .hours-panel:72-72 · .ico-doc:63-63 · .ico-exportar:248-248 · .month-nav:51-53 · .month-stat:79-82 · .month-summary:78-78 · .ms-breakdown:350-351 · .ms-hrs:84-84 · .ms-label:83-83 · .ms-num:80-80 · .ms-sep:352-352 · .option-dot:174-178 · .option-hours:181-181 · .option-info:179-179 · .option-label:180-180 · .overlay:157-158 · .sent-badge:123-123 · .settings-quick:110-112 · .sheet-handle:163-163 · .sheet-head:167-169 · .sheet-option:171-173 · .sheet-options:170-170 · .sheet-subtitle:165-165 · .sheet-title:164-164 · .sw-upd:198-198 · .sy-body:251-251 · .sy-card:278-285 · .sy-cards3:254-254 · .sy-cards4:271-271 · .sy-chart:296-296 · .sy-hdr:241-241 · .sy-header:237-240 · .sy-lbl:287-287 · .sy-list:300-354 · .sy-month:314-314 · .sy-note:297-299 · .sy-pdf:245-246 · .sy-puente:306-310 · .sy-section:252-253 · .sy-spain:272-277 · .sy-suelto:311-313 · .sy-table:288-292 · .sy-td:293-293 · .sy-tr:294-295 · .sy-val:283-286 · .sy-wd:256-270 · .sy-year:238-244 · .toast:184-203 · .toast-undo:200-200 · .vac-config:322-324 · .week-actions:148-148 · .week-card:118-216 · .week-header:120-120 · .week-info:121-122 · .week-total:124-124 · .weeks-container:117-117
 
 ### css/source/navigation-controls.css  _(36 líneas)_
 

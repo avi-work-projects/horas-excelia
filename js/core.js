@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v601 — Ficha de evento unificada, Ver en el calendario y símbolos de cumpleaños';
+var APP_VERSION = 'v602 — Días trabajados por día de la semana';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){
