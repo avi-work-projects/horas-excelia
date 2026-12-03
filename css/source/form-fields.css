@@ -32,5 +32,8 @@
 .pick-field.pick-unit:has(input:focus){border-color:var(--form-tone);box-shadow:0 0 0 3px color-mix(in srgb,var(--form-tone) 14%,transparent);outline:0}
 
 /* Rutinas: lo elegido y Guardar van en el tono de su pestaña. */
+:is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"]{--accent:var(--form-tone);--accent-bright:var(--form-tone);--accent-glow:color-mix(in srgb,var(--form-tone) 10%,transparent)}
+/* v603: Confirmar (elegir día) también en el tono de Rutinas. */
+:is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"] .ev-btn.rut-recovery-confirm{background:var(--form-tone);border-color:var(--form-tone);color:var(--form-tone-ink)}
 :is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"] .ev-btn.primary{background:var(--form-tone);border-color:var(--form-tone);color:var(--form-tone-ink)}
 :is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"] .ev-btn:is([data-rmode],[data-rperiod]):not(.primary){background:var(--surface);border:1px solid var(--form-line);color:var(--text-muted)}

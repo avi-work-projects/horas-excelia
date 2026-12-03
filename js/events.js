@@ -116,17 +116,29 @@ function _findBdayByEvId(evId){
   for(var _i=0;_i<BDAYS.length;_i++){if(BDAYS[_i].vip&&BDAYS[_i].day===_bd&&BDAYS[_i].month===_bm)return BDAYS[_i];}
   return null;
 }
+/* Una sesión fija de rutina (no extra) se repite cada semana a la misma hora, y la alarma
+   del móvil también (va por día de la semana): configurada una vez, vale para todas las
+   semanas con ese día y hora. Clave rutw-<rutina>-<día>-<hora> (v603). */
+function evAlarmRepeatKey(evId){
+  if(String(evId).indexOf('rut-')!==0||typeof rutEventFromId!=='function')return null;
+  var ref=rutEventFromId(evId);if(!ref||!validIsoDate(ref.key))return null;
+  var s=rutSessionByKey(ref.rutina,ref.key);if(!s||s.extra||!s.time)return null;
+  return 'rutw-'+ref.rutina.id+'-'+new Date(ref.ds+'T12:00:00').getDay()+'-'+s.time;
+}
 function isEvAlarmSet(evId){
   if(evId.indexOf('ev-bday-vip-')===0&&typeof isBdayAlarmSet==='function'){
     var b=_findBdayByEvId(evId);if(b)return isBdayAlarmSet(b);
   }
-  return !!EV_ALARMS_SET[evId];
+  var rk=evAlarmRepeatKey(evId);
+  return !!EV_ALARMS_SET[evId]||!!(rk&&EV_ALARMS_SET[rk]);
 }
 function setEvAlarmState(evId,bool){
   if(evId.indexOf('ev-bday-vip-')===0&&typeof setBdayAlarmState==='function'){
     var b=_findBdayByEvId(evId);if(b){setBdayAlarmState(b,bool);return;}
   }
-  if(bool)EV_ALARMS_SET[evId]=true;else delete EV_ALARMS_SET[evId];saveEvAlarms();
+  var rk=evAlarmRepeatKey(evId);
+  if(bool)EV_ALARMS_SET[rk||evId]=true;else{delete EV_ALARMS_SET[evId];if(rk)delete EV_ALARMS_SET[rk];}
+  saveEvAlarms();
 }
 
 function evDk(d){

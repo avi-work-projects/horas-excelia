@@ -53,11 +53,15 @@
 </svg>Hora de la alarma<br>
 <span style="font-size:.65rem;opacity:.7">Día del evento: 24/08</span>
 </span>
-<div class="bd-alarm-time">
-<input id="evAlarmH" type="number" min="0" max="23" value="17">
-<span class="bd-alarm-time-sep">:</span>
-<input id="evAlarmM" type="number" min="0" max="59" value="00">
-</div>
+<label class="pick-field bd-alarm-time">
+<svg class="line-icon pick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9"/>
+<path d="M12 7v5l3 2"/>
+</svg>
+<input class="ev-input" id="evAlarmT" type="text" readonly data-time-picker aria-haspopup="dialog" value="17:00">
+<span class="ev-tax-chevron" aria-hidden="true">
+</span>
+</label>
 </div>
 <div class="ev-form-actions">
 <button class="ev-btn primary ev-alarm-create" id="evAlarmCreate">

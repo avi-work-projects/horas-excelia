@@ -31,7 +31,7 @@ function rutFlexWarnings(ds){
 function rutFlexSummary(r){
   var st=rutFlexStatus(r,evDk(new Date()));
   return '<div class="rut-flex-summary"><b>'+st.count+' / '+st.target+' sesiones '+(r.flex.period==='month'?'del mes':'de la semana')+'</b>'
-    +'<span>'+(st.missing?'Faltan '+st.missing+' por programar esta semana':'Objetivo semanal planificado')+'</span></div>';
+    +(st.missing?'<span>Faltan '+st.missing+' por programar esta semana</span>':'')+'</div>';
 }
 function rutFlexOptionsHtml(r){
   var f=r&&r.flex,month=r&&r.start?r.start.slice(0,7):'',locked=rutSetupLocked(r);

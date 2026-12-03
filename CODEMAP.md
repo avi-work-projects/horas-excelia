@@ -235,8 +235,8 @@
 ### js/events-carousel.js  _(60 líneas)_
 **Funciones:** bindEvCarouselDrag:2 · preview:6 · position:15 · clear:20 · finish:24
 
-### js/events-detail.js  _(634 líneas)_
-**Funciones:** openEvDeleteSheet:7 · closeEvDeleteSheet:37 · evDetailTitleColor:40 · renderEvDetailAlarm:49 · evDetailDateText:55 · evDetailDayText:56 · renderEvTripCard:58 · renderEvDetail:71 (!153) · fd2:75 · _row:133 · _fila:173 · evDayCarItems:224 · evCarGo:237 · _evCarShow:245 · openEvDayCarousel:253 · closeEvDayCarousel:261 · openEvDetail:268 (!155) · repaintRoutine:302 · repintar:319 · closeEvDetail:423 · renderEvAlarmPanel:426 · fd2:428 · openEvAlarm:493 · closeEvAlarm:504 · openBdayAlarmFromEvents:513 · bindEvAlarmEvents:518 (!116) · _syncPre:542 · fmtD:572
+### js/events-detail.js  _(639 líneas)_
+**Funciones:** openEvDeleteSheet:7 · closeEvDeleteSheet:37 · evDetailTitleColor:40 · renderEvDetailAlarm:49 · evDetailDateText:55 · evDetailDayText:56 · renderEvTripCard:58 · renderEvDetail:71 (!153) · fd2:75 · _row:133 · _fila:173 · evDayCarItems:224 · evCarGo:237 · _evCarShow:245 · openEvDayCarousel:253 · closeEvDayCarousel:261 · openEvDetail:268 (!155) · repaintRoutine:302 · repintar:319 · closeEvDetail:423 · renderEvAlarmPanel:426 · fd2:428 · openEvAlarm:495 · closeEvAlarm:506 · openBdayAlarmFromEvents:515 · bindEvAlarmEvents:520 (!119) · _syncPre:544 · fmtD:570
 
 ### js/events-form-controls.js  _(144 líneas)_
 **Funciones:** _evFormEl:2 · _evFormAll:3 · _evFormKind:4 · _evFormColor:5 · _evFormSuggestTitle:9 · _evFormTypeUI:14 · _bindEvFormTypes:24 · _bindEvFormCategories:44 · _evFormShapePreviews:63 · _bindEvFormAppearance:66 · _evFormTravelUI:83 · _bindEvFormDetails:89 · _evFormStaysOnCategory:107 · _evFormPickerGroup:111 · _evFormCategoryLabel:114 · _evFormPaintSummary:118 · _evFormStep:127 · _evFormAfterType:133 · _bindEvFormSteps:137
@@ -291,10 +291,10 @@
 
 **Funciones:** evTaxTitle:3 · renderEvTaxFields:4 · evFormTaxCode:8 · bindEvTaxFields:9 · change:11 · close:18
 
-### js/events.js  _(976 líneas)_
-**Estado global:** EV_STORAGE_KEY:5 · EV_YEAR:6 · EV_MONTH:7 · EV_LIST_YEAR:8 · EV_LIST_LAST_YEAR:9 · EV_VIEW_STATE:13 · EV_SCROLL_RESET:18 · EV_VIEW:19 · EV_EDIT:20 · EV_EDIT_DS:21 · EV_FORM_CONTAINER:22 · EV_EDIT_MODE:23 · EV_BRIGHT_PAST:24 · EV_ANNUAL_VIEW:25 · EV_ANNUAL_FILTER_HIDDEN:26 · EV_FILTER_GROUPS:35 · EV_FILTER_SHORT:41 · EV_FILTER_COLOR:43 · EV_FILTER_SEP_AFTER:46 · EV_FILTER_CYCLE:47 · EV_PREV_VIEW:65 · EV_QUAD_YEAR:66 · EV_QUAD_MONTH:67 · EV_TO_SUBTAB:68 · EV_TYPES_FILTER:69 · EV_TYPES_PAST:70 · EV_LIST_SORT:71 · EV_LIST_SEARCH:72 · EV_COLORS:73 · EVENTS:74 · EV_ALARM_SK:103 · EV_ALARMS_SET:104 · EV_NO_RUT:196 · EV_MAX_BAR_DIA:252 · EV_MARK_ORDER:359 · EV_MAX_PUNT_DIA:401 · EV_MAX_RUT_DIA:402 · EV_CAL_CORNER_STACK:405 · EV_MAX_VIP_DIA:407 · EV_CAL_VIP_MAX:408 · EV_UP_SHOW_RUT:410 · EV_UP_SHOW_BODA:411 · EV_BAR_Z:463 · EV_COMPARTE_DIA:467 · EV_UNDER_SHIFT:576 · EV_BAR_RANK:644 · EV_HALO_SEQ:645 · EV_HALO_PAD:646 · EV_MNS:814 · EV_CAR:857 · EV_TRANSPORT_SYMBOLS:878 · EV_TRANSPORTES:888 · EV_TRANS_EMOJI:895 · EV_DATE_INDEX:962
+### js/events.js  _(988 líneas)_
+**Estado global:** EV_STORAGE_KEY:5 · EV_YEAR:6 · EV_MONTH:7 · EV_LIST_YEAR:8 · EV_LIST_LAST_YEAR:9 · EV_VIEW_STATE:13 · EV_SCROLL_RESET:18 · EV_VIEW:19 · EV_EDIT:20 · EV_EDIT_DS:21 · EV_FORM_CONTAINER:22 · EV_EDIT_MODE:23 · EV_BRIGHT_PAST:24 · EV_ANNUAL_VIEW:25 · EV_ANNUAL_FILTER_HIDDEN:26 · EV_FILTER_GROUPS:35 · EV_FILTER_SHORT:41 · EV_FILTER_COLOR:43 · EV_FILTER_SEP_AFTER:46 · EV_FILTER_CYCLE:47 · EV_PREV_VIEW:65 · EV_QUAD_YEAR:66 · EV_QUAD_MONTH:67 · EV_TO_SUBTAB:68 · EV_TYPES_FILTER:69 · EV_TYPES_PAST:70 · EV_LIST_SORT:71 · EV_LIST_SEARCH:72 · EV_COLORS:73 · EVENTS:74 · EV_ALARM_SK:103 · EV_ALARMS_SET:104 · EV_NO_RUT:208 · EV_MAX_BAR_DIA:264 · EV_MARK_ORDER:371 · EV_MAX_PUNT_DIA:413 · EV_MAX_RUT_DIA:414 · EV_CAL_CORNER_STACK:417 · EV_MAX_VIP_DIA:419 · EV_CAL_VIP_MAX:420 · EV_UP_SHOW_RUT:422 · EV_UP_SHOW_BODA:423 · EV_BAR_Z:475 · EV_COMPARTE_DIA:479 · EV_UNDER_SHIFT:588 · EV_BAR_RANK:656 · EV_HALO_SEQ:657 · EV_HALO_PAD:658 · EV_MNS:826 · EV_CAR:869 · EV_TRANSPORT_SYMBOLS:890 · EV_TRANSPORTES:900 · EV_TRANS_EMOJI:907 · EV_DATE_INDEX:974
 
-**Funciones:** evCycleFilters:48 · evFilterGroup:54 · saveEvents:98 · loadEvAlarms:105 · saveEvAlarms:106 · _findBdayByEvId:107 · isEvAlarmSet:119 · setEvAlarmState:125 · evDk:132 · _evClampDate:141 · eventOccursOn:145 · getEventsOn:189 · evSignature:204 · evMergeIncoming:214 · evMergeMsg:239 · _fmtDayEs:251 · evBarLimitExceeded:253 · evDayLimitExceeded:263 · rutDayCount:299 · hasUpcomingEvent:306 · updateEventsBtn:315 · evDefaultShape:329 · evMarkerHtml:337 · evMorePlusHtml:353 · evMarkPriority:360 · evBodaMinutes:368 · evSortMarks:379 · ev0:380 · evAnnualXsHtml:412 · vipStarSvgHtml:422 · vipIconHtml:431 · evIsoDate:437 · _isVipBdayTooFar:438 · evUpcomingMarkHtml:445 · _evRowOcc:464 · evComparteDia:468 · _evSoloSeRozan:473 · _evTrozosSeRozan:484 · _evAssignRow:492 · evBarTravelTimes:506 · _evMarcarMitades:511 · _evMitadesStyle:531 · evBarZ:538 · _evBarSegments:542 · _evBarBand:568 · _evItemExtent:577 · _evBarSegmentStyle:581 · _evBarExtent:586 · _evRoundedOutline:597 · near:606 · _evBarMutedColor:626 · _evBarPast:631 · _evBarHaloRects:651 · _evBarHaloHtml:666 · _evBarOverThicker:677 · _evSteppedBar:685 · wholeX:700 · position:726 · _evMonthBarTitle:757 · width:767 · _evMonthBarTitleRepeats:787 · _evAnnualCtx:817 · visible:818 · _evLoadPuentes:836 · _evScheduleRemove:864 · _evCancelRemove:865 · evTransportSvg:884 · evStartTime:897 · evCompareTime:903 · evEndTime:904 · evTimeLabel:911 · evTramos:918 · evTramoTexto:929 · evMinutosDe:936 · _positionEvBright:946 · withEventDateIndex:963
+**Funciones:** evCycleFilters:48 · evFilterGroup:54 · saveEvents:98 · loadEvAlarms:105 · saveEvAlarms:106 · _findBdayByEvId:107 · evAlarmRepeatKey:122 · isEvAlarmSet:128 · setEvAlarmState:135 · evDk:144 · _evClampDate:153 · eventOccursOn:157 · getEventsOn:201 · evSignature:216 · evMergeIncoming:226 · evMergeMsg:251 · _fmtDayEs:263 · evBarLimitExceeded:265 · evDayLimitExceeded:275 · rutDayCount:311 · hasUpcomingEvent:318 · updateEventsBtn:327 · evDefaultShape:341 · evMarkerHtml:349 · evMorePlusHtml:365 · evMarkPriority:372 · evBodaMinutes:380 · evSortMarks:391 · ev0:392 · evAnnualXsHtml:424 · vipStarSvgHtml:434 · vipIconHtml:443 · evIsoDate:449 · _isVipBdayTooFar:450 · evUpcomingMarkHtml:457 · _evRowOcc:476 · evComparteDia:480 · _evSoloSeRozan:485 · _evTrozosSeRozan:496 · _evAssignRow:504 · evBarTravelTimes:518 · _evMarcarMitades:523 · _evMitadesStyle:543 · evBarZ:550 · _evBarSegments:554 · _evBarBand:580 · _evItemExtent:589 · _evBarSegmentStyle:593 · _evBarExtent:598 · _evRoundedOutline:609 · near:618 · _evBarMutedColor:638 · _evBarPast:643 · _evBarHaloRects:663 · _evBarHaloHtml:678 · _evBarOverThicker:689 · _evSteppedBar:697 · wholeX:712 · position:738 · _evMonthBarTitle:769 · width:779 · _evMonthBarTitleRepeats:799 · _evAnnualCtx:829 · visible:830 · _evLoadPuentes:848 · _evScheduleRemove:876 · _evCancelRemove:877 · evTransportSvg:896 · evStartTime:909 · evCompareTime:915 · evEndTime:916 · evTimeLabel:923 · evTramos:930 · evTramoTexto:941 · evMinutosDe:948 · _positionEvBright:958 · withEventDateIndex:975
 
 ### js/export-files.js  _(91 líneas)_
 **Estado global:** EXPORT_DIRECTORY:3 · EXPORT_DIRECTORY_LABEL:4 · EXPORT_DIRECTORY_READY:5 · EXPORT_NAME_LAST:6
@@ -1068,13 +1068,14 @@
 **Rangos por prefijo de clase:**
 .invoice-calendar:1-27 · .invoice-month:24-26
 
-### css/source/form-fields.css  _(37 líneas)_
+### css/source/form-fields.css  _(40 líneas)_
 
 **Secciones:**
 
 - v599: formulario de evento abierto desde Calendario 1 mes, en su verde.:8
 - Número que se escribe (Duración): valor centrado con su unidad.:27
 - Rutinas: lo elegido y Guardar van en el tono de su pestaña.:34
+- v603: Confirmar (elegir día) también en el tono de Rutinas.:36
 
 **Rangos por prefijo de clase:**
 .bd-form:6-6 · .ev-detail:7-7 · .pick-field:18-32 · .pick-unit:29-31

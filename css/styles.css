@@ -1552,7 +1552,7 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .ev-annual-vt-btn.active{border-color:var(--accent);background:var(--accent-glow);color:var(--accent-bright)}
 /* ── Dropdown de vista anual ── */
 .ev-ann-vd-wrap{position:relative;flex:1}
-.ev-ann-vd-btn{display:flex;align-items:center;justify-content:center;width:100%;height:28px;border:1px solid color-mix(in srgb,var(--c-green) 55%,var(--border));border-radius:14px;background:color-mix(in srgb,var(--c-green) 9%,var(--surface));color:var(--c-green);font-weight:600;font-size:.68rem;cursor:pointer;transition:all .15s;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-ann-vd-btn{display:flex;align-items:center;justify-content:center;width:100%;height:28px;border:1px solid color-mix(in srgb,var(--c-green) 55%,var(--border));border-radius:8px;background:color-mix(in srgb,var(--c-green) 9%,var(--surface));color:var(--c-green);font-weight:600;font-size:.68rem;cursor:pointer;transition:all .15s;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ev-ann-vd-btn .ev-tax-chevron{width:6px;height:6px;margin-left:7px;flex:none}
 .ev-ann-vd-menu{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:30;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;display:none;flex-direction:column;min-width:180px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .ev-ann-vd-menu.open{display:flex}
@@ -1568,7 +1568,7 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 /* Linea que separa los chips de eventos grandes de los puntuales */
 .ev-filter-sep{width:1px;align-self:stretch;margin:2px 1px;background:var(--border-light);flex:0 0 auto}
 .ev-annual-filter-row{display:flex;gap:clamp(3px,1vw,6px);flex-wrap:nowrap;padding-bottom:2px}
-.ev-filter-chip{height:22px;padding:0 7px;border:1px solid var(--border);border-radius:11px;background:transparent;color:var(--text-dim);font-size:.65rem;cursor:pointer;transition:opacity .15s;opacity:.4;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.ev-filter-chip{height:22px;padding:0 7px;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--text-dim);font-size:.65rem;cursor:pointer;transition:opacity .15s;opacity:.4;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 /* El espacio libre se reparte entre etiquetas; los iconos y la X conservan
    su proporción. Compartido por anual y cuatro meses, siempre en una fila. */
 .ev-annual-filter-row>.ev-filter-chip{flex:1 0 auto;padding:0 5px;font-size:.68rem;white-space:nowrap}
@@ -5043,6 +5043,9 @@ body:has(#invoiceOv.open) .tasks-fab{visibility:hidden}
 .pick-field.pick-unit:has(input:focus){border-color:var(--form-tone);box-shadow:0 0 0 3px color-mix(in srgb,var(--form-tone) 14%,transparent);outline:0}
 
 /* Rutinas: lo elegido y Guardar van en el tono de su pestaña. */
+:is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"]{--accent:var(--form-tone);--accent-bright:var(--form-tone);--accent-glow:color-mix(in srgb,var(--form-tone) 10%,transparent)}
+/* v603: Confirmar (elegir día) también en el tono de Rutinas. */
+:is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"] .ev-btn.rut-recovery-confirm{background:var(--form-tone);border-color:var(--form-tone);color:var(--form-tone-ink)}
 :is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"] .ev-btn.primary{background:var(--form-tone);border-color:var(--form-tone);color:var(--form-tone-ink)}
 :is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"] .ev-btn:is([data-rmode],[data-rperiod]):not(.primary){background:var(--surface);border:1px solid var(--form-line);color:var(--text-muted)}
 

@@ -41,6 +41,8 @@ test('rutina: alarma de la sesión correcta, ficha y edición conservadas',async
   const url=new URL(requests[0]);expect(url.searchParams.get('alarmH')).toBe('17');expect(url.searchParams.get('alarmM')).toBe('0');
   expect(url.searchParams.get('alarmMsg')).toContain('Rutina de prueba 07/10');
   await expect(card.locator('.ev-upcoming-bell')).toHaveClass(/set/);
-  expect(await page.evaluate(()=>isEvAlarmSet('rut-alarm-routine-2026-10-14'))).toBe(false);
+  /* v603: la alarma del móvil se repite cada semana; vale para todas las sesiones de ese día y hora. */
+  expect(await page.evaluate(()=>isEvAlarmSet('rut-alarm-routine-2026-10-14'))).toBe(true);
+  expect(new URL(requests[0]).searchParams.get('alarmDays')).toBe('4');
   await card.click();await page.locator('#evAlarmEdit').click();await expect(page.locator('#rutFName')).toHaveValue('Rutina de prueba');
 });

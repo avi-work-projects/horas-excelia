@@ -480,11 +480,13 @@ function renderEvAlarmPanel(ev,firstDate){
     h+='</div></div>';
   });
   h+='<div class="bd-alarm-row" style="margin:16px 0">';
-  h+='<span class="bd-alarm-row-lbl">'+bellIconHtml('plain')+'Hora de la alarma<br><span style="font-size:.65rem;opacity:.7">D\u00eda del evento: '+fd2(firstDate)+'</span></span>';
-  h+='<div class="bd-alarm-time"><input id="evAlarmH" type="number" min="0" max="23" value="'+_evT.h+'"><span class="bd-alarm-time-sep">:</span><input id="evAlarmM" type="number" min="0" max="59" value="'+String(_evT.m).padStart(2,'0')+'"></div>';
+  var _monLeft=typeof isMonitoring==='function'&&isMonitoring(ev)?monitoringDays(ev).filter(function(day){return day>=evIsoDate(firstDate);}).length:0;
+  h+='<span class="bd-alarm-row-lbl">'+bellIconHtml('plain')+'Hora de la alarma<br><span style="font-size:.65rem;opacity:.7">'+(_monLeft>1?'Cada día del turno desde el '+fd2(firstDate):'Día del evento: '+fd2(firstDate))+'</span></span>';
+  /* v603: la hora se elige con el mismo campo y ruedas que el resto de la app. */
+  h+=bdAlarmTimeField('evAlarmT',_evT);
   h+='</div>';
   h+='<div class="ev-form-actions">';
-  h+='<button class="ev-btn primary ev-alarm-create" id="evAlarmCreate">'+bellIconHtml('plain')+'Crear alarma</button>';
+  h+='<button class="ev-btn primary ev-alarm-create" id="evAlarmCreate">'+bellIconHtml('plain')+(_monLeft>1?'Crear '+_monLeft+' alarmas':'Crear alarma')+'</button>';
   h+='<button class="action-edit action-edit-text ev-btn ev-edit-orange" id="evAlarmEdit">'+editPencilHtml()+' '+(ev._rut?'Editar rutina':'Editar evento')+'</button>';
   h+='</div></div></div>';
   return h;
@@ -541,23 +543,19 @@ function bindEvAlarmEvents(ev,firstDate){
   var manualTarget=evAlarmOptions(ev,evIsoDate(firstDate))[0];
   function _syncPre(){
     var on=_preBtns.filter(function(b){return b.classList.contains('on');});
-    var hI=document.getElementById('evAlarmH'),mI=document.getElementById('evAlarmM');
-    var row=document.querySelector('.bd-alarm-row');
-    if(on.length===1&&hI&&mI){
-      hI.value=on[0].dataset.hh;
-      mI.value=String(on[0].dataset.mm).padStart(2,'0');
-    }
+    var tI=document.getElementById('evAlarmT');
+    var row=document.querySelector('#evAlarmOv .bd-alarm-row');
+    if(on.length===1&&tI)tI.value=String(on[0].dataset.hh).padStart(2,'0')+':'+String(on[0].dataset.mm).padStart(2,'0');
     if(row)row.style.opacity=(on.length>1)?'.45':'1';
-    if(hI)hI.disabled=(on.length>1);
-    if(mI)mI.disabled=(on.length>1);
+    if(tI)tI.disabled=(on.length>1);
   }
   _preBtns.forEach(function(b){
     b.addEventListener('click',function(){b.classList.toggle('on');_syncPre();});
   });
   if(_preBtns.length)_syncPre();
-  ['evAlarmH','evAlarmM'].forEach(function(id){
+  ['evAlarmT'].forEach(function(id){
     var el=document.getElementById(id);
-    if(el)el.addEventListener('input',function(){
+    if(el)el.addEventListener('change',function(){
       /* Editar a mano = hora personalizada */
       _preBtns.forEach(function(b){b.classList.remove('on');});
       _syncPre();
@@ -583,10 +581,21 @@ function bindEvAlarmEvents(ev,firstDate){
           suf:' ('+_sf+')',fecha:_d,target:{ds:b.dataset.eventDs,time:b.dataset.time,part:b.dataset.part}});
       });
     } else {
-      var hr=parseInt(document.getElementById('evAlarmH').value,10);
-      var mr=parseInt(document.getElementById('evAlarmM').value,10);
+      var tp=(document.getElementById('evAlarmT').value||'').split(':');
+      var hr=parseInt(tp[0],10),mr=parseInt(tp[1],10);
       alarmas.push({h:isNaN(hr)?15:Math.min(23,Math.max(0,hr)),
         m:isNaN(mr)?2:Math.min(59,Math.max(0,mr)),suf:'',fecha:new Date(manualTarget.ds+'T00:00:00'),target:manualTarget});
+    }
+    /* Monitoring (v603): la misma hora en cada día del turno que queda, una alarma por día. */
+    if(typeof isMonitoring==='function'&&isMonitoring(ev)){
+      alarmas=alarmas.reduce(function(all,a){
+        monitoringDays(ev).filter(function(day){return day>=a.target.ds;}).forEach(function(day){
+          var when=new Date(day+'T00:00:00');when.setHours(a.h,a.m,0,0);
+          if(when-Date.now()>=5*60000)all.push({h:a.h,m:a.m,suf:a.suf,fecha:new Date(day+'T00:00:00'),target:{ds:day,time:a.target.time,part:a.target.part}});
+        });
+        return all;
+      },[]);
+      if(!alarmas.length){showToast('No quedan días del turno con tiempo para avisar','error');return;}
     }
     if(!alarmas.every(function(a){
       var when=new Date(a.fecha);when.setHours(a.h,a.m,0,0);
@@ -607,7 +616,8 @@ function bindEvAlarmEvents(ev,firstDate){
       var _cuando=new Date(_f.getFullYear(),_f.getMonth(),_f.getDate(),a.h,a.m,0,0);
       var _faltan=_cuando-Date.now();
       var _unaVez=(_faltan>=5*60000&&_faltan<=24*3600000);
-      var _dow=_unaVez?null:(_f.getDay()+1);
+      /* Una sesión fija de rutina se repite cada semana: siempre con día, aunque sea mañana. */
+      var _dow=_unaVez&&!(ev._rut&&!ev._rutExtra)?null:(_f.getDay()+1);
       var msg='\uD83D\uDCC5 '+ev.title+' '+_fTxt+a.suf;
       var url=base+'/generar_alarma1?alarmH='+a.h+'&alarmM='+a.m
         +'&alarmMsg='+encodeURIComponent(msg)+'&alarmDays='+(_dow||'');
@@ -624,10 +634,5 @@ function bindEvAlarmEvents(ev,firstDate){
   if(_info)_info.addEventListener('click',function(){
     closeEvAlarm();
     setTimeout(function(){openEvDetail(ev,null,null,evIsoDate(firstDate));},320);
-  });
-  var mInp=document.getElementById('evAlarmM');
-  if(mInp)mInp.addEventListener('blur',function(){
-    var v=parseInt(this.value,10);
-    if(!isNaN(v))this.value=String(Math.min(59,Math.max(0,v))).padStart(2,'0');
   });
 }

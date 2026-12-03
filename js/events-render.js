@@ -613,7 +613,7 @@ function renderEvContent(){
       else{h+='<label class="excl-item"><input type="checkbox" id="evUpShowRut"'+(EV_UP_SHOW_RUT?' checked':'')+'> Ver Rutinas</label>';
       h+='<label class="excl-item"><input type="checkbox" id="evUpShowBoda"'+(EV_UP_SHOW_BODA?' checked':'')+'> Ver Ensayos <span class="wm-logo wm-logo-check" role="img" aria-label="Wedding Moves"></span></label>';
       }
-      h+='<button class="ev-up-birthday-toggle" id="evUpBirthdays" aria-pressed="'+(EV_VIEW==='birthdays')+'">'+(EV_VIEW==='birthdays'?'Eventos':'Cumpleaños')+'</button>';
+      h+='<button class="ev-up-birthday-toggle" id="evUpBirthdays" aria-pressed="'+(EV_VIEW==='birthdays')+'">'+(EV_VIEW==='birthdays'?'Próximos <br>eventos':'Próximos <br>cumpleaños')+'</button>';
       h+='</div>';
     }
   }

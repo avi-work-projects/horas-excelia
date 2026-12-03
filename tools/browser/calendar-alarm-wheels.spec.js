@@ -27,7 +27,7 @@ test('alarma desde calendario conserva la ocurrencia y se configura como en Pró
  await page.evaluate(()=>{appStorage.setItem('excelia-alarm-url','https://alarm.invalid/test');EVENTS=[{id:'weekly',title:'Gestión semanal',kind:'puntual',type:'Rec. Gestiones',color:'#9874aa',start:'2026-09-01',end:'2026-09-01',time:'18:00',repeat:{type:'weekly',weekDays:[2]}}];EV_YEAR=2026;EV_MONTH=9;EV_VIEW='cal';refreshEvents();});
  await page.locator('.ev-cell[data-ds="2026-10-20"] [data-id="weekly"]').click();
  await expect(page.locator('#evDAlarm')).toBeVisible();await page.screenshot({path:info.outputPath('ficha-alarma.png'),animations:'disabled'});
- await page.locator('#evDAlarm').click();await expect(page.locator('#evAlarmOv')).toContainText('20/10');await expect(page.locator('#evAlarmH')).toHaveValue('17');
+ await page.locator('#evDAlarm').click();await expect(page.locator('#evAlarmOv')).toContainText('20/10');await expect(page.locator('#evAlarmT')).toHaveValue(/^17:/);
  await page.locator('#evAlarmCreate').click();await expect.poll(()=>requests.length).toBe(1);expect(new URL(requests[0]).searchParams.get('alarmMsg')).toContain('20/10');
  await expect(page.locator('#evAlarmWrap')).toHaveCount(0);
  await page.evaluate(()=>{EV_VIEW='week';refreshEvents();});
