@@ -229,13 +229,13 @@ test('comprobar vuelve a Home sin confirmar ni cambiar correos',async({page,cont
 test('Home compara la programación con los días actuales y detecta cambios locales',async({page,context},info)=>{
   await setup(page,context);await expect.poll(()=>page.evaluate(()=>HOURS_STATUS.phase)).toBe('ready');
   const week=page.locator('.week-card').nth(1);
-  await expect(week.locator('.hours-week-badge')).toHaveText('◷ Programada');
+  await expect(week.locator('.hours-week-badge')).toHaveText('Programada');
   await expect(week.locator('.hours-week-readonly')).toContainText('12/02');
   await page.evaluate(()=>{ST['2027-02-09']={type:'vacaciones'};render();});
   await expect(week.locator('.hours-week-badge')).toHaveText('Revisar cambios');
   await page.screenshot({path:info.outputPath('hours-home-changed.png'),animations:'disabled'});
   await page.evaluate(()=>{delete ST['2027-02-09'];render();});
-  await expect(week.locator('.hours-week-badge')).toHaveText('◷ Programada');
+  await expect(week.locator('.hours-week-badge')).toHaveText('Programada');
 });
 
 test('semana de vacaciones usa el último día no festivo y muestra solo lo que requiere revisión',async({page,context})=>{

@@ -33,8 +33,21 @@ function hoursRemoteConfigured(){try{return !!hoursKairoUrl();}catch(e){return f
 function hoursCovered(key){var state=hoursWeekState(key);return state==='sent'||state==='scheduled';}
 function hoursHasConfirmedMail(key){var row=hoursCachedWeek(key);return hoursHistorySent(key)||!!row&&['sent','scheduled','changed'].includes(row.state);}
 function hoursWeekBadge(state){
-  var labels={sent:'✓ Enviada',scheduled:'◷ Programada',unrecorded:'Sin registro',changed:'Revisar cambios',missing:'Pendiente',ready:'Pendiente',unverified:'Pendiente',draft:'Pendiente','blocked-previous':'Pendiente','past-due':'Pendiente','no-workdays':'Pendiente'};
+  var labels={sent:'Enviada',scheduled:'Programada',unrecorded:'Sin registro',changed:'Revisar cambios',missing:'Pendiente',ready:'Pendiente',unverified:'Pendiente',draft:'Pendiente','blocked-previous':'Pendiente','past-due':'Pendiente','no-workdays':'Pendiente'};
   return labels[state]||(state?'Revisar':'Sin programar');
+}
+/* Rótulo de estado de semana (v596): símbolo dibujado + palabra, un color por estado. */
+var HOURS_BADGE_ICONS={
+  sent:'<circle cx="12" cy="12" r="9"/><path d="m7.5 12.3 3 3 6-6.3"/>',
+  scheduled:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+  pending:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6 M12 16.4v.1"/>',
+  changed:'<path d="M12 3 2 21h20Z M12 9.5v5 M12 17.6v.1"/>',
+  unknown:'<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>'
+};
+function hoursBadgeKind(state){return state==='sent'||state==='scheduled'||state==='changed'?state:state==='unrecorded'||!state?'unknown':'pending';}
+function hoursBadgeHtml(state,text){
+  var kind=hoursBadgeKind(state);
+  return '<svg class="week-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+HOURS_BADGE_ICONS[kind]+'</svg><span>'+escHtml(text||hoursWeekBadge(state))+'</span>';
 }
 function hoursWeekDate(key,state){
   var row=hoursCachedWeek(key);
@@ -198,9 +211,9 @@ function paintHoursStatus(){
   container.querySelectorAll('.week-card[data-week]').forEach(function(card){
     var key=card.dataset.week,state=homeMailState(key,CY,CM),covered=homeWeekCovered(key),open=homeWeekUnlocked(key),badge=card.querySelector('.hours-week-badge,.hours-unrecorded');
     card.dataset.mailState=state;card.classList.toggle('sent',covered&&!open);
-    if(badge&&state==='unrecorded'){var label=document.createElement('span');label.className='sent-badge hours-unrecorded';label.textContent='Sin registro';badge.replaceWith(label);badge=null;}
+    if(badge&&state==='unrecorded'){var label=document.createElement('span');label.className='sent-badge hours-unrecorded week-badge-unknown';label.innerHTML=hoursBadgeHtml('unrecorded');badge.replaceWith(label);badge=null;}
     else if(badge&&badge.classList.contains('hours-unrecorded')){var button=document.createElement('button');button.type='button';button.dataset.hoursWeek=key;badge.replaceWith(button);badge=button;}
-    if(badge){var badgeText=state==='missing'||state==='ready'?'Programar semana':hoursWeekBadge(state),badgeClass='sent-badge hours-week-badge '+(covered?'covered':state?'attention':'unknown');if(badge.textContent!==badgeText)badge.textContent=badgeText;if(badge.className!==badgeClass)badge.className=badgeClass;badge.setAttribute('aria-label',state==='sent'?'Ver estado':state==='scheduled'?'Ver programación':state==='changed'?'Revisar cambios':'Programar semana');}
+    if(badge){var badgeText=state==='missing'||state==='ready'?'Programar semana':hoursWeekBadge(state),badgeClass='sent-badge hours-week-badge '+(covered?'covered':state?'attention':'unknown')+' week-badge-'+hoursBadgeKind(state),badgeSig=state+'|'+badgeText;if(badge.dataset.sig!==badgeSig){badge.innerHTML=hoursBadgeHtml(state,badgeText);badge.dataset.sig=badgeSig;}if(badge.className!==badgeClass)badge.className=badgeClass;badge.setAttribute('aria-label',state==='sent'?'Ver estado':state==='scheduled'?'Ver programación':state==='changed'?'Revisar cambios':'Programar semana');}
     var note=card.querySelector('.hours-week-readonly'),date=hoursWeekDate(key,state);
     if(date&&!note){note=document.createElement('div');note.className='hours-week-readonly';card.querySelector('.week-info').appendChild(note);}
     if(note){var noteText=date?'Envío '+date:'';if(note.textContent!==noteText)note.textContent=noteText;if(note.hidden!==!date)note.hidden=!date;}

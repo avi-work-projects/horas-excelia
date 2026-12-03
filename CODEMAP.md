@@ -72,10 +72,10 @@
 
 **Funciones:** saveBodas:18 · bodaPlaceEmoji:39 · bodaPlaceOf:43 · bodaPlaceLabel:48 · bodaNextColor:69 · bodaCouple:77 · bodaSlot:81 · bodaSlotColors:91 · bodaMarkFor:96 · evBodaSvg:102 · bodaClasses:119 · bodaPrimeraClase:123 · bodaClassesOfCouple:127 · bodaEsUltimoEnsayo:131 · bodaUltimoEnsayoHtml:137 · bodaFreeClasses:140 · bodaClaseById:143 · bodaSortClasses:147 · bodaClassesOnDay:154 · bodaNewClass:157 · bodaNormalizeClasses:172 · bodaPlaceForNewOn:209 · bodaDayFull:214 · bodaBulkCreate:218 · bodaProgress:229 · saveBodaClosed:240 · bodaIsClosed:241 · bodaReopenDay:242 · bodaToggleClosed:246 · bodaPendingCount:256 · bodaEff:258 · bodaSetPending:267 · bodaPendingApply:271 · bodaPendingDiscard:294 · _bodaLegendHtml:314 · _renderBodaCalendario:325 (!108) · _renderBodasBody:433 · _bodaCmpFecha:463 · bodaSortOption:477 · openBodaSortPicker:479 · close:490 · bodaFaltaUrgente:495 · bodaFaltaHtml:500 · bodaUrgentCouples:504 · _renderBodaParejas:508 (!82) · _bodaFmt:590 · bodaClassRoHtml:592 · _bodaFmtCorto:606 · _renderBodaClases:613 (!99)
 
-### js/core.js  _(853 líneas)_
-**Estado global:** APP_VERSION:6 · SWIPE_ACTIVE_STOP:22 · NAV_BACK:120 · THEME_STORAGE_KEY:123 · THEME:124 · THEME_LABELS:130 · THEME_META:131 · THEME_SEQUENCE:132 · ACTION_STYLE_KEY:148 · ACTION_STYLE:149 · ECON_YEAR_CONFIG:166 · MN_SHORT:168 · DN5:517 · FESTIVOS_ANIO:717 · HOURS_WEEK_UNLOCKED:727 · NAV_SWITCH_TIMER:834
+### js/core.js  _(856 líneas)_
+**Estado global:** APP_VERSION:6 · SWIPE_ACTIVE_STOP:22 · NAV_BACK:120 · THEME_STORAGE_KEY:123 · THEME:124 · THEME_LABELS:130 · THEME_META:131 · THEME_SEQUENCE:132 · ACTION_STYLE_KEY:148 · ACTION_STYLE:149 · ECON_YEAR_CONFIG:166 · MN_SHORT:168 · DN5:517 · FESTIVOS_ANIO:720 · HOURS_WEEK_UNLOCKED:730 · NAV_SWITCH_TIMER:837
 
-**Funciones:** normalizeMacroBase:9 · addSwipe:23 · startedInScrollX:30 · startedInPanel:43 · addLongPress:85 · start:89 · move:103 · end:106 · applyTheme:133 · cycleTheme:140 · applyActionStyle:150 · updateThemeBtn:155 · load:173 · save:185 · loadEconYear:190 · saveEconYear:209 · fakeTrans:219 · simpleBarChart:236 · hBarRows:260 · shareOrDownload:277 · fallback:284 · download:285 · dispatchIcon:315 · homeScheduleLabel:316 · renderDocumentIcon:317 · menuTitle:319 · escHtml:325 · mkey:330 · getMonthH:331 · defH:337 · dayH:338 · dayT:339 · dk:340 · fd:341 · ad:342 · fh:343 · fhP:344 · isToday:345 · isPast:346 · wn:347 · weeks:350 · homeSubmissionStatus:364 · renderHomeSubmissionStatus:378 · getWD:400 · _toastReset:416 · _toastBindSwipe:426 · end:451 · showToast:469 · sendEmail:496 · editPencilHtml:499 · eyeIconHtml:501 · prohibitionIconHtml:502 · sendManualEmail:503 · buildMailtoBody:516 · render:538 · replaceIfChanged:559 · buildHomeCalendar:567 · openSheet:616 · closeSheet:635 · selectType:641 · contarVacaciones:676 · confirmarCupoVacaciones:689 · contarFestivos:705 · confirmarCupoFestivos:718 · _panelBorrarLuego:748 · _panelCancelarBorrado:759 · abrirPanel:761 · engancharFondo:782 · abrirUnaVez:800 · cerrarPanel:806 · renderNavBar:817 · bindNavBar:824 · navigateMain:836 · open:847
+**Funciones:** normalizeMacroBase:9 · addSwipe:23 · startedInScrollX:30 · startedInPanel:43 · addLongPress:85 · start:89 · move:103 · end:106 · applyTheme:133 · cycleTheme:140 · applyActionStyle:150 · updateThemeBtn:155 · load:173 · save:185 · loadEconYear:190 · saveEconYear:209 · fakeTrans:219 · simpleBarChart:236 · hBarRows:260 · shareOrDownload:277 · fallback:284 · download:285 · dispatchIcon:315 · homeScheduleLabel:316 · renderDocumentIcon:317 · menuTitle:319 · escHtml:325 · mkey:330 · getMonthH:331 · defH:337 · dayH:338 · dayT:339 · dk:340 · fd:341 · ad:342 · fh:343 · fhP:344 · isToday:345 · isPast:346 · wn:347 · weeks:350 · homeSubmissionStatus:364 · renderHomeSubmissionStatus:378 · getWD:400 · _toastReset:416 · _toastBindSwipe:426 · end:451 · showToast:469 · sendEmail:496 · editPencilHtml:499 · eyeIconHtml:501 · prohibitionIconHtml:502 · sendManualEmail:503 · buildMailtoBody:516 · render:538 · replaceIfChanged:559 · buildHomeCalendar:567 · openSheet:619 · closeSheet:638 · selectType:644 · contarVacaciones:679 · confirmarCupoVacaciones:692 · contarFestivos:708 · confirmarCupoFestivos:721 · _panelBorrarLuego:751 · _panelCancelarBorrado:762 · abrirPanel:764 · engancharFondo:785 · abrirUnaVez:803 · cerrarPanel:809 · renderNavBar:820 · bindNavBar:827 · navigateMain:839 · open:850
 
 ### js/csv-sync.js  _(40 líneas)_
 **Estado global:** CSV_EXPORT_KEY:2 · CSV_WARNED:3
@@ -350,10 +350,10 @@
 
 **Funciones:** hoursJobsRead:4 · hoursJobsSave:8 · hoursAcceptSnapshot:9 · hoursAcceptJobResult:17 · hoursTrackJob:24
 
-### js/hours-kairo.js  _(289 líneas)_
-**Estado global:** HOURS_STATUS:3 · HOURS_REQUEST:4 · HOURS_HISTORY_BEFORE:6
+### js/hours-kairo.js  _(302 líneas)_
+**Estado global:** HOURS_STATUS:3 · HOURS_REQUEST:4 · HOURS_HISTORY_BEFORE:6 · HOURS_BADGE_ICONS:40
 
-**Funciones:** hoursHistorySent:7 · hoursKairoUrl:8 · hoursWeekDays:12 · hoursCivilTime:16 · hoursWeekState:21 · hoursRemoteConfigured:32 · hoursCovered:33 · hoursHasConfirmedMail:34 · hoursWeekBadge:35 · hoursWeekDate:39 · hoursJobRunning:44 · renderHoursAccess:47 · hoursMailSubject:51 · hoursCalendarDays:52 · hoursMailRequest:58 · validateHoursResult:68 · rememberHoursReview:81 · hoursKairoExchange:92 · leave:96 · closed:97 · verifySource:98 · stopWatch:113 · finish:115 · receive:116 · hoursReviewSurface:131 · close:141 · invalidateHoursReview:146 · paintHomeSyncDate:186 · paintHoursStatus:193 · initHoursKairo:259 · closeSync:263 · resume:284
+**Funciones:** hoursHistorySent:7 · hoursKairoUrl:8 · hoursWeekDays:12 · hoursCivilTime:16 · hoursWeekState:21 · hoursRemoteConfigured:32 · hoursCovered:33 · hoursHasConfirmedMail:34 · hoursWeekBadge:35 · hoursBadgeKind:47 · hoursBadgeHtml:48 · hoursWeekDate:52 · hoursJobRunning:57 · renderHoursAccess:60 · hoursMailSubject:64 · hoursCalendarDays:65 · hoursMailRequest:71 · validateHoursResult:81 · rememberHoursReview:94 · hoursKairoExchange:105 · leave:109 · closed:110 · verifySource:111 · stopWatch:126 · finish:128 · receive:129 · hoursReviewSurface:144 · close:154 · invalidateHoursReview:159 · paintHomeSyncDate:199 · paintHoursStatus:206 · initHoursKairo:272 · closeSync:276 · resume:297
 
 ### js/household-summary.js  _(111 líneas)_
 **Funciones:** householdMortgagePayment:2 · householdMortgagePeriod:5 · householdValue:18 · householdLoanPayments:19 · renderLoanPayments:29 · householdMortgageCard:38 · date:39 · householdUtilityPrices:54 · householdUtilityCard:86 · householdMortgageAnalysisButton:98 · renderHouseholdSummary:99
@@ -969,14 +969,15 @@
 **Rangos por prefijo de clase:**
 .contact-address:130-142 · .contact-entry:129-129 · .contact-primary:140-146 · .contact-shortcuts:135-158 · .energy-contract:111-112 · .energy-field:114-115 · .energy-history:109-110 · .energy-price:113-118 · .energy-sheet:108-108 · .energy-tax:116-116 · .ev-cal:40-107 · .ev-list:124-153 · .ev-period:167-170 · .ev-share:38-39 · .ev-stat:122-123 · .ev-stats:154-159 · .ev-up:150-174 · .ev-week:72-85 · .ev-wk:3-3 · .header:2-2 · .home-equation:30-30 · .home-formula:25-25 · .home-hours:29-32 · .home-summary:9-26 · .home-total:27-27 · .home-worked:17-17 · .month-summary:10-28 · .ms-caption:24-24
 
-### css/source/hours-kairo.css  _(65 líneas)_
+### css/source/hours-kairo.css  _(74 líneas)_
 
 **Secciones:**
 
 - The warning owns the batch entry; individual week actions stay in place.:1
+- Rótulo de estado de semana (v596): símbolo dibujado + palabra, sin pastilla ni subrayado.:8
 
 **Rangos por prefijo de clase:**
-.hours-calendar:24-28 · .hours-check:4-5 · .hours-home:2-47 · .hours-job:7-7 · .hours-pending:9-10 · .hours-review:18-23 · .hours-verified:11-11 · .hours-week:15-16 · .kairo-vpn:61-64 · .mobile-connection:33-46 · .mobile-kairo:41-41 · .mobile-modes:38-45 · .settings-connection:48-57 · .week-actions:12-14 · .week-card:59-60 · .week-info:8-17
+.hours-calendar:33-37 · .hours-check:4-5 · .hours-home:2-56 · .hours-job:7-7 · .hours-pending:13-14 · .hours-review:27-32 · .hours-verified:15-15 · .hours-week:19-20 · .kairo-vpn:70-73 · .mobile-connection:42-55 · .mobile-kairo:50-50 · .mobile-modes:47-54 · .settings-connection:57-66 · .week-actions:16-18 · .week-badge:11-11 · .week-card:68-69 · .week-info:9-26
 
 ### css/source/energy-refinements.css  _(289 líneas)_
 
@@ -1032,16 +1033,17 @@
 **Rangos por prefijo de clase:**
 .dispatch-icon:126-126 · .home-invoice:6-9 · .home-schedule:8-8 · .home-sync:11-23 · .hours-control:3-24 · .hours-export:68-79 · .invoice-action:93-93 · .invoice-actions:39-39 · .invoice-body:28-28 · .invoice-calculation:95-107 · .invoice-card:30-32 · .invoice-config:37-112 · .invoice-confirm:44-44 · .invoice-day:43-43 · .invoice-days:116-122 · .invoice-document:52-52 · .invoice-equals:102-102 · .invoice-error:45-45 · .invoice-eye:64-65 · .invoice-field:34-34 · .invoice-fields:33-55 · .invoice-filename:46-46 · .invoice-kairo:86-125 · .invoice-line:98-101 · .invoice-mail:108-108 · .invoice-money:103-103 · .invoice-month:29-113 · .invoice-note:35-35 · .invoice-send:83-85 · .invoice-sheet:26-92 · .invoice-status:36-36 · .invoice-summary:62-63 · .invoice-tool:109-111 · .invoice-totals:38-115
 
-### css/source/home-status.css  _(86 líneas)_
+### css/source/home-status.css  _(91 líneas)_
 
 **Secciones:**
 
 - R8: the two Home panels share spacing, status colors and action geometry.:1
 - v566: Acciones se integra con el verde de la semana enviada o programada.:60
 - Semanas en duda (v576): ámbar con parpadeo suave y días dudosos con contorno.:63
+- Avisos del mes en una bandeja, separados de las semanas (v596).:86
 
 **Rangos por prefijo de clase:**
-.home-invoice:34-53 · .home-panel:2-50 · .home-pending:27-32 · .home-rule:37-38 · .home-status:21-21 · .home-submission:22-54 · .home-week:58-85 · .week-actions:57-80 · .week-card:67-70 · .week-doubt:65-75 · .week-header:64-64
+.home-alerts:87-87 · .home-invoice:34-53 · .home-panel:2-50 · .home-pending:27-32 · .home-rule:37-38 · .home-section:88-88 · .home-status:21-21 · .home-submission:22-54 · .home-week:58-85 · .home-weeks:89-90 · .week-actions:57-80 · .week-card:67-70 · .week-doubt:65-75 · .week-header:64-64
 
 ### css/source/invoices-calendar.css  _(29 líneas)_
 

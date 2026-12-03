@@ -83,3 +83,8 @@
 .home-week-actions.expanded .week-action-icon{width:18px;height:18px}
 .home-week-actions .edit-pencil{width:18px;height:18px;flex:none}
 .home-week-actions.expanded .home-week-cancel .prohibition-icon{width:28px;height:28px}
+/* Avisos del mes en una bandeja, separados de las semanas (v596). */
+.home-alerts{display:flex;flex-direction:column;gap:10px;padding:10px 10px 12px;border-radius:18px;background:color-mix(in srgb,var(--text) 5%,var(--bg));border:1px dashed color-mix(in srgb,var(--text) 18%,transparent)}
+.home-section-title{margin:0 4px;font:700 .78rem/1.2 var(--font);color:var(--text-muted)}
+.home-weeks-title{display:flex;align-items:center;gap:10px;margin:6px 4px -2px}
+.home-weeks-title::after{content:"";flex:1;height:1px;background:var(--border)}

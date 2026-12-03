@@ -39,7 +39,7 @@ test('Sin conexión conserva hechos conocidos y señala cambios locales sin rein
   await page.evaluate(()=>{ST['2027-02-09']={type:'vacaciones'};render();});await expect.poll(()=>page.evaluate(()=>HOURS_STATUS.phase)).toBe('ready');
   await expect(page.locator('.week-card').nth(1).locator('.hours-week-badge')).toHaveText('Revisar cambios');
   const count=api.calls.length;await page.evaluate(()=>{render();render();window.dispatchEvent(new Event('focus'));});expect(api.calls).toHaveLength(count);
-  await page.evaluate(()=>{delete ST['2027-02-09'];render();});await expect(page.locator('.week-card').nth(1).locator('.hours-week-badge')).toHaveText('◷ Programada');expect(api.calls).toHaveLength(count);
+  await page.evaluate(()=>{delete ST['2027-02-09'];render();});await expect(page.locator('.week-card').nth(1).locator('.hours-week-badge')).toHaveText('Programada');expect(api.calls).toHaveLength(count);
 });
 test('La fecha programada conserva el check sin consultas; un trabajo pendiente tampoco lo borra',async({page,context})=>{
   const api=await setup(page,context);
@@ -47,8 +47,8 @@ test('La fecha programada conserva el check sin consultas; un trabajo pendiente 
   await page.evaluate(()=>syncHoursStatus(false));expect(api.calls).toHaveLength(1);
   await page.evaluate(()=>{render();window.dispatchEvent(new Event('focus'));});expect(api.calls).toHaveLength(1);
   await page.evaluate(()=>invalidateHoursReview({mode:'week',targetWeek:'2027-02-08',period:'2027-02'},hoursKairoUrl(),'loading'));
-  await expect(page.locator('.week-card').nth(1).locator('.hours-week-badge')).toHaveText('◷ Programada');
-  await expect(page.locator('.week-card').first().locator('.hours-week-badge')).toHaveText('✓ Enviada');
+  await expect(page.locator('.week-card').nth(1).locator('.hours-week-badge')).toHaveText('Programada');
+  await expect(page.locator('.week-card').first().locator('.hours-week-badge')).toHaveText('Enviada');
 });
 test('Respuesta tardía no contamina otro mes y cambiar de servidor no reutiliza sus hechos',async({page,context})=>{
   await setup(page,context);
@@ -75,7 +75,7 @@ test('actualizar termina con causa visible, conserva fecha y hechos; un nuevo é
   await expect(page.locator('#homeSyncResult')).toContainText('Outlook necesita iniciar sesión');
   await expect(page.locator('.home-submission')).not.toContainText('Outlook necesita iniciar sesión');
   await expect(page.locator('#homeSyncDate')).toHaveText('error');expect(await page.evaluate(()=>HOURS_CACHE.lastMailSync||0)).toBe(old);
-  await expect(page.locator('.week-card').nth(1).locator('.hours-week-badge')).toHaveText('◷ Programada');
+  await expect(page.locator('.week-card').nth(1).locator('.hours-week-badge')).toHaveText('Programada');
   await page.reload();await expect(page.locator('.home-submission')).not.toContainText('Outlook necesita iniciar sesión');
   await page.locator('#homeSyncBtn').click();await expect(page.locator('#homeSyncResult')).toContainText('Outlook necesita iniciar sesión');
   fail=false;await page.locator('[data-hours-check]').click();

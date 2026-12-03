@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v595 — Monitoring más limpio y gráfico mensual completo';
+var APP_VERSION = 'v596 — Estado de semanas con símbolo y avisos en su bandeja';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){
@@ -566,7 +566,9 @@ function replaceIfChanged(el,html){
 /* El mismo calendario se ensambla en la Home y en una previsualización inerte. */
 function buildHomeCalendar(c){
   var wks=weeks(CY,CM),submission=homeSubmissionStatus(CY,CM);
-  c.innerHTML=renderHomeSubmissionStatus(CY,CM,submission)+(typeof renderHomeInvoiceStatus==='function'?renderHomeInvoiceStatus(CY,CM):'');
+  /* Avisos del mes en su bandeja, separados de las semanas (v596). */
+  var alerts=renderHomeSubmissionStatus(CY,CM,submission)+(typeof renderHomeInvoiceStatus==='function'?renderHomeInvoiceStatus(CY,CM):'');
+  c.innerHTML=alerts?'<section class="home-alerts" aria-label="Avisos del mes"><h2 class="home-section-title">Avisos del mes</h2>'+alerts+'</section><h2 class="home-section-title home-weeks-title">Semanas</h2>':'';
 
   wks.forEach(function(wk){
     var mon=wk[0],sun=wk[6],wkey=dk(mon),remote=submission.remote,mailState=submission.states[wkey]||'',covered=homeWeekCovered(wkey),unlocked=homeWeekUnlocked(wkey),sent=covered&&!unlocked,dias=0;
@@ -578,7 +580,8 @@ function buildHomeCalendar(c){
     var doubt=typeof weekDoubt==='function'?weekDoubt(wkey):null;
     card.className='week-card'+(sent?' sent':'')+(doubt?' doubt':'');
     var reviewLabel=mailState==='sent'?'Ver estado':mailState==='scheduled'?'Ver programación':mailState==='changed'?'Revisar cambios':'Programar semana';
-    var badge=hoursHistorySent(wkey)?'<span class="sent-badge">✓ Enviada</span>':mailState==='unrecorded'?'<span class="sent-badge hours-unrecorded">Sin registro</span>':remote?'<button type="button" class="sent-badge hours-week-badge '+(covered?'covered':mailState?'attention':'unknown')+'" data-hours-week="'+wkey+'" aria-label="'+reviewLabel+'">'+(mailState==='missing'||mailState==='ready'?reviewLabel:hoursWeekBadge(mailState))+'</button>':sent?'<span class="sent-badge">\u2713 Enviada</span>':'';
+    var badgeText=mailState==='missing'||mailState==='ready'?reviewLabel:hoursWeekBadge(mailState);
+    var badge=hoursHistorySent(wkey)?'<span class="sent-badge week-badge-sent">'+hoursBadgeHtml('sent')+'</span>':mailState==='unrecorded'?'<span class="sent-badge hours-unrecorded week-badge-unknown">'+hoursBadgeHtml('unrecorded')+'</span>':remote?'<button type="button" class="sent-badge hours-week-badge '+(covered?'covered':mailState?'attention':'unknown')+' week-badge-'+hoursBadgeKind(mailState)+'" data-hours-week="'+wkey+'" data-sig="'+escHtml(mailState+'|'+badgeText)+'" aria-label="'+reviewLabel+'">'+hoursBadgeHtml(mailState,badgeText)+'</button>':sent?'<span class="sent-badge week-badge-sent">'+hoursBadgeHtml('sent')+'</span>':'';
     card.innerHTML='<div class="week-header"><div class="week-info"><h3>Semana '+wn(mon)+badge+'</h3><div class="week-range">'+fd(mon)+' \u2014 '+fd(sun)+'</div></div><div class="week-header-side">'+(typeof weekDoubtBadgeHtml==='function'&&weekDoubtAllowed(wkey)?weekDoubtBadgeHtml(wkey):'')+'<div class="week-total">'+dStr+'</div></div></div>';
     if(doubt){var doubtNote=document.createElement('div');doubtNote.className='week-doubt-note';doubtNote.textContent='En duda'+(weekDoubtSummary(doubt)?' · '+weekDoubtSummary(doubt):'');card.querySelector('.week-info').appendChild(doubtNote);}
     if(remote&&hoursWeekDate(wkey,mailState)){var scheduleNote=document.createElement('div');scheduleNote.className='hours-week-readonly';scheduleNote.textContent='Envío '+hoursWeekDate(wkey,mailState);card.querySelector('.week-info').appendChild(scheduleNote);}

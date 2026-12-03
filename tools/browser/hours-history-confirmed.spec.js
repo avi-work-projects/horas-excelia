@@ -15,7 +15,7 @@ for(const connected of [false,true])test('histórico confirmado: verde, resumen,
   await expect(page.locator('.home-submission.complete')).toContainText('Correos al día');await expect(page.locator('.home-summary-compact')).toContainText('176,5h');
   await expect(page.locator('#weeksContainer')).not.toContainText('Correos sin registro');
   expect(await page.locator('.week-card').evaluateAll(es=>es.every(e=>e.classList.contains('sent')&&e.dataset.mailState==='sent'))).toBe(true);
-  await expect(page.locator('.week-card .sent-badge')).toHaveText(['✓ Enviada','✓ Enviada','✓ Enviada','✓ Enviada','✓ Enviada']);
+  await expect(page.locator('.week-card .sent-badge')).toHaveText(['Enviada','Enviada','Enviada','Enviada','Enviada']);
   await page.locator('.home-submission').screenshot({path:info.outputPath('panel-confirmado-'+connected+'.png'),animations:'disabled'});
   await page.locator('.week-card[data-week="2026-10-19"]').screenshot({path:info.outputPath('semana-confirmada-'+connected+'.png'),animations:'disabled'});
   await page.screenshot({path:info.outputPath('historico-confirmado-'+connected+'.png'),animations:'disabled'});

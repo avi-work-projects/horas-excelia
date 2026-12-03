@@ -5,7 +5,11 @@
 .hours-check-button>span{font:.65rem var(--font)}
 .hours-home-actions .hours-pending-button{flex:1 0 100%;background:var(--c-green);color:var(--surface);border-color:var(--c-green)}
 .hours-job-note{flex:1 0 100%;font-size:.67rem;color:var(--text-muted);line-height:1.5}
-.week-info .hours-week-badge{border:0;background:none;padding:2px 0;font-family:var(--font);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+/* Rótulo de estado de semana (v596): símbolo dibujado + palabra, sin pastilla ni subrayado. */
+.week-info h3{display:flex;align-items:center}
+.week-info .sent-badge{display:inline-flex;align-items:center;gap:4px;font-weight:600;line-height:1}
+.week-badge-icon{width:13px;height:13px;flex:none}
+.week-info .hours-week-badge{border:0;background:none;padding:2px 0;font-family:var(--font);cursor:pointer}
 .hours-pending-button{border:1px solid color-mix(in srgb,var(--status-tone) 55%,var(--border));border-radius:8px;padding:8px 11px;background:var(--surface);color:var(--status-tone);font:600 .73rem var(--font);cursor:pointer;min-height:34px}
 .hours-pending-button:focus-visible{outline:2px solid var(--status-tone);outline-offset:3px}
 .hours-verified-note{font-size:.64rem;line-height:1.4;color:var(--text-muted)}
@@ -14,6 +18,11 @@
 .week-actions .hours-week-readonly.attention{color:var(--c-orange)}
 .hours-week-badge.attention{color:var(--c-orange)}
 .hours-week-badge.unknown{color:var(--text-muted)}
+.week-info .week-badge-sent{color:var(--sent-text)}
+.week-info .week-badge-scheduled{color:var(--upcoming-text)}
+.week-info .week-badge-pending{color:var(--c-orange)}
+.week-info .week-badge-changed{color:var(--c-red)}
+.week-info .week-badge-unknown{color:var(--text-muted)}
 .week-info .hours-week-readonly{font-size:.65rem;color:var(--text-muted);margin-top:3px}
 .hours-review-dialog{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--surface);color:var(--text);overscroll-behavior:contain}
 .hours-review-dialog[open]{display:flex;flex-direction:column}
