@@ -334,7 +334,7 @@
 .ev-dfich{margin-top:12px;border:1px solid var(--border);border-radius:14px;background:var(--surface);overflow:hidden}
 .ev-dfich-title{padding:8px 12px;font:700 .78rem var(--font);color:var(--text-muted);box-shadow:0 1px 0 var(--border)}
 .ev-trip-row{display:grid;grid-template-columns:minmax(0,1fr) 32px 74px;gap:10px}
-.ev-trip-mode svg{width:30px;height:30px;display:block}
+.ev-trip-mode .ev-transport-svg{width:30px;height:30px;display:block}
 .ev-dgo{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:12px 0;padding:6px 12px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);font:600 .84rem var(--font);text-align:left;cursor:pointer}
 .ev-dgo>span:first-of-type{flex:1}
 .ev-dgo-chev{transform:rotate(-45deg);margin:0 4px 0 0;color:var(--text-muted)}

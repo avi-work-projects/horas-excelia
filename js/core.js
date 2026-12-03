@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v603 — Alarmas semanales de rutina, Monitoring por días y Rutinas en negro';
+var APP_VERSION = 'v604 — Iconos de transporte aprobados en Ida y vuelta';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

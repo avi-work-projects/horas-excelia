@@ -157,7 +157,7 @@ function renderEvForm(ev){
     h+='<div class="ev-viaje-modos" role="radiogroup" aria-label="Medio de transporte">';
     EV_TRANSPORTES.forEach(function(m){
       if(m.k==='ninguno')return;
-      h+='<button type="button" class="ev-viaje-modo-btn'+(modo===m.k?' on':'')+'" role="radio" aria-checked="'+(modo===m.k)+'" data-tramo="'+tr[0]+'" data-modo="'+m.k+'">'+evTransportSvg(m.k)+'<span>'+m.l+'</span></button>';
+      h+='<button type="button" class="ev-viaje-modo-btn'+(modo===m.k?' on':'')+'" role="radio" aria-checked="'+(modo===m.k)+'" data-tramo="'+tr[0]+'" data-modo="'+m.k+'">'+evTransportIconHtml(m)+'<span>'+m.l+'</span></button>';
     });
     h+='</div></div>';
     h+='<input class="ev-input ev-viaje-cond" data-tramo="'+tr[0]+'" type="text" maxlength="30" placeholder="Quién conduce" value="'

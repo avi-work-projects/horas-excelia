@@ -41,6 +41,35 @@ test('editar un evento antiguo presenta las horas usadas en calendario sin escri
   expect(await page.evaluate(()=>EVENTS[0])).toMatchObject({time:'15:00',endTime:'18:30'});
 });
 
+test('los cuatro iconos cargan sin conexión y la ficha muestra el transporte de cada trayecto',async({page,context},info)=>{
+  await page.evaluate(()=>navigator.serviceWorker.ready);
+  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true);
+  await toDetails(page);
+  for(const tramo of ['ida','vuelta']){
+    await page.locator('.ev-viaje-chk[data-tramo="'+tramo+'"]').check();
+    const buttons=page.locator('.ev-viaje-modo-btn[data-tramo="'+tramo+'"]');
+    await expect(buttons).toHaveCount(4);
+    for(const [i,file] of ['tren','autobus','coche','avion'].entries()){
+      const icon=buttons.nth(i).locator('img');
+      await expect(icon).toHaveAttribute('src','assets/transporte/'+file+'.svg');
+      await icon.evaluate(img=>img.decode());
+    }
+  }
+  await page.locator('.ev-viaje-modo-btn[data-tramo="ida"][data-modo="bus"]').click();
+  await page.locator('.ev-viaje-modo-btn[data-tramo="vuelta"][data-modo="avion"]').click();
+  await page.locator('#evFViajeBox').screenshot({path:info.outputPath('transportes.png')});
+  await page.locator('#evFSave').click();
+  await expect(page.locator('#evFWrap')).toHaveCount(0);
+  await page.reload();
+  await page.evaluate(()=>openEvDetail(EVENTS[0]));
+  const icons=page.locator('.ev-trip-mode img');
+  await expect(icons).toHaveCount(2);
+  await expect(icons.nth(0)).toHaveAttribute('src','assets/transporte/autobus.svg');
+  await expect(icons.nth(1)).toHaveAttribute('src','assets/transporte/avion.svg');
+  await icons.evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+});
+
 test('un grande puede guardar solo la vuelta y un transporte Ninguno',async({page})=>{
   await page.locator('.ev-viaje-chk[data-tramo="vuelta"]').check();
   await chooseTime(page,'.ev-viaje-time[data-tramo="vuelta"]','18:30');
