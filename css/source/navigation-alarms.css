@@ -74,6 +74,7 @@
 .bda-lbl{display:flex;align-items:center;gap:8px;font:600 .86rem var(--font);color:var(--text)}
 .bda-lbl .bd-alarm-marker-bell{font-size:1rem}
 .bda-vip{height:18px}
+.bda-ic{width:20px;height:20px;flex:none;color:var(--bt)}
 .bda-lbl2{display:flex;flex-direction:column;gap:2px;font:600 .86rem var(--font);color:var(--text)}
 .bda-lbl2 small{font:500 .72rem var(--font);color:var(--text-muted)}
 /* Más específico que «#eventsOverlay input[type=checkbox]{color:inherit}», que pinta lo marcado con currentColor. */

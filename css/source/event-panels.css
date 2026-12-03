@@ -296,40 +296,49 @@
 .ev-io-row{display:flex;gap:8px;margin-top:8px}
 .ev-io-btn:active{background:var(--surface3)}
 /* Event detail */
-.ev-detail-color-bar{height:4px;border-radius:2px;margin-bottom:14px}
 .ev-detail-title{font-size:1.1rem;font-weight:700;margin-bottom:6px}
-.ev-detail-date{font-family:var(--mono);font-size:.82rem;color:var(--text-muted);margin-bottom:4px}
 .ev-detail-note{font-size:.85rem;color:var(--text-muted);line-height:1.5;margin-top:8px;padding:10px 12px;background:var(--surface2);border-radius:var(--radius-sm)}
-.ev-detail-repeat{font-size:.75rem;color:var(--text-dim);margin-top:6px;padding:6px 10px;background:var(--surface2);border-radius:var(--radius-sm)}
 .ev-detail-actions{display:flex;gap:8px;margin-top:20px}
 
 /* El color del título depende de la familia; el símbolo conserva su identidad. */
 .ev-detail-sheet{--ev-detail-management:#34d399;--ev-detail-plan:#fb923c}
 :is([data-theme="light"],[data-theme="grey"]) .ev-detail-sheet{--ev-detail-management:#15805e;--ev-detail-plan:#bd5a16}
-.ev-detail-heading{display:flex;align-items:center;gap:10px;margin-bottom:5px}
-.ev-detail-heading .ev-detail-title{flex:1;min-width:0;margin:0}
 .ev-detail-symbol{flex:0 0 28px;width:28px;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .ev-detail-symbol .ev-marker-up{width:26px;height:26px}
 
 /* Fichas de consulta: jerarquía común, datos legibles y controles discretos. */
 .ev-detail-modern{padding:8px 20px 24px;max-width:620px;margin:0 auto}
 .ev-detail-toolbar{display:flex;align-items:center;gap:10px;margin-bottom:18px}
-.ev-detail-modern .ev-detail-color-bar{height:3px;margin-bottom:20px;opacity:.65}
-.ev-detail-modern .ev-detail-heading{gap:14px;margin-bottom:20px}
-.ev-detail-heading-copy{flex:1;min-width:0}
-.ev-detail-kicker{font-size:.66rem;font-weight:600;color:var(--text-muted);margin-bottom:5px}
 .ev-detail-modern .ev-detail-title{font-size:1.22rem;line-height:1.3;overflow-wrap:anywhere}
 .ev-detail-modern .ev-detail-symbol{width:40px;flex-basis:40px}
 .ev-detail-modern .ev-detail-symbol>*{width:36px!important;height:36px!important}
 .ev-detail-modern .ev-detail-symbol img{width:100%;height:100%;object-fit:contain}
-.ev-detail-facts{border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:8px}
-.ev-detail-modern .ev-detail-date{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0;padding:13px 14px;font-family:inherit;font-size:.8rem}
-.ev-detail-modern .ev-detail-date+.ev-detail-date{box-shadow:0 -1px 0 var(--border)}
-.ev-detail-date strong{font-weight:600;text-align:right;color:var(--text)}
 .ev-detail-label{display:block;font-size:.69rem;color:var(--text-muted);font-weight:500}
-.ev-detail-modern .ev-detail-note{padding:14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ev-detail-modern .ev-detail-note{padding:0 12px 10px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
+.ev-detail-modern .ev-detail-note>.ev-detail-label{display:block;margin:0 -12px 10px;padding:8px 12px;font:700 .78rem var(--font);color:var(--text-muted);box-shadow:0 1px 0 var(--border);white-space:normal}
+/* Ficha de un evento (v600): la misma para puntuales y grandes. */
+.ev-dcard{--ecl:color-mix(in srgb,var(--ec) 30%,var(--border));border:1px solid var(--ecl);border-radius:14px;background:var(--surface);overflow:hidden}
+.ev-dcard-hd{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;box-sizing:border-box;background:color-mix(in srgb,var(--ec) 11%,var(--surface));box-shadow:0 1px 0 var(--ecl)}
+.ev-dcard-hd .ev-detail-title{flex:1;min-width:0;margin:0;font-size:1.05rem;line-height:1.25;overflow-wrap:anywhere}
+.ev-detail-modern .ev-detail-symbol>.ev-dcard-bar{display:block;width:26px!important;height:10px!important;border-radius:4px;border:1px solid #0008}
+.ev-dcard-days{flex:none;font:600 .78rem var(--font);color:var(--text-muted)}
+.ev-dcard-hd .ev-detail-color-btn{flex:none}
+.ev-drow{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:6px 12px;box-sizing:border-box}
+.ev-drow+.ev-drow{box-shadow:0 -1px 0 var(--ecl,var(--border))}
+.ev-drow-lbl{display:flex;align-items:center;gap:8px;min-width:0;font:600 .84rem var(--font);color:var(--text-muted)}
+.ev-drow-lbl>span{display:flex;flex-direction:column;color:var(--text)}
+.ev-drow small{display:block;font:500 .7rem var(--font);color:var(--text-muted)}
+.ev-drow-ic{width:17px;height:17px;flex:none;color:var(--text-muted)}
+.ev-drow-val{display:flex;flex-direction:column;align-items:flex-end;font:700 .88rem var(--font);color:var(--text);text-align:right}
+.ev-drow-check .ev-management-check{flex:1;margin:0!important;padding:0!important;border:0!important;background:none!important}
+.ev-dfich{margin-top:12px;border:1px solid var(--border);border-radius:14px;background:var(--surface);overflow:hidden}
+.ev-dfich-title{padding:8px 12px;font:700 .78rem var(--font);color:var(--text-muted);box-shadow:0 1px 0 var(--border)}
+.ev-trip-row{display:grid;grid-template-columns:minmax(0,1fr) 32px 74px;gap:10px}
+.ev-trip-mode svg{width:30px;height:30px;display:block}
+.ev-dgo{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:12px 0;padding:6px 12px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);font:600 .84rem var(--font);text-align:left;cursor:pointer}
+.ev-dgo>span:first-of-type{flex:1}
+.ev-dgo-chev{transform:rotate(-45deg);margin:0 4px 0 0;color:var(--text-muted)}
 .ev-detail-note>.ev-detail-label{margin-bottom:7px}
-.ev-detail-modern .ev-detail-repeat{background:none;padding:5px 1px;font-size:.71rem}
 .ev-detail-modern .ev-management-check{order:0;justify-content:space-between;flex-direction:row-reverse;margin:0 0 12px;padding:11px 14px;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-size:.8rem;font-weight:500;border-radius:14px}
 .ev-management-complete{display:none}
 .ev-management-check:has(input:checked) .ev-management-pending{display:none}
@@ -349,19 +358,8 @@
 .ev-detail-modern.ev-car-sheet>.ev-detail-actions{flex-shrink:0;margin-top:0}
 
 /* Consulta compacta: fecha y estado comparten fila; el carrusel no cambia de alto. */
-.ev-detail-modern .ev-detail-date-status{display:flex;align-items:stretch;gap:8px}
-.ev-detail-modern .ev-detail-date-status>.ev-detail-date{flex:1;min-width:0;gap:8px}
-.ev-detail-modern .ev-detail-date-status>.ev-management-check{flex:none;margin:0;padding:8px 10px;gap:6px;min-height:36px;background:none;font-size:.72rem}
-.ev-detail-facts:has(.ev-management-check){border:0;border-radius:0;overflow:visible}
-.ev-detail-facts:has(.ev-management-check) .ev-detail-date{border:1px solid var(--border);border-radius:14px}
-.ev-detail-facts:has(.ev-management-check)>.ev-detail-date{margin-top:8px;box-shadow:none}
-.ev-detail-date-status+.ev-detail-date{box-shadow:0 -1px 0 var(--border)}
-.ev-detail-modern .ev-detail-date{padding:8px 10px;font-size:.76rem;min-height:36px}
 .ev-detail-modern .ev-detail-toolbar{margin-bottom:8px}
-.ev-detail-modern .ev-detail-color-bar{margin-bottom:16px}
-.ev-detail-modern .ev-detail-heading{gap:10px;margin-bottom:18px}
 .ev-detail-modern .ev-detail-title{font-size:1.08rem;line-height:1.25}
-.ev-detail-modern .ev-detail-kicker{margin-bottom:3px}
 .ev-detail-modern .ev-detail-symbol{width:32px;flex-basis:32px}
 .ev-detail-modern .ev-detail-symbol>*{width:30px!important;height:30px!important}
 .ev-detail-modern .ev-bfila{padding:7px 10px;min-height:40px}
@@ -376,21 +374,13 @@
 .ev-detail-day-title{text-align:center;font-size:.9rem;font-weight:600;line-height:1.2}
 .ev-detail-tools{display:flex;align-items:center;justify-content:flex-end;gap:5px}
 .ev-detail-tools .ev-car-count{min-width:0;font-size:.62rem;white-space:nowrap}
-.ev-detail-alarm{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;margin:12px 0;padding:12px;border-radius:14px;border:1px solid var(--border);background:var(--surface2);color:var(--text);cursor:pointer;text-align:left;font-family:var(--font)}
+.ev-detail-alarm{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin:12px 0;padding:8px 12px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;text-align:left;font-family:var(--font)}
 .ev-detail-alarm-icon{flex:none;font-family:"Segoe UI Emoji","Apple Color Emoji",sans-serif;font-size:23px}
 .ev-detail-alarm-copy{flex:1;min-width:0}
 .ev-detail-alarm-copy strong{display:block;font-size:.85rem}
 .ev-detail-alarm-copy small{display:block;margin-top:3px;font-size:.72rem;color:var(--text-muted)}
-.ev-detail-alarm-action{display:flex;align-items:center;gap:8px;font-size:.73rem;font-weight:600;color:var(--accent)}
+.ev-detail-alarm-action{display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;color:var(--text-muted)}
 .ev-detail-alarm-action::after{content:'';width:6px;height:6px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
-.ev-large-facts{display:flex;flex-direction:column;gap:12px;padding:14px;border:1px solid var(--border);border-radius:14px;margin-bottom:8px}
-.ev-large-range{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ev-large-range strong{display:block;font-size:1rem;margin-top:5px}
-.ev-large-start{display:flex;justify-content:space-between;gap:12px;font-size:.8rem;padding-top:10px;box-shadow:0 -1px 0 var(--border)}
-.ev-large-trip{padding:12px;border-radius:12px;background:var(--surface2);display:flex;flex-direction:column;gap:6px}
-.ev-large-trip>div{display:flex;justify-content:space-between;gap:10px;font-size:.9rem}
-.ev-large-trip>span{font-size:.76rem;color:var(--text)}
-.ev-large-trip>small{font-size:.72rem;color:var(--text-muted);line-height:1.5;overflow-wrap:anywhere}
 .ev-car-sheet{touch-action:pan-y}
 #evDetailOv{overflow:hidden}
 #evDetailOv .ev-car-preview{position:absolute;bottom:0;margin:0;pointer-events:none}

@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v599 — Alarma de cumpleaños en fichas, Nuevo evento en verde y resumen bajo las semanas';
+var APP_VERSION = 'v600 — Ficha de evento unificada, Ver en el calendario y símbolos de cumpleaños';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

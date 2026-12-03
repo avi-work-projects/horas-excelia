@@ -65,9 +65,9 @@ function renderBdayAlarmPanel(b){
   var _bdT1=typeof nextAlarmTime==='function'?nextAlarmTime(prevDate,23,57):{h:23,m:57};
   h+='<section class="bda-ficha" id="bdAlarmFields">';
   if(!isToday&&cnt===2){
-    h+='<div class="bda-row"><span class="bda-lbl2"><span>🌙 Víspera</span><small>'+dayLbl(prevDate)+'</small></span>'+bdAlarmTimeField('bdAlarmT1',_bdT1)+'</div>';
+    h+='<div class="bda-row"><span class="bda-lbl">'+lineIconHtml('moon','bda-ic')+'<span class="bda-lbl2"><span>Víspera</span><small>'+dayLbl(prevDate)+'</small></span></span>'+bdAlarmTimeField('bdAlarmT1',_bdT1)+'</div>';
   }
-  h+='<div class="bda-row"><span class="bda-lbl2"><span>🎉 Cumpleaños</span><small>'+dayLbl(isToday?today:bdDate)+'</small></span>'+bdAlarmTimeField('bdAlarmT2',_bdT2)+'</div>';
+  h+='<div class="bda-row"><span class="bda-lbl">'+lineIconHtml('cake','bda-ic')+'<span class="bda-lbl2"><span>Cumpleaños</span><small>'+dayLbl(isToday?today:bdDate)+'</small></span></span>'+bdAlarmTimeField('bdAlarmT2',_bdT2)+'</div>';
   h+='</section></div>';
   h+='<footer class="bda-foot"><button class="action-edit action-edit-text ev-btn ev-edit-orange" id="bdAlarmEdit">'+editPencilHtml()+' Editar</button>';
   h+='<button class="ev-btn primary bda-create" id="bdAlarmCreate">&#128276; Crear alarma'+(hasCount&&cnt===2?'s':'')+'</button></footer>';
