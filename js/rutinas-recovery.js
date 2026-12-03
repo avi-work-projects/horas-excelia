@@ -12,7 +12,7 @@ function openRutRecoveryList(r,excludePast){
   var month='';
   list.forEach(function(s){
     if(month!==s.ds.slice(0,7)){month=s.ds.slice(0,7);h+='<h3>'+MN[+month.slice(5)-1]+' '+month.slice(0,4)+'</h3>';}
-    h+='<button class="ev-io-btn" data-recover-origin="'+s.key+'" data-recover-date="'+s.ds+'"><strong>'+_rutFmtCorto(s.ds)+' · '+s.time+'</strong><small>Cancelada (sin recuperar)</small></button>';
+    h+='<button class="ev-io-btn" data-recover-origin="'+s.key+'" data-recover-date="'+s.ds+'"><strong>'+_rutFmtCorto(s.ds)+' · '+s.time+'</strong></button>';
   });
   if(!list.length)h+='<p class="sy-note">No hay clases canceladas sin recuperar'+(excludePast?' desde hoy':'')+'.</p>';
   var wrap=rutAdditionPanel('Elige la clase cancelada',h+'</div>',function(){openRutAddition(r);});
@@ -28,7 +28,7 @@ function openRutRecoveryDay(r,key,date,back,onSaved){
   RUT_RECOVERY_PICK={year:d.getFullYear(),month:d.getMonth(),date:date||null};
   var state=RUT_RECOVERY_PICK;
   var h='<div class="boda-asg-nav"><button class="sy-nav" id="rutRecoveryPrev" aria-label="Mes anterior">◀</button><strong id="rutRecoveryMonth"></strong><button class="sy-nav" id="rutRecoveryNext" aria-label="Mes siguiente">▶</button></div>';
-  h+='<div class="rut-dpick-real"></div><p class="sy-note">Selecciona un día para consultar su agenda.</p><button class="ev-btn rut-recovery-confirm" id="rutRecoveryConfirm">Confirmar</button>';
+  h+='<div class="rut-dpick-real"></div><button class="ev-btn rut-recovery-confirm" id="rutRecoveryConfirm">Confirmar</button>';
   var wrap=rutAdditionPanel(r.name+' - elige día',h,back||function(){openRutAddition(r);});
   function render(){
     var y=EV_YEAR,m=EV_MONTH,cal;

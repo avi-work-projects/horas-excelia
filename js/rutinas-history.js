@@ -60,7 +60,7 @@ function renderRutHistory(r,state){
   var today=evDk(new Date()),groups=rutHistoryMonthGroups(r,state);
   var h='<div class="ev-detail-overlay" id="rutHistoryOv"><div class="ev-detail-sheet rut-history-sheet">';
   h+='<div class="ev-detail-handle"></div><div class="rut-history-head"><button class="sy-back" id="rutHistoryClose" aria-label="Cerrar histórico">&#8592;</button><div><strong>'+escHtml(r.name)+'</strong><span>Histórico de sesiones</span></div><button class="today-btn" id="rutHistoryToday">Hoy</button></div>';
-  h+='<div class="rut-history-actions"><button class="ev-io-btn io-primaria" id="rutHistoryAdd">Añadir clase extra/recuperada</button><button class="ev-io-btn" id="rutHistoryBulk">'+(state.bulk?'Terminar selección':'Seleccionar clases / parón')+'</button></div>'+(state.bulk?rutHistorySelectionHtml(state,r):'')+'<div class="rut-history-body"><p class="sy-note">Sesiones por mes y horario habitual. El lápiz permite corregir o eliminar una sesión; las semanas sueltas se señalan como excepciones.</p>';
+  h+='<div class="rut-history-actions"><button class="ev-io-btn io-primaria" id="rutHistoryAdd">Añadir clase extra/recuperada</button><button class="ev-io-btn" id="rutHistoryBulk">'+(state.bulk?'Terminar selección':'Seleccionar clases / parón')+'</button></div>'+(state.bulk?rutHistorySelectionHtml(state,r):'')+'<div class="rut-history-body">';
   (r.pauses||[]).forEach(function(p){h+='<p class="sy-note">Pausa: '+_rutFmt(p.from)+' a '+_rutFmt(p.to)+' · vuelta '+_rutFmt(rutOffsetDate(p.to,1))+'</p>';});
   if(state.from>(r.flex?rutFlexEarliest(r):r.start))h+='<button class="ev-io-btn rut-history-more" id="rutHistoryPast">Ver 12 meses anteriores</button>';
   Object.keys(groups).forEach(function(month){

@@ -31,6 +31,9 @@
 .ev-week-hdr div{text-align:center;font-size:.55rem;color:var(--text-dim);text-transform:uppercase;padding:2px 0 3px;font-weight:600;line-height:1}
 /* Contenedor semana: barras multi-día ENCIMA (position:absolute) de las celdas */
 .ev-week-outer{margin-bottom:3px;position:relative;isolation:isolate}
+/* v609: con una barra sobre el giro del contorno (marca de events-cal.js), la semana de hoy
+   sube por encima de la siguiente; sin barra no, o la esquina de la casilla mordería la curva. */
+.ev-week-outer:has(>.ev-turn-covered){z-index:1}
 /* Un contorno para hoy y lo pendiente, incluidos los días del mes vecino.
    Las semanas solo aportan el borde exterior; el escalón enlaza con hoy. */
 /* El contorno va 3 px por fuera de los días para no pisar barras ni marcadores. */

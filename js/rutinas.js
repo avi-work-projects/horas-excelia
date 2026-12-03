@@ -548,7 +548,7 @@ function closeRutSesion(){cerrarPanel('rutSesWrap','rutSesOv');}
 
 /* ══ Binds de la pestaña ══ */
 function bindRutinasEvents(){
-  document.querySelectorAll('[data-rextra]').forEach(function(b){b.onclick=function(){openRutRecoveryDay(rutById(b.dataset.rextra),null);};});
+  document.querySelectorAll('[data-rextra]').forEach(function(b){b.onclick=function(){openRutRecoveryDay(rutById(b.dataset.rextra),null,null,closeRutAddition);};});
   document.querySelectorAll('[data-rplan]').forEach(function(b){b.onclick=function(){openRutPlan(rutById(b.dataset.rplan));};});
   document.querySelectorAll('[data-rweek]').forEach(function(b){b.onclick=function(){openRutWeek(rutById(b.dataset.rweek));};});
   document.querySelectorAll('[data-rhistory]').forEach(function(b){b.onclick=function(){openRutHistory(rutById(b.dataset.rhistory));};});

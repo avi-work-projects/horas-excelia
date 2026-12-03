@@ -18,7 +18,7 @@
 .ev-up-mark{width:20px;height:20px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .ev-annual-marker.ev-marker-up,.ev-annual-vip-star-svg.ev-marker-up,.ev-rut-mark.ev-marker-up{width:19px;height:19px}
 .ev-up-bar{width:14px;height:14px;border-radius:3px;display:block}
-.ev-up-filters{padding:2px 2px 8px}
+.ev-up-filters{padding:2px}
 /* Horas del evento y transporte de ida/vuelta */
 .ev-hora-row{margin-top:2px}
 /* Ida y vuelta (v597): una ficha con un interruptor por trayecto. */
@@ -419,11 +419,16 @@
 /* Monitoring (v585): barra fina fucsia que late mientras avisa (desde el lunes
    de la semana anterior hasta su último día). Con movimiento reducido, contorno fijo.
    El título late a la vez que su barra (sin resplandor). */
-.ev-bar-monitoring.ev-bar-alert{animation:ev-monitoring-pulse 1.2s ease-in-out infinite}
+/* v609: la barra no se vuelve transparente al latir (dejaba ver el contorno verde de debajo):
+   un velo opaco del fondo sube y baja encima, y el borde se apaga con él. */
+.ev-bar-monitoring.ev-bar-alert{position:relative;animation:ev-monitoring-glow 1.2s ease-in-out infinite}
+.ev-bar-monitoring.ev-bar-alert::after{content:"";position:absolute;inset:0;background:var(--surface);opacity:0;pointer-events:none;animation:ev-monitoring-fade 1.2s ease-in-out infinite}
+@keyframes ev-monitoring-glow{0%,100%{filter:drop-shadow(0 0 3px var(--mon,#ff0f7b))}50%{filter:none;border-color:color-mix(in srgb,var(--mon,#ff0f7b) 30%,var(--surface))}}
+@keyframes ev-monitoring-fade{0%,100%{opacity:0}50%{opacity:.7}}
 .ev-title-alert .ev-month-title-label{animation:ev-monitoring-title 1.2s ease-in-out infinite}
 @keyframes ev-monitoring-title{0%,100%{opacity:1}50%{opacity:.3}}
 @keyframes ev-monitoring-pulse{0%,100%{opacity:1;filter:drop-shadow(0 0 3px var(--mon,#ff0f7b))}50%{opacity:.3;filter:none}}
-@media (prefers-reduced-motion:reduce){.ev-title-alert .ev-month-title-label{animation:none}.ev-bar-monitoring.ev-bar-alert{animation:none;outline:1.5px solid var(--text);outline-offset:0}}
+@media (prefers-reduced-motion:reduce){.ev-title-alert .ev-month-title-label{animation:none}.ev-bar-monitoring.ev-bar-alert,.ev-bar-monitoring.ev-bar-alert::after{animation:none}.ev-bar-monitoring.ev-bar-alert{outline:1.5px solid var(--text);outline-offset:0}}
 /* Formulario de Monitoring: semana y días laborables */
 .ev-monitoring-week{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;box-sizing:border-box;padding:8px 14px;border:1px solid color-mix(in srgb,#ff0f7b 55%,var(--border));border-radius:12px;background:color-mix(in srgb,#ff0f7b 8%,var(--surface));color:var(--text);font:600 .82rem var(--font);cursor:pointer}
 .ev-monitoring-days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}

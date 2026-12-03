@@ -43,7 +43,7 @@ test('Monitoring: alta por semana, días laborables, barra que late y aviso el p
   await page.evaluate(()=>{_switchEvView('cal');EV_YEAR=2026;EV_MONTH=11;refreshEvents();});
   const bar=page.locator('.ev-multi-bar[data-id="'+ev.id+'"]').first();
   await expect(bar).toHaveClass(/ev-bar-sm/);await expect(bar).toHaveClass(/ev-bar-alert/);
-  expect(await bar.evaluate(e=>getComputedStyle(e).animationName)).toBe('ev-monitoring-pulse');
+  expect(await bar.evaluate(e=>getComputedStyle(e).animationName)).toBe('ev-monitoring-glow');
   expect(await bar.getAttribute('style')).toContain('repeating-linear-gradient'); // martes festivo y viernes sin turno, rayados
   await shot(page,'4-calendario');
   // Recordatorios se abre solo (cada 6 h o con un aviso nuevo) y Monitoring va el primero.

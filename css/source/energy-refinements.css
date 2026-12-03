@@ -167,7 +167,9 @@ body:has(#energyAnalysisOverlay.open){overflow:hidden}
    negativos ni anchuras dependientes de la pestaña o de su contenido. */
 .sy-body.ev-upcoming-body{padding:0;gap:0;overflow-x:hidden;scrollbar-gutter:stable}
 #eventsContent>.sy-header:has(+.ev-upcoming-body){min-height:64px}
-.ev-upcoming-content{display:flex;flex-direction:column;gap:16px;padding:16px 16px 40px;min-width:0;flex-shrink:0}
+.ev-upcoming-content{display:flex;flex-direction:column;gap:16px;padding:10px 16px 40px;min-width:0;flex-shrink:0}
+/* v609: Próximos más compacto; el primer rótulo y los de cumpleaños sin margen propio (basta el gap). */
+.ev-up-filters+.ev-week-sep,.ev-upcoming-content>.bday-upcoming-section>.ev-week-sep:first-child{margin-top:0}
 /* El rótulo del grupo queda a 12 px de su primera tarjeta, como en Próximos de Cumpleaños (16 de gap − 4). */
 .ev-upcoming-content>.ev-week-sep{margin-bottom:-4px}
 .ev-upcoming-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;margin:0;padding:10px 20px;box-sizing:border-box;flex-shrink:0;box-shadow:inset 0 -1px 0 var(--border);background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -251,9 +253,10 @@ body:has(#evFormOv.open) .tasks-fab{visibility:hidden}
 .rut-addition-sheet>.ev-form-handle,.rut-addition-sheet>.rut-history-head{flex-shrink:0}
 .rut-addition-body{flex:1;min-height:0;overflow-y:auto}
 .rut-addition-body>.rut-recovery-confirm{width:100%;margin-top:12px}
-.ev-up-filters:has(#evBdayAdd){grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);padding:2px}
-.ev-up-filters:has(#evBdayAdd){position:relative}
-.ev-up-filters #evBdayAdd{position:absolute;left:calc(50vw - 16px);top:50%;transform:translate(-50%,-50%);margin:0}
+/* v609: Añadir centrado entre el VIP y «Próximos eventos», con su mismo alto. */
+.ev-up-filters:has(#evBdayAdd){grid-template-columns:auto minmax(0,1fr) auto;padding:2px}
+.ev-up-filters #evBdayAdd{grid-column:2;justify-self:center;height:42px;min-height:42px;padding:0 16px;margin:0}
+.ev-up-filters .bday-vip-img{height:34px;width:auto}
 .sy-hdr-right .ev-period-total{position:static}
 .ev-up-filters:has(#evBdayAdd) #evUpBirthdays{grid-column:3;justify-self:end}
 .ev-up-filters .bday-header-vip{min-width:0;font-size:.64rem}

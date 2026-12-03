@@ -182,7 +182,13 @@ function _renderEvCalMonth(opts){
       });
       h+='</div>';
     }
-    if(remaining)h+=_evMonthRemainingOutline(wk,today,last);
+    if(remaining){
+      h+=_evMonthRemainingOutline(wk,today,last);
+      /* v609: si una barra cruza el giro del contorno (dibujado en la semana siguiente),
+         esta semana sube por encima para que la barra lo tape como al resto de la línea. */
+      var _tc=(today.getDay()+6)%7;
+      if(wk[0]<=today&&wk[6]>=today&&_tc>0&&wMulti.some(function(it){return it.row>=0&&it.cs<=_tc&&it.ce>=_tc-1;}))h+='<i class="ev-turn-covered" hidden></i>';
+    }
     else if(rails)h+=_evMonthRailOutline(wk[0]<=first,wk[6]>=last);
     h+='</div>'; // ev-week-outer
     cur.setDate(cur.getDate()+7);

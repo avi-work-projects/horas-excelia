@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v608 — Hora de las rutinas en caja blanca con reloj';
+var APP_VERSION = 'v609 — Próximos más compacto, menús de rutinas sin textos y Monitoring sin transparencias';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

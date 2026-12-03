@@ -76,6 +76,6 @@ test('estadísticas: extras realizadas aumentan cumplimiento y recuperación del
   const restored=await page.evaluate(()=>{var data=[{type:'Cena',time:'13:00'}];applyFullImport({planOrder:data},'merge');return {value:evPlanReferenceTime('Cena'),stored:JSON.parse(appStorage.getItem(EV_PLAN_ORDER_KEY))};});expect(restored.value).toBe('13:00');expect(restored.stored[0].type).toBe('Cena');
 });
 test('próximos cumpleaños: añadir centrado y Total con estilo energético',async({page},info)=>{
-  await page.locator('#evUpBirthdays').click();const add=await page.locator('#evBdayAdd').boundingBox(),viewport=page.viewportSize();expect(Math.abs(add.x+add.width/2-viewport.width/2)).toBeLessThan(1);await page.screenshot({path:info.outputPath('proximos-cumples.png'),animations:'disabled'});
+  await page.locator('#evUpBirthdays').click();const add=await page.locator('#evBdayAdd').boundingBox(),vip=await page.locator('.ev-up-filters .bday-header-vip').boundingBox(),back=await page.locator('#evUpBirthdays').boundingBox();expect(Math.abs(add.x+add.width/2-(vip.x+vip.width+back.x)/2)).toBeLessThan(1);await page.screenshot({path:info.outputPath('proximos-cumples.png'),animations:'disabled'});
   for(const id of ['#evSubStats','#evSubTodos']){await page.locator(id).click();await expect(page.locator('.ev-period-total')).toHaveClass(/energy-total-button/);await page.screenshot({path:info.outputPath(id.slice(1)+'.png'),animations:'disabled'});}
 });

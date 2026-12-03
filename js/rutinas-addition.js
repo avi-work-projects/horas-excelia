@@ -8,9 +8,10 @@ function rutAdditionPanel(title,body,back){
   wrap.querySelector('#rutAdditionBack').onclick=back||closeRutAddition;return wrap;
 }
 function openRutAddition(r){
-  var h='<p class="sy-note">'+escHtml(r.name)+' · El horario habitual se mantiene.</p><div class="rut-addition-choices">';
-  [['extra','Añadir una clase extra','Una sesión adicional, sin cancelar otra.'],['recover','Recuperar una clase cancelada','Elige la sesión que te dejaron recuperar.'],['cancel','Cancelar una clase','Puedes fijar la recuperación ahora o dejar la fecha para más adelante.']].filter(function(o){return o[0]!=='cancel'||!rutFlexible(r);}).forEach(function(o){h+='<button class="ev-btn" data-addition-mode="'+o[0]+'"><strong>'+o[1]+'</strong><span>'+o[2]+'</span></button>';});
-  var wrap=rutAdditionPanel('Añadir clase extra/recuperada',h+'</div>');
+  /* v609: menú sin textos de ayuda; los títulos de cada opción bastan. */
+  var h='<div class="rut-addition-choices">';
+  [['extra','Añadir una clase extra'],['recover','Recuperar una clase cancelada'],['cancel','Cancelar una clase']].filter(function(o){return o[0]!=='cancel'||!rutFlexible(r);}).forEach(function(o){h+='<button class="ev-btn" data-addition-mode="'+o[0]+'"><strong>'+o[1]+'</strong></button>';});
+  var wrap=rutAdditionPanel(r.name+' · Clase extra/recuperada',h+'</div>');
   wrap.querySelectorAll('[data-addition-mode]').forEach(function(b){b.onclick=function(){
     var mode=b.dataset.additionMode;
     if(mode==='extra'){openRutRecoveryDay(r,null);return;}
@@ -26,9 +27,9 @@ function rutAdditionPickWeek(r,mode){
 function rutAdditionPickSession(r,mode,wk){
   var end=new Date(wk+'T12:00:00');end.setDate(end.getDate()+6);
   var list=rutSessions(r,wk,evDk(end)).filter(function(s){return (!s.extra||s.recoveryOf)&&(mode==='recover'?s.skip:!s.skip)&&!rutRecoveryFor(r,s.key);});
-  var h='<p class="sy-note">Semana del '+_rutFmt(wk)+' · '+(mode==='recover'?'Sesiones canceladas sin recuperación':'Elige la sesión original')+'</p><div class="rut-addition-choices">';
+  var h='<p class="sy-note">Semana del '+_rutFmt(wk)+'</p><div class="rut-addition-choices">';
   list.forEach(function(s){h+='<button class="ev-btn" data-source-session="'+s.key+'"><strong>'+_rutFmtCorto(s.ds)+' · '+s.time+'–'+rutFin(s.time,s.dur)+'</strong><span>'+escHtml(r.name+' '+rutSessionTag(r,s))+'</span></button>';});
-  if(!list.length)h+='<p class="sy-note">No hay sesiones disponibles para esta acción en esa semana. Vuelve para elegir otra.</p>';
+  if(!list.length)h+='<p class="sy-note">No hay sesiones en esta semana.</p>';
   var wrap=rutAdditionPanel('Elige la clase',h+'</div>',function(){closeRutAddition();rutAdditionPickWeek(r,mode);});
   wrap.querySelectorAll('[data-source-session]').forEach(function(b){b.onclick=function(){
     if(mode==='cancel'){closeRutAddition();openRutHistoryEdit(r,b.dataset.sourceSession);return;}
@@ -37,7 +38,7 @@ function rutAdditionPickSession(r,mode,wk){
 }
 function rutAdditionForm(r,key,date,back,onSaved){
   var source=key&&rutSessionByKey(r,key),today=evDk(new Date()),ds=date||(source&&source.ds>today?source.ds:today);
-  var h=source?'<div class="rut-recovery-origin"><span>Clase a recuperar</span><div><strong>'+_rutFmt(source.ds)+'</strong><b>'+source.time+'</b></div><small>Se conserva cancelada en el histórico.</small></div>':'';
+  var h=source?'<div class="rut-recovery-origin"><span>Clase a recuperar</span><div><strong>'+_rutFmt(source.ds)+'</strong><b>'+source.time+'</b></div></div>':'';
   h+='<section class="rut-addition-agenda" id="rutDestinationAgenda">'+rutReadOnlyDayHtml(ds)+'</section>';
   h+='<section class="rut-addition-new"><h3>Nueva sesión</h3><div class="rut-addition-fields"><div class="ev-field rut-addition-date"><label for="rutExtraDate">Día</label>'+pickFieldOpen('calendar')+'<input class="ev-input" type="date" id="rutExtraDate" value="'+ds+'">'+PICK_FIELD_CLOSE+'</div>';
   h+='<div class="ev-field"><label for="rutExtraTime">Hora</label>'+pickFieldOpen('clock')+'<input class="ev-input" type="text" readonly data-time-picker data-time-quarter aria-haspopup="dialog" placeholder="Sin hora" id="rutExtraTime" value="'+(source?source.time:r.time||RUT_TIME_DEFAULT)+'">'+PICK_FIELD_CLOSE+'</div><div class="ev-field"><label for="rutExtraDur">Duración · min</label>'+unitFieldOpen()+'<input class="ev-input" type="number" min="15" max="480" id="rutExtraDur" value="'+(source?source.dur:r.dur||60)+'">'+unitFieldClose('min')+'</div></div></section>';

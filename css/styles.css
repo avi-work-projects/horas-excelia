@@ -1262,7 +1262,7 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .ev-up-mark{width:20px;height:20px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .ev-annual-marker.ev-marker-up,.ev-annual-vip-star-svg.ev-marker-up,.ev-rut-mark.ev-marker-up{width:19px;height:19px}
 .ev-up-bar{width:14px;height:14px;border-radius:3px;display:block}
-.ev-up-filters{padding:2px 2px 8px}
+.ev-up-filters{padding:2px}
 /* Horas del evento y transporte de ida/vuelta */
 .ev-hora-row{margin-top:2px}
 /* Ida y vuelta (v597): una ficha con un interruptor por trayecto. */
@@ -1663,11 +1663,16 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 /* Monitoring (v585): barra fina fucsia que late mientras avisa (desde el lunes
    de la semana anterior hasta su último día). Con movimiento reducido, contorno fijo.
    El título late a la vez que su barra (sin resplandor). */
-.ev-bar-monitoring.ev-bar-alert{animation:ev-monitoring-pulse 1.2s ease-in-out infinite}
+/* v609: la barra no se vuelve transparente al latir (dejaba ver el contorno verde de debajo):
+   un velo opaco del fondo sube y baja encima, y el borde se apaga con él. */
+.ev-bar-monitoring.ev-bar-alert{position:relative;animation:ev-monitoring-glow 1.2s ease-in-out infinite}
+.ev-bar-monitoring.ev-bar-alert::after{content:"";position:absolute;inset:0;background:var(--surface);opacity:0;pointer-events:none;animation:ev-monitoring-fade 1.2s ease-in-out infinite}
+@keyframes ev-monitoring-glow{0%,100%{filter:drop-shadow(0 0 3px var(--mon,#ff0f7b))}50%{filter:none;border-color:color-mix(in srgb,var(--mon,#ff0f7b) 30%,var(--surface))}}
+@keyframes ev-monitoring-fade{0%,100%{opacity:0}50%{opacity:.7}}
 .ev-title-alert .ev-month-title-label{animation:ev-monitoring-title 1.2s ease-in-out infinite}
 @keyframes ev-monitoring-title{0%,100%{opacity:1}50%{opacity:.3}}
 @keyframes ev-monitoring-pulse{0%,100%{opacity:1;filter:drop-shadow(0 0 3px var(--mon,#ff0f7b))}50%{opacity:.3;filter:none}}
-@media (prefers-reduced-motion:reduce){.ev-title-alert .ev-month-title-label{animation:none}.ev-bar-monitoring.ev-bar-alert{animation:none;outline:1.5px solid var(--text);outline-offset:0}}
+@media (prefers-reduced-motion:reduce){.ev-title-alert .ev-month-title-label{animation:none}.ev-bar-monitoring.ev-bar-alert,.ev-bar-monitoring.ev-bar-alert::after{animation:none}.ev-bar-monitoring.ev-bar-alert{outline:1.5px solid var(--text);outline-offset:0}}
 /* Formulario de Monitoring: semana y días laborables */
 .ev-monitoring-week{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;box-sizing:border-box;padding:8px 14px;border:1px solid color-mix(in srgb,#ff0f7b 55%,var(--border));border-radius:12px;background:color-mix(in srgb,#ff0f7b 8%,var(--surface));color:var(--text);font:600 .82rem var(--font);cursor:pointer}
 .ev-monitoring-days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
@@ -1833,6 +1838,9 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .ev-week-hdr div{text-align:center;font-size:.55rem;color:var(--text-dim);text-transform:uppercase;padding:2px 0 3px;font-weight:600;line-height:1}
 /* Contenedor semana: barras multi-día ENCIMA (position:absolute) de las celdas */
 .ev-week-outer{margin-bottom:3px;position:relative;isolation:isolate}
+/* v609: con una barra sobre el giro del contorno (marca de events-cal.js), la semana de hoy
+   sube por encima de la siguiente; sin barra no, o la esquina de la casilla mordería la curva. */
+.ev-week-outer:has(>.ev-turn-covered){z-index:1}
 /* Un contorno para hoy y lo pendiente, incluidos los días del mes vecino.
    Las semanas solo aportan el borde exterior; el escalón enlaza con hoy. */
 /* El contorno va 3 px por fuera de los días para no pisar barras ni marcadores. */
@@ -4519,7 +4527,9 @@ body:has(#energyAnalysisOverlay.open){overflow:hidden}
    negativos ni anchuras dependientes de la pestaña o de su contenido. */
 .sy-body.ev-upcoming-body{padding:0;gap:0;overflow-x:hidden;scrollbar-gutter:stable}
 #eventsContent>.sy-header:has(+.ev-upcoming-body){min-height:64px}
-.ev-upcoming-content{display:flex;flex-direction:column;gap:16px;padding:16px 16px 40px;min-width:0;flex-shrink:0}
+.ev-upcoming-content{display:flex;flex-direction:column;gap:16px;padding:10px 16px 40px;min-width:0;flex-shrink:0}
+/* v609: Próximos más compacto; el primer rótulo y los de cumpleaños sin margen propio (basta el gap). */
+.ev-up-filters+.ev-week-sep,.ev-upcoming-content>.bday-upcoming-section>.ev-week-sep:first-child{margin-top:0}
 /* El rótulo del grupo queda a 12 px de su primera tarjeta, como en Próximos de Cumpleaños (16 de gap − 4). */
 .ev-upcoming-content>.ev-week-sep{margin-bottom:-4px}
 .ev-upcoming-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;margin:0;padding:10px 20px;box-sizing:border-box;flex-shrink:0;box-shadow:inset 0 -1px 0 var(--border);background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -4603,9 +4613,10 @@ body:has(#evFormOv.open) .tasks-fab{visibility:hidden}
 .rut-addition-sheet>.ev-form-handle,.rut-addition-sheet>.rut-history-head{flex-shrink:0}
 .rut-addition-body{flex:1;min-height:0;overflow-y:auto}
 .rut-addition-body>.rut-recovery-confirm{width:100%;margin-top:12px}
-.ev-up-filters:has(#evBdayAdd){grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);padding:2px}
-.ev-up-filters:has(#evBdayAdd){position:relative}
-.ev-up-filters #evBdayAdd{position:absolute;left:calc(50vw - 16px);top:50%;transform:translate(-50%,-50%);margin:0}
+/* v609: Añadir centrado entre el VIP y «Próximos eventos», con su mismo alto. */
+.ev-up-filters:has(#evBdayAdd){grid-template-columns:auto minmax(0,1fr) auto;padding:2px}
+.ev-up-filters #evBdayAdd{grid-column:2;justify-self:center;height:42px;min-height:42px;padding:0 16px;margin:0}
+.ev-up-filters .bday-vip-img{height:34px;width:auto}
 .sy-hdr-right .ev-period-total{position:static}
 .ev-up-filters:has(#evBdayAdd) #evUpBirthdays{grid-column:3;justify-self:end}
 .ev-up-filters .bday-header-vip{min-width:0;font-size:.64rem}
