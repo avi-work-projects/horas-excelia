@@ -396,7 +396,9 @@ function _evMonthRemainingOutline(week,today,last){
   return '<div aria-hidden="true" class="ev-pending-outline'+(starts?' ev-pending-start':'')+(ends?' ev-pending-end':'')+(step?' ev-pending-step':'')+(turn?' ev-pending-turn':'')+'" style="--ev-pending-from:'+(starts?column:0)+';--ev-pending-step:'+step+'">'
     +'<span class="ev-pending-left"></span><span class="ev-pending-right"></span>'
     +(starts?'<span class="ev-pending-top"></span>':'')+(ends?'<span class="ev-pending-fade ev-fade-down ev-fade-l"></span><span class="ev-pending-fade ev-fade-down ev-fade-r"></span>':'')
-    +(step?'<span class="ev-pending-step-edge"></span>':'')+(turn?'<span class="ev-pending-turn-edge"></span>':'')+'</div>';
+    /* v605: el giro hacia arriba va en la misma pieza que la línea horizontal de la semana
+       siguiente; repartido entre dos semanas, cada una se ajustaba al píxel por su lado y no casaban. */
+    +(step?'<span class="ev-pending-step-edge"></span><span class="ev-pending-step-turn"></span>':'')+'</div>';
 }
 /* Meses siguientes: dos líneas por el borde externo de los días; en la primera
    y la última semana, puntos que se desvanecen para indicar que continúa. */

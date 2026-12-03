@@ -29,11 +29,12 @@ for(const width of [320,400,440])test('Un contorno continuo desde hoy, con escal
   expect(Math.abs(first.x-friday.x+3)).toBeLessThan(1);expect(Math.abs(first.y+first.height-second.y)).toBeLessThan(1);
   await expect(outlines.nth(1)).toHaveClass(/ev-pending-step/);
   expect((await outlines.nth(1).locator('.ev-pending-step-edge').boundingBox()).width).toBeCloseTo(first.x-second.x-4,0);
-  await expect(outlines.first().locator('.ev-pending-turn-edge')).toHaveCSS('border-bottom-right-radius','6px');
+  /* v605: el giro va en la pieza de la semana siguiente, junto a su línea horizontal. */await expect(outlines.nth(1).locator('.ev-pending-step-turn')).toHaveCSS('border-bottom-right-radius','6px');
   await expect(outlines.nth(1).locator('.ev-pending-step-edge')).toHaveCSS('border-top-left-radius','6px');
-  const turn=await outlines.first().locator('.ev-pending-turn-edge').boundingBox(),step=await outlines.nth(1).locator('.ev-pending-step-edge').boundingBox();
+  const turn=await outlines.nth(1).locator('.ev-pending-step-turn').boundingBox(),wall=await outlines.first().locator('.ev-pending-left').boundingBox(),step=await outlines.nth(1).locator('.ev-pending-step-edge').boundingBox();
   expect(Math.abs(turn.y+turn.height-step.y-2)).toBeLessThan(1);
   expect(Math.abs(step.x+step.width-turn.x-2)).toBeLessThan(1);
+  expect(Math.abs(wall.y+wall.height-turn.y)).toBeLessThan(.6);expect(Math.abs(wall.x+wall.width-turn.x-turn.width)).toBeLessThan(.6);
   await expect(outlines.nth(1)).toHaveCSS('border-top-width','0px');await expect(outlines.nth(1)).toHaveCSS('border-bottom-width','0px');
   const sunday=await page.locator('.ev-cell[data-ds="2026-09-06"]').boundingBox();expect(Math.abs(last.y+last.height-sunday.y-sunday.height-3)).toBeLessThan(1);
   await expect(outlines.last().locator('.ev-pending-fade')).toHaveCount(2);await expect(outlines.last().locator('.ev-pending-bottom')).toHaveCount(0);

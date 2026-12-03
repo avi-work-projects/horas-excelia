@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v605 — Iconos de transporte aprobados en Ida y vuelta';
+var APP_VERSION = 'v606 — Giro del contorno verde del mes sin escalón';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

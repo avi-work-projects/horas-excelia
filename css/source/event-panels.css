@@ -53,7 +53,7 @@
 /* El escalón tiene un giro exterior a la izquierda y uno interior junto a hoy. Va 1 px más abajo
    que el borde de la semana: así tapa entero el borde superior de los días y no asoma un pico gris en el giro. */
 .ev-pending-outline>.ev-pending-step-edge{left:0;top:1px;width:calc(var(--ev-pending-step) * (100% - 4px) / 7 - 4px);height:8px;border-width:2px 0 0 2px;border-radius:6px 0 0 0}
-.ev-pending-outline>.ev-pending-turn-edge{left:-6px;bottom:-3px;width:8px;height:8px;border-width:0 2px 2px 0;border-radius:0 0 6px 0}
+.ev-pending-outline>.ev-pending-step-turn{left:calc(var(--ev-pending-step) * (100% - 4px) / 7 - 6px);top:-6px;width:8px;height:9px;border-width:0 2px 2px 0;border-radius:0 0 6px 0}
 /* Barras multi-día: 65% de la celda, centradas verticalmente, encima de números */
 .ev-bars-row{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;position:absolute;top:19px;left:0;right:0;bottom:4px;z-index:3;pointer-events:none;grid-auto-rows:1fr;align-items:center}
 /* La geometria de las barras se calcula por tramo en _evBarSegmentStyle:

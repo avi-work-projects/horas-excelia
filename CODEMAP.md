@@ -222,10 +222,10 @@
 
 **Funciones:** refreshCalendarDate:8 · initCalendarDateRefresh:14 · resume:16 · _switchEvView:28 · openEvents:46 · closeEvents:56 · openEventsAt:63 · refreshEvents:70 · bindEvYearHeader:91 · setYear:96 · bindEvEvents:108 · _bindEvNav:118 (!202) · _scrollWeekToMonth:127 · _scrollWeekToToday:174 · doScroll:184 · _bindEvCal:320 (!93) · evLayoutWeekTitles:413 · evLayoutMonthDayTitles:437 · _bindEvMonthDayTitles:450 · layout:454 · _bindEvWeekTitleBackground:462 · update:468 · schedule:469 · evFilterCategories:474 · evFilterCategoryFor:483 · evListFilterLabel:484 · evListFilterMatches:492 · evToggleListFilter:498 · openEvTypeFilter:510 · isSelected:512 · option:513 · close:522 · paint:525 · _bindEvListas:529 (!122) · apply:639 · _bindEvGestos:651 · _evSwipeUpcoming:664 · _evSwipeBodas:671 · _evSwipeRutinas:678
 
-### js/events-cal.js  _(412 líneas)_
+### js/events-cal.js  _(414 líneas)_
 **Estado global:** DN7:33
 
-**Funciones:** _renderEvCalMonth:14 (!180) · _renderEvMonthCard:194 (!164) · _renderEvAnnual:358 · _renderEvQuad:367 · _evMonthRemainingOutline:389 · _evMonthRailOutline:403 · renderEvCalMonth:409 · renderEvAnnual:410 · renderEvQuad:411
+**Funciones:** _renderEvCalMonth:14 (!180) · _renderEvMonthCard:194 (!164) · _renderEvAnnual:358 · _renderEvQuad:367 · _evMonthRemainingOutline:389 · _evMonthRailOutline:405 · renderEvCalMonth:411 · renderEvAnnual:412 · renderEvQuad:413
 
 ### js/events-calendar-export.js  _(230 líneas)_
 **Estado global:** EV_CAL_EXPORT:3 · EV_ICS_KEY:4 · EV_ICS_UPPER_KEY:5 · EV_ICS_NOTES_KEY:6 · EV_ICS_AUTHOR_KEY:7
