@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v606 — Giro del contorno verde del mes sin escalón';
+var APP_VERSION = 'v607 — Símbolos de transporte junto a la hora en la ficha';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){
