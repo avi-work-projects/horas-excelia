@@ -19,6 +19,8 @@ function _evFormTypeUI(form,kind,type){
   Object.keys(blocks).forEach(function(id){var el=_evFormEl(form,id);if(el)el.style.display=blocks[id]?'block':'none';});
   /* Monitoring elige semana y días: sin fechas ni horas sueltas */
   var lead=form.root.querySelector('.ev-form-lead');if(lead)lead.classList.toggle('no-schedule',!!blocks.evFMonBox);
+  /* v610: «Otros» puntual se queda en el paso 1 (Multidía); color y forma salen ya ahí. */
+  var sheet=form.root.querySelector('.ev-event-form-sheet');if(sheet)sheet.toggleAttribute('data-extras-first',key==='puntual|Otros');
   _evFormScheduleState(form);
 }
 function _bindEvFormTypes(form){
@@ -38,6 +40,7 @@ function _bindEvFormTypes(form){
       _evFormSuggestTitle(form,type);
       updateEvQuickPlan(form,type);
       _evFormAfterType(form,kind,type);
+      if(evTypeKey(kind,type)==='puntual|Otros'){var extras=_evFormEl(form,'evFOtrosExtras');if(extras&&extras.scrollIntoView)requestAnimationFrame(function(){extras.scrollIntoView({block:'end',behavior:'smooth'});});}
     });
   });
 }

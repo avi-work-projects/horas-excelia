@@ -660,10 +660,31 @@ var EV_HALO_PAD=4;
    algún día y sus franjas verticales se solapan; compartir días sin tocarse no cuenta. */
 /* Rectángulos (en columnas y % de alto de la fila) donde el trozo «tr» de la barra
    «it» queda sobre una barra más gruesa. Solo ahí va la línea blanca de separación. */
+/* v610: entre dos barras del mismo grosor, la más corta (la que queda encajada en la
+   otra, que se escalona a su alrededor) lleva también la línea; si no, se fundían. */
+function _evBarEvDays(ev){return Math.round((new Date(ev.end||ev.start)-new Date(ev.start))/86400000);}
+function _evBarHaloSame(it,other){
+  if(EV_BAR_RANK[evBarSize(other.ev)]!==EV_BAR_RANK[evBarSize(it.ev)])return false;
+  var a=_evBarEvDays(it.ev),b=_evBarEvDays(other.ev);
+  return a<b||(a===b&&String(it.ev.id)>String(other.ev.id));
+}
 function _evBarHaloRects(it,tr,lista,annual){
   var ea=_evItemExtent(it,tr,annual),rects=[];
   lista.forEach(function(other){
-    if(other===it||EV_BAR_RANK[evBarSize(other.ev)]<=EV_BAR_RANK[evBarSize(it.ev)]||other.cs>tr.ce||other.ce<tr.cs)return;
+    if(other===it||other.cs>tr.ce+1||other.ce<tr.cs-1)return;
+    if(_evBarHaloSame(it,other)){
+      /* Mismo grosor: van en franjas contiguas. La línea rodea la barra por donde la otra
+         la toca (encima y a los lados), sin bajar por debajo de la base común. */
+      var top=Infinity,bottom=-Infinity;
+      _evBarSegments(other,lista,null).forEach(function(b){
+        if(b.cs>tr.ce+1||b.ce<tr.cs-1)return;
+        var eb=_evItemExtent(other,b,annual);if(Math.min(ea.bottom,eb.bottom)-Math.max(ea.top,eb.top)<=-EV_HALO_PAD)return;
+        top=Math.min(top,eb.top);bottom=Math.max(bottom,eb.bottom);
+      });
+      if(top<bottom)rects.push({x0:Math.max(other.cs,tr.cs-.25),x1:Math.min(other.ce+1,tr.ce+1.25),top:top-EV_HALO_PAD,bottom:Math.min(bottom,ea.bottom)});
+      return;
+    }
+    if(EV_BAR_RANK[evBarSize(other.ev)]<=EV_BAR_RANK[evBarSize(it.ev)]||other.cs>tr.ce||other.ce<tr.cs)return;
     _evBarSegments(other,lista,null).forEach(function(b){
       var c0=Math.max(tr.cs,b.cs),c1=Math.min(tr.ce,b.ce);if(c0>c1)return;
       var eb=_evItemExtent(other,b,annual);if(Math.min(ea.bottom,eb.bottom)-Math.max(ea.top,eb.top)<=0)return;
@@ -686,6 +707,8 @@ function _evBarHaloHtml(it,tr,lista,annual,cls,style){
     return '<div class="'+cls+'" aria-hidden="true" style="'+style+';clip-path:inset('+top+' '+right+' '+bottom+' '+left+')"></div>';
   }).join('');
 }
+/* ¿Lleva línea por una barra del mismo grosor? No baja como la que pisa a una más gruesa. */
+function _evBarNextToSame(it,lista){return lista.some(function(o){return o!==it&&o.row>=0&&o.cs<=it.ce&&o.ce>=it.cs&&_evBarHaloSame(it,o);});}
 function _evBarOverThicker(it,lista,annual){
   return lista.some(function(other){
     if(other===it||EV_BAR_RANK[evBarSize(other.ev)]<=EV_BAR_RANK[evBarSize(it.ev)]||other.cs>it.ce||other.ce<it.cs)return false;
@@ -723,7 +746,7 @@ function _evSteppedBar(it,segments,annual,showTitle,week,today){
   /* Recorte exacto con <clipPath> en coordenadas del dibujo (x 0-1000 de la semana, y 0-1000 de la fila):
      un rectángulo por cada zona donde esta barra pisa a otra más gruesa (la franja de la barra de debajo). */
   var halo='';
-  if(it.under&&it._lista){
+  if((it.under||it.haloSame)&&it._lista){
     var rects=[];segments.forEach(function(tr){rects=rects.concat(_evBarHaloRects(it,tr,it._lista,annual));});
     if(rects.length){
       var clipId='evHalo'+(EV_HALO_SEQ++);

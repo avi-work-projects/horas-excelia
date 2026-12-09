@@ -59,7 +59,7 @@ function _renderEvCalMonth(opts){
       /* Título arriba solo si una barra mediana pisa los días donde va el texto (los dos primeros visibles). */
       it.labelTop=evBarSize(it.ev)==='lg'&&wMulti.some(function(other){return evBarSize(other.ev)==='md'&&other.cs<=Math.min(it.cs+1,it.ce)&&other.ce>=it.cs;});
       /* Una barra más fina encima de otra más gruesa baja un poco para cruzar del todo su borde inferior. */
-      it.under=_evBarOverThicker(it,wMulti,false);it._lista=wMulti;
+      it.under=_evBarOverThicker(it,wMulti,false);it.haloSame=!it.under&&_evBarNextToSame(it,wMulti);it._lista=wMulti;
     });
     _evMarcarMitades(wMulti,true);
     var activeRows=0;wMulti.forEach(function(it){if(it.row>=0)activeRows=Math.max(activeRows,it.row+1);});
@@ -173,7 +173,7 @@ function _renderEvCalMonth(opts){
           var med=_evMitadesStyle({cs:tr.cs,ce:tr.ce,
             halfL:it.halfL&&tr.cs===it.cs, halfR:it.halfR&&tr.ce===it.ce});
           var past=monitoringBarVeil(ev,_evBarPast({cs:tr.cs,ce:tr.ce,halfL:it.halfL&&tr.cs===it.cs,halfR:it.halfR&&tr.ce===it.ce},wk,today,tr.dentro));
-          if(it.under)h+=_evBarHaloHtml(it,tr,wMulti,false,'ev-bar-halo'+sc,'grid-column:'+(tr.cs+1)+'/'+(tr.ce+2)+';grid-row:'+(it.row+1)+';z-index:'+evBarZ(ev)+med+_evBarSegmentStyle(ev,tr,false,it.under?EV_UNDER_SHIFT:0));
+          if(it.under||it.haloSame)h+=_evBarHaloHtml(it,tr,wMulti,false,'ev-bar-halo'+sc,'grid-column:'+(tr.cs+1)+'/'+(tr.ce+2)+';grid-row:'+(it.row+1)+';z-index:'+evBarZ(ev)+med+_evBarSegmentStyle(ev,tr,false,it.under?EV_UNDER_SHIFT:0));
           h+='<div class="ev-multi-bar '+evBarSizeCls(ev)+(!tr.overlap?' ev-bar-alone':'')+(it.under?' ev-bar-under':'')+(!isEvMultiDayPlan(ev)?' ev-bar-day':'')+sc+past.cls+(it.labelTop?' ev-label-top':'')+'" data-id="'+ev.id+'"'
             +' style="grid-column:'+(tr.cs+1)+'/'+(tr.ce+2)+';grid-row:'+(it.row+1)+';z-index:'+evBarZ(ev)+';border:1.5px solid '+_evBarMutedColor(_dc,tr.dentro)+';background:'+_evBarMutedColor(fakeTrans(_dc,0.65),tr.dentro)+';color:#fff'+med+past.style+_evBarSegmentStyle(ev,tr,false,it.under?EV_UNDER_SHIFT:0)+monitoringBarStyle(ev,wk,tr.cs,tr.ce,isMonitoring(ev)?inMCols:tr.dentro,today)+'">'
             +'</div>';
@@ -235,7 +235,7 @@ function _renderEvMonthCard(m,yr,o){
     wMulti.forEach(function(it){
       it.row=0;
       it.labelTop=evBarSize(it.ev)==='lg'&&wMulti.some(function(other){return evBarSize(other.ev)==='md'&&other.cs<=it.ce&&other.ce>=it.cs;});
-      it.under=_evBarOverThicker(it,wMulti,true);it._lista=wMulti;
+      it.under=_evBarOverThicker(it,wMulti,true);it.haloSame=!it.under&&_evBarNextToSame(it,wMulti);it._lista=wMulti;
     });
     _evMarcarMitades(wMulti);
     h+='<div class="ev-annual-week-outer">';
@@ -329,7 +329,7 @@ function _renderEvMonthCard(m,yr,o){
           var med=_evMitadesStyle({cs:tr.cs,ce:tr.ce,
             halfL:it.halfL&&tr.cs===it.cs,halfR:it.halfR&&tr.ce===it.ce});
           var past=_evBarPast({cs:tr.cs,ce:tr.ce,halfL:it.halfL&&tr.cs===it.cs,halfR:it.halfR&&tr.ce===it.ce},wk,today);
-          if(it.under)h+=_evBarHaloHtml(it,tr,wMulti,true,'ev-bar-halo ev-annual-halo'+sc,'grid-column:'+(tr.cs+1)+'/'+(tr.ce+2)+';grid-row:1;z-index:'+evBarZ(it.ev)+med+_evBarSegmentStyle(it.ev,tr,true));
+          if(it.under||it.haloSame)h+=_evBarHaloHtml(it,tr,wMulti,true,'ev-bar-halo ev-annual-halo'+sc,'grid-column:'+(tr.cs+1)+'/'+(tr.ce+2)+';grid-row:1;z-index:'+evBarZ(it.ev)+med+_evBarSegmentStyle(it.ev,tr,true));
           h+='<div class="ev-annual-mbar '+evBarSizeCls(it.ev)+(!tr.overlap?' ev-bar-alone':'')+(it.under?' ev-bar-under':'')+sc+past.cls+(it.labelTop?' ev-label-top':'')+'" data-id="'+it.ev.id+'"'
             +' style="grid-column:'+(tr.cs+1)+'/'+(tr.ce+2)+';grid-row:1'
             +';z-index:'+evBarZ(it.ev)

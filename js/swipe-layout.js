@@ -28,6 +28,9 @@ function swipeLayoutViewport(el,nodes){
   if(el.id==='weeksContainer'){top=Math.max(top,document.querySelector('.header').getBoundingClientRect().bottom);bottom=innerHeight;}
   (whole?scroll:root).querySelectorAll(SWIPE_FIXED_SELECTOR).forEach(function(n){var b=n.getBoundingClientRect();if(b.bottom<=first+.5&&b.bottom>top&&b.top<bottom)top=b.bottom;});
   var tabs=scroll.querySelector(':scope > .econ-sub-tabs,:scope > .boda-sticky-hd .econ-sub-tabs');if(tabs)top=Math.max(top,tabs.getBoundingClientRect().bottom);
+  /* v610: la raya de una cabecera es su sombra de 1 px, por debajo de ella: el marco empieza
+     después para no taparla mientras se desliza (en Económico aparecía y desaparecía). */
+  var hdr=Array.from(document.querySelectorAll('.sy-header')).find(function(n){var b=n.getBoundingClientRect();return b.height>0&&Math.abs(b.bottom-top)<1&&b.left<right&&b.right>left;});if(hdr)top+=1;
   return {left:left,top:top,width:right-left,height:bottom-top,scroll:scroll};
 }
 function swipeLayoutFrame(el,resolve,region,html,kind,seed){

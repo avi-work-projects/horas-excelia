@@ -76,9 +76,11 @@ function renderBodaRecords(all){
    Una línea vertical «Hoy» tras el periodo actual separa lo hecho de lo
    programado; lo futuro va más claro y con contorno discontinuo, también la
    parte aún por llegar de la barra del periodo actual. */
-function bodaScrollBarChart(items,labelOf,color,label){
+/* bandOf (opcional): devuelve el tramo de cada barra (p. ej. su mes); se dibuja una franja
+   bajo las etiquetas con un tramo con topes y su nombre por cada grupo seguido (v610). */
+function bodaScrollBarChart(items,labelOf,color,label,bandOf){
   if(!items.length)return '<div class="sy-note">Sin datos.</div>';
-  var slot=30,bw=20,H=106,PT=26,PB=30,W=items.length*slot,max=1,focus=0;
+  var slot=30,bw=20,H=106,PT=26,PB=bandOf?44:30,W=items.length*slot,max=1,focus=0;
   items.forEach(function(it,i){if(it.value>max)max=it.value;if(it.current)focus=i;});
   var svg='<svg class="boda-scroll-svg" width="'+W+'" height="'+(H+PB)+'" viewBox="0 0 '+W+' '+(H+PB)+'" xmlns="http://www.w3.org/2000/svg">';
   /* Récord: línea discontinua a lo ancho de toda la serie, por detrás de las barras. */
@@ -93,6 +95,14 @@ function bodaScrollBarChart(items,labelOf,color,label){
     svg+='<text x="'+(x+bw/2)+'" y="'+(H+13)+'" text-anchor="middle" font-size="9.5" fill="currentColor"'+(it.current?' font-weight="700"':' fill-opacity=".75"')+'>'+escHtml(l[0])+'</text>';
     if(l[1])svg+='<text x="'+(x+bw/2)+'" y="'+(H+25)+'" text-anchor="middle" font-size="9" font-weight="600" fill="currentColor" fill-opacity=".6">'+escHtml(l[1])+'</text>';
   });
+  if(bandOf){
+    var groups=[];items.forEach(function(it,i){var b=bandOf(it,i),g=groups[groups.length-1];if(!g||g.key!==b.key)groups.push(g={key:b.key,text:b.text,from:i,to:i});else g.to=i;});
+    groups.forEach(function(g){
+      var x0=g.from*slot+3,x1=(g.to+1)*slot-3,y=H+22,mid=(x0+x1)/2;
+      svg+='<path class="boda-band" d="M'+x0+' '+(y-4)+'V'+y+'H'+x1+'V'+(y-4)+'" fill="none" stroke="currentColor" stroke-opacity=".35"/>';
+      if(x1-x0>=24)svg+='<text x="'+mid+'" y="'+(y+13)+'" text-anchor="middle" font-size="9.5" font-weight="600" fill="currentColor" fill-opacity=".75">'+escHtml(g.text)+'</text>';
+    });
+  }
   var cur=items[focus];
   if(cur&&cur.current&&focus<items.length-1){
     var tx=(focus+1)*slot+.5;
@@ -119,7 +129,11 @@ function bodaPadMonths(months){
 function renderBodaHistoryCharts(all,today){
   var months=bodaPadMonths(bodaMonthSeries(all,today)),weeks=bodaWeekSeries(all,today);
   var h=renderStatsCard('Clases por mes',bodaScrollBarChart(months,function(it,i){return [MN_SHORT[it.month],it.month===0||i===0?String(it.year):''];},'#c08a5a','Clases por mes desde la primera clase'));
-  h+=renderStatsCard('Clases por semana',bodaScrollBarChart(weeks,function(it,i){var prev=weeks[i-1];return [it.key.slice(8)+'/'+it.key.slice(5,7),!prev||prev.key.slice(0,4)!==it.key.slice(0,4)?it.key.slice(0,4):''];},'#e879a8','Clases por semana desde la primera clase'));
+  /* Cada semana cuenta en el mes de su jueves (como las semanas ISO); el año va con enero y con el primer tramo. */
+  h+=renderStatsCard('Clases por semana',bodaScrollBarChart(weeks,function(it){return [it.key.slice(8)+'/'+it.key.slice(5,7),''];},'#e879a8','Clases por semana desde la primera clase',function(it,i){
+    var d=new Date(it.key+'T12:00:00');d.setDate(d.getDate()+3);var m=d.getMonth(),y=d.getFullYear();
+    return {key:y+'-'+m,text:MN_SHORT[m]+(m===0||i===0?' '+y:'')};
+  }));
   return h;
 }
 /* Coloca cada gráfico con el periodo actual a la vista, a dos tercios del ancho:

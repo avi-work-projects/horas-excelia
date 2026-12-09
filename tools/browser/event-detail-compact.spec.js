@@ -15,7 +15,7 @@ for(const width of [360,400])test(`fichas compactas del calendario ${width}`,asy
  });
  await page.goto('/');await page.evaluate(()=>closeHomePopup());await page.locator('#eventsBtn').click();await page.locator('#evViewCal').click();
  await page.locator('.ev-cell[data-ds="2026-10-07"] [data-id="management-demo"]').first().click();
- const sheet=page.locator('#evDetailOv .ev-car-sheet');await expect(sheet).toBeVisible();const original=await sheet.boundingBox();expect(original.height).toBeCloseTo(512,0);
+ const sheet=page.locator('#evDetailOv .ev-car-sheet');await expect(sheet).toBeVisible();const original=await sheet.boundingBox();expect(original.height).toBeCloseTo(608,0);
  /* v600: la gestión se marca en una fila más de la ficha (panel con cabecera tintada y filas). */
  const card=page.locator('#evDetailOv .ev-dcard');await expect(card).toHaveCSS('border-top-width','1px');await expect(card).toHaveCSS('border-radius','14px');
  await expect(card.locator('.ev-drow-check .ev-management-check')).toBeVisible();

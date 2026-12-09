@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v609 — Próximos más compacto, menús de rutinas sin textos y Monitoring sin transparencias';
+var APP_VERSION = 'v610 — Barras del mismo grosor separadas, ficha sin scroll y meses bajo las semanas';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){
