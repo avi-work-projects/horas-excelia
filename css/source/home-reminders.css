@@ -100,6 +100,15 @@
 .home-popup-item.warn.urgent strong{color:var(--c-red)}
 .home-warn-icon{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:color-mix(in srgb,var(--warn-tone) 11%,var(--surface));color:var(--warn-tone)}
 .home-warn-icon svg{width:16px;height:16px}
+/* v613: grupo desplegable de avisos (semanas sin enviar): la fila es el resumen y dentro, las fechas. */
+.home-popup-item.warn:has(>.home-warn-group){display:block;padding:0}
+.home-warn-group>summary{display:grid;grid-template-columns:26px minmax(0,1fr) 12px;gap:10px;align-items:center;padding:8px 12px!important;cursor:pointer;list-style:none;background:none;border:0;border-radius:0;box-shadow:none;margin:0;font-weight:400;color:inherit}
+.home-warn-group>summary::-webkit-details-marker,.home-warn-group>summary::before,.home-warn-group>summary::after{display:none}
+.home-warn-group>summary:hover{background:color-mix(in srgb,var(--warn-tone) 5%,transparent)}
+.home-warn-group .home-reminder-toggle{grid-column:3}
+.home-warn-group[open] .home-reminder-toggle .ev-tax-chevron{transform:rotate(225deg);margin:3px 0 0}
+.home-warn-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px 48px}
+.home-warn-chips>span{padding:3px 8px;border:1px solid color-mix(in srgb,var(--warn-tone) 35%,var(--border));border-radius:7px;background:color-mix(in srgb,var(--warn-tone) 7%,var(--surface));font-size:.68rem;font-weight:600;color:var(--text)}
 /* Planes de varios días */
 .home-reminder-plans .home-popup-item{background:var(--surface)}
 @media(max-width:360px){#homePopupContent{padding:12px}.home-reminder-meta{gap:6px}.home-reminder-when{font-size:.6rem}.home-reminder-row{gap:3px 8px}}

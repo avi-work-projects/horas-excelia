@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v612 — Meses de Clases por semana en franjas de fondo';
+var APP_VERSION = 'v613 — Agenda legible, semanas sin enviar juntas y Mover solo al marcar';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){
@@ -219,6 +219,15 @@ function saveEconYear(y){
 // que VISUALMENTE parece alpha% sobre negro (oscurece el color original).
 // Así las barras de eventos actúan como "pegatina": tapan lo de abajo
 // pero se ven más oscuras/mezcladad con el fondo, no hay sangrado de color.
+/* v613: tinta legible sobre un fondo de color: casi negro en los rellenos claros (lima,
+   celeste, amarillo, pastel), donde el blanco no se leía; blanco en el resto, como siempre. */
+var INK_DARK='#1f2430',INK_LIGHT_BG=.4;
+function inkOn(hex){
+  var m=/^#?([0-9a-f]{6})$/i.exec(String(hex||'').trim());if(!m)return '#fff';
+  var n=parseInt(m[1],16),c=[n>>16&255,n>>8&255,n&255].map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);});
+  var L=.2126*c[0]+.7152*c[1]+.0722*c[2];
+  return L>INK_LIGHT_BG?INK_DARK:'#fff';
+}
 function fakeTrans(hex,alpha){
   hex=hex.replace('#','');
   if(hex.length===3)hex=hex[0]+hex[0]+hex[1]+hex[1]+hex[2]+hex[2];

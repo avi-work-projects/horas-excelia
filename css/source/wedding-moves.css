@@ -186,7 +186,7 @@
 .ev-alarm-pre-btn span{font-size:.68rem;font-family:var(--mono);opacity:.8}
 .ev-alarm-pre-btn.on{border-color:var(--accent);background:var(--accent-glow);color:var(--accent-bright);font-weight:600}
 /* Agenda semanal: hora y sala de los ensayos + continuacion de un mes anterior */
-.ev-wk-chip-meta{font-size:.62rem;opacity:.85;margin-left:6px;font-family:var(--mono);white-space:nowrap;flex:0 0 auto;color:#fff}
+.ev-wk-chip-meta{font-size:.62rem;opacity:.85;margin-left:6px;font-family:var(--mono);white-space:nowrap;flex:0 0 auto;color:var(--chip-ink,#fff)}
 .ev-wk-multi-cont{opacity:.85}
 .ev-wk-multi-from{font-size:.62rem;opacity:.75;margin-left:5px;font-weight:400}
 .boda-mini-btn{border:1px solid var(--border);background:var(--surface2);color:var(--text-muted);border-radius:6px;font-size:.72rem;width:24px;height:24px;line-height:1;cursor:pointer;flex-shrink:0;padding:0}

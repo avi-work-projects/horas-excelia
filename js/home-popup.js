@@ -9,8 +9,14 @@ var HOME_WARN_ICONS={
   wedding:'<circle cx="12" cy="15" r="6"/><path d="m9.5 6 2.5-3 2.5 3-2.5 3z"/>',
   week:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>'
 };
+function homeWarnIconHtml(icon){return '<span class="home-warn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+HOME_WARN_ICONS[icon]+'</svg></span>';}
 function homeWarnHtml(icon,text,urgent){
-  return {type:'warn',urgent:!!urgent,text:'<span class="home-warn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+HOME_WARN_ICONS[icon]+'</svg></span><span class="home-warn-text">'+text+'</span>'};
+  return {type:'warn',urgent:!!urgent,text:homeWarnIconHtml(icon)+'<span class="home-warn-text">'+text+'</span>'};
+}
+/* v613: varios avisos iguales en una sola fila que se despliega con sus fechas en chips
+   (las semanas sin enviar salían una por fila). */
+function homeWarnGroupHtml(icon,text,chips){
+  return {type:'warn',urgent:false,text:'<details class="home-warn-group"><summary>'+homeWarnIconHtml(icon)+'<span class="home-warn-text">'+text+'</span><span class="home-reminder-toggle" aria-hidden="true"><span class="ev-tax-chevron"></span></span></summary><div class="home-warn-chips">'+chips.map(function(c){return '<span>'+escHtml(c)+'</span>';}).join('')+'</div></details>'};
 }
 /* Campana de cada fila: rellena si hay alarma, tachada si no. Abre el panel de alarma de siempre. */
 function homeAlarmBtnHtml(on,name){
@@ -230,12 +236,16 @@ function openHomePopup(force){
     items.push(homeWarnHtml('wedding','<strong>'+escHtml(c.name)+'</strong> boda el '+_bodaFmtCorto(c.weddingDate).slice(4)+' · '+(falta===1?'falta 1 clase':'faltan '+falta+' clases')+' por asignar',true));
   });
   var today=new Date();today.setHours(0,0,0,0);
+  var unsentWeeks=[],unsentLabel=hoursRemoteConfigured()?'sin enviar ni programar':'sin enviar';
   homeSubmissionWarnings(today.getFullYear(),today.getMonth()).forEach(function(row){
     var review=['changed','duplicate','uncertain','draft','unverified','ambiguous-thread'].includes(row.state);
-    var label='Semana del '+fd(row.mon);
     autoKeys.push('week:'+evDk(row.mon)+':'+row.state);
-    items.push(homeWarnHtml('week','<strong>'+label+'</strong> '+(review?'por revisar':hoursRemoteConfigured()?'sin enviar ni programar':'sin enviar'),review));
+    /* Las de revisar siguen sueltas (cada una pide algo); las que solo faltan por enviar, juntas. */
+    if(review)items.push(homeWarnHtml('week','<strong>Semana del '+fd(row.mon)+'</strong> por revisar',true));
+    else unsentWeeks.push(row);
   });
+  if(unsentWeeks.length===1)items.push(homeWarnHtml('week','<strong>Semana del '+fd(unsentWeeks[0].mon)+'</strong> '+unsentLabel));
+  else if(unsentWeeks.length)items.push(homeWarnGroupHtml('week','<strong>'+unsentWeeks.length+' semanas</strong> '+unsentLabel,unsentWeeks.map(function(row){return fd(row.mon);})));
   var birthdays=[];
   bdayItemsInRange(today,-BDAY_RECENT_DAYS,BDAY_RECENT_DAYS+8).forEach(function(it){
     var b=it.b,diff=it.diff,when=diff===0?'Hoy':bdayRelativeLabel(diff);

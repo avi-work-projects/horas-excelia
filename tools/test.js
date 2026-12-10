@@ -623,7 +623,9 @@ REGLAS.push(['inicio: mes y dos semanas extra, dos cumpleaños próximos visible
   ctx.document.getElementById=id=>id==='homePopupContent'?content:id==='homePopup'?{style:{}}:null;
   require('vm').runInContext(fs.readFileSync(path.join(RAIZ,'js/home-popup.js'),'utf8'),ctx);
   const html=content.innerHTML,order=['VipHoy','NormalHoy','VipLejano','SinHoraHoy','TempranoHoy','TardeHoy','SinHoraManana','TempranoManana'];
-  return html.includes('Semana del 07/09</strong> sin enviar')&&html.includes('Semana del 14/09</strong> sin enviar')&&!html.includes('Semana del 21/09</strong> sin enviar')
+  /* v613: las semanas sin enviar van juntas en una fila desplegable, con sus fechas en chips. */
+  const chips=(html.match(/<div class="home-warn-chips">([\s\S]*?)<\/div>/)||['',''])[1];
+  return /semanas<\/strong> sin enviar/.test(html)&&chips.includes('<span>07/09</span>')&&chips.includes('<span>14/09</span>')&&!chips.includes('21/09')
     &&html.indexOf('NormalHoy')<html.indexOf('<div id="homeBirthdayExtra" hidden>')
     &&html.indexOf('<div id="homeBirthdayExtra" hidden>')<html.indexOf('VipLejano')
     &&html.includes('Ver 1 cumpleaños más')&&html.indexOf('homeBirthdayToggle')>html.indexOf('VipLejano')

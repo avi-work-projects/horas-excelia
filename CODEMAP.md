@@ -72,10 +72,10 @@
 
 **Funciones:** saveBodas:18 · bodaPlaceEmoji:39 · bodaPlaceOf:43 · bodaPlaceLabel:48 · bodaNextColor:69 · bodaCouple:77 · bodaSlot:81 · bodaSlotColors:91 · bodaMarkFor:96 · evBodaSvg:102 · bodaClasses:119 · bodaPrimeraClase:123 · bodaClassesOfCouple:127 · bodaEsUltimoEnsayo:131 · bodaUltimoEnsayoHtml:137 · bodaFreeClasses:140 · bodaClaseById:143 · bodaSortClasses:147 · bodaClassesOnDay:154 · bodaNewClass:157 · bodaNormalizeClasses:172 · bodaPlaceForNewOn:209 · bodaDayFull:214 · bodaBulkCreate:218 · bodaProgress:229 · saveBodaClosed:240 · bodaIsClosed:241 · bodaReopenDay:242 · bodaToggleClosed:246 · bodaPendingCount:256 · bodaEff:258 · bodaSetPending:267 · bodaPendingApply:271 · bodaPendingDiscard:294 · _bodaLegendHtml:314 · _renderBodaCalendario:325 (!108) · _renderBodasBody:433 · _bodaCmpFecha:463 · bodaSortOption:477 · openBodaSortPicker:479 · close:490 · bodaFaltaUrgente:495 · bodaFaltaHtml:500 · bodaUrgentCouples:504 · _renderBodaParejas:508 (!82) · _bodaFmt:590 · bodaClassRoHtml:592 · _bodaFmtCorto:606 · _renderBodaClases:613 (!99)
 
-### js/core.js  _(875 líneas)_
-**Estado global:** APP_VERSION:6 · SWIPE_ACTIVE_STOP:22 · NAV_BACK:123 · THEME_STORAGE_KEY:126 · THEME:127 · THEME_LABELS:133 · THEME_META:134 · THEME_SEQUENCE:135 · ACTION_STYLE_KEY:151 · ACTION_STYLE:152 · ECON_YEAR_CONFIG:169 · MN_SHORT:171 · DN5:535 · FESTIVOS_ANIO:739 · HOURS_WEEK_UNLOCKED:749 · NAV_SWITCH_TIMER:856
+### js/core.js  _(884 líneas)_
+**Estado global:** APP_VERSION:6 · SWIPE_ACTIVE_STOP:22 · NAV_BACK:123 · THEME_STORAGE_KEY:126 · THEME:127 · THEME_LABELS:133 · THEME_META:134 · THEME_SEQUENCE:135 · ACTION_STYLE_KEY:151 · ACTION_STYLE:152 · ECON_YEAR_CONFIG:169 · MN_SHORT:171 · INK_DARK:224 · DN5:544 · FESTIVOS_ANIO:748 · HOURS_WEEK_UNLOCKED:758 · NAV_SWITCH_TIMER:865
 
-**Funciones:** normalizeMacroBase:9 · addSwipe:23 · startedInScrollX:30 · startedInPanel:43 · addLongPress:88 · start:92 · move:106 · end:109 · applyTheme:136 · cycleTheme:143 · applyActionStyle:153 · updateThemeBtn:158 · load:176 · save:188 · loadEconYear:193 · saveEconYear:212 · fakeTrans:222 · simpleBarChart:239 · hBarRows:263 · shareOrDownload:280 · fallback:287 · download:288 · dispatchIcon:318 · homeScheduleLabel:319 · renderDocumentIcon:320 · menuTitle:322 · escHtml:328 · mkey:333 · getMonthH:334 · defH:340 · dayH:341 · dayT:342 · dk:343 · fd:344 · ad:345 · fh:346 · fhP:347 · isToday:348 · isPast:349 · wn:350 · weeks:353 · homeSubmissionStatus:367 · homeSubmissionShowsSummary:383 · paintHomeMonthFoot:388 · renderHomeSubmissionStatus:396 · getWD:418 · _toastReset:434 · _toastBindSwipe:444 · end:469 · showToast:487 · sendEmail:514 · editPencilHtml:517 · eyeIconHtml:519 · prohibitionIconHtml:520 · sendManualEmail:521 · buildMailtoBody:534 · render:556 · replaceIfChanged:577 · buildHomeCalendar:585 · openSheet:638 · closeSheet:657 · selectType:663 · contarVacaciones:698 · confirmarCupoVacaciones:711 · contarFestivos:727 · confirmarCupoFestivos:740 · _panelBorrarLuego:770 · _panelCancelarBorrado:781 · abrirPanel:783 · engancharFondo:804 · abrirUnaVez:822 · cerrarPanel:828 · renderNavBar:839 · bindNavBar:846 · navigateMain:858 · open:869
+**Funciones:** normalizeMacroBase:9 · addSwipe:23 · startedInScrollX:30 · startedInPanel:43 · addLongPress:88 · start:92 · move:106 · end:109 · applyTheme:136 · cycleTheme:143 · applyActionStyle:153 · updateThemeBtn:158 · load:176 · save:188 · loadEconYear:193 · saveEconYear:212 · inkOn:225 · fakeTrans:231 · simpleBarChart:248 · hBarRows:272 · shareOrDownload:289 · fallback:296 · download:297 · dispatchIcon:327 · homeScheduleLabel:328 · renderDocumentIcon:329 · menuTitle:331 · escHtml:337 · mkey:342 · getMonthH:343 · defH:349 · dayH:350 · dayT:351 · dk:352 · fd:353 · ad:354 · fh:355 · fhP:356 · isToday:357 · isPast:358 · wn:359 · weeks:362 · homeSubmissionStatus:376 · homeSubmissionShowsSummary:392 · paintHomeMonthFoot:397 · renderHomeSubmissionStatus:405 · getWD:427 · _toastReset:443 · _toastBindSwipe:453 · end:478 · showToast:496 · sendEmail:523 · editPencilHtml:526 · eyeIconHtml:528 · prohibitionIconHtml:529 · sendManualEmail:530 · buildMailtoBody:543 · render:565 · replaceIfChanged:586 · buildHomeCalendar:594 · openSheet:647 · closeSheet:666 · selectType:672 · contarVacaciones:707 · confirmarCupoVacaciones:720 · contarFestivos:736 · confirmarCupoFestivos:749 · _panelBorrarLuego:779 · _panelCancelarBorrado:790 · abrirPanel:792 · engancharFondo:813 · abrirUnaVez:831 · cerrarPanel:837 · renderNavBar:848 · bindNavBar:855 · navigateMain:867 · open:878
 
 ### js/csv-sync.js  _(40 líneas)_
 **Estado global:** CSV_EXPORT_KEY:2 · CSV_WARNED:3
@@ -316,10 +316,10 @@
 
 **Funciones:** homeHourClass:4 · homeMonthHours:5 · renderHomeMonthHours:20 · hours:21 · row:22 · renderHomeMonthSummary:31 · hours:32
 
-### js/home-popup.js  _(283 líneas)_
-**Estado global:** HOME_BIRTHDAYS_OPEN:2 · HOME_REMINDER_EDITING:3 · HOME_WARN_ICONS:6 · HOME_POPUP_AUTO_KEY:203 · HOME_POPUP_AUTO_GAP:204 · HOME_POPUP_KEYS:205
+### js/home-popup.js  _(293 líneas)_
+**Estado global:** HOME_BIRTHDAYS_OPEN:2 · HOME_REMINDER_EDITING:3 · HOME_WARN_ICONS:6 · HOME_POPUP_AUTO_KEY:209 · HOME_POPUP_AUTO_GAP:210 · HOME_POPUP_KEYS:211
 
-**Funciones:** homeReminderColor:4 · homeWarnHtml:12 · homeAlarmBtnHtml:16 · homeReminderEventText:19 · homeReminderNoteHtml:25 · homeReminderEvents:32 · homeReminderTasksHtml:58 · homeReminderCardHtml:65 · homeReminderGroup:75 · homeReminderPendingHtml:78 · homeReminderLargeHtml:83 · homeReminderBirthdaysHtml:98 · homeMonitoringItems:110 · homeReminderMonitoringHtml:119 · homeReminderItemsHtml:123 · closeHomePopup:137 · homeReminderEdit:144 · homeReminderAlarm:156 · homeReminderRefresh:161 · homeReminderSelectEdit:169 · bindHomeReminderEditing:177 · choose:184 · homePopupAutoLast:206 · homePopupAutoAllowed:207 · homePopupAutoMark:217 · openHomePopup:218
+**Funciones:** homeReminderColor:4 · homeWarnIconHtml:12 · homeWarnHtml:13 · homeWarnGroupHtml:18 · homeAlarmBtnHtml:22 · homeReminderEventText:25 · homeReminderNoteHtml:31 · homeReminderEvents:38 · homeReminderTasksHtml:64 · homeReminderCardHtml:71 · homeReminderGroup:81 · homeReminderPendingHtml:84 · homeReminderLargeHtml:89 · homeReminderBirthdaysHtml:104 · homeMonitoringItems:116 · homeReminderMonitoringHtml:125 · homeReminderItemsHtml:129 · closeHomePopup:143 · homeReminderEdit:150 · homeReminderAlarm:162 · homeReminderRefresh:167 · homeReminderSelectEdit:175 · bindHomeReminderEditing:183 · choose:190 · homePopupAutoLast:212 · homePopupAutoAllowed:213 · homePopupAutoMark:223 · openHomePopup:224
 
 ### js/home-status.js  _(24 líneas)_
 **Funciones:** homeStatusIcon:2 · homePanelHead:19 · homeActionLabel:22 · homePanelAction:23
@@ -526,10 +526,10 @@
 
 **Funciones:** tasksFloatPosition:6 · tasksDock:17 · tasksUpdateFab:20 · initTasks:28 · end:50 · resize:62 · tasksSetAccessHidden:74 · tasksRestoreAccess:75
 
-### js/tasks-view.js  _(135 líneas)_
+### js/tasks-view.js  _(136 líneas)_
 **Estado global:** TASKS_VIEW:2 · TASKS_ICON:3
 
-**Funciones:** renderTasks:4 · tasksDateLabel:20 · renderTasksList:24 · renderTaskRow:38 · openTasks:55 · closeTasks:63 · tasksKeydown:70 · renderTasksPanel:80 · tasksPerform:102 · tasksRowAction:106 · tasksFocusRow:128 · renderTaskColors:132
+**Funciones:** renderTasks:4 · tasksDateLabel:21 · renderTasksList:25 · renderTaskRow:39 · openTasks:56 · closeTasks:64 · tasksKeydown:71 · renderTasksPanel:81 · tasksPerform:103 · tasksRowAction:107 · tasksFocusRow:129 · renderTaskColors:133
 
 ### js/tasks.js  _(102 líneas)_
 **Estado global:** TASKS_KEY:3 · TASKS_COLORS:4
@@ -1024,7 +1024,7 @@
 **Rangos por prefijo de clase:**
 .boda-asg:101-285 · .boda-det:97-100 · .boda-last:15-18 · .contact-shortcuts:210-213 · .data-actions:134-135 · .energy-bar:86-86 · .energy-caption:2-2 · .energy-choice:12-12 · .energy-compare:128-128 · .energy-contract:4-5 · .energy-cost:82-293 · .energy-coverage:73-73 · .energy-extremes:69-69 · .energy-fee:36-37 · .energy-field:7-7 · .energy-fields:9-9 · .energy-info:57-59 · .energy-inline:79-79 · .energy-legend:87-87 · .energy-metric:120-122 · .energy-metrics:119-119 · .energy-overview:61-63 · .energy-period:64-67 · .energy-price:184-189 · .energy-range:88-88 · .energy-reconciliation:72-72 · .energy-scenario:129-129 · .energy-section:56-56 · .energy-supplier:70-123 · .energy-table:3-3 · .energy-tabs:39-50 · .energy-tariff:75-185 · .energy-tax:68-126 · .energy-vat:124-124 · .energy-window:25-118 · .energy-year:6-94 · .ev-btn:141-141 · .ev-cell:279-280 · .ev-day:281-281 · .ev-io:131-131 · .ev-main:161-162 · .ev-order:235-247 · .ev-routine:231-233 · .ev-routines:225-229 · .ev-stat:214-214 · .ev-stats:215-221 · .ev-type:230-230 · .ev-up:172-266 · .ev-upcoming:170-178 · .ev-wk:16-177 · .imp-mode:108-108 · .imp-preview:109-113 · .nav-bar:136-136 · .rut-addition:250-278 · .rut-bulk:195-200 · .rut-card:155-209 · .rut-day:142-148 · .rut-days:145-145 · .rut-dpick:140-276 · .rut-history:191-206 · .rut-hora:149-152 · .rut-month:199-199 · .rut-recovery:139-139 · .rut-routine:157-157 · .rut-session:138-138 · .rut-time:154-154 · .rut-weekdays:146-146 · .sy-body:168-168 · .sy-hdr:260-260
 
-### css/source/home-reminders.css  _(118 líneas)_
+### css/source/home-reminders.css  _(127 líneas)_
 
 **Secciones:**
 
@@ -1037,11 +1037,12 @@
 - Pendientes: tareas y avisos:80
 - Mis tareas conserva su morado (el de la ventana de tareas): texto, icono, flecha y círculos.:82
 - Acceso cruzado entre Recordatorios y Mis tareas: mismo botón, con el color de la ventana a la que lleva.:83
-- Planes de varios días:103
-- Monitoring: primer panel, en fucsia y con un punto que late en la cabecera.:106
+- v613: grupo desplegable de avisos (semanas sin enviar): la fila es el resumen y dentro, las fechas.:103
+- Planes de varios días:112
+- Monitoring: primer panel, en fucsia y con un punto que late en la cabecera.:115
 
 **Rangos por prefijo de clase:**
-.home-alarm:50-54 · .home-birthday:64-79 · .home-monitoring:109-116 · .home-pending:21-97 · .home-popup:5-100 · .home-reminder:14-108 · .home-task:95-95 · .home-tasks:84-87 · .home-warn:101-102
+.home-alarm:50-54 · .home-birthday:64-79 · .home-monitoring:118-125 · .home-pending:21-97 · .home-popup:5-104 · .home-reminder:14-117 · .home-task:95-95 · .home-tasks:84-87 · .home-warn:101-111
 
 ### css/source/invoices.css  _(127 líneas)_
 
@@ -1094,15 +1095,15 @@
 **Rangos por prefijo de clase:**
 
 
-### css/tasks.css  _(100 líneas)_
+### css/tasks.css  _(101 líneas)_
 
 **Secciones:**
 
 - Tareas globales: estilos aislados de calendarios y pestañas existentes.:1
-- Tarjetas pastel y arrastre con hueco visible.:84
+- Tarjetas pastel y arrastre con hueco visible.:85
 
 **Rangos por prefijo de clase:**
-.home-popup:78-78 · .task-actions:60-63 · .task-colors:90-92 · .task-content:45-47 · .task-date:52-53 · .task-done:48-49 · .task-drag:95-96 · .task-drop:65-66 · .task-editor:57-59 · .task-grip:54-94 · .task-linked:93-93 · .task-more:56-56 · .task-moving:64-64 · .task-row:43-89 · .task-title:46-46 · .tasks-add:38-40 · .tasks-count:17-17 · .tasks-day:50-51 · .tasks-docked:18-19 · .tasks-dragging:97-98 · .tasks-drop:11-15 · .tasks-empty:74-76 · .tasks-fab:4-16 · .tasks-footer:67-68 · .tasks-header:26-31 · .tasks-heading:27-28 · .tasks-list:42-42 · .tasks-move:69-73 · .tasks-open:2-3 · .tasks-overlay:20-24 · .tasks-reminder:79-80 · .tasks-reminders:32-32 · .tasks-sheet:23-25 · .tasks-status:77-77 · .tasks-tabs:34-37
+.home-popup:79-79 · .task-actions:60-63 · .task-colors:91-93 · .task-content:45-47 · .task-date:52-53 · .task-done:48-49 · .task-drag:96-97 · .task-drop:65-66 · .task-editor:57-59 · .task-grip:54-95 · .task-linked:94-94 · .task-more:56-56 · .task-moving:64-64 · .task-row:43-90 · .task-title:46-46 · .tasks-add:38-40 · .tasks-count:17-17 · .tasks-day:50-51 · .tasks-docked:18-19 · .tasks-dragging:98-99 · .tasks-drop:11-15 · .tasks-empty:75-77 · .tasks-fab:4-16 · .tasks-footer:67-69 · .tasks-header:26-31 · .tasks-heading:27-28 · .tasks-list:42-42 · .tasks-move:70-74 · .tasks-open:2-3 · .tasks-overlay:20-24 · .tasks-reminder:80-81 · .tasks-reminders:32-32 · .tasks-sheet:23-25 · .tasks-status:78-78 · .tasks-tabs:34-37
 
 ### css/household.css  _(119 líneas)_
 

@@ -14,7 +14,8 @@ function renderTasks(data,view){
   if(!items.length)h+='<div class="tasks-empty">'+TASKS_ICON+'<strong>'+(view==='pending'?'Todo al día':'Aún no hay tareas completadas')+'</strong><p>'+(view==='pending'?'Anota algo arriba para empezar.':'Marca una tarea cuando la termines.')+'</p></div>';
   h+=renderTasksList(items,view);
   h+='</div><footer class="tasks-footer">';
-  if(view==='pending')h+='<div class="tasks-move-row"><span>'+(checked?checked+' marcada'+(checked===1?'':'s')+' para mover':'')+'</span><button type="button" class="ev-io-btn io-primaria" id="tasksMoveCompleted"'+(!checked?' disabled':'')+'>Mover'+(checked?' ('+checked+')':'')+'</button></div>';
+  /* v613: «Mover» solo aparece con alguna tarea marcada (desactivado no decía nada). */
+  if(view==='pending'&&checked)h+='<div class="tasks-move-row"><span>'+(checked?checked+' marcada'+(checked===1?'':'s')+' para mover':'')+'</span><button type="button" class="ev-io-btn io-primaria" id="tasksMoveCompleted"'+(!checked?' disabled':'')+'>Mover'+(checked?' ('+checked+')':'')+'</button></div>';
   return h+'</footer><div class="tasks-status" id="tasksStatus" role="status" aria-live="polite"></div></section></div>';
 }
 function tasksDateLabel(timestamp,short){

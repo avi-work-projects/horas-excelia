@@ -97,10 +97,11 @@ test('recordatorios agrupados: pendientes primero, símbolos propios y alarmas p
   const before=await page.locator('.home-popup').boundingBox();
   await expect(page.locator('.home-pending-tasks li')).toHaveText(['Comprar pintura','Revisar recibos','Reservar cita']);
   await expect(page.locator('#homeTasksOpen')).toBeVisible();
-  await expect(page.locator('.home-pending-warnings')).toContainText('Semana del 19/10');
-  await expect(page.locator('.home-pending-warnings')).toContainText('Semana del 26/10');
+  /* v613: las semanas sin enviar, en una fila que se despliega con sus fechas. */
+  const weeks=page.locator('.home-warn-group');await expect(weeks.locator('summary')).toContainText('3 semanas sin enviar');
+  await weeks.locator('summary').click();await expect(weeks.locator('.home-warn-chips>span')).toHaveText(['28/09','19/10','26/10']);await weeks.locator('summary').click();
   await expect(page.locator('.home-pending-warnings')).toBeVisible();
-  await expect(page.locator('.home-reminder-pending summary')).toHaveCount(0);
+  await expect(page.locator('.home-reminder-pending summary:not(.home-warn-group>summary)')).toHaveCount(0);
   const trip=page.locator('[data-reminder-id=trip]');await trip.locator('summary').click();
   await expect(trip.locator('.home-reminder-description')).toHaveText(['Paseo por el bosque','Recoger las llaves']);
   expect(await page.locator('.home-popup').boundingBox()).toEqual(before);

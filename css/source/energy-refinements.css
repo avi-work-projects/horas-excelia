@@ -18,7 +18,7 @@
 .boda-last-marker{animation:boda-last-pulse 4s ease-in-out infinite}
 @keyframes boda-last-pulse{0%,72%,100%{filter:opacity(1)}84%{filter:opacity(.25)}}
 @media(prefers-reduced-motion:reduce){.boda-last-marker{animation:none;outline:1px solid #92334d;border-radius:4px}}
-.ev-wk-chip>.boda-last-rehearsal{color:#fff}
+.ev-wk-chip>.boda-last-rehearsal{color:var(--chip-ink,#fff)}
 
 
 /* Ventana energética: cabecera fija, scroll del cuerpo, gráficos de un año. */
