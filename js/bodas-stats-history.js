@@ -76,13 +76,20 @@ function renderBodaRecords(all){
    Una línea vertical «Hoy» tras el periodo actual separa lo hecho de lo
    programado; lo futuro va más claro y con contorno discontinuo, también la
    parte aún por llegar de la barra del periodo actual. */
-/* bandOf (opcional): devuelve el tramo de cada barra (p. ej. su mes); se dibuja una franja
-   bajo las etiquetas con un tramo con topes y su nombre por cada grupo seguido (v610). */
+/* bandOf (opcional): devuelve el tramo de cada barra (p. ej. su mes). Cada grupo seguido lleva
+   su nombre debajo y, uno sí y otro no, una franja de fondo suave de arriba abajo
+   (v611, opción A de Ángel; sustituye los corchetes de v610). */
 function bodaScrollBarChart(items,labelOf,color,label,bandOf){
   if(!items.length)return '<div class="sy-note">Sin datos.</div>';
   var slot=30,bw=20,H=106,PT=26,PB=bandOf?44:30,W=items.length*slot,max=1,focus=0;
   items.forEach(function(it,i){if(it.value>max)max=it.value;if(it.current)focus=i;});
   var svg='<svg class="boda-scroll-svg" width="'+W+'" height="'+(H+PB)+'" viewBox="0 0 '+W+' '+(H+PB)+'" xmlns="http://www.w3.org/2000/svg">';
+  var groups=[];
+  if(bandOf){
+    items.forEach(function(it,i){var b=bandOf(it,i),g=groups[groups.length-1];if(!g||g.key!==b.key)groups.push(g={key:b.key,text:b.text,from:i,to:i});else g.to=i;});
+    /* Franjas por detrás de todo: las barras, cifras y la línea de récord quedan encima. */
+    groups.forEach(function(g,gi){if(gi%2===0)svg+='<rect class="boda-band" x="'+(g.from*slot)+'" y="0" width="'+((g.to-g.from+1)*slot)+'" height="'+(H+PB)+'" fill="currentColor" fill-opacity=".06"/>';});
+  }
   /* Récord: línea discontinua a lo ancho de toda la serie, por detrás de las barras. */
   svg+='<line class="boda-record-line" x1="0" y1="'+PT+'.5" x2="'+W+'" y2="'+PT+'.5" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="4 4"/>';
   items.forEach(function(it,i){
@@ -95,14 +102,10 @@ function bodaScrollBarChart(items,labelOf,color,label,bandOf){
     svg+='<text x="'+(x+bw/2)+'" y="'+(H+13)+'" text-anchor="middle" font-size="9.5" fill="currentColor"'+(it.current?' font-weight="700"':' fill-opacity=".75"')+'>'+escHtml(l[0])+'</text>';
     if(l[1])svg+='<text x="'+(x+bw/2)+'" y="'+(H+25)+'" text-anchor="middle" font-size="9" font-weight="600" fill="currentColor" fill-opacity=".6">'+escHtml(l[1])+'</text>';
   });
-  if(bandOf){
-    var groups=[];items.forEach(function(it,i){var b=bandOf(it,i),g=groups[groups.length-1];if(!g||g.key!==b.key)groups.push(g={key:b.key,text:b.text,from:i,to:i});else g.to=i;});
-    groups.forEach(function(g){
-      var x0=g.from*slot+3,x1=(g.to+1)*slot-3,y=H+22,mid=(x0+x1)/2;
-      svg+='<path class="boda-band" d="M'+x0+' '+(y-4)+'V'+y+'H'+x1+'V'+(y-4)+'" fill="none" stroke="currentColor" stroke-opacity=".35"/>';
-      if(x1-x0>=24)svg+='<text x="'+mid+'" y="'+(y+13)+'" text-anchor="middle" font-size="9.5" font-weight="600" fill="currentColor" fill-opacity=".75">'+escHtml(g.text)+'</text>';
-    });
-  }
+  groups.forEach(function(g){
+    var x0=g.from*slot,x1=(g.to+1)*slot;
+    if(x1-x0>=24)svg+='<text x="'+((x0+x1)/2)+'" y="'+(H+34)+'" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" fill-opacity=".7">'+escHtml(g.text)+'</text>';
+  });
   var cur=items[focus];
   if(cur&&cur.current&&focus<items.length-1){
     var tx=(focus+1)*slot+.5;

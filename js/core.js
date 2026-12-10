@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v611 — Tareas desde ⋯, «Otros» que se pliega y pellizco al Anual';
+var APP_VERSION = 'v612 — Meses de Clases por semana en franjas de fondo';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

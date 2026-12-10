@@ -57,10 +57,10 @@
 
 **Funciones:** bodaLoadConfig:4 · bodaApplyConfig:15 · saveBodaConfig:24 · validateBodaConfig:25 · importBodaConfig:42 · bodaPackOf:58 · bodaDuration:59 · bodaDefaultDuration:60 · bodaDurationOf:61 · bodaConfigUsed:62 · bodaSetCatalogItem:66 · bodaDeleteCatalogItem:75 · bodaTaken:80 · bodaPackStats:85 · bodaTeacherName:97 · bodaTeacherCount:98 · bodaTeacherStats:99 · renderBodaPackStats:105 · renderBodaConfig:123 · openBodaConfig:142 · bindBodaConfig:143 · openBodaCatalogForm:152
 
-### js/bodas-stats-history.js  _(147 líneas)_
-**Estado global:** BODA_MONTHS_MIN:120
+### js/bodas-stats-history.js  _(150 líneas)_
+**Estado global:** BODA_MONTHS_MIN:123
 
-**Funciones:** bodaMonthSeries:9 · bodaWeekSeries:25 · bodaStatsRecords:41 · best:45 · bodaFmtRate:62 · renderBodaRecords:63 · bodaScrollBarChart:81 · bodaPadMonths:121 · renderBodaHistoryCharts:129 · bindBodaHistoryCharts:141
+**Funciones:** bodaMonthSeries:9 · bodaWeekSeries:25 · bodaStatsRecords:41 · best:45 · bodaFmtRate:62 · renderBodaRecords:63 · bodaScrollBarChart:82 · bodaPadMonths:124 · renderBodaHistoryCharts:132 · bindBodaHistoryCharts:144
 
 ### js/bodas-stats-insights.js  _(118 líneas)_
 **Estado global:** BODA_STATS_YEAR:4 · DAYS:102
