@@ -30,7 +30,7 @@ test('editar multidía conserva el resto de notas y el título personalizado',as
   });
   await expect(page.locator('#evFStart')).toBeDisabled();
   await toDetails(page);await page.locator('#evFDayNote').fill('Nueva nota');await toDetails(page);await page.locator('#evFNote').fill('Para todos los días');
-  await page.locator('#evFShapePicker [data-shape="x-outline"]').click();await toDetails(page);await page.locator('#evFSave').click();
+  await toCategory(page);await page.locator('#evFShapePicker [data-shape="x-outline"]').click();await toDetails(page);await page.locator('#evFSave').click();
   await expect(page.locator('#evFWrap')).toHaveCount(0);
   expect(await page.evaluate(()=>EVENTS[0])).toMatchObject({title:'Título propio',shape:'x-outline',dates:['2026-10-08','2026-10-10'],dayNotes:{'2026-10-08':'Nueva nota','2026-10-10':'Nota diez'}});
   await page.getByRole('button',{name:'Deshacer',exact:true}).click();

@@ -43,7 +43,7 @@ test('fiscal consulta, hogar edita y vuelve al mismo detalle conservando la prec
  expect(errors).toEqual([]);
 });
 
-test('acceso de tareas: margen inferior, ocultar por arrastre, persistir y recuperar por gesto',async({page})=>{
+test('acceso de tareas: margen inferior, ocultar por arrastre, persistir y recuperar desde ⋯',async({page})=>{
  await page.goto('/');const fab=page.locator('#tasksFab');
  await fab.click();await page.locator('#tasksNew').fill('Conservar esta tarea');await page.getByRole('button',{name:'Añadir tarea',exact:true}).click();await page.locator('#tasksClose').click();
  async function hide(){
@@ -53,14 +53,18 @@ test('acceso de tareas: margen inferior, ocultar por arrastre, persistir y recup
  }
  const r=await fab.boundingBox(),v=page.viewportSize();expect(v.width-r.x-r.width).toBeGreaterThanOrEqual(16);expect(v.height-r.y-r.height).toBeGreaterThanOrEqual(18);expect(v.height-r.y-r.height).toBeLessThan(50);
  await hide();await page.reload();await page.locator('#homePopupClose').click();await expect(fab).toBeHidden();
- // El gesto no modifica zoom ni tareas; no se cancela la acción nativa del navegador.
+ // v611: un pellizco ya no lo recupera; se vuelve a poner desde el símbolo de tareas del menú ⋯.
  await page.evaluate(()=>{
   function touch(x,id){return new Touch({identifier:id,target:document.body,clientX:x,clientY:300});}
   document.body.dispatchEvent(new TouchEvent('touchstart',{bubbles:true,touches:[touch(100,1),touch(150,2)]}));
   document.body.dispatchEvent(new TouchEvent('touchmove',{bubbles:true,touches:[touch(80,1),touch(170,2)]}));
   document.body.dispatchEvent(new TouchEvent('touchend',{bubbles:true,touches:[]}));
  });
+ await page.waitForTimeout(150);await expect(fab).toBeHidden();
+ await page.locator('#menuBtn').click();const access=page.locator('#settingsTasks');await expect(access).toBeVisible();
+ await access.click();await expect(page.locator('#dataMenu')).not.toHaveClass(/open/);
  await expect(fab).toBeVisible();await expect(fab).toHaveClass(/tasks-docked/);
+ await page.locator('#menuBtn').click();await expect(access).toBeHidden();await page.keyboard.press('Escape');
  await fab.click();await expect(page.locator('.task-title')).toHaveText('Conservar esta tarea');
  await page.locator('#tasksClose').click();await expect(fab).toBeVisible();
  await page.locator('#menuBtn').click();await expect(page.locator('#tasksMenuOpen')).toHaveCount(0);

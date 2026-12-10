@@ -679,7 +679,8 @@ REGLAS.push(['estadisticas WM: la serie incluye hoy, separa lo hecho de lo progr
   return svg.includes('boda-today-line')&&svg.includes('boda-bar-future');
 }]);
 REGLAS.push(['swipe proximos: orden, extremos y modal protegido',function(){
-  const ctx=cargarApp(claves),handlers={},el={addEventListener:(name,fn)=>{handlers[name]=fn;}};
+  /* Se queda con el primer listener de cada evento: el del deslizamiento (el pellizco de v611 va después). */
+  const ctx=cargarApp(claves),handlers={},el={addEventListener:(name,fn)=>{if(!handlers[name])handlers[name]=fn;}};
   require('vm').runInContext(fs.readFileSync(path.join(RAIZ,'js/events-bind.js'),'utf8'),ctx);
   ctx.document.getElementById=id=>id==='eventsOverlay'?el:null;
   ctx.refreshEvents=()=>{};ctx._switchEvView=view=>{ctx.EV_VIEW=view;};

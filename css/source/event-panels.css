@@ -404,7 +404,9 @@
    categoría con «Cambiar ›», los datos y lo propio de la categoría, y «Guardar». */
 .ev-event-form-sheet[data-step=category] :is(.ev-form-cat-summary,.ev-form-lead,.ev-daynote-field,.ev-form-extras,#evFSave){display:none!important}
 .ev-event-form-sheet[data-step=details] :is(.ev-form-cat-step,#evFNext){display:none!important}
-/* v610: con «Otros» puntual, el paso 1 enseña ya el color y la forma del marcador (solo esos dos bloques). */
+/* v610: con «Otros» puntual, el paso 1 enseña ya el color y la forma del marcador (solo esos dos bloques).
+   v611: y el paso 2 ya no los repite (Ángel: no deben mantenerse tras «Continuar»). */
+#evFormOv .ev-event-form-sheet[data-step=details][data-extras-first] :is(#evFColorSection,#evFOtrosExtras){display:none!important}
 #evFormOv .ev-event-form-sheet[data-step=category][data-extras-first] .ev-form-extras{display:block!important}
 #evFormOv .ev-event-form-sheet[data-step=category][data-extras-first] .ev-form-extras>:not(#evFColorSection,#evFOtrosExtras){display:none!important}
 .ev-form-cat-summary{--category-tone:var(--text-muted);display:flex;align-items:center;gap:9px;width:100%;box-sizing:border-box;margin:0 0 14px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--category-tone) 45%,var(--border));border-radius:10px;background:color-mix(in srgb,var(--category-tone) 9%,var(--surface));color:var(--text);font:600 .8rem var(--font);text-align:left;cursor:pointer}

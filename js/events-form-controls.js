@@ -15,13 +15,40 @@ function _evFormTypeUI(form,kind,type){
   var key=evTypeKey(kind,type),picker=form.root.querySelector('.ev-kind-picker');
   if(picker){picker.dataset.curKind=kind;picker.dataset.curType=type;}
   var freeColor=EV_FREE_COLOR[key]&&!(kind==='puntual'&&type==='Otros'&&evOtherShapeColor(form.shape));
+  var sheet=form.root.querySelector('.ev-event-form-sheet'),wasFirst=!!(sheet&&sheet.hasAttribute('data-extras-first')),nowFirst=key==='puntual|Otros';
   var blocks={evFCultureBlock:kind==='puntual'&&type==='Plan cultural',evFTaxBlock:kind==='puntual'&&type==='Presentar Modelo',evFColorSection:freeColor,evFOtrosExtras:EV_FREE_SHAPE[key]||EV_FREE_BARSIZE[key],evFBarBlock:EV_FREE_BARSIZE[key],evFShapeBlock:EV_FREE_SHAPE[key],evFViajeBox:kind==='grande'&&type!=='Monitoring',evFMonBox:kind==='grande'&&type==='Monitoring'};
-  Object.keys(blocks).forEach(function(id){var el=_evFormEl(form,id);if(el)el.style.display=blocks[id]?'block':'none';});
+  function apply(){
+    Object.keys(blocks).forEach(function(id){var el=_evFormEl(form,id);if(el)el.style.display=blocks[id]?'block':'none';});
+    /* v610: «Otros» puntual se queda en el paso 1 (Multidía); color y forma salen ahí (y solo ahí, v611). */
+    if(sheet)sheet.toggleAttribute('data-extras-first',nowFirst);
+  }
+  if(wasFirst!==nowFirst)_evFormExtrasAnimate(form,nowFirst,apply);else apply();
   /* Monitoring elige semana y días: sin fechas ni horas sueltas */
   var lead=form.root.querySelector('.ev-form-lead');if(lead)lead.classList.toggle('no-schedule',!!blocks.evFMonBox);
-  /* v610: «Otros» puntual se queda en el paso 1 (Multidía); color y forma salen ya ahí. */
-  var sheet=form.root.querySelector('.ev-event-form-sheet');if(sheet)sheet.toggleAttribute('data-extras-first',key==='puntual|Otros');
   _evFormScheduleState(form);
+}
+/* v611: color y forma de «Otros» se despliegan y pliegan con suavidad en el paso 1. */
+function _evFormExtrasAnimate(form,show,apply){
+  var sheet=form.root.querySelector('.ev-event-form-sheet'),box=form.root.querySelector('.ev-form-extras');
+  if(form.extrasAnim){form.extrasAnim.cancel();form.extrasAnim=null;}
+  if(!box||!box.animate||!sheet||sheet.dataset.step!=='category'||matchMedia('(prefers-reduced-motion: reduce)').matches){apply();if(box)box.style.overflow='';return;}
+  function done(){box.style.overflow='';form.extrasAnim=null;}
+  box.style.overflow='hidden';
+  if(show){
+    apply();var h=box.offsetHeight;
+    var a=form.extrasAnim=box.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}],{duration:260,easing:'ease-out'});
+    a.onfinish=done;
+  }else{
+    var h2=box.offsetHeight;
+    var b=form.extrasAnim=box.animate([{height:h2+'px',opacity:1},{height:'0px',opacity:0}],{duration:240,easing:'ease-in',fill:'forwards'});
+    b.onfinish=function(){apply();b.cancel();done();};
+  }
+}
+/* v611: pulsar otra vez la categoría elegida la desmarca (solo en el paso 1, que es donde se queda). */
+function _evFormClearType(form){
+  _evFormAll(form,'#evFTypePicker .ev-color-swatch').forEach(function(b){b.classList.remove('selected');});
+  _evFormAll(form,'#evFTypePicker .ev-category-group').forEach(function(g){g.classList.remove('chosen');});
+  _evFormTypeUI(form,_evFormKind(form),'');_evFormPaintSummary(form);
 }
 function _bindEvFormTypes(form){
   bindEvFormMultiday(form);
@@ -32,6 +59,7 @@ function _bindEvFormTypes(form){
   form.root.querySelectorAll('.ev-plan-more').forEach(function(more){more.onclick=function(){openEvPlanPicker(form,more.dataset.picker);};});
   _evFormAll(form,'#evFTypePicker .ev-color-swatch').forEach(function(button){
     button.addEventListener('click',function(){
+      if(button.classList.contains('selected')){_evFormClearType(form);return;}
       _evFormAll(form,'#evFTypePicker .ev-color-swatch').forEach(function(b){b.classList.toggle('selected',b===button);});
       _evFormAll(form,'#evFTypePicker .ev-category-group').forEach(function(g){g.classList.toggle('chosen',g.contains(button));});
       var kind=button.dataset.kind||_evFormKind(form),type=button.dataset.type||'Otros';
@@ -40,7 +68,7 @@ function _bindEvFormTypes(form){
       _evFormSuggestTitle(form,type);
       updateEvQuickPlan(form,type);
       _evFormAfterType(form,kind,type);
-      if(evTypeKey(kind,type)==='puntual|Otros'){var extras=_evFormEl(form,'evFOtrosExtras');if(extras&&extras.scrollIntoView)requestAnimationFrame(function(){extras.scrollIntoView({block:'end',behavior:'smooth'});});}
+      if(evTypeKey(kind,type)==='puntual|Otros'){var extras=_evFormEl(form,'evFOtrosExtras');if(extras&&extras.scrollIntoView)setTimeout(function(){if(button.classList.contains('selected'))extras.scrollIntoView({block:'end',behavior:'smooth'});},280);}
     });
   });
 }

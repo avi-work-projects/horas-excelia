@@ -657,7 +657,23 @@ function _bindEvGestos(){
     if(_evSwipeRutinas(-1)||_evSwipeBodas(-1)||_evSwipeUpcoming(-1))return;
     var b=document.getElementById('evPrev');if(b)b.click();
   });
+  _bindEvPinch(document.getElementById('eventsOverlay'));
   requestAnimationFrame(function(){ _positionEvBright(); });
+}
+/* v611: en Calendario 1 mes o 4 meses, juntar dos dedos (zoom out) abre el Calendario Anual.
+   No cuenta si el gesto empieza dentro de un panel abierto. */
+var EV_PINCH_OUT=0.72;
+function _bindEvPinch(ov){
+  if(!ov||ov._pinchAdded)return;ov._pinchAdded=true;
+  var start=null;
+  function dist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);}
+  ov.addEventListener('touchstart',function(e){
+    start=e.touches.length===2&&(EV_VIEW==='cal'||EV_VIEW==='quad')&&!e.target.closest('.ev-detail-overlay,.ev-form-overlay,.ev-alarm-overlay,.bd-alarm-overlay,.dp-overlay,.imp-mode-ov')?dist(e.touches):null;
+  },{passive:true});
+  ov.addEventListener('touchmove',function(e){
+    if(start&&e.touches.length===2&&dist(e.touches)<start*EV_PINCH_OUT){start=null;var b=document.getElementById('evViewAnnual');if(b)b.click();}
+  },{passive:true});
+  ov.addEventListener('touchend',function(e){if(!e.touches||e.touches.length<2)start=null;},{passive:true});
 }
 
 /* Orden visual de las cuatro subpestañas; no se vuelve al inicio al llegar al borde. */

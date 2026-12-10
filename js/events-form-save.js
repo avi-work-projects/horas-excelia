@@ -118,7 +118,7 @@ function _evFormDelete(form){
 function _bindEvFormActions(form){
   _evFormEl(form,'evFClose').addEventListener('click',function(){
     var sheet=form.root.querySelector('.ev-event-form-sheet');
-    if(sheet&&sheet.dataset.step==='category'&&form.seenDetails){_evFormStep(form,'details');return;}
+    if(sheet&&sheet.dataset.step==='category'&&form.seenDetails&&form.root.querySelector('#evFTypePicker .ev-color-swatch.selected')){_evFormStep(form,'details');return;}
     closeEvForm();
   });
   var del=_evFormEl(form,'evFDel');if(del)del.addEventListener('click',function(){_evFormDelete(form);});

@@ -110,7 +110,10 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .data-menu-item{font-size:.75rem;padding:8px 12px;border-radius:8px;border:none;background:transparent;color:var(--text);cursor:pointer;text-align:left;transition:background .12s;white-space:nowrap;font-family:var(--font)}
 .data-menu-item:hover,.data-menu-item:active{background:var(--surface3)}
 .settings-quick-row{display:flex;align-items:stretch;gap:8px;padding:4px}
-.settings-quick-row>#themeBtn{flex:1;min-width:0}
+.settings-quick-row>#themeBtn{flex:1;min-width:0;padding-left:6px}
+/* v611: con el botón flotante de tareas oculto, su símbolo vuelve a ponerlo (entre el tema y Recordatorios). */
+.settings-quick-row>.settings-tasks-button{min-height:0;width:36px;padding:4px}
+.settings-quick-row>.settings-tasks-button[hidden]{display:none}
 .settings-quick-row>.settings-reminders-button{min-height:0;padding:4px 12px;font-size:.74rem}
 /* Estilo de Editar/Eliminar: dos opciones con vista previa (v575). */
 .app-version-label{font-size:.62rem;color:var(--text-muted);padding:4px 12px 8px;opacity:.55;border-top:1px solid var(--border);margin-top:2px;letter-spacing:.02em}
@@ -2212,7 +2215,9 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
    categoría con «Cambiar ›», los datos y lo propio de la categoría, y «Guardar». */
 .ev-event-form-sheet[data-step=category] :is(.ev-form-cat-summary,.ev-form-lead,.ev-daynote-field,.ev-form-extras,#evFSave){display:none!important}
 .ev-event-form-sheet[data-step=details] :is(.ev-form-cat-step,#evFNext){display:none!important}
-/* v610: con «Otros» puntual, el paso 1 enseña ya el color y la forma del marcador (solo esos dos bloques). */
+/* v610: con «Otros» puntual, el paso 1 enseña ya el color y la forma del marcador (solo esos dos bloques).
+   v611: y el paso 2 ya no los repite (Ángel: no deben mantenerse tras «Continuar»). */
+#evFormOv .ev-event-form-sheet[data-step=details][data-extras-first] :is(#evFColorSection,#evFOtrosExtras){display:none!important}
 #evFormOv .ev-event-form-sheet[data-step=category][data-extras-first] .ev-form-extras{display:block!important}
 #evFormOv .ev-event-form-sheet[data-step=category][data-extras-first] .ev-form-extras>:not(#evFColorSection,#evFOtrosExtras){display:none!important}
 .ev-form-cat-summary{--category-tone:var(--text-muted);display:flex;align-items:center;gap:9px;width:100%;box-sizing:border-box;margin:0 0 14px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--category-tone) 45%,var(--border));border-radius:10px;background:color-mix(in srgb,var(--category-tone) 9%,var(--surface));color:var(--text);font:600 .8rem var(--font);text-align:left;cursor:pointer}

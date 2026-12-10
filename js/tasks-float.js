@@ -20,6 +20,7 @@ function tasksDock(){
 function tasksUpdateFab(){
   var button=document.getElementById('tasksFab');if(!button)return;
   button.hidden=TASKS_OPEN||TASKS_FAB_HIDDEN;
+  var access=document.getElementById('settingsTasks');if(access){access.hidden=!TASKS_FAB_HIDDEN;if(!access.firstChild)access.innerHTML=TASKS_ICON;}
   var n=tasksItems(tasksData(),'pending').length;
   button.setAttribute('aria-label','Mis tareas'+(n?' · '+n+' pendientes':''));
   button.innerHTML=TASKS_ICON+(n?'<span class="tasks-count">'+(n>99?'99+':n)+'</span>':'');
@@ -66,14 +67,9 @@ function initTasks(){
     if(e.key===TASKS_FAB_HIDDEN_KEY){TASKS_FAB_HIDDEN=e.newValue==='1';tasksUpdateFab();}
     if(e.key===TASKS_KEY){tasksUpdateFab();if(TASKS_OPEN)renderTasksPanel();}
   });
-  bindTasksRestoreGesture();
+  /* v611: el acceso oculto vuelve desde ⋯ (antes, con un pellizco en cualquier sitio). */
+  var access=document.getElementById('settingsTasks');
+  if(access)access.onclick=function(){if(typeof closeSettingsMenu==='function')closeSettingsMenu();tasksRestoreAccess();showToast('Mis tareas vuelve a estar a mano','success');};
 }
 function tasksSetAccessHidden(hidden){TASKS_FAB_HIDDEN=hidden;appStorage.setItem(TASKS_FAB_HIDDEN_KEY,hidden?'1':'0');tasksUpdateFab();}
 function tasksRestoreAccess(){tasksSetAccessHidden(false);tasksDock();}
-function bindTasksRestoreGesture(){
-  var initial=null;
-  function distance(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);}
-  document.addEventListener('touchstart',function(e){initial=e.touches.length===2?distance(e.touches):null;},{passive:true,capture:true});
-  document.addEventListener('touchmove',function(e){if(TASKS_FAB_HIDDEN&&initial!==null&&e.touches.length===2&&Math.abs(distance(e.touches)-initial)>8){initial=null;tasksRestoreAccess();}},{passive:true,capture:true});
-  document.addEventListener('touchend',function(){initial=null;},{passive:true,capture:true});
-}

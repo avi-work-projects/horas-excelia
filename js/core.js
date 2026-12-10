@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v610 — Barras del mismo grosor separadas, ficha sin scroll y meses bajo las semanas';
+var APP_VERSION = 'v611 — Tareas desde ⋯, «Otros» que se pliega y pellizco al Anual';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){
@@ -44,6 +44,9 @@ function addSwipe(el, onLeft, onRight){
     while(node&&node!==el){
       if(node.nodeType===1){
         if(node._swipeAdded||(node.hasAttribute&&node.hasAttribute('data-swipe-lock')))return true;
+        /* v611: en una tarjeta de estadísticas con gráfico deslizable, toda la tarjeta (márgenes, título)
+           queda para mover el gráfico: el dedo en el borde cambiaba de subpestaña. */
+        if(node.classList&&node.classList.contains('stats-section')&&node.querySelector('[data-swipe-lock]'))return true;
         var cl=node.classList;
         if(cl&&(cl.contains('ev-detail-overlay')||cl.contains('ev-form-overlay')
               ||cl.contains('ev-alarm-overlay')||cl.contains('bd-alarm-overlay')
