@@ -292,10 +292,11 @@ test('Recordatorios comparte las dos semanas extra y reconoce enviadas y program
   const warnings=page.locator('#homePopupContent');
   await expect(warnings).toContainText('Semana del 15/02');
   await expect(warnings).toContainText('por revisar');
-  await expect(warnings).toContainText('Semana del 01/03');
-  await expect(warnings).toContainText('Semana del 08/03');
-  await expect(warnings).not.toContainText('Semana del 08/02');
-  await expect(warnings).not.toContainText('Semana del 15/03');
+  /* v613: las semanas solo sin enviar van juntas, con sus fechas en chips; la de revisar sigue suelta. */
+  const chips=warnings.locator('.home-warn-group .home-warn-chips>span');
+  await expect(warnings.locator('.home-warn-group summary')).toContainText('3 semanas sin enviar');
+  await expect(chips).toHaveText(['22/02','01/03','08/03']);
+  await expect(warnings).not.toContainText('08/02');await expect(warnings).not.toContainText('15/03');
 });
 
 for(const width of [320,400])test('revisión de horas legible a '+width,async({page,context},info)=>{
