@@ -660,7 +660,7 @@ function _bindEvGestos(){
   _bindEvPinch(document.getElementById('eventsOverlay'));
   requestAnimationFrame(function(){ _positionEvBright(); });
 }
-/* v611/v614: en Calendario 1 mes o 4 meses, juntar dos dedos (zoom out) abre el Calendario Anual.
+/* v611/v614/v615: en Calendario 1 mes o 4 meses, juntar dos dedos (zoom out) abre el Calendario Anual.
    Mientras dura el gesto, el contenido (.sy-body, nunca las cabeceras ni las pestañas) se encoge
    siguiendo a los dedos, así que se puede deshacer antes de soltar; solo al soltar por debajo de
    EV_PINCH_OUT se confirma: el mes se aleja y el Anual entra acercándose desde ese mes.
@@ -668,7 +668,8 @@ function _bindEvGestos(){
 var EV_PINCH_OUT=0.72;
 var EV_PINCH_MIN=0.5;
 function _evPinchReduced(){return typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;}
-function _evPinchLook(ratio){var r=Math.max(EV_PINCH_MIN,Math.min(1.04,ratio));return {scale:r,opacity:Math.max(.55,1-(1-r)*.8)};}
+/* El mes se aleja y se apaga a la vez que el Anual se enfoca (fundido cruzado). */
+function _evPinchLook(ratio){var r=Math.max(EV_PINCH_MIN,Math.min(1.04,ratio)),p=Math.max(0,(1-r)/(1-EV_PINCH_MIN));return {scale:r,opacity:Math.max(.15,1-.85*p)};}
 /* Se escalan los hijos de .sy-body, no la caja: así .sy-body (con scroll) recorta lo que se sale
    y nunca se pinta encima de las pestañas ni de la cabecera. Todos alrededor del mismo punto. */
 function _evPinchTargets(body,x,y){
@@ -682,27 +683,58 @@ function _evPinchAnimate(els,frames,opts,done){
   Promise.all(anims.map(function(a){return a.finished.catch(function(){});})).then(function(){done&&done(anims);});
   return anims;
 }
-/* Entrada del Anual: llega algo más grande y se asienta, centrada en la tarjeta del mes que se veía. */
-function _evPinchEnterAnnual(){
-  var body=document.querySelector('#eventsOverlay .sy-body');if(!body||_evPinchReduced())return;
-  var card=body.querySelector('.ev-annual-month[data-month="'+EV_MONTH+'"]'),br=body.getBoundingClientRect(),x=br.left+br.width/2,y=br.top+br.height/3;
-  if(card){var cr=card.getBoundingClientRect();x=cr.left+cr.width/2;y=cr.top+cr.height/2;}
-  var els=_evPinchTargets(body,x,y);
-  _evPinchAnimate(els,[{transform:'scale(1.6)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:300,easing:'cubic-bezier(.2,.8,.25,1)'},function(){_evPinchClear(els);});
+/* v615: el Anual aparece mientras se pellizca: una copia pintada encima del contenido (el
+   mismo marco de vista previa que el deslizamiento) que llega grande, borrosa y transparente
+   y se va enfocando con el gesto; al soltar se cambia a la vista real sin salto. */
+function _evPinchAnnualFrame(ov,x,y){
+  try{
+    var resolve=swipeContentResolver(ov),nodes=resolve();if(!nodes.length)return null;
+    var region=swipeLayoutViewport(ov,nodes);if(region.width<=0||region.height<=0)return null;
+    var html=swipeWithState({EV_VIEW:'annual',EV_EDIT_MODE:false},function(){return swipeFrame('eventsOverlay',renderEvContent(),'full-overlay');});
+    /* El Anual real abre arriba (EV_SCROLL_RESET): la copia también. */
+    var made=swipeLayoutFrame(ov,resolve,Object.assign({},region,{scroll:{scrollTop:0}}),html,'incoming');
+    if(!made)return null;
+    /* La copia crece al escalar: un marco fijo del tamaño de la zona de contenido la recorta,
+       para que nunca pise las pestañas ni la cabecera. Se escala la copia; el marco no se mueve. */
+    var f=made.frame,clip=document.createElement('div');
+    clip.className='ev-pinch-clip';clip.setAttribute('aria-hidden','true');
+    Object.assign(clip.style,{position:'fixed',left:region.left+'px',top:region.top+'px',width:region.width+'px',height:region.height+'px',overflow:'hidden',pointerEvents:'none',zIndex:f.style.zIndex,contain:'paint'});
+    document.body.appendChild(clip);clip.appendChild(f);
+    Object.assign(f.style,{position:'absolute',left:'0px',top:'0px',borderRadius:'0',transformOrigin:(x-region.left)+'px '+(y-region.top)+'px',willChange:'transform,opacity,filter'});
+    f._clip=clip;
+    return f;
+  }catch(e){return null;}
 }
+function _evPinchDrop(f){if(!f)return;if(f._clip)f._clip.remove();else f.remove();}
+/* Los filtros del Anual (fijos) no van en la copia: entran con un fundido al cambiar de vista. */
+function _evPinchShowControls(){
+  var c=document.querySelector('#eventsOverlay .ev-annual-controls');
+  if(c&&c.animate&&!_evPinchReduced())c.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});
+}
+/* p: 0 al empezar el gesto, 1 al llegar al mínimo. */
+function _evPinchProgress(ratio){return Math.max(0,Math.min(1,(1-ratio)/(1-EV_PINCH_MIN)));}
+function _evPinchAnnualLook(p){return {transform:'scale('+(1.6-.6*p).toFixed(4)+')',opacity:Math.min(1,p*1.15).toFixed(3),filter:'blur('+(6*(1-p)).toFixed(2)+'px)'};}
+function _evPinchFrameSet(f,p){if(!f)return;var l=_evPinchAnnualLook(p);f.style.transform=l.transform;f.style.opacity=l.opacity;f.style.filter=l.filter;}
 function _bindEvPinch(ov){
   if(!ov||ov._pinchAdded)return;ov._pinchAdded=true;
-  var start=null,els=[],ratio=1;
+  var start=null,els=[],ratio=1,frame=null;
   function dist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);}
   function release(){
     if(start===null)return;
-    var list=els,r=ratio;start=null;els=[];ratio=1;
-    var look=_evPinchLook(r),from={transform:'scale('+look.scale+')',opacity:look.opacity};
+    var list=els,r=ratio,f=frame;start=null;els=[];ratio=1;frame=null;
+    var look=_evPinchLook(r),from={transform:'scale('+look.scale+')',opacity:look.opacity},p=_evPinchProgress(r);
     if(r<EV_PINCH_OUT){
-      var go=function(){_evPinchClear(list);var btn=document.getElementById('evViewAnnual');if(btn){btn.click();_evPinchEnterAnnual();}};
-      if(_evPinchReduced()){go();return;}
-      _evPinchAnimate(list,[from,{transform:'scale('+(EV_PINCH_MIN-.1)+')',opacity:0}],{duration:150,easing:'ease-in',fill:'forwards'},function(anims){go();(anims||[]).forEach(function(a){a.cancel();});});
+      var go=function(){
+        _evPinchClear(list);var btn=document.getElementById('evViewAnnual');if(btn){btn.click();_evPinchShowControls();}
+        /* La vista real ya está debajo: se quita la copia en el fotograma siguiente. */
+        if(f)requestAnimationFrame(function(){requestAnimationFrame(function(){_evPinchDrop(f);});});
+      };
+      if(_evPinchReduced()||!f||!f.animate){go();return;}
+      _evPinchAnimate(list,[from,{transform:'scale('+(EV_PINCH_MIN-.1)+')',opacity:0}],{duration:200,easing:'ease-out',fill:'forwards'},null);
+      var a=f.animate([_evPinchAnnualLook(p),_evPinchAnnualLook(1)],{duration:200,easing:'ease-out',fill:'forwards'});
+      a.onfinish=function(){_evPinchFrameSet(f,1);a.cancel();go();list.forEach(function(el){el.getAnimations().forEach(function(x){x.cancel();});});};
     }else{
+      if(f){if(f.animate&&!_evPinchReduced()){var b=f.animate([_evPinchAnnualLook(p),{transform:'scale(1.6)',opacity:0,filter:'blur(6px)'}],{duration:200,easing:'ease-out',fill:'forwards'});b.onfinish=function(){_evPinchDrop(f);};}else _evPinchDrop(f);}
       if(_evPinchReduced()){_evPinchClear(list);return;}
       list.forEach(function(el){el.style.transform='';el.style.opacity='';});
       _evPinchAnimate(list,[from,{transform:'scale(1.015)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:260,easing:'ease-out'},function(){_evPinchClear(list);});
@@ -710,17 +742,20 @@ function _bindEvPinch(ov){
   }
   ov.addEventListener('touchstart',function(e){
     if(e.touches.length!==2)return;
+    if(frame){_evPinchDrop(frame);frame=null;}
     start=null;
     if(!(EV_VIEW==='cal'||EV_VIEW==='quad')||e.target.closest('.ev-detail-overlay,.ev-form-overlay,.ev-alarm-overlay,.bd-alarm-overlay,.dp-overlay,.imp-mode-ov'))return;
     var body=ov.querySelector('.sy-body');if(!body)return;
     body.getAnimations({subtree:true}).forEach(function(a){if(a.effect&&a.effect.getTiming().iterations!==Infinity)a.cancel();});
+    var x=(e.touches[0].clientX+e.touches[1].clientX)/2,y=(e.touches[0].clientY+e.touches[1].clientY)/2;
     start=dist(e.touches);ratio=1;
-    els=_evPinchTargets(body,(e.touches[0].clientX+e.touches[1].clientX)/2,(e.touches[0].clientY+e.touches[1].clientY)/2);
+    els=_evPinchTargets(body,x,y);
+    if(!_evPinchReduced()){frame=_evPinchAnnualFrame(ov,x,y);_evPinchFrameSet(frame,0);}
   },{passive:true});
   ov.addEventListener('touchmove',function(e){
     if(start===null||e.touches.length!==2)return;
     if(e.cancelable)e.preventDefault();
-    ratio=dist(e.touches)/start;_evPinchSet(els,_evPinchLook(ratio));
+    ratio=dist(e.touches)/start;_evPinchSet(els,_evPinchLook(ratio));_evPinchFrameSet(frame,_evPinchProgress(ratio));
   },{passive:false});
   ov.addEventListener('touchend',function(e){if(!e.touches||e.touches.length<2)release();},{passive:true});
   ov.addEventListener('touchcancel',function(){release();},{passive:true});

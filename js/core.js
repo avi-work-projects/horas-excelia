@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v614 — Zoom out animado al Calendario Anual';
+var APP_VERSION = 'v615 — El Anual aparece difuminado mientras se pellizca';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){
