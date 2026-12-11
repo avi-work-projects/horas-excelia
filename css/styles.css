@@ -1553,7 +1553,9 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .ev-annual-controls{padding:6px 10px 4px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:5px}
 /* v617: Anual y 4 meses, con el mismo formato: filtros más pegados a la cabecera y a los meses,
    para que el Anual quepa entero sin scroll en el móvil. */
-.sy-body:has(>.ev-annual-controls){padding-top:6px;padding-bottom:16px;gap:8px}
+.sy-body:has(>.ev-annual-controls){padding-top:6px;padding-bottom:16px;gap:14px}
+/* v618: en 4 meses (tarjetas con año, data-year) los meses bajan algo más: allí se veían pegados. */
+.sy-body:has(>.ev-annual-controls):has(.ev-annual-month[data-year]){gap:22px}
 .ev-annual-view-toggle{display:flex;gap:6px}
 .ev-annual-vt-btn{flex:1;height:28px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text-muted);font-size:.7rem;cursor:pointer;transition:all .15s}
 .ev-annual-vt-btn.active{border-color:var(--accent);background:var(--accent-glow);color:var(--accent-bright)}
