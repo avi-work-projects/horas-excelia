@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v615 — El Anual aparece difuminado mientras se pellizca';
+var APP_VERSION = 'v616 — Botones del Anual también en el pellizco';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

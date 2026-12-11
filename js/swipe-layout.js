@@ -33,7 +33,8 @@ function swipeLayoutViewport(el,nodes){
   var hdr=Array.from(document.querySelectorAll('.sy-header')).find(function(n){var b=n.getBoundingClientRect();return b.height>0&&Math.abs(b.bottom-top)<1&&b.left<right&&b.right>left;});if(hdr)top+=1;
   return {left:left,top:top,width:right-left,height:bottom-top,scroll:scroll};
 }
-function swipeLayoutFrame(el,resolve,region,html,kind,seed){
+/* keep (opcional): selector de elementos fijos que la copia sí enseña (v616: los filtros del Anual al pellizcar). */
+function swipeLayoutFrame(el,resolve,region,html,kind,seed,keep){
   var tree=swipeLayoutClone(seed||document.body);swipeLayoutMerge(tree.body,el,html);
   var nodes=resolve(tree.body),copy=swipeCommonRoot(nodes);if(!copy)return null;
   var frame=document.createElement('div'),scene=document.createElement('div');
@@ -42,7 +43,7 @@ function swipeLayoutFrame(el,resolve,region,html,kind,seed){
   Object.assign(frame.style,{position:'fixed',left:region.left+'px',top:region.top+'px',width:region.width+'px',height:region.height+'px',overflow:'hidden',borderRadius:'16px',pointerEvents:'none',zIndex:String(level+1)});
   Object.assign(scene.style,{position:'absolute',left:-region.left+'px',top:-region.top+'px',width:document.documentElement.clientWidth+'px',height:innerHeight+'px',contain:'layout paint',overflow:'hidden'});
   Object.assign(tree.body.style,{position:'relative',top:-window.scrollY+'px',width:'100%',margin:'0'});tree.body.inert=true;scene.appendChild(tree.body);
-  tree.body.querySelectorAll(SWIPE_FIXED_SELECTOR+',.tasks-fab,.tasks-drop-zone,.toast,.app-update-fab').forEach(function(n){n.style.visibility='hidden';});
+  tree.body.querySelectorAll(SWIPE_FIXED_SELECTOR+',.tasks-fab,.tasks-drop-zone,.toast,.app-update-fab').forEach(function(n){if(keep&&n.matches(keep))return;n.style.visibility='hidden';});
   swipePreviewRoot(frame,copy,el,scene);document.body.appendChild(frame);
   tree.scrolls.forEach(function(s){if(s.node.isConnected){s.node.scrollTop=s.top;s.node.scrollLeft=s.left;}});
   var body=copy.closest('.sy-body');if(body){var tabs=body.querySelector('.econ-sub-tabs');if(tabs){body.style.setProperty('--ev-subtab-h',tabs.offsetHeight+'px');body.style.setProperty('--bday-tabs-height',tabs.offsetHeight+'px');}body.scrollTop=html?(swipeKeepsPreviewScroll(el)?region.scroll.scrollTop:0):region.scroll.scrollTop;}

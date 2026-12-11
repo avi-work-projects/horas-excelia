@@ -689,10 +689,13 @@ function _evPinchAnimate(els,frames,opts,done){
 function _evPinchAnnualFrame(ov,x,y){
   try{
     var resolve=swipeContentResolver(ov),nodes=resolve();if(!nodes.length)return null;
-    var region=swipeLayoutViewport(ov,nodes);if(region.width<=0||region.height<=0)return null;
+    var region=swipeLayoutViewport(ov,nodes);
+    /* v616: la zona empieza justo bajo la cabecera (.sy-body), donde van los botones del Anual. */
+    var body=ov.querySelector('.sy-body');if(body){var br=body.getBoundingClientRect(),top=Math.max(0,br.top);region=Object.assign({},region,{top:top,height:Math.min(innerHeight,br.bottom)-top});}
+    if(region.width<=0||region.height<=0)return null;
     var html=swipeWithState({EV_VIEW:'annual',EV_EDIT_MODE:false},function(){return swipeFrame('eventsOverlay',renderEvContent(),'full-overlay');});
     /* El Anual real abre arriba (EV_SCROLL_RESET): la copia también. */
-    var made=swipeLayoutFrame(ov,resolve,Object.assign({},region,{scroll:{scrollTop:0}}),html,'incoming');
+    var made=swipeLayoutFrame(ov,resolve,Object.assign({},region,{scroll:{scrollTop:0}}),html,'incoming',null,'.ev-annual-controls');
     if(!made)return null;
     /* La copia crece al escalar: un marco fijo del tamaño de la zona de contenido la recorta,
        para que nunca pise las pestañas ni la cabecera. Se escala la copia; el marco no se mueve. */
@@ -706,11 +709,6 @@ function _evPinchAnnualFrame(ov,x,y){
   }catch(e){return null;}
 }
 function _evPinchDrop(f){if(!f)return;if(f._clip)f._clip.remove();else f.remove();}
-/* Los filtros del Anual (fijos) no van en la copia: entran con un fundido al cambiar de vista. */
-function _evPinchShowControls(){
-  var c=document.querySelector('#eventsOverlay .ev-annual-controls');
-  if(c&&c.animate&&!_evPinchReduced())c.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});
-}
 /* p: 0 al empezar el gesto, 1 al llegar al mínimo. */
 function _evPinchProgress(ratio){return Math.max(0,Math.min(1,(1-ratio)/(1-EV_PINCH_MIN)));}
 function _evPinchAnnualLook(p){return {transform:'scale('+(1.6-.6*p).toFixed(4)+')',opacity:Math.min(1,p*1.15).toFixed(3),filter:'blur('+(6*(1-p)).toFixed(2)+'px)'};}
@@ -725,7 +723,7 @@ function _bindEvPinch(ov){
     var look=_evPinchLook(r),from={transform:'scale('+look.scale+')',opacity:look.opacity},p=_evPinchProgress(r);
     if(r<EV_PINCH_OUT){
       var go=function(){
-        _evPinchClear(list);var btn=document.getElementById('evViewAnnual');if(btn){btn.click();_evPinchShowControls();}
+        _evPinchClear(list);var btn=document.getElementById('evViewAnnual');if(btn)btn.click();
         /* La vista real ya está debajo: se quita la copia en el fotograma siguiente. */
         if(f)requestAnimationFrame(function(){requestAnimationFrame(function(){_evPinchDrop(f);});});
       };

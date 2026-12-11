@@ -217,10 +217,10 @@
 
 **Funciones:** evAppearanceDefaults:10 · validateEventAppearance:13 · loadEventAppearance:19 · applyEventAppearance:24 · setEventAppearance:28 · evSymbolStroke:37
 
-### js/events-bind.js  _(785 líneas)_
+### js/events-bind.js  _(783 líneas)_
 **Estado global:** EV_RENDER_DAY:7 · EV_MONTH_TITLE_OBSERVER:449 · EV_PINCH_OUT:668 · EV_PINCH_MIN:669
 
-**Funciones:** refreshCalendarDate:8 · initCalendarDateRefresh:14 · resume:16 · _switchEvView:28 · openEvents:46 · closeEvents:56 · openEventsAt:63 · refreshEvents:70 · bindEvYearHeader:91 · setYear:96 · bindEvEvents:108 · _bindEvNav:118 (!202) · _scrollWeekToMonth:127 · _scrollWeekToToday:174 · doScroll:184 · _bindEvCal:320 (!93) · evLayoutWeekTitles:413 · evLayoutMonthDayTitles:437 · _bindEvMonthDayTitles:450 · layout:454 · _bindEvWeekTitleBackground:462 · update:468 · schedule:469 · evFilterCategories:474 · evFilterCategoryFor:483 · evListFilterLabel:484 · evListFilterMatches:492 · evToggleListFilter:498 · openEvTypeFilter:510 · isSelected:512 · option:513 · close:522 · paint:525 · _bindEvListas:529 (!122) · apply:639 · _bindEvGestos:651 · _evPinchReduced:670 · _evPinchLook:672 · _evPinchTargets:675 · _evPinchSet:678 · _evPinchClear:679 · _evPinchAnimate:680 · _evPinchAnnualFrame:689 · _evPinchDrop:708 · _evPinchShowControls:710 · _evPinchProgress:715 · _evPinchAnnualLook:716 · _evPinchFrameSet:717 · _bindEvPinch:718 · dist:721 · release:722 · go:727 · _evSwipeUpcoming:765 · _evSwipeBodas:772 · _evSwipeRutinas:779
+**Funciones:** refreshCalendarDate:8 · initCalendarDateRefresh:14 · resume:16 · _switchEvView:28 · openEvents:46 · closeEvents:56 · openEventsAt:63 · refreshEvents:70 · bindEvYearHeader:91 · setYear:96 · bindEvEvents:108 · _bindEvNav:118 (!202) · _scrollWeekToMonth:127 · _scrollWeekToToday:174 · doScroll:184 · _bindEvCal:320 (!93) · evLayoutWeekTitles:413 · evLayoutMonthDayTitles:437 · _bindEvMonthDayTitles:450 · layout:454 · _bindEvWeekTitleBackground:462 · update:468 · schedule:469 · evFilterCategories:474 · evFilterCategoryFor:483 · evListFilterLabel:484 · evListFilterMatches:492 · evToggleListFilter:498 · openEvTypeFilter:510 · isSelected:512 · option:513 · close:522 · paint:525 · _bindEvListas:529 (!122) · apply:639 · _bindEvGestos:651 · _evPinchReduced:670 · _evPinchLook:672 · _evPinchTargets:675 · _evPinchSet:678 · _evPinchClear:679 · _evPinchAnimate:680 · _evPinchAnnualFrame:689 · _evPinchDrop:711 · _evPinchProgress:713 · _evPinchAnnualLook:714 · _evPinchFrameSet:715 · _bindEvPinch:716 · dist:719 · release:720 · go:725 · _evSwipeUpcoming:763 · _evSwipeBodas:770 · _evSwipeRutinas:777
 
 ### js/events-cal.js  _(420 líneas)_
 **Estado global:** DN7:33
@@ -502,8 +502,8 @@
 
 **Funciones:** swipeContentDistance:6 · swipePreviewRoot:8 · swipeContentResolver:18 · fixed:24 · content:25 · resolve:32 · swipeContentReset:34 · animateContentSwipe:35
 
-### js/swipe-layout.js  _(53 líneas)_
-**Funciones:** swipeLayoutClone:2 · swipeLayoutMerge:14 · swipeLayoutViewport:23 · swipeLayoutFrame:36
+### js/swipe-layout.js  _(54 líneas)_
+**Funciones:** swipeLayoutClone:2 · swipeLayoutMerge:14 · swipeLayoutViewport:23 · swipeLayoutFrame:37
 
 ### js/swipe-live.js  _(50 líneas)_
 **Funciones:** swipeCommonRoot:2 · createLiveSwipe:5 · pauseMotion:9 · hide:14 · reveal:15 · clear:20 · prepare:24 · move:28 · finish:33
