@@ -217,10 +217,10 @@
 
 **Funciones:** evAppearanceDefaults:10 · validateEventAppearance:13 · loadEventAppearance:19 · applyEventAppearance:24 · setEventAppearance:28 · evSymbolStroke:37
 
-### js/events-bind.js  _(700 líneas)_
-**Estado global:** EV_RENDER_DAY:7 · EV_MONTH_TITLE_OBSERVER:449 · EV_PINCH_OUT:665
+### js/events-bind.js  _(750 líneas)_
+**Estado global:** EV_RENDER_DAY:7 · EV_MONTH_TITLE_OBSERVER:449 · EV_PINCH_OUT:668 · EV_PINCH_MIN:669
 
-**Funciones:** refreshCalendarDate:8 · initCalendarDateRefresh:14 · resume:16 · _switchEvView:28 · openEvents:46 · closeEvents:56 · openEventsAt:63 · refreshEvents:70 · bindEvYearHeader:91 · setYear:96 · bindEvEvents:108 · _bindEvNav:118 (!202) · _scrollWeekToMonth:127 · _scrollWeekToToday:174 · doScroll:184 · _bindEvCal:320 (!93) · evLayoutWeekTitles:413 · evLayoutMonthDayTitles:437 · _bindEvMonthDayTitles:450 · layout:454 · _bindEvWeekTitleBackground:462 · update:468 · schedule:469 · evFilterCategories:474 · evFilterCategoryFor:483 · evListFilterLabel:484 · evListFilterMatches:492 · evToggleListFilter:498 · openEvTypeFilter:510 · isSelected:512 · option:513 · close:522 · paint:525 · _bindEvListas:529 (!122) · apply:639 · _bindEvGestos:651 · _bindEvPinch:666 · dist:669 · _evSwipeUpcoming:680 · _evSwipeBodas:687 · _evSwipeRutinas:694
+**Funciones:** refreshCalendarDate:8 · initCalendarDateRefresh:14 · resume:16 · _switchEvView:28 · openEvents:46 · closeEvents:56 · openEventsAt:63 · refreshEvents:70 · bindEvYearHeader:91 · setYear:96 · bindEvEvents:108 · _bindEvNav:118 (!202) · _scrollWeekToMonth:127 · _scrollWeekToToday:174 · doScroll:184 · _bindEvCal:320 (!93) · evLayoutWeekTitles:413 · evLayoutMonthDayTitles:437 · _bindEvMonthDayTitles:450 · layout:454 · _bindEvWeekTitleBackground:462 · update:468 · schedule:469 · evFilterCategories:474 · evFilterCategoryFor:483 · evListFilterLabel:484 · evListFilterMatches:492 · evToggleListFilter:498 · openEvTypeFilter:510 · isSelected:512 · option:513 · close:522 · paint:525 · _bindEvListas:529 (!122) · apply:639 · _bindEvGestos:651 · _evPinchReduced:670 · _evPinchLook:671 · _evPinchTargets:674 · _evPinchSet:677 · _evPinchClear:678 · _evPinchAnimate:679 · _evPinchEnterAnnual:686 · _bindEvPinch:693 · dist:696 · release:697 · go:702 · _evSwipeUpcoming:730 · _evSwipeBodas:737 · _evSwipeRutinas:744
 
 ### js/events-cal.js  _(420 líneas)_
 **Estado global:** DN7:33

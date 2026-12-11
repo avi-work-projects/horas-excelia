@@ -660,20 +660,70 @@ function _bindEvGestos(){
   _bindEvPinch(document.getElementById('eventsOverlay'));
   requestAnimationFrame(function(){ _positionEvBright(); });
 }
-/* v611: en Calendario 1 mes o 4 meses, juntar dos dedos (zoom out) abre el Calendario Anual.
+/* v611/v614: en Calendario 1 mes o 4 meses, juntar dos dedos (zoom out) abre el Calendario Anual.
+   Mientras dura el gesto, el contenido (.sy-body, nunca las cabeceras ni las pestañas) se encoge
+   siguiendo a los dedos, así que se puede deshacer antes de soltar; solo al soltar por debajo de
+   EV_PINCH_OUT se confirma: el mes se aleja y el Anual entra acercándose desde ese mes.
    No cuenta si el gesto empieza dentro de un panel abierto. */
 var EV_PINCH_OUT=0.72;
+var EV_PINCH_MIN=0.5;
+function _evPinchReduced(){return typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;}
+function _evPinchLook(ratio){var r=Math.max(EV_PINCH_MIN,Math.min(1.04,ratio));return {scale:r,opacity:Math.max(.55,1-(1-r)*.8)};}
+/* Se escalan los hijos de .sy-body, no la caja: así .sy-body (con scroll) recorta lo que se sale
+   y nunca se pinta encima de las pestañas ni de la cabecera. Todos alrededor del mismo punto. */
+function _evPinchTargets(body,x,y){
+  return Array.from(body.children).map(function(el){var r=el.getBoundingClientRect();el.style.transformOrigin=(x-r.left)+'px '+(y-r.top)+'px';el.style.willChange='transform,opacity';return el;});
+}
+function _evPinchSet(els,look){els.forEach(function(el){el.style.transform='scale('+look.scale+')';el.style.opacity=String(look.opacity);});}
+function _evPinchClear(els){(els||[]).forEach(function(el){el.style.transform='';el.style.opacity='';el.style.transformOrigin='';el.style.willChange='';});}
+function _evPinchAnimate(els,frames,opts,done){
+  if(!els.length||!els[0].animate){done&&done();return [];}
+  var anims=els.map(function(el){return el.animate(frames,opts);});
+  Promise.all(anims.map(function(a){return a.finished.catch(function(){});})).then(function(){done&&done(anims);});
+  return anims;
+}
+/* Entrada del Anual: llega algo más grande y se asienta, centrada en la tarjeta del mes que se veía. */
+function _evPinchEnterAnnual(){
+  var body=document.querySelector('#eventsOverlay .sy-body');if(!body||_evPinchReduced())return;
+  var card=body.querySelector('.ev-annual-month[data-month="'+EV_MONTH+'"]'),br=body.getBoundingClientRect(),x=br.left+br.width/2,y=br.top+br.height/3;
+  if(card){var cr=card.getBoundingClientRect();x=cr.left+cr.width/2;y=cr.top+cr.height/2;}
+  var els=_evPinchTargets(body,x,y);
+  _evPinchAnimate(els,[{transform:'scale(1.6)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:300,easing:'cubic-bezier(.2,.8,.25,1)'},function(){_evPinchClear(els);});
+}
 function _bindEvPinch(ov){
   if(!ov||ov._pinchAdded)return;ov._pinchAdded=true;
-  var start=null;
+  var start=null,els=[],ratio=1;
   function dist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);}
+  function release(){
+    if(start===null)return;
+    var list=els,r=ratio;start=null;els=[];ratio=1;
+    var look=_evPinchLook(r),from={transform:'scale('+look.scale+')',opacity:look.opacity};
+    if(r<EV_PINCH_OUT){
+      var go=function(){_evPinchClear(list);var btn=document.getElementById('evViewAnnual');if(btn){btn.click();_evPinchEnterAnnual();}};
+      if(_evPinchReduced()){go();return;}
+      _evPinchAnimate(list,[from,{transform:'scale('+(EV_PINCH_MIN-.1)+')',opacity:0}],{duration:150,easing:'ease-in',fill:'forwards'},function(anims){go();(anims||[]).forEach(function(a){a.cancel();});});
+    }else{
+      if(_evPinchReduced()){_evPinchClear(list);return;}
+      list.forEach(function(el){el.style.transform='';el.style.opacity='';});
+      _evPinchAnimate(list,[from,{transform:'scale(1.015)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:260,easing:'ease-out'},function(){_evPinchClear(list);});
+    }
+  }
   ov.addEventListener('touchstart',function(e){
-    start=e.touches.length===2&&(EV_VIEW==='cal'||EV_VIEW==='quad')&&!e.target.closest('.ev-detail-overlay,.ev-form-overlay,.ev-alarm-overlay,.bd-alarm-overlay,.dp-overlay,.imp-mode-ov')?dist(e.touches):null;
+    if(e.touches.length!==2)return;
+    start=null;
+    if(!(EV_VIEW==='cal'||EV_VIEW==='quad')||e.target.closest('.ev-detail-overlay,.ev-form-overlay,.ev-alarm-overlay,.bd-alarm-overlay,.dp-overlay,.imp-mode-ov'))return;
+    var body=ov.querySelector('.sy-body');if(!body)return;
+    body.getAnimations({subtree:true}).forEach(function(a){if(a.effect&&a.effect.getTiming().iterations!==Infinity)a.cancel();});
+    start=dist(e.touches);ratio=1;
+    els=_evPinchTargets(body,(e.touches[0].clientX+e.touches[1].clientX)/2,(e.touches[0].clientY+e.touches[1].clientY)/2);
   },{passive:true});
   ov.addEventListener('touchmove',function(e){
-    if(start&&e.touches.length===2&&dist(e.touches)<start*EV_PINCH_OUT){start=null;var b=document.getElementById('evViewAnnual');if(b)b.click();}
-  },{passive:true});
-  ov.addEventListener('touchend',function(e){if(!e.touches||e.touches.length<2)start=null;},{passive:true});
+    if(start===null||e.touches.length!==2)return;
+    if(e.cancelable)e.preventDefault();
+    ratio=dist(e.touches)/start;_evPinchSet(els,_evPinchLook(ratio));
+  },{passive:false});
+  ov.addEventListener('touchend',function(e){if(!e.touches||e.touches.length<2)release();},{passive:true});
+  ov.addEventListener('touchcancel',function(){release();},{passive:true});
 }
 
 /* Orden visual de las cuatro subpestañas; no se vuelve al inicio al llegar al borde. */

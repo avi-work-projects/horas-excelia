@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v613 — Agenda legible, semanas sin enviar juntas y Mover solo al marcar';
+var APP_VERSION = 'v614 — Zoom out animado al Calendario Anual';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){
