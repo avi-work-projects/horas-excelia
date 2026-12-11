@@ -680,7 +680,7 @@
 **Rangos por prefijo de clase:**
 .bd-detail:155-161 · .bday-add:108-109 · .bday-alarm:158-158 · .bday-badge:18-27 · .bday-buscar:70-72 · .bday-calendar:7-29 · .bday-cancel:55-56 · .bday-cell:11-111 · .bday-day:160-164 · .bday-detail:147-147 · .bday-filter:151-153 · .bday-group:132-154 · .bday-hdr:6-6 · .bday-header:30-39 · .bday-io:76-92 · .bday-list:42-66 · .bday-month:41-41 · .bday-num:15-15 · .bday-person:150-150 · .bday-search:73-75 · .bday-symbol:2-2 · .bday-upcoming:3-107 · .bday-vip:32-53 · .bday-week:8-10 · .data-btn:5-5 · .ev-btn:4-4 · .ev-cell:112-129 · .ev-io:78-78 · .io-peligro:83-91 · .io-primaria:82-89 · .vip-no:50-51
 
-### css/source/event-calendar.css  _(440 líneas)_
+### css/source/event-calendar.css  _(443 líneas)_
 
 **Secciones:**
 
@@ -719,17 +719,17 @@
 - Botón editar (lápiz) en Anual/Quad — mismo aspecto que la bombilla pequeña de 1-mes/Semanal:280
 - Diagonales en anual/quad: attachment:fixed para que el patrón sea continuo entre celdas:284
 - Festivos/vac en vista anual: borde brillante + relleno suave por día individual:302
-- Dropdown de vista anual:309
-- Cada opción con el color de lo que enseña: puentes, vacaciones, festivos.:319
-- Linea que separa los chips de eventos grandes de los puntuales:324
-- Planes: cuatro accesos y cuadrícula ampliada con confirmación fija.:349
-- Romántico y Cumpleaños, uno al lado del otro.:369
-- La selección pertenece al grupo; el símbolo conserva su color propio.:394
-- Selección rápida visible sin alterar los colores de cada símbolo.:414
-- Formulario de Monitoring: semana y días laborables:432
+- Dropdown de vista anual:312
+- Cada opción con el color de lo que enseña: puentes, vacaciones, festivos.:322
+- Linea que separa los chips de eventos grandes de los puntuales:327
+- Planes: cuatro accesos y cuadrícula ampliada con confirmación fija.:352
+- Romántico y Cumpleaños, uno al lado del otro.:372
+- La selección pertenece al grupo; el símbolo conserva su color propio.:397
+- Selección rápida visible sin alterar los colores de cada símbolo.:417
+- Formulario de Monitoring: semana y días laborables:435
 
 **Rangos por prefijo de clase:**
-.color-row:126-130 · .dp-actions:248-249 · .dp-counter:235-236 · .dp-day:243-247 · .dp-days:242-242 · .dp-grid:237-237 · .dp-handle:230-230 · .dp-hdr:231-231 · .dp-mhdr:240-241 · .dp-mname:239-239 · .dp-month:238-238 · .dp-overlay:225-229 · .dp-sheet:227-228 · .dp-title:232-232 · .dp-yearnav:233-234 · .ev-ann:281-322 · .ev-annual:19-345 · .ev-bar:424-425 · .ev-barsize:198-207 · .ev-birthday:374-374 · .ev-category:103-122 · .ev-chip:331-331 · .ev-color:116-146 · .ev-dates:220-222 · .ev-detail:148-354 · .ev-edit:272-278 · .ev-filter:325-346 · .ev-hora:23-23 · .ev-io:279-279 · .ev-management:192-392 · .ev-monitoring:433-438 · .ev-otros:196-196 · .ev-picker:390-390 · .ev-plan:350-396 · .ev-quad:267-267 · .ev-quick:398-412 · .ev-romantic:362-367 · .ev-sep:54-54 · .ev-shape:208-215 · .ev-tax:405-417 · .ev-title:428-428 · .ev-transport:40-40 · .ev-type:97-416 · .ev-up:8-21 · .ev-upcoming:6-53 · .ev-vd:320-320 · .ev-viaje:25-39 · .ev-wk:41-95 · .monitoring-week:439-439 · .sy-body:59-59 · .sy-puente:2-270
+.color-row:126-130 · .dp-actions:248-249 · .dp-counter:235-236 · .dp-day:243-247 · .dp-days:242-242 · .dp-grid:237-237 · .dp-handle:230-230 · .dp-hdr:231-231 · .dp-mhdr:240-241 · .dp-mname:239-239 · .dp-month:238-238 · .dp-overlay:225-229 · .dp-sheet:227-228 · .dp-title:232-232 · .dp-yearnav:233-234 · .ev-ann:281-325 · .ev-annual:19-348 · .ev-bar:427-428 · .ev-barsize:198-207 · .ev-birthday:377-377 · .ev-category:103-122 · .ev-chip:334-334 · .ev-color:116-146 · .ev-dates:220-222 · .ev-detail:148-357 · .ev-edit:272-278 · .ev-filter:328-349 · .ev-hora:23-23 · .ev-io:279-279 · .ev-management:192-395 · .ev-monitoring:436-441 · .ev-otros:196-196 · .ev-picker:393-393 · .ev-plan:353-399 · .ev-quad:267-267 · .ev-quick:401-415 · .ev-romantic:365-370 · .ev-sep:54-54 · .ev-shape:208-215 · .ev-tax:408-420 · .ev-title:431-431 · .ev-transport:40-40 · .ev-type:97-419 · .ev-up:8-21 · .ev-upcoming:6-53 · .ev-vd:323-323 · .ev-viaje:25-39 · .ev-wk:41-95 · .monitoring-week:442-442 · .sy-body:59-308 · .sy-puente:2-270
 
 ### css/source/navigation-alarms.css  _(121 líneas)_
 
