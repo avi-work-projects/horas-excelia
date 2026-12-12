@@ -49,11 +49,19 @@ async function main(){
     await page.locator('[data-view="general"]').click();
     const generalChanged=needsExport('general',data.scenes.filter(s=>s.layout).map(s=>s.id),['map-general.svg','map-general.png']);
     if(generalChanged){const dl=page.waitForEvent('download');await page.locator('#export').click();writeChanged(path.join(out,'map-general.svg'),fs.readFileSync(await(await dl).path()));}
+    async function exportPng(svgUrl,file){
+      const imagePage=await browser.newPage({deviceScaleFactor:1});
+      try{
+        await imagePage.goto(svgUrl);
+        const size=await imagePage.locator('svg').evaluate(el=>({width:+el.getAttribute('width'),height:+el.getAttribute('height')}));
+        await imagePage.setViewportSize(size);
+        writeChanged(file,await imagePage.screenshot());
+      }finally{await imagePage.close();}
+    }
     // Convertir las mismas láminas exportadas, con capturas incrustadas, a PNG compartibles.
     for(const name of ['general','flow']){
       if(!(name==='general'?generalChanged:flowChanged)){recordExport(name);continue;}updated.push(name);
-      const imagePage=await browser.newPage({viewport:{width:name==='general'?1950:1400,height:1300},deviceScaleFactor:1});
-      await imagePage.goto(url+'/docs/visual-map/map-'+name+'.svg');writeChanged(path.join(out,'map-'+name+'.png'),await imagePage.screenshot());await imagePage.close();recordExport(name);
+      await exportPng(url+'/docs/visual-map/map-'+name+'.svg',path.join(out,'map-'+name+'.png'));recordExport(name);
     }
     // Recorrer todas las secciones y exportar láminas sin la interfaz del visor.
     fs.mkdirSync(path.join(out,'sheets'),{recursive:true});const sheets=[];
@@ -66,8 +74,7 @@ async function main(){
       const image='sheets/'+area.id+'.png';sheets.push({...area,image,scenes:ids});
       if(!needsExport(area.id,ids,[image])){recordExport(area.id);continue;}updated.push(area.id);
       const exported=page.waitForEvent('download');await page.locator('#export').click();const file=await exported;await file.saveAs(path.join(qa,area.id+'.svg'));
-      const p=await browser.newPage({viewport:{width:1500,height:2100}});await p.goto(url+'/test-results/visual-map/'+area.id+'.svg');await p.locator('image').first().waitFor({state:'attached'});
-      const size=await p.locator('svg').evaluate(el=>({width:+el.getAttribute('width'),height:+el.getAttribute('height')}));await p.setViewportSize(size);writeChanged(path.join(out,image),await p.screenshot());await p.close();recordExport(area.id);
+      await exportPng(url+'/test-results/visual-map/'+area.id+'.svg',path.join(out,image));recordExport(area.id);
     }
     writeChanged(path.join(out,'sheets/index.json'),JSON.stringify(sheets,null,2)+'\n');
     // Seguir un enlace entre secciones y volver desde su procedencia.

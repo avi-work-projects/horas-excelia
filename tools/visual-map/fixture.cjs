@@ -2,6 +2,7 @@
 module.exports=function visualFixture(){
   const f=structuredClone(require('../fixture.json'));
   f['excelia-events-v1'].push(
+    {id:'map-monitoring',kind:'grande',type:'Monitoring',title:'Monitoring',start:'2026-08-24',end:'2026-08-28',color:'#ff0f7b',monitoring:{days:['2026-08-24','2026-08-26','2026-08-28']}},
     {id:'map-started',kind:'puntual',type:'Otros',title:'Cita ya iniciada',start:'2026-08-21',end:'2026-08-21',time:'08:00',endTime:'09:00',color:'#537b78'},
     {id:'map-demo',kind:'puntual',type:'Otros',title:'Café de ejemplo',note:'Datos ficticios para revisar la interfaz.',start:'2026-08-21',end:'2026-08-21',color:'#537b78',time:'18:30',endTime:'19:30',shape:'circle'},
     {id:'map-day-plan',kind:'grande',type:'Plan exterior',title:'Plan exterior',start:'2026-08-21',end:'2026-08-21',barSize:'lg',color:'#568600'},
@@ -10,6 +11,7 @@ module.exports=function visualFixture(){
     {id:'map-month-label',kind:'grande',type:'Asturias',title:'Asturias',start:'2026-09-30',end:'2026-10-04',color:'#1d4ed8',note:'Ejemplo ficticio de cambio de mes.',viaje:{ida:{time:'15:00'},vuelta:{time:'18:00'}}},
     {id:'map-label-overlap',kind:'grande',type:'Otros',title:'Plan de ejemplo',start:'2026-10-03',end:'2026-10-04',color:'#c46cab',barSize:'sm'}
   );
+  f['excelia-bodas-v1'].push({id:'map-couple-next-year',name:'Pareja de ejemplo',weddingDate:'2027-01-16',contracted:2,color:'#729d82',createdAt:4000});
   f['excelia-horas-v3'].econYearConfig={'2026':{rate:300,multiRate:false,ratePeriods:[]}};
   // La preparación de octubre en el atlas parte de sus semanas ya enviadas.
   Object.assign(f['excelia-horas-v3'].sent,{'2026-09-28':true,'2026-10-05':true,'2026-10-12':true,'2026-10-19':true,'2026-10-26':true});

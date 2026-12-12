@@ -20,7 +20,9 @@ module.exports=function extend({scenes,edges}){
   get('home').region='body';get('household').region='#householdOverlay .sy-body';get('study').region='#estudioOverlay .sy-body';get('economics').region='#econOverlay .sy-body';
   add('hours','Editar jornada del mes','Inicio','home','#editHoursBtn','#hoursPanel.open',{sources:['js/init.js','js/core.js']});
   add('workday','Ficha de jornada de un día','Inicio','home','.day-cell','#bottomSheet.active',{sources:['js/core.js']});
-  add('reminders','Recordatorios','Inicio','settings','#settingsReminders','#homePopup',{sources:['js/home-popup.js','js/events-picker-color.js','js/events-order.js']});
+  add('reminders','Recordatorios','Inicio','settings','#settingsReminders','#homePopup',{sources:['js/home-popup.js','js/events-picker-color.js','js/events-order.js'],region:'#homePopupContent'});
+  add('week-doubt','Semana en duda','Inicio','home','[data-week-doubt]','#weekDoubtOv.open',{sources:['js/home-week-doubt.js']});
+  add('week-actions','Acciones de una semana enviada','Inicio','home','.home-week-more','.week-actions.expanded',{scroll:true});
   add('hours-export','Exportar horas','Inicio','home','#hoursExportBtn','#hoursCsv',{sources:['js/invoices-ui.js']});
   add('mail-calendar-connect','Correos programados · conectar Kairo','Inicio','home','#hoursCalendarBtn','#invoiceSettingsSave',{sources:['js/mail-calendar.js','js/invoices-ui.js'],region:'.invoice-body',note:'Primera conexión. El calendario privado conectado se muestra en la revisión v529.'});
   add('invoice-config','Configuración de facturas','Inicio','settings','#invoiceSettingsBtn','#invoiceSettingsEdit',{sources:['js/invoices-ui.js','js/invoices.js'],region:'.invoice-body'});
@@ -40,7 +42,11 @@ module.exports=function extend({scenes,edges}){
   add('event-order','Orden de Próximos','Eventos','events','#evUpcomingOrder','#evPlanOrderOv.open',{sources:['js/events-order.js']});
   add('event-new','Nuevo evento','Eventos','events','#evAdd','#evFTitle',{scroll:true,sources:['js/events-form.js','js/events-form-controls.js','js/events-form-schedule.js'],region:'.ev-event-form-body'});
   add('event-new-details','Nuevo evento · nombre, notas y horario','Eventos','event-new',{scroll:'.ev-form-lead'},'#evFTitle',{label:'Deslizar · completar los datos'});
-  add('event-delete','Eliminar evento','Eventos','all-events',{hold:'.ev-list-item[data-id="map-demo"]'},'#evDelOv.open',{sources:['js/events-detail.js'],label:'Pulsación larga del evento'});
+  add('event-large-new','Nuevo evento grande','Eventos','event-new','.ev-kind-btn[data-kind="grande"]','.ev-kind-btn.selected[data-kind="grande"]');
+  add('monitoring','Turno de Monitoring','Eventos','event-large-new','#evFTypePicker [data-type="Monitoring"]','#evFMonWeek',{sources:['js/monitoring.js']});
+  add('monitoring-week','Elegir semana de Monitoring','Eventos','monitoring','#evFMonWeek','#monWkOv.open');
+  add('monitoring-days','Días del turno de Monitoring','Eventos','monitoring-week','#monWkOv .ev-week-outer:has(.ev-cell[data-ds="2026-08-31"])','#evFMonDays [data-mon-day="2026-08-31"]');
+  add('event-delete','Eliminar evento','Eventos','all-events',{hold:'.ev-list-item[data-id="map-demo"]'},'#evDelOv.open',{sources:['js/events-detail.js'],scroll:true,label:'Pulsación larga del evento'});
   add('large-detail','Ficha de evento grande','Eventos','calendar',{click:'.ev-multi-bar[data-id="map-trip"]',position:{x:8,y:8}},'#evDetailOv.open',{sources:['js/events-detail.js','js/events-alarm-policy.js']});
   add('started-detail','Evento ya iniciado','Eventos','calendar','.ev-cell[data-ds="2026-08-21"] [data-id="map-started"]','#evDetailOv.open',{sources:['js/events-detail.js','js/events-alarm-policy.js']});
   add('event-alarm','Alarma de evento','Eventos','day','#evDAlarm','#evAlarmOv.open',{sources:['js/events-detail.js']});
@@ -48,6 +54,7 @@ module.exports=function extend({scenes,edges}){
   add('plan-picker','Selector de planes','Eventos','edit','.ev-plan-more[data-picker="plans"]','#evPlanPickerOv.open',{scroll:true,sources:['js/events-plan-picker.js'],region:'#evPlanPickerOv .ev-plan-options'});
   add('plan-picker-new-plans','Planes · juegos, exterior y deporte','Eventos','plan-picker',{scroll:'#evPlanPickerOv [data-type="Fútbol"]'},'#evPlanPickerOv [data-type="Fútbol"]',{label:'Deslizar · exterior y deporte',region:'#evPlanPickerOv .ev-plan-options'});
   add('plan-picker-romantic','Planes · románticos','Eventos','plan-picker','#evPlanRomantic','#evPlanRomantic:checked',{label:'Marcar Plan romántico',sources:['js/events-plan-picker.js','js/events-picker-color.js'],region:'#evPlanPickerOv .ev-plan-options'});
+  add('plan-picker-birthday','Planes · cumpleaños','Eventos','plan-picker','#evPlanBirthday','#evPlanBirthday:checked',{label:'Marcar Cumpleaños'});
   // Bodas: rutas de consulta y formularios compartidos.
   add('weddings','Consulta de clases','Bodas','events','#evViewBodas','[data-bsub="clases"].active',{sources:['js/bodas.js','js/bodas-bind.js']});
   add('calendar-export','Exportar calendario','Bodas','weddings','#evCalendarExport','#evCalendarExportOv.open',{sources:['js/events-calendar-export.js']});
@@ -55,6 +62,10 @@ module.exports=function extend({scenes,edges}){
   add('wedding-edit','Edición de clases','Bodas','weddings','[data-bmode="editar"]','[data-bmode="editar"].active');
   add('wedding-class','Ficha de clase','Bodas','weddings','.boda-cl-edit','#bodaFormOv.open',{sources:['js/bodas-class-form.js']});
   for(const [id,title,button,ready]of [['wedding-time','Elegir hora de clase','[data-fcampo="hora"]','#bodaTpOv.open'],['wedding-place','Elegir sala','[data-fcampo="sala"]','#bodaPpkOv.open'],['wedding-couple','Elegir pareja','[data-fcampo="pareja"]','#bodaCpkOv.open'],['wedding-duration','Elegir duración','#bodaFormDuration','#bodaDurationOv.open'],['wedding-teachers','Elegir profesores','#bodaFormTeachers','#bodaTeachersOv.open']])add(id,title,'Bodas','wedding-class',button,ready,{sources:['js/bodas-class-form.js','js/bodas-assign.js']});
+  add('wedding-calendar-day','Clases del día en el calendario','Bodas','wedding-calendar','.boda-cal-day[data-ds="2026-08-24"]','.boda-cal-daylist[data-day="2026-08-24"]');
+  add('wedding-calendar-couple','Pareja seleccionada en el calendario','Bodas','wedding-calendar-day','.boda-cal-daylist [data-hl="fx-pareja-1"]','.boda-cal-daylist .boda-cal-pick.on');
+  add('wedding-stats-year','Año de las estadísticas de bodas','Bodas','wedding-stats','#bodaYearBtn','#bodaYearList:not([hidden])',{sources:['js/bodas-stats-insights.js']});
+  add('couple-sort','Ordenar parejas','Bodas','couples','#bodaPSort','#bodaSortOv.open');
   add('couple-card','Pareja desplegada','Bodas','couples','.boda-card-hd','.boda-card.abierta');
   add('couple-form','Ficha de pareja','Bodas','couple-card','.boda-c-edit','#bodaCFormOv.open',{sources:['js/bodas-bind.js'],region:'.ev-fixed-form-body'});
   add('wedding-new','Añadir clase','Bodas','weddings','#bodaAddClass','#bodaFormOv.open',{sources:['js/bodas-class-form.js']});
@@ -66,7 +77,7 @@ module.exports=function extend({scenes,edges}){
   add('birthdays','Próximos cumpleaños','Cumpleaños','events','#evViewBday','#bdViewUpcoming.active',{sources:['js/birthdays-render.js','js/birthdays-bind.js']});
   add('birthday-list','Lista de cumpleaños','Cumpleaños','birthdays','#bdViewList','#bdViewList.active');
   add('birthday-calendar','Calendario de cumpleaños','Cumpleaños','birthdays','#bdViewCal','#bdViewCal.active');
-  add('birthday-day-list','Cumpleaños del día','Cumpleaños','birthday-calendar','[data-bday-day-list]','#bdDayOv.open',{sources:['js/birthdays-render.js','js/birthdays-bind.js'],back:'#bdDayClose'});
+  add('birthday-day-list','Cumpleaños del día','Cumpleaños','birthday-calendar','[data-bday-day-list]','#bdDayOv.open',{sources:['js/birthdays-render.js','js/birthdays-bind.js'],scroll:true,back:'#bdDayClose'});
   add('birthday-day-person','Persona desde el listado del día','Cumpleaños','birthday-day-list','[data-day-person]','#bdDetailOv.open',{sources:['js/birthdays-panels.js']});
   add('birthday-person','Ficha de persona','Cumpleaños','birthday-list','.bday-list-item[data-bday-idx="0"]','#bdDetailOv.open',{sources:['js/birthdays-panels.js']});
   add('birthday-form','Añadir o editar persona','Cumpleaños','birthday-person','#bdDEdit','#bdFormOv.open');
@@ -118,7 +129,12 @@ module.exports=function extend({scenes,edges}){
   }
   // Herramientas y economía/fiscal.
   for(const [id,title,button]of [['study-rate','Calcular tarifa','#ecSubSim'],['study-mortgage','Comparar hipotecas','#ecSubHip'],['study-gas','Comparar gas','#ecSubGas'],['study-electric','Comparar electricidad','#ecSubElect']])add(id,title,'Herramientas','study',button,button+'.active');
-  add('energy-tariff','Editor de tarifa','Herramientas','study-gas','[data-energy-legacy][data-energy-kind="gas"]','#energyTariffOverlay.open',{scroll:true,sources:['js/energy-tariff-editor.js']});
+  get('study-gas').sources=[...get('study-gas').sources,'js/gas-comparator.js','js/electricity-comparator.js','js/electricity-comparator-inputs.js','css/electricity-comparator.css'];
+  add('study-gas--scroll-energy-tariff','Comparar gas · tarjeta de tarifa','Herramientas','study-gas',{scroll:'.gas-comparator .electric-card-toggle'},'.gas-comparator .electric-card-toggle',{label:'Deslizar hasta la tarifa'});
+  add('energy-tariff','Editor de tarifa','Herramientas','study-gas--scroll-energy-tariff',{scroll:'.gas-comparator .electric-extras'},'.gas-comparator .electric-fields',{label:'Deslizar hasta los precios'});
+  add('study-gas-source','Elegir tarifa de gas','Herramientas','study-gas--scroll-energy-tariff','.gas-comparator .electric-source summary','.gas-comparator .electric-source[open]');
+  add('study-gas-result','Resultado de comparar gas','Herramientas','energy-tariff','#estGasCalc','.gas-comparator .electric-results',{scroll:true});
+  add('study-gas-result-detail','Comparación de gas por consumo','Herramientas','study-gas-result',{scroll:'.gas-comparator .electric-results'},'.gas-comparator .electric-results',{label:'Deslizar hasta el resultado'});
   for(const [id,title,button]of [['econ-days','Resumen horas y días','#ecTabDias'],['econ-tax','Análisis gastos y renta','#ecTabGastos'],['econ-personal','Análisis economía personal','#ecTabAnalisis']])add(id,title,'Economía','economics',button,button+'.active');
   add('fiscal','Economía personal','Fiscal','economics','#ecGear','#fiscalTabPersonal.active',{sources:['js/economics-fiscal.js','js/economics-fiscal-bind.js'],region:'#fiscalOverlay .sy-body'});
   for(const [id,title,button]of [['fiscal-expenses','Gastos desgravables','#fiscalTabGastosDesg'],['fiscal-irpf','IRPF y deducciones','#fiscalTabIrpfDeduc'],['fiscal-home','Hipoteca y facturas en consulta','#fiscalTabDespacho']])add(id,title,'Fiscal','fiscal',button,button+'.active');
@@ -137,7 +153,11 @@ module.exports=function extend({scenes,edges}){
   add('tasks-completed','Tareas completadas','Tareas','tasks','[data-tasks-view="done"]','[data-tasks-view="done"].active');
   add('task-edit','Editar tarea y color','Tareas','tasks','.task-more','.task-editor',{label:'⋯ Opciones · editar tarea'});
   add('tasks-selected','Tarea marcada para mover','Tareas','tasks','.task-title','.task-row input:checked',{label:'Pulsar el texto · marcar tarea',sources:['js/tasks-view.js','js/tasks.js']});
-  for(const [id,sources]of [['wedding-stats',['js/bodas-assign.js','js/bodas-config.js']],['routine-stats',['js/rutinas.js']],['event-stats',['js/events-statistics.js']]])get(id).sources=[...new Set([...get(id).sources,...sources,'js/statistics-ui.js'])];
+  edges.push({from:'tasks',to:'reminders',selector:'#tasksReminders',label:'Recordatorios',view:'area'},{from:'reminders',to:'tasks',selector:'#homeTasksOpen',label:'Mis tareas',view:'area'});
+  add('reminder-monitoring-alarm','Alarma del turno de Monitoring','Inicio','reminders','.home-reminder-monitoring [data-reminder-alarm]','#evAlarmOv.open',{sources:['js/monitoring.js','js/events-alarm-policy.js','js/events-detail.js']});
+  add('reminder-birthday-alarm','Alarma de cumpleaños desde Recordatorios','Inicio','reminders','.home-reminder-birthdays [data-reminder-alarm]','#bdAlarmOv.open',{scroll:true,sources:['js/birthdays-panels.js']});
+  add('reminder-event-alarm','Alarma de evento desde Recordatorios','Inicio','reminders','[data-reminder-alarm][aria-label*="Café de ejemplo"]','#evAlarmOv.open',{scroll:true,sources:['js/events-detail.js','js/events-alarm-policy.js']});
+  for(const [id,sources]of [['wedding-stats',['js/bodas-assign.js','js/bodas-config.js','js/bodas-stats-insights.js','js/bodas-stats-history.js']],['routine-stats',['js/rutinas.js']],['event-stats',['js/events-statistics.js']]])get(id).sources=[...new Set([...get(id).sources,...sources,'js/statistics-ui.js'])];
   add('wedding-stats-charts','Estadísticas · meses y semanas','Bodas','wedding-stats',{scroll:'.stats-section:has(h3:text-is("Clases por mes"))'},'.stats-section:has(h3:text-is("Clases por mes"))',{label:'Deslizar · gráficos por período'});
   add('wedding-stats-packs','Estadísticas · distribución y packs','Bodas','wedding-stats-charts',{scroll:'.boda-distribution'},'.boda-distribution',{label:'Deslizar · distribución y extras'});
   add('wedding-stats-teachers','Estadísticas · profesores y reparto','Bodas','wedding-stats-packs',{scroll:'.stats-section:has(h3:text-is("Clases dadas por profesores"))'},'.stats-section:has(h3:text-is("Clases dadas por profesores"))',{label:'Deslizar · profesores y reparto'});
