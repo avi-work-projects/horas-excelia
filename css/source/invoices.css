@@ -13,14 +13,30 @@
 #homeSyncDate:empty,#homeSyncResult:empty{display:none}
 .home-sync-dialog{--sync-tone:var(--home-tone);padding:18px;border-radius:20px}
 .home-sync-dialog header{padding-bottom:14px;border-bottom:1px solid var(--border)}
-.home-sync-dialog h2{color:var(--sync-tone)}
-.home-sync-dialog [data-close-sync]{border:0;background:transparent;font-size:1.1rem}
+.home-sync-dialog h2{grid-column:2;color:var(--sync-tone)}
+/* Cabecera de tres columnas del diálogo de conexión: título en el centro y la
+   X dibujada a la derecha (antes el título caía en la columna estrecha). */
+.home-sync-dialog [data-close-sync]{grid-column:3;justify-self:end;display:grid;place-items:center;width:42px;height:42px;min-height:0;padding:0;border:0;background:transparent;color:var(--text-muted)}
+.home-sync-dialog [data-close-sync] svg{width:20px;height:20px}
 .home-sync-options{display:grid;gap:10px;margin-top:16px}
 .home-sync-dialog .home-sync-options button{display:flex;align-items:center;gap:12px;padding:14px;text-align:left;background:var(--surface);border-color:color-mix(in srgb,var(--sync-tone) 35%,var(--border));font-weight:600}
 .home-sync-dialog .home-sync-options svg{width:23px;height:23px;flex:none;color:var(--sync-tone)}
-.home-sync-dialog .home-sync-options button::after{content:'›';margin-left:auto;color:var(--sync-tone);font-size:1.2rem}
+.home-sync-dialog .home-sync-options button::after{content:'›';display:grid;place-items:center;flex:none;width:20px;height:20px;line-height:1;margin-left:auto;color:var(--sync-tone);font-size:1.2rem}
 .home-sync-dialog .home-sync-options button:disabled{opacity:.6}
+/* Estados del botón pulsado (v622): gira mientras trabaja; ✓ verde al acabar
+   bien; reloj si Kairo sigue en ello. Sustituyen al › y no cambian el tamaño. */
+.home-sync-dialog .home-sync-options button[aria-busy="true"]{opacity:1}
+.home-sync-dialog .home-sync-options button:is([aria-busy="true"],[data-state])::after{content:'';flex:none;width:20px;height:20px;box-sizing:border-box}
+.home-sync-dialog .home-sync-options button[aria-busy="true"]::after{border-radius:50%;border:2.5px solid color-mix(in srgb,var(--sync-tone) 22%,transparent);border-top-color:var(--sync-tone);animation:homeSyncSpin .75s linear infinite}
+.home-sync-dialog .home-sync-options button[data-state]::after{background:currentColor;-webkit-mask:var(--sync-mark) center/contain no-repeat;mask:var(--sync-mark) center/contain no-repeat}
+.home-sync-dialog .home-sync-options button[data-state="ok"]{border-color:color-mix(in srgb,var(--c-green) 55%,var(--border))}
+.home-sync-dialog .home-sync-options button[data-state="ok"]::after{color:var(--c-green);--sync-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5L19.5 7'/%3E%3C/svg%3E")}
+.home-sync-dialog .home-sync-options button[data-state="pending"]::after{color:var(--sync-tone);--sync-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E")}
+@keyframes homeSyncSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.home-sync-dialog .home-sync-options button[aria-busy="true"]::after{animation-duration:1.6s}}
 .home-sync-dialog #homeSyncResult{font-size:.74rem;line-height:1.45;margin-bottom:0}
+.home-sync-dialog #homeSyncResult.is-error{color:var(--c-red);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home-sync-dialog #homeSyncResult.is-quiet{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .hours-control .default-hours-panel{flex-basis:100%}
 #csvExportBtn[hidden],#pdfExportBtn[hidden]{display:none!important}
 .invoice-sheet{width:min(560px,100%);max-height:90dvh;display:flex;flex-direction:column;padding:16px!important;box-sizing:border-box}

@@ -1,5 +1,6 @@
 /* Only the explicit Outlook action requests recovery. Status reads never open the mailbox. */
 var HOURS_AUTH_RUN=null;
+var HOURS_AUTH_PENDING='Kairo sigue comprobando el acceso.';
 var HOURS_AUTH_MESSAGES={
   ready:'Acceso a Outlook confirmado.',
   mfa:'Microsoft pide MFA. Completa la confirmación en Authenticator o en Kairo.',
@@ -34,7 +35,7 @@ async function requestHoursSyncAccess(){
       phase=await hoursAuthPhase(url,false);
     }
     if(typeof HOME_SYNC_ERROR!=='undefined'){HOME_SYNC_ERROR=phase!=='ready';paintHomeSyncDate();}
-    return HOURS_AUTH_MESSAGES[phase]||'Kairo sigue comprobando el acceso.';
+    return HOURS_AUTH_MESSAGES[phase]||HOURS_AUTH_PENDING;
   })();
   try{return await HOURS_AUTH_RUN;}finally{HOURS_AUTH_RUN=null;}
 }

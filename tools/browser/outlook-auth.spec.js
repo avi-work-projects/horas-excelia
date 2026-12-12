@@ -21,10 +21,16 @@ test('MFA se avisa sin consultar el buzón y se retira tras recuperar acceso',as
   await page.goto('/');await expect(page.locator('.home-submission')).toContainText('Correos al día');
   await expect(page.locator('.hours-auth-alert')).toHaveCount(0);expect(health).toBe(0);expect(reads).toBe(1);
   await page.locator('#homeSyncBtn').click();
-  const access=page.getByRole('button',{name:'Comprobar acceso a Outlook'});
-  await access.click();await expect(page.locator('#homeSyncResult')).toContainText('Microsoft pide MFA');expect(reads).toBe(1);
-  phase='ready';await access.click();await expect(page.locator('#homeSyncResult')).toContainText('Acceso a Outlook confirmado');
-  await page.locator('[data-hours-check]').click();await expect(page.locator('#homeSyncResult')).toContainText('Correos y factura actualizados');
+  // v622: título centrado en una línea y X a la derecha, en la misma fila.
+  const dlg=await page.locator('#homeSyncDialog').boundingBox(),title=await page.locator('#homeSyncTitle').boundingBox(),x=await page.locator('[data-close-sync]').boundingBox();
+  expect(Math.abs(title.x+title.width/2-dlg.x-dlg.width/2)).toBeLessThan(2);expect(x.x).toBeGreaterThan(title.x+title.width);expect(Math.abs(x.y+x.height/2-title.y-title.height/2)).toBeLessThan(3);expect(title.height).toBeLessThan(40);
+  const access=page.getByRole('button',{name:'Comprobar acceso a Outlook'}),result=page.locator('#homeSyncResult');
+  // Error: una línea en rojo y el botón sin estado.
+  await access.click();await expect(result).toContainText('Microsoft pide MFA');await expect(result).toHaveClass('is-error');await expect(result).toBeVisible();expect(await result.evaluate(el=>el.getClientRects().length===1&&el.getBoundingClientRect().height<30)).toBe(true);await expect(access).not.toHaveAttribute('data-state');expect(reads).toBe(1);
+  // Éxito: el botón acaba con ✓ y no queda texto visible (solo para lectores de pantalla).
+  phase='ready';await access.click();await expect(access).toHaveAttribute('data-state','ok');await expect(result).toContainText('Acceso a Outlook confirmado');await expect(result).toHaveClass('is-quiet');
+  expect(await result.evaluate(el=>el.getBoundingClientRect().height)).toBeLessThanOrEqual(1);
+  await page.locator('[data-hours-check]').click();await expect(page.locator('[data-hours-check]')).toHaveAttribute('data-state','ok');await expect(access).not.toHaveAttribute('data-state');await expect(result).toContainText('Correos y factura actualizados');await expect(result).toHaveClass('is-quiet');
   await expect(page.locator('#homeSyncBtn #homeSyncDate')).toHaveText(/29\/10.*10:00/);expect(checks).toBe(2);expect(reads).toBe(2);
   await page.locator('#homeSyncDialog').screenshot({path:info.outputPath('sync-kairo.png'),animations:'disabled'});
   await page.locator('[data-close-sync]').click();
@@ -48,7 +54,11 @@ test('comprobar acceso muestra progreso y resultado aunque siga detenido; un fal
   await context.route('**/horas/reachable',r=>r.fulfill({json:{service:'kairo-hours'},headers:{'Access-Control-Allow-Origin':'*'}}));
   await page.goto('/');await page.locator('#homeSyncBtn').click();
   const access=page.locator('[data-hours-auth]'),result=page.locator('#homeSyncResult');
-  hold=true;await access.click();await expect(result).toContainText('Comprobando el acceso');await expect(access).toBeDisabled();
+  // v622: mientras trabaja no hay texto; el botón gira (sin cambiar de tamaño).
+  const before=await access.boundingBox();
+  hold=true;await access.click();await expect(access).toHaveAttribute('aria-busy','true');await expect(access).toBeDisabled();await expect(result).toHaveText('');
+  expect(await access.evaluate(el=>getComputedStyle(el,'::after').animationName)).toBe('homeSyncSpin');
+  const busy=await access.boundingBox();expect(Math.abs(busy.height-before.height)).toBeLessThan(1);
   await expect.poll(()=>typeof release).toBe('function');hold=false;release();
   await expect(result).toContainText('Microsoft requiere intervención');await expect(access).toBeEnabled();
   fail=true;await access.click();await expect(result).toContainText('No se pudo comprobar');
