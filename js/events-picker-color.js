@@ -198,8 +198,10 @@ function evBadgeForType(b,type){var p=evBadgeParts(b);return evBadge(p.mark==='b
 function evBadgeTitle(b){var p=evBadgeParts(b);return [p.mark==='birthday'?'Plan de cumpleaños':p.mark?'Plan romántico':'',p.doubt?'En duda':''].filter(Boolean).join(' · ');}
 function evPlanBadge(ev){return evBadge(evIsBirthdayPlan(ev)?'birthday':evIsRomantic(ev)?'romantic':null,evIsDoubtPlan(ev));}
 function evDoubtInner(){
-  /* Disco ámbar con «?» negro: se distingue del «?» suelto de ¡Sorpresa! y se lee pequeño. */
-  return '<circle r="9.2" fill="#f2b318" stroke="#000" '+evSymbolStroke(1.6)+'/><path d="M-3.4,-2.4 C-3.4,-6.9 3.6,-6.9 3.6,-2.6 C3.6,0 0.2,.3 0.2,2.6" fill="none" stroke="#000" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx=".2" cy="6.1" r="1.75" fill="#000"/>';
+  /* v626 (modelo C2): disco crema con «?» ámbar perfilado al 72 %, separado del borde
+     del disco; se distingue del «?» suelto de ¡Sorpresa! y se lee en pequeño. */
+  var hook=' d="M-3.6,-2.6 C-3.6,-7.4 3.8,-7.4 3.8,-2.8 C3.8,0 0.2,.3 0.2,2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  return '<circle r="9.2" fill="#fff4d6" stroke="#000" '+evSymbolStroke(1.6)+'/><g transform="translate(-.05 -.15) scale(.72)"><path'+hook+' stroke="#000" stroke-width="5.4"/><path'+hook+' stroke="#f0a400" stroke-width="2.8"/><circle cx=".2" cy="6.4" r="2.1" fill="#f0a400" stroke="#000" stroke-width="1.2"/></g>';
 }
 function evDoubtBadgeSvg(){return '<g class="ev-doubt-badge" transform="translate(-7 7) scale(.44)"><circle r="11" fill="var(--surface,#fff)"/>'+evDoubtInner()+'</g>';}
 function evDoubtSymbolSvg(){return '<svg viewBox="-10 -10 20 20" preserveAspectRatio="xMidYMid meet">'+evDoubtInner()+'</svg>';}

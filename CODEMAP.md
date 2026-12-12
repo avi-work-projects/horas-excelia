@@ -258,10 +258,10 @@
 
 **Funciones:** renderEvPlanOrderButton:6 · evPlanOrderDefaults:7 · validateEvPlanOrder:11 · evPlanOrderData:20 · evPlanReferenceTime:28 · evCompareOrder:32 · evPlanOrderPosition:42 · minutes:43 · closeEvPlanOrder:53 · evPlanOrderReorder:54 · openEvPlanOrder:64 · renderEvPlanOrder:65
 
-### js/events-picker-color.js  _(440 líneas)_
+### js/events-picker-color.js  _(442 líneas)_
 **Estado global:** EV_COLOR_GRID:6 · EV_COLOR_TYPES:25 · EV_MANAGEMENT_SUBTYPES:42 · EV_PLAN_SUBTYPES:43 · EV_KINDS:50 · EV_TYPE_COLORS:55 · EV_FREE_COLOR:110 · EV_FREE_SHAPE:111 · EV_OTHER_FIXED_COLORS:113 · EV_FREE_DATES:117 · EV_BAR_SIZES:120 · EV_FREE_BARSIZE:121 · EV_DOT_SOLID:125 · EV_SHAPE_BW:154
 
-**Funciones:** evPlanType:45 · evIsManagement:46 · evIsPlan:47 · evIsRomantic:48 · evFixedSymbol:49 · evOtherShapeColor:114 · evBarSize:126 · evBarSizeCls:134 · evTypeKey:135 · evTypeColor:136 · getEvKind:139 · evPlanShapeInner:155 · evHeartShapeInner:184 · evIsBirthdayPlan:189 · evIsDoubtPlan:191 · evBadge:194 · evBadgeParts:195 · evBadgeForType:197 · evBadgeTitle:198 · evPlanBadge:199 · evDoubtInner:200 · evDoubtBadgeSvg:204 · evDoubtSymbolSvg:205 · evBirthdayBadgeSvg:206 · evRomanticBadgeSvg:210 · evShapeSvg:213 (!90) · evMorePlusSvg:303 · evTravelColor:312 · getEvType:318 · isEvBarAlways:330 · isEvMultiDayPlan:332 · getEvDisplayColor:334 · renderColorRow:359 · _renderColorPicker:365 · _bindColorPicker:388 · updatePreview:398
+**Funciones:** evPlanType:45 · evIsManagement:46 · evIsPlan:47 · evIsRomantic:48 · evFixedSymbol:49 · evOtherShapeColor:114 · evBarSize:126 · evBarSizeCls:134 · evTypeKey:135 · evTypeColor:136 · getEvKind:139 · evPlanShapeInner:155 · evHeartShapeInner:184 · evIsBirthdayPlan:189 · evIsDoubtPlan:191 · evBadge:194 · evBadgeParts:195 · evBadgeForType:197 · evBadgeTitle:198 · evPlanBadge:199 · evDoubtInner:200 · evDoubtBadgeSvg:206 · evDoubtSymbolSvg:207 · evBirthdayBadgeSvg:208 · evRomanticBadgeSvg:212 · evShapeSvg:215 (!90) · evMorePlusSvg:305 · evTravelColor:314 · getEvType:320 · isEvBarAlways:332 · isEvMultiDayPlan:334 · getEvDisplayColor:336 · renderColorRow:361 · _renderColorPicker:367 · _bindColorPicker:390 · updatePreview:400
 
 ### js/events-picker-date.js  _(103 líneas)_
 **Estado global:** MNS:12

@@ -116,8 +116,8 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   se combina con cualquiera de ellos o con ninguno.
 - Se guarda como `doubt:true` en el evento (solo planes puntuales); la importación
   valida que sea booleano y la firma de duplicados la distingue (`|duda:1`).
-- El símbolo del plan muestra abajo a la izquierda un disco ámbar con «?» negro
-  (`evDoubtInner`, v625), distinto del «?» suelto de «¡Sorpresa!» (`evDoubtBadgeSvg`);
+- El símbolo del plan muestra abajo a la izquierda un disco crema con «?» ámbar
+  perfilado, reducido para no tocar el borde del disco (`evDoubtInner`, modelo C2 de v626), distinto del «?» suelto de «¡Sorpresa!» (`evDoubtBadgeSvg`);
   el corazón o la tarta siguen abajo a la derecha. El distintivo se describe con
   `evBadge`/`evPlanBadge` (`{mark,doubt}`), y `evBadgeForType` evita la tarta en
   el tipo «Cumpleaños» conservando la duda.
