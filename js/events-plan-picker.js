@@ -21,10 +21,14 @@ function renderEvQuickPlans(type,key,extra,romantic){
 function evFormBadge(o){return o?evBadge(o.birthday?'birthday':o.romantic?'romantic':null,o.doubt):null;}
 function renderEvPlanFlags(prefix,badge){
   var p=evBadgeParts(badge);
+  /* v625: solo símbolo y casilla; el nombre queda como etiqueta accesible y tooltip. */
+  function flag(id,cls,symbol,name,checked){
+    return '<label class="ev-romantic-toggle'+cls+'" for="'+prefix+id+'" title="'+name+'"><span class="ev-romantic-toggle-symbol" aria-hidden="true">'+symbol+'</span><input type="checkbox" id="'+prefix+id+'" aria-label="'+name+'"'+(checked?' checked':'')+'></label>';
+  }
   return '<div class="ev-plan-flags">'
-    +'<label class="ev-romantic-toggle" for="'+prefix+'Romantic"><span class="ev-romantic-toggle-symbol" aria-hidden="true">'+evShapeSvg('heart')+'</span><span>Plan romántico</span><input type="checkbox" id="'+prefix+'Romantic"'+(p.mark==='romantic'?' checked':'')+'></label>'
-    +'<label class="ev-romantic-toggle ev-birthday-toggle" for="'+prefix+'Birthday"><span class="ev-romantic-toggle-symbol" aria-hidden="true">'+evShapeSvg('cake')+'</span><span>Cumpleaños</span><input type="checkbox" id="'+prefix+'Birthday"'+(p.mark==='birthday'?' checked':'')+'></label>'
-    +'<label class="ev-romantic-toggle ev-doubt-toggle" for="'+prefix+'Doubt"><span class="ev-romantic-toggle-symbol" aria-hidden="true">'+evDoubtSymbolSvg()+'</span><span>Duda</span><input type="checkbox" id="'+prefix+'Doubt"'+(p.doubt?' checked':'')+'></label>'
+    +flag('Romantic','',evShapeSvg('heart'),'Plan romántico',p.mark==='romantic')
+    +flag('Birthday',' ev-birthday-toggle',evShapeSvg('cake'),'Cumpleaños',p.mark==='birthday')
+    +flag('Doubt',' ev-doubt-toggle',evDoubtSymbolSvg(),'Duda',p.doubt)
     +'</div>';
 }
 function paintEvRomanticSymbols(scope,badge){

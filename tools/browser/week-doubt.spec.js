@@ -29,9 +29,11 @@ test('las semanas enviadas no ofrecen la marca de duda',async({page})=>{
   const sent=page.locator('.week-card.sent');
   if(await sent.count())await expect(sent.first().locator('[data-week-doubt]')).toHaveCount(await page.evaluate(k=>homeWeekEditState(k)==='sent'?0:1,await sent.first().getAttribute('data-week')));
 });
-test('casillas con texto: tocar el texto marca la casilla (Plan romántico y Cumpleaños)',async({page})=>{
+test('casillas de plan sin texto: tocar el símbolo marca la casilla y conservan su nombre accesible',async({page})=>{
   await page.locator('#eventsBtn').click();await page.evaluate(()=>openEvForm(null));
   await page.locator('[data-picker="plans"]').click();
-  await page.locator('label[for="evPlanBirthday"] >> text=Cumpleaños').click();await expect(page.locator('#evPlanBirthday')).toBeChecked();
-  await page.locator('label[for="evPlanRomantic"] >> text=Plan romántico').click();await expect(page.locator('#evPlanRomantic')).toBeChecked();
+  await expect(page.locator('.ev-plan-sheet .ev-plan-flags')).not.toContainText(/\S/);
+  await page.locator('label[for="evPlanBirthday"] .ev-romantic-toggle-symbol').click();await expect(page.locator('#evPlanPickerOv').getByRole('checkbox',{name:'Cumpleaños'})).toBeChecked();
+  await page.locator('label[for="evPlanRomantic"] .ev-romantic-toggle-symbol').click();await expect(page.locator('#evPlanPickerOv').getByRole('checkbox',{name:'Plan romántico'})).toBeChecked();
+  await page.locator('label[for="evPlanDoubt"] .ev-romantic-toggle-symbol').click();await expect(page.locator('#evPlanPickerOv').getByRole('checkbox',{name:'Duda'})).toBeChecked();
 });

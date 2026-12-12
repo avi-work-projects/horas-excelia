@@ -68,7 +68,7 @@ test('Plan en duda: casilla independiente, «?» en los símbolos y se guarda',a
   await page.locator('[data-picker="plans"]').click();
   const picker=page.locator('#evPlanPickerOv');
   await picker.locator('#evPlanRomantic').check();
-  await picker.locator('label[for="evPlanDoubt"] >> text=Duda').click();
+  await picker.locator('label[for="evPlanDoubt"] .ev-romantic-toggle-symbol').click();
   await expect(picker.locator('#evPlanDoubt')).toBeChecked();await expect(picker.locator('#evPlanRomantic')).toBeChecked();
   await picker.locator('#evPlanBirthday').check();
   await expect(picker.locator('#evPlanDoubt')).toBeChecked();await expect(picker.locator('#evPlanRomantic')).not.toBeChecked();

@@ -258,20 +258,20 @@
 
 **Funciones:** renderEvPlanOrderButton:6 · evPlanOrderDefaults:7 · validateEvPlanOrder:11 · evPlanOrderData:20 · evPlanReferenceTime:28 · evCompareOrder:32 · evPlanOrderPosition:42 · minutes:43 · closeEvPlanOrder:53 · evPlanOrderReorder:54 · openEvPlanOrder:64 · renderEvPlanOrder:65
 
-### js/events-picker-color.js  _(439 líneas)_
+### js/events-picker-color.js  _(440 líneas)_
 **Estado global:** EV_COLOR_GRID:6 · EV_COLOR_TYPES:25 · EV_MANAGEMENT_SUBTYPES:42 · EV_PLAN_SUBTYPES:43 · EV_KINDS:50 · EV_TYPE_COLORS:55 · EV_FREE_COLOR:110 · EV_FREE_SHAPE:111 · EV_OTHER_FIXED_COLORS:113 · EV_FREE_DATES:117 · EV_BAR_SIZES:120 · EV_FREE_BARSIZE:121 · EV_DOT_SOLID:125 · EV_SHAPE_BW:154
 
-**Funciones:** evPlanType:45 · evIsManagement:46 · evIsPlan:47 · evIsRomantic:48 · evFixedSymbol:49 · evOtherShapeColor:114 · evBarSize:126 · evBarSizeCls:134 · evTypeKey:135 · evTypeColor:136 · getEvKind:139 · evPlanShapeInner:155 · evHeartShapeInner:184 · evIsBirthdayPlan:189 · evIsDoubtPlan:191 · evBadge:194 · evBadgeParts:195 · evBadgeForType:197 · evBadgeTitle:198 · evPlanBadge:199 · evDoubtInner:200 · evDoubtBadgeSvg:203 · evDoubtSymbolSvg:204 · evBirthdayBadgeSvg:205 · evRomanticBadgeSvg:209 · evShapeSvg:212 (!90) · evMorePlusSvg:302 · evTravelColor:311 · getEvType:317 · isEvBarAlways:329 · isEvMultiDayPlan:331 · getEvDisplayColor:333 · renderColorRow:358 · _renderColorPicker:364 · _bindColorPicker:387 · updatePreview:397
+**Funciones:** evPlanType:45 · evIsManagement:46 · evIsPlan:47 · evIsRomantic:48 · evFixedSymbol:49 · evOtherShapeColor:114 · evBarSize:126 · evBarSizeCls:134 · evTypeKey:135 · evTypeColor:136 · getEvKind:139 · evPlanShapeInner:155 · evHeartShapeInner:184 · evIsBirthdayPlan:189 · evIsDoubtPlan:191 · evBadge:194 · evBadgeParts:195 · evBadgeForType:197 · evBadgeTitle:198 · evPlanBadge:199 · evDoubtInner:200 · evDoubtBadgeSvg:204 · evDoubtSymbolSvg:205 · evBirthdayBadgeSvg:206 · evRomanticBadgeSvg:210 · evShapeSvg:213 (!90) · evMorePlusSvg:303 · evTravelColor:312 · getEvType:318 · isEvBarAlways:330 · isEvMultiDayPlan:332 · getEvDisplayColor:334 · renderColorRow:359 · _renderColorPicker:365 · _bindColorPicker:388 · updatePreview:398
 
 ### js/events-picker-date.js  _(103 líneas)_
 **Estado global:** MNS:12
 
 **Funciones:** openOtrosDatePicker:7 (!96) · _evDk:13 · _count:14 · _render:15 · _attach:56 · _rerender:87 · _close:93
 
-### js/events-plan-picker.js  _(122 líneas)_
-**Estado global:** EV_PLAN_PICK:2 · EV_QUICK_PLANS:3 · EV_PICKER_GROUPS:4 · EV_CULTURE_OPTIONS:110
+### js/events-plan-picker.js  _(126 líneas)_
+**Estado global:** EV_PLAN_PICK:2 · EV_QUICK_PLANS:3 · EV_PICKER_GROUPS:4 · EV_CULTURE_OPTIONS:114
 
-**Funciones:** evPickerHas:8 · evPickerMoreIcon:9 · evQuickSelection:10 · renderEvQuickPlans:13 · evFormBadge:21 · renderEvPlanFlags:22 · paintEvRomanticSymbols:30 · bindEvPlanFlags:38 · sync:40 · bindEvRomanticField:48 · updateEvQuickPlan:53 · evFormRenderTypes:58 · renderEvPlanOptions:65 · closeEvPlanPicker:72 · evPlanPickerKey:78 · openEvPlanPicker:81 · renderEvCultureFields:111 · bindEvCultureFields:115
+**Funciones:** evPickerHas:8 · evPickerMoreIcon:9 · evQuickSelection:10 · renderEvQuickPlans:13 · evFormBadge:21 · renderEvPlanFlags:22 · flag:25 · paintEvRomanticSymbols:34 · bindEvPlanFlags:42 · sync:44 · bindEvRomanticField:52 · updateEvQuickPlan:57 · evFormRenderTypes:62 · renderEvPlanOptions:69 · closeEvPlanPicker:76 · evPlanPickerKey:82 · openEvPlanPicker:85 · renderEvCultureFields:115 · bindEvCultureFields:119
 
 ### js/events-render.js  _(654 líneas)_
 **Estado global:** EV_LIST_TYPES:223
@@ -680,7 +680,7 @@
 **Rangos por prefijo de clase:**
 .bd-detail:155-161 · .bday-add:108-109 · .bday-alarm:158-158 · .bday-badge:18-27 · .bday-buscar:70-72 · .bday-calendar:7-29 · .bday-cancel:55-56 · .bday-cell:11-111 · .bday-day:160-164 · .bday-detail:147-147 · .bday-filter:151-153 · .bday-group:132-154 · .bday-hdr:6-6 · .bday-header:30-39 · .bday-io:76-92 · .bday-list:42-66 · .bday-month:41-41 · .bday-num:15-15 · .bday-person:150-150 · .bday-search:73-75 · .bday-symbol:2-2 · .bday-upcoming:3-107 · .bday-vip:32-53 · .bday-week:8-10 · .data-btn:5-5 · .ev-btn:4-4 · .ev-cell:112-129 · .ev-io:78-78 · .io-peligro:83-91 · .io-primaria:82-89 · .vip-no:50-51
 
-### css/source/event-calendar.css  _(451 líneas)_
+### css/source/event-calendar.css  _(450 líneas)_
 
 **Secciones:**
 
@@ -725,13 +725,13 @@
 - Linea que separa los chips de eventos grandes de los puntuales:331
 - Planes: cuatro accesos y cuadrícula ampliada con confirmación fija.:356
 - Romántico y Cumpleaños, uno al lado del otro.:376
-- v624: tres casillas (Romántico, Cumpleaños, Duda): símbolo y casilla arriba, texto debajo.:378
-- La selección pertenece al grupo; el símbolo conserva su color propio.:405
-- Selección rápida visible sin alterar los colores de cada símbolo.:425
-- Formulario de Monitoring: semana y días laborables:443
+- v625: tres casillas (Romántico, Cumpleaños, Duda) sin texto: símbolo y casilla.:378
+- La selección pertenece al grupo; el símbolo conserva su color propio.:404
+- Selección rápida visible sin alterar los colores de cada símbolo.:424
+- Formulario de Monitoring: semana y días laborables:442
 
 **Rangos por prefijo de clase:**
-.color-row:128-132 · .dp-actions:250-251 · .dp-counter:237-238 · .dp-day:245-249 · .dp-days:244-244 · .dp-grid:239-239 · .dp-handle:232-232 · .dp-hdr:233-233 · .dp-mhdr:242-243 · .dp-mname:241-241 · .dp-month:240-240 · .dp-overlay:227-231 · .dp-sheet:229-230 · .dp-title:234-234 · .dp-yearnav:235-236 · .ev-ann:283-329 · .ev-annual:19-352 · .ev-bar:435-436 · .ev-barsize:200-209 · .ev-birthday:384-384 · .ev-category:105-124 · .ev-chip:338-338 · .ev-color:118-148 · .ev-dates:222-224 · .ev-detail:150-361 · .ev-doubt:385-385 · .ev-edit:274-280 · .ev-filter:332-353 · .ev-hora:23-23 · .ev-io:281-281 · .ev-management:194-403 · .ev-monitoring:444-449 · .ev-otros:198-198 · .ev-picker:401-401 · .ev-plan:357-407 · .ev-quad:269-269 · .ev-quick:409-423 · .ev-romantic:369-374 · .ev-sep:56-56 · .ev-shape:210-217 · .ev-tax:416-428 · .ev-title:439-439 · .ev-transport:40-40 · .ev-type:99-427 · .ev-up:8-21 · .ev-upcoming:6-55 · .ev-vd:327-327 · .ev-viaje:25-39 · .ev-wk:43-97 · .monitoring-week:450-450 · .sy-body:61-312 · .sy-puente:2-272
+.color-row:128-132 · .dp-actions:250-251 · .dp-counter:237-238 · .dp-day:245-249 · .dp-days:244-244 · .dp-grid:239-239 · .dp-handle:232-232 · .dp-hdr:233-233 · .dp-mhdr:242-243 · .dp-mname:241-241 · .dp-month:240-240 · .dp-overlay:227-231 · .dp-sheet:229-230 · .dp-title:234-234 · .dp-yearnav:235-236 · .ev-ann:283-329 · .ev-annual:19-352 · .ev-bar:434-435 · .ev-barsize:200-209 · .ev-birthday:383-383 · .ev-category:105-124 · .ev-chip:338-338 · .ev-color:118-148 · .ev-dates:222-224 · .ev-detail:150-361 · .ev-doubt:384-384 · .ev-edit:274-280 · .ev-filter:332-353 · .ev-hora:23-23 · .ev-io:281-281 · .ev-management:194-402 · .ev-monitoring:443-448 · .ev-otros:198-198 · .ev-picker:400-400 · .ev-plan:357-406 · .ev-quad:269-269 · .ev-quick:408-422 · .ev-romantic:369-374 · .ev-sep:56-56 · .ev-shape:210-217 · .ev-tax:415-427 · .ev-title:438-438 · .ev-transport:40-40 · .ev-type:99-426 · .ev-up:8-21 · .ev-upcoming:6-55 · .ev-vd:327-327 · .ev-viaje:25-39 · .ev-wk:43-97 · .monitoring-week:449-449 · .sy-body:61-312 · .sy-puente:2-272
 
 ### css/source/navigation-alarms.css  _(121 líneas)_
 

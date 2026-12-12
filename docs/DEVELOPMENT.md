@@ -116,12 +116,13 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   se combina con cualquiera de ellos o con ninguno.
 - Se guarda como `doubt:true` en el evento (solo planes puntuales); la importación
   valida que sea booleano y la firma de duplicados la distingue (`|duda:1`).
-- El símbolo del plan muestra un «?» ámbar abajo a la izquierda (`evDoubtBadgeSvg`);
+- El símbolo del plan muestra abajo a la izquierda un disco ámbar con «?» negro
+  (`evDoubtInner`, v625), distinto del «?» suelto de «¡Sorpresa!» (`evDoubtBadgeSvg`);
   el corazón o la tarta siguen abajo a la derecha. El distintivo se describe con
   `evBadge`/`evPlanBadge` (`{mark,doubt}`), y `evBadgeForType` evita la tarta en
   el tipo «Cumpleaños» conservando la duda.
-- Las tres casillas ocupan columnas iguales con símbolo y casilla arriba y el texto
-  debajo, para caber desde 320 px. No se recaptura el atlas: es una opción añadida
+- v625, por indicación de Ángel: las tres casillas muestran solo símbolo y casilla,
+  en columnas iguales; el nombre queda en `aria-label` y `title`. No se recaptura el atlas: es una opción añadida
   a un formulario existente, sin cambio sustancial del menú.
 
 ## Planes románticos y Sorpresa (v558)
