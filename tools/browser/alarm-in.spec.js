@@ -1,5 +1,7 @@
 const {test,expect}=require('@playwright/test');
-/* «Dentro de…» (v621): ruedas de duración 0–24 h y 0–59 min en el mismo panel de alarma. */
+/* «Dentro de…» (v621): ruedas de duración 0–24 h y 0–59 min en el mismo panel de alarma.
+   Zona horaria fija: CI corre en UTC y las horas esperadas son de Madrid. */
+test.use({timezoneId:'Europe/Madrid'});
 test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-10-15T15:20:00+02:00'));await page.addInitScript(()=>{sessionStorage.setItem('excelia-popup-dismissed','1');localStorage.setItem('excelia-theme-v1','light');localStorage.setItem('excelia-nav-icons-v1','professional');});await page.goto('/');});
 const value=(page,id)=>page.locator('#'+id+' .drum-selected');
 async function press(page,id,key,times){await page.locator('#'+id).focus();for(let i=0;i<times;i++)await page.keyboard.press(key);}
