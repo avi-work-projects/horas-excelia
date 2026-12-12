@@ -6,10 +6,10 @@
 
 ## JavaScript
 
-### js/alarm-panel.js  _(43 líneas)_
-**Estado global:** ALARM_PANEL_ANCHOR:3 · ALARM_PANEL_BACK:4 · ALARM_PANEL_PREPARE:5
+### js/alarm-panel.js  _(128 líneas)_
+**Estado global:** ALARM_PANEL_ANCHOR:3 · ALARM_PANEL_BACK:4 · ALARM_PANEL_PREPARE:5 · ALARM_IN_CYCLES:48
 
-**Funciones:** closeAlarmPanel:7 · positionAlarmPanel:17 · toggleAlarmPanel:20 · initAlarmPanel:31
+**Funciones:** closeAlarmPanel:7 · positionAlarmPanel:18 · toggleAlarmPanel:21 · initAlarmPanel:32 · alarmLoopDrum:49 · alarmLoopIndex:76 · alarmLoopValue:77 · alarmLoopMark:78 · alarmLoopMove:83 · alarmLoopRecenter:86 · alarmInMinutes:94 · alarmInTarget:100 · alarmInRefresh:105 · openAlarmIn:114 · closeAlarmIn:123
 
 ### js/alarms.js  _(61 líneas)_
 **Estado global:** ALARMS_SK:8 · ALARM_REQUESTS:9 · ALARMS:10
@@ -369,10 +369,10 @@
 ### js/import-preview.js  _(19 líneas)_
 **Funciones:** renderImportPreview:2 · add:4
 
-### js/init.js  _(451 líneas)_
+### js/init.js  _(459 líneas)_
 **Estado global:** DRUM_ITEM_H:134 · DN_ES:287
 
-**Funciones:** _updateHeaderActive:32 · buildDrumPicker:135 · updateDrumSelected:167 · getDrumValue:172 · checkDrumMinuteWrap:178 · buildAlarmDayBtns:208 · showAlarmPastConfirm:234 · createHeaderAlarm:255 · proceed:275 · aplicarActualizacion:375 · reload:381 · _showUpdateBar:403 · _buscar:438
+**Funciones:** _updateHeaderActive:32 · buildDrumPicker:135 · updateDrumSelected:167 · getDrumValue:172 · checkDrumMinuteWrap:178 · buildAlarmDayBtns:208 · showAlarmPastConfirm:234 · createHeaderAlarm:255 · proceed:275 · aplicarActualizacion:383 · reload:389 · _showUpdateBar:411 · _buscar:446
 
 ### js/invoices-calendar.js  _(35 líneas)_
 **Funciones:** invoiceCalendarDelivery:2 · renderInvoiceCalendar:12 · paintInvoiceCalendar:32
@@ -422,10 +422,10 @@
 
 **Funciones:** isMonitoring:9 · monitoringMonday:10 · monitoringWeekDays:11 · monitoringOffDay:16 · monitoringDefaultDays:17 · monitoringDays:18 · monitoringAlertFrom:23 · monitoringActive:27 · monitoringBarStyle:37 · inside:40 · lit:41 · monitoringBarVeil:53 · monitoringMergeParts:58 · monitoringAlerting:65 · monitoringCurrent:66 · monitoringRange:70 · monitoringStatus:78 · monitoringDayChipsHtml:87 · renderMonitoringField:96 · bindMonitoringField:105 · paint:108 · fromStart:112 · wire:118 · openMonitoringWeekPick:132 · close:140 · move:152
 
-### js/nav-icons.js  _(96 líneas)_
+### js/nav-icons.js  _(98 líneas)_
 **Estado global:** NAV_ICON_STYLE:2 · NAV_MAIN_ITEMS:4 · NAV_ICON_PATHS:11 · LINE_ICON_PATHS:22
 
-**Funciones:** lineIconHtml:43 · bellIconHtml:44 · navIconHtml:47 · applyNavIconStyle:53 · openNavIconPicker:60 · closeNavIconPicker:81 · bindNavIconStyle:82 · initMainNavigation:88 · bdaySymbolHtml:93
+**Funciones:** lineIconHtml:45 · bellIconHtml:46 · navIconHtml:49 · applyNavIconStyle:55 · openNavIconPicker:62 · closeNavIconPicker:83 · bindNavIconStyle:84 · initMainNavigation:90 · bdaySymbolHtml:95
 
 ### js/personal-cards.js  _(66 líneas)_
 **Estado global:** PERSONAL_CARDS_KEY:3 · PERSONAL_CARDS_OPEN:4
@@ -810,7 +810,7 @@
 **Rangos por prefijo de clase:**
 .data-btn:2-2 · .ev-alarm:296-501 · .ev-ann:103-105 · .ev-annual:176-196 · .ev-badge:228-228 · .ev-badges:68-68 · .ev-bar:139-139 · .ev-bars:61-61 · .ev-bright:169-217 · .ev-btn:266-280 · .ev-car:83-477 · .ev-category:472-475 · .ev-cell:184-224 · .ev-char:255-255 · .ev-checkbox:260-260 · .ev-chip:120-120 · .ev-colors:256-256 · .ev-date:257-257 · .ev-day:71-130 · .ev-dcard:323-328 · .ev-delete:478-478 · .ev-detail:282-479 · .ev-dfich:337-338 · .ev-dgo:341-343 · .ev-drow:329-336 · .ev-edit:273-274 · .ev-event:395-406 · .ev-field:249-250 · .ev-fixed:417-423 · .ev-form:244-456 · .ev-hdr:3-5 · .ev-input:251-252 · .ev-io:299-300 · .ev-kind:476-476 · .ev-list:14-242 · .ev-main:6-6 · .ev-management:346-348 · .ev-month:22-168 · .ev-multi:65-170 · .ev-num:226-226 · .ev-otros:81-135 · .ev-pending:40-59 · .ev-puente:180-180 · .ev-quad:219-220 · .ev-repeat:261-261 · .ev-routine:480-480 · .ev-rut:126-482 · .ev-schedule:448-471 · .ev-stepped:171-205 · .ev-textarea:253-254 · .ev-title:143-438 · .ev-toggle:258-259 · .ev-trip:339-340 · .ev-types:17-19 · .ev-view:4-8 · .ev-wd:263-264 · .ev-week:30-178 · .ev-weekday:262-262 · .rut-marker:122-125 · .rut-week:487-489 · .rut-wpick:490-494 · .swipe-content:485-485 · .sy-body:484-484
 
-### css/source/dialogs-responsive.css  _(175 líneas)_
+### css/source/dialogs-responsive.css  _(190 líneas)_
 
 **Secciones:**
 
@@ -821,16 +821,17 @@
 - IVA trimestral: compactar celdas para que los 4 trimestres quepan sin scroll horizontal:22
 - ALARM PANEL:75
 - Drum picker (selector giratorio de hora/minuto):85
-- Confirmación alarma en el pasado:114
-- Botón flotante "Listo" en modo Editar VIPs:120
-- Controles inline long-press cumpleaños:123
-- Selector de clase en el formulario:131
-- Notas: general vs de un dia concreto:137
-- v599: «Clase de evento» y «Categoría», cada una en un panel blanco con cabecera tintada.:167
-- Formularios pequeños (catálogos de Bodas, eliminar o cancelar clases): cabecera con ← y título centrado.:172
+- «Dentro de…»: el panel cambia de vista; el resto se oculta mientras tanto.:118
+- Confirmación alarma en el pasado:134
+- Botón flotante "Listo" en modo Editar VIPs:140
+- Controles inline long-press cumpleaños:143
+- Selector de clase en el formulario:151
+- Notas: general vs de un dia concreto:157
+- v599: «Clase de evento» y «Categoría», cada una en un panel blanco con cabecera tintada.:182
+- Formularios pequeños (catálogos de Bodas, eliminar o cancelar clases): cabecera con ← y título centrado.:187
 
 **Rangos por prefijo de clase:**
-.alarm-cfg:76-154 · .alarm-colon:84-84 · .alarm-create:99-106 · .alarm-day:111-113 · .alarm-days:109-110 · .alarm-msg:94-95 · .alarm-nap:152-156 · .alarm-panel:80-80 · .alarm-past:115-119 · .alarm-time:83-83 · .bday-ic:125-129 · .bday-inline:124-124 · .bday-listo:121-121 · .btn-icon:29-65 · .data-actions:31-67 · .data-btn:27-63 · .drum-picker:87-90 · .drum-sel:93-93 · .drum-wrap:86-92 · .econ-qcell:24-26 · .econ-quarter:23-23 · .ev-daynote:139-139 · .ev-detail:140-141 · .ev-form:173-173 · .ev-kind:132-166 · .ev-note:138-138 · .ev-sheet:174-174 · .header:55-68 · .logo-gallery:11-18 · .logo-popup:2-9 · .nav-bar:32-72 · .time-picker:142-151
+.alarm-cfg:76-122 · .alarm-colon:84-84 · .alarm-create:100-110 · .alarm-day:131-133 · .alarm-days:129-130 · .alarm-in:120-127 · .alarm-msg:94-95 · .alarm-panel:80-80 · .alarm-past:135-139 · .alarm-quick:111-117 · .alarm-time:83-83 · .bday-ic:145-149 · .bday-inline:144-144 · .bday-listo:141-141 · .btn-icon:29-65 · .data-actions:31-67 · .data-btn:27-63 · .drum-picker:87-90 · .drum-sel:93-93 · .drum-wrap:86-92 · .econ-qcell:24-26 · .econ-quarter:23-23 · .ev-daynote:159-159 · .ev-detail:160-161 · .ev-form:188-188 · .ev-kind:152-181 · .ev-note:158-158 · .ev-sheet:189-189 · .header:55-68 · .logo-gallery:11-18 · .logo-popup:2-9 · .nav-bar:32-72 · .time-picker:162-171
 
 ### css/source/statistics.css  _(27 líneas)_
 

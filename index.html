@@ -77,7 +77,21 @@ var BDAYS_FROM_SECRET=[];
             </div>
           </div>
           <button class="data-menu-item alarm-create-btn" id="alarmCreateBtn"><span data-alarm-bell></span>Crear alarma</button>
-          <button class="data-menu-item alarm-nap-btn" id="alarmNapBtn" type="button"><span><span data-line-icon="moon"></span>Siesta</span><small>Alarma dentro de 22 minutos</small></button>
+          <div class="alarm-quick-row">
+            <button class="data-menu-item alarm-quick-btn" id="alarmInBtn" type="button"><span data-line-icon="hourglass"></span><span class="alarm-quick-txt"><b>Dentro de</b><small>Hasta 24 h</small></span></button>
+            <button class="data-menu-item alarm-quick-btn" id="alarmNapBtn" type="button"><span data-line-icon="nap"></span><span class="alarm-quick-txt"><b>Siesta</b><small>22 minutos</small></span></button>
+          </div>
+          <!-- «Dentro de…»: el mismo panel cambia a ruedas de duración (alarm-panel.js) -->
+          <div class="alarm-in-view" id="alarmInView" hidden>
+            <div class="alarm-panel-heading"><button type="button" class="sy-back alarm-in-back" id="alarmInBack" aria-label="Volver">&#8592;</button><h2 class="alarm-panel-title"><span data-line-icon="hourglass"></span>Dentro de</h2></div>
+            <div class="alarm-time-row alarm-in-drums">
+              <div class="alarm-in-col"><div class="drum-wrap"><div class="drum-picker" id="drumInHour" role="spinbutton" tabindex="0" aria-label="Horas"></div><div class="drum-sel-lines"></div></div><span class="alarm-in-unit">h</span></div>
+              <span class="alarm-colon">:</span>
+              <div class="alarm-in-col"><div class="drum-wrap"><div class="drum-picker" id="drumInMin" role="spinbutton" tabindex="0" aria-label="Minutos"></div><div class="drum-sel-lines"></div></div><span class="alarm-in-unit">min</span></div>
+            </div>
+            <p class="alarm-in-result" id="alarmInResult" aria-live="polite"></p>
+            <button class="data-menu-item alarm-create-btn" id="alarmInCreate" type="button"><span data-alarm-bell></span>Crear alarma</button>
+          </div>
         </div>
       </div>
       <div class="data-menu-wrap">

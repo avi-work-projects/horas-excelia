@@ -306,6 +306,14 @@
     }
   }
   var _g13=document.getElementById('alarmCreateBtn');if(_g13)_g13.addEventListener('click',function(){createHeaderAlarm();});
+  /* «Dentro de…»: ruedas de duración en el mismo panel (alarm-panel.js). Usa
+     el mensaje escrito, si lo hay; sin días, suena una sola vez. */
+  var alarmIn=document.getElementById('alarmInBtn');if(alarmIn)alarmIn.addEventListener('click',function(){openAlarmIn();});
+  var alarmInBack=document.getElementById('alarmInBack');if(alarmInBack)alarmInBack.addEventListener('click',function(){closeAlarmIn();if(alarmIn)alarmIn.focus();});
+  var alarmInCreate=document.getElementById('alarmInCreate');if(alarmInCreate)alarmInCreate.addEventListener('click',function(){
+    var target=alarmInTarget();if(!target)return;
+    createHeaderAlarm({hour:target.getHours(),minute:target.getMinutes(),label:document.getElementById('alarmMsg').value.trim()||'Alarma'});
+  });
   var nap=document.getElementById('alarmNapBtn');if(nap)nap.addEventListener('click',function(){
     var target=new Date(Date.now()+22*60000);createHeaderAlarm({hour:target.getHours(),minute:target.getMinutes(),label:'Siesta'});
   });
