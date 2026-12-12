@@ -14,7 +14,7 @@
 --festivo:#ac514e;--vacaciones:#906b30;--puente:var(--birthday-tone);--ausencia:#73536f;--normal:#536f8a;
 --c-orange:#aa5d43;--c-red:#ac514e;--c-green:#466f62;--c-blue:#536f8a;--c-purple:#73536f;--c-yellow:#906b30;
 --home-tone:#aa5d43;--birthday-tone:#a3536e;--study-tone:#906b30;
---household-tone:#536f8a;--calendar-tone:#466f62;--alarm-tone:#906b30;
+--household-tone:#536f8a;--calendar-tone:#466f62;--alarm-tone:#906b30;--alarm-accent:var(--alarm-tone);--alarm-ink:#7a5a24;--alarm-on-accent:#fff;
 --upcoming-tone:#536f8a;--upcoming-text:#456078;--wm-wine:#856148;
 --econ-contribution-tone:var(--c-purple);
 --radius:14px;--radius-sm:10px;

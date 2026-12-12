@@ -360,7 +360,7 @@ input[type="checkbox"]:not(:checked){border-color:var(--chk,currentColor)}
 #homeBtn,.nav-bar-btn[data-nav="home"]{--nav-tone:var(--home-tone)}
 #eventsBtn,.nav-bar-btn[data-nav="events"]{--nav-tone:#65a367}
 #bdayBtn,.nav-bar-btn[data-nav="bday"]{--nav-tone:var(--birthday-tone)}
-#alarmTestBtn,.nav-bar-btn[data-nav="alarm"]{--nav-tone:#e5b600}
+#alarmTestBtn,.nav-bar-btn[data-nav="alarm"]{--nav-tone:var(--alarm-accent)}
 .data-btn.overlay-active,.nav-bar-btn.active,#alarmTestBtn[aria-expanded="true"],.nav-bar-btn[data-nav="alarm"][aria-expanded="true"]{
  color:var(--nav-tone,var(--accent))!important;
  background:color-mix(in srgb,var(--nav-tone,var(--accent)) 15%,var(--surface))!important;
@@ -1009,7 +1009,7 @@ body:has(#personalNotesOv.open) .tasks-fab{visibility:hidden}
 .alarm-panel-heading{display:grid;grid-template-columns:54px minmax(0,1fr) 54px;align-items:center;gap:4px;margin-bottom:12px;padding:6px 12px 0}
 .alarm-panel-heading .alarm-panel-title{grid-column:2;margin:0;padding:0;text-align:center}
 .alarm-panel-heading .alarm-now-btn{grid-column:3;padding-inline:8px}
-.alarm-now-btn{border:1px solid var(--c-yellow);background:color-mix(in srgb,var(--c-yellow) 10%,var(--surface));color:var(--c-yellow);border-radius:8px;padding:6px 10px;font:inherit;font-size:.75rem;cursor:pointer}
+.alarm-now-btn{border:1.5px solid color-mix(in srgb,var(--alarm-accent) 75%,transparent);background:color-mix(in srgb,var(--alarm-accent) 10%,var(--surface));color:var(--alarm-ink);font-weight:600;border-radius:8px;padding:6px 10px;font:inherit;font-size:.75rem;cursor:pointer}
 .boda-stat-link{font:inherit;cursor:pointer;color:inherit}
 #rutWkTimes[hidden]{display:none}
 #rutWkOv .ev-detail-sheet{height:min(720px,88dvh);max-height:88dvh;overflow-y:auto}

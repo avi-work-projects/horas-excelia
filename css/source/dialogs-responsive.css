@@ -75,10 +75,13 @@
 /* ── ALARM PANEL ── */
 .alarm-cfg{min-width:220px;padding:4px 0}
 .alarm-cfg>*{flex-shrink:0}
-.alarm-panel-title{display:flex;align-items:center;justify-content:center;gap:6px;font-size:.7rem;color:var(--text-muted);font-weight:600}
+/* Todo el panel usa el acento de la campana (--alarm-accent, por tema en
+   base.css/theme-cream.css); --alarm-ink es su versión legible para texto. */
+.alarm-panel-title{display:flex;align-items:center;justify-content:center;gap:8px;font-size:1rem;color:var(--text);font-weight:700;line-height:1.2}
 .alarm-cfg .bell-icon,.alarm-nap-btn .line-icon{width:16px;height:16px;flex:none;margin:0}
+.alarm-cfg .alarm-panel-title .bell-icon{width:20px;height:20px;color:var(--alarm-ink)}
 .alarm-time-row{display:flex;align-items:center;gap:10px;padding:8px 12px 4px;justify-content:center}
-.alarm-colon{font-family:var(--mono);font-size:1.6rem;font-weight:700;color:var(--accent-bright);user-select:none;line-height:1}
+.alarm-colon{font-family:var(--mono);font-size:1.6rem;font-weight:700;color:var(--alarm-ink);user-select:none;line-height:1}
 /* ── Drum picker (selector giratorio de hora/minuto) ── */
 .drum-wrap{position:relative;height:132px;width:76px;overflow:hidden;border-radius:10px;background:var(--surface2);border:1px solid var(--border)}
 .drum-picker{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
@@ -89,20 +92,24 @@
 .drum-wrap::after{content:'';position:absolute;bottom:0;left:0;right:0;height:44px;background:linear-gradient(to top,var(--surface2) 0%,transparent 100%);z-index:2;pointer-events:none}
 .drum-sel-lines{position:absolute;top:50%;left:6px;right:6px;height:44px;transform:translateY(-50%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);z-index:3;pointer-events:none}
 .alarm-msg-input{display:block;width:calc(100% - 24px);margin:0 12px 6px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface2);color:var(--text);font-family:var(--font);font-size:.78rem}
-.alarm-msg-input:focus{outline:none;border-color:var(--accent)}
-/* Va metido dentro del panel, no a sangre: antes su borde inferior era el
-   del propio menu y no se distinguia donde acababa. */
-.alarm-create-btn{background:var(--accent)!important;color:#fff!important;
-  font-weight:700!important;font-size:.8rem!important;
-  border:1px solid var(--accent)!important;border-radius:var(--radius-sm)!important;
-  padding:10px 12px!important;margin:8px 4px 6px!important;
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  gap:6px;letter-spacing:.01em}
-.alarm-create-btn:active{background:var(--accent-bright)!important}
+.alarm-msg-input:focus{outline:none;border-color:var(--alarm-accent)}
+/* Crear alarma y Siesta: misma caja (ancho, alto, radio y margen), metidas
+   dentro del panel, no a sangre. Crear alarma es la acción principal: tinte
+   más intenso (o relleno con el estilo «relleno»); Siesta, un tinte suave. */
+.alarm-create-btn,.alarm-nap-btn{display:flex!important;align-items:center!important;gap:8px;
+  box-sizing:border-box;width:calc(100% - 24px)!important;min-height:46px;margin:8px 12px 0!important;
+  padding:10px 14px!important;border-radius:10px!important;font-size:.82rem!important;line-height:1.2;
+  font-family:var(--font);cursor:pointer}
+.alarm-create-btn{justify-content:center!important;font-weight:700!important;letter-spacing:.01em;
+  background:color-mix(in srgb,var(--alarm-accent) 20%,var(--surface))!important;color:var(--alarm-ink)!important;
+  border:1.5px solid color-mix(in srgb,var(--alarm-accent) 75%,transparent)!important}
+.alarm-create-btn:active{background:color-mix(in srgb,var(--alarm-accent) 32%,var(--surface))!important}
+[data-action-style="filled"] .alarm-create-btn{background:var(--alarm-accent)!important;color:var(--alarm-on-accent)!important;border-color:var(--alarm-accent)!important}
+[data-action-style="filled"] .alarm-create-btn:active{background:color-mix(in srgb,var(--alarm-accent) 85%,#000)!important}
 .alarm-days-row{padding:6px 12px 4px;border-top:1px solid var(--border)}
 .alarm-days-btns{display:flex;gap:4px}
 .alarm-day-btn{flex:1;padding:5px 2px;font-size:.65rem;font-weight:700;border:1px solid var(--border);border-radius:5px;background:var(--surface2);color:var(--text-muted);cursor:pointer;font-family:var(--font);line-height:1.2;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px}
-.alarm-day-btn.on{border-color:var(--accent);background:var(--accent-glow);color:var(--accent-bright)}
+.alarm-day-btn.on{border-color:var(--alarm-accent);background:color-mix(in srgb,var(--alarm-accent) 18%,var(--surface));color:var(--alarm-ink)}
 .alarm-day-date{font-size:.5rem;font-weight:400;opacity:.7;line-height:1;white-space:nowrap}
 /* ── Confirmación alarma en el pasado ── */
 .alarm-past-confirm{padding:10px 12px 8px;border-top:1px solid var(--border);background:rgba(255,107,107,.06)}
@@ -142,8 +149,11 @@
 [data-time-picker]{cursor:pointer;min-width:0}
 [data-time-picker]:disabled{cursor:default}
 .time-picker-drums .drum-picker:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
-.alarm-nap-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:calc(100% - 24px);margin:8px 12px 12px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--c-purple) 45%,var(--border));border-radius:10px;background:color-mix(in srgb,var(--c-purple) 10%,var(--surface));color:var(--text)}
-.alarm-nap-btn>span{display:flex;align-items:center;gap:6px;font-weight:600}.alarm-nap-btn>small{font-size:.62rem;color:var(--text-muted)}
+.alarm-nap-btn{justify-content:space-between!important;margin-bottom:12px!important;color:var(--text);
+  border:1.5px solid color-mix(in srgb,var(--alarm-accent) 40%,var(--border));background:color-mix(in srgb,var(--alarm-accent) 7%,var(--surface))}
+.alarm-cfg .alarm-nap-btn:is(:hover,:active){background:color-mix(in srgb,var(--alarm-accent) 14%,var(--surface))}
+.alarm-nap-btn>span{display:flex;align-items:center;gap:8px;font-weight:700}.alarm-nap-btn .line-icon{color:var(--alarm-ink)}
+.alarm-nap-btn>small{font-size:.68rem;color:var(--text-muted)}
 
 #evFormOv .ev-kind-btn{--kind-tone:#9470bc;gap:9px;padding:12px 8px;border-radius:14px;color:var(--kind-tone);border-color:color-mix(in srgb,var(--kind-tone) 35%,var(--border));background:color-mix(in srgb,var(--kind-tone) 5%,var(--surface));position:relative}
 #evFormOv .ev-kind-btn.selected{background:color-mix(in srgb,var(--kind-tone) 16%,var(--surface));border-color:var(--kind-tone);box-shadow:inset 0 0 0 .5px var(--kind-tone)}

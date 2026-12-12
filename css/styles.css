@@ -16,6 +16,7 @@
 --festivo:#ff6b6b;--vacaciones:#ffb347;--puente:#f291c3;--ausencia:#c084fc;--normal:#6c8cff;
 --hour-7:#e2c447;--hour-8:#60a5fa;--hour-9:#34d399;--hour-65:#fb923c;
 --wm-wine:#cc9294;--c-orange:#fb923c;--c-red:#ff6b6b;--c-green:#34d399;--c-blue:#6c8cff;--c-purple:#c084fc;--c-yellow:#fbbf24;
+--alarm-accent:#e5b600;--alarm-ink:#f0c929;--alarm-on-accent:#1c1600;
 --radius:14px;--radius-sm:10px;
 --font:'DM Sans',sans-serif;--mono:'JetBrains Mono',monospace;
 --hdr-bg:rgba(10,10,15,.92);--shadow:rgba(0,0,0,.5);
@@ -32,6 +33,7 @@
 --festivo:#d83030;--vacaciones:#c07800;--puente:#b83276;--ausencia:#8030b8;--normal:#4d6ae8;
 --hour-7:#8a6d00;--hour-8:#1d4ed8;--hour-9:#047857;--hour-65:#c2410c;
 --wm-wine:#6b1f20;--c-orange:#d05818;--c-red:#d83030;--c-green:#1a9060;--c-blue:#4d6ae8;--c-purple:#8030b8;--c-yellow:#a07000;
+--alarm-accent:#e5b600;--alarm-ink:#8a6d00;--alarm-on-accent:#2a2000;
 --radius:14px;--radius-sm:10px;
 --font:'DM Sans',sans-serif;--mono:'JetBrains Mono',monospace;
 --hdr-bg:rgba(244,244,250,.95);--shadow:rgba(0,0,0,.12);
@@ -2404,10 +2406,13 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 /* ── ALARM PANEL ── */
 .alarm-cfg{min-width:220px;padding:4px 0}
 .alarm-cfg>*{flex-shrink:0}
-.alarm-panel-title{display:flex;align-items:center;justify-content:center;gap:6px;font-size:.7rem;color:var(--text-muted);font-weight:600}
+/* Todo el panel usa el acento de la campana (--alarm-accent, por tema en
+   base.css/theme-cream.css); --alarm-ink es su versión legible para texto. */
+.alarm-panel-title{display:flex;align-items:center;justify-content:center;gap:8px;font-size:1rem;color:var(--text);font-weight:700;line-height:1.2}
 .alarm-cfg .bell-icon,.alarm-nap-btn .line-icon{width:16px;height:16px;flex:none;margin:0}
+.alarm-cfg .alarm-panel-title .bell-icon{width:20px;height:20px;color:var(--alarm-ink)}
 .alarm-time-row{display:flex;align-items:center;gap:10px;padding:8px 12px 4px;justify-content:center}
-.alarm-colon{font-family:var(--mono);font-size:1.6rem;font-weight:700;color:var(--accent-bright);user-select:none;line-height:1}
+.alarm-colon{font-family:var(--mono);font-size:1.6rem;font-weight:700;color:var(--alarm-ink);user-select:none;line-height:1}
 /* ── Drum picker (selector giratorio de hora/minuto) ── */
 .drum-wrap{position:relative;height:132px;width:76px;overflow:hidden;border-radius:10px;background:var(--surface2);border:1px solid var(--border)}
 .drum-picker{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
@@ -2418,20 +2423,24 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .drum-wrap::after{content:'';position:absolute;bottom:0;left:0;right:0;height:44px;background:linear-gradient(to top,var(--surface2) 0%,transparent 100%);z-index:2;pointer-events:none}
 .drum-sel-lines{position:absolute;top:50%;left:6px;right:6px;height:44px;transform:translateY(-50%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);z-index:3;pointer-events:none}
 .alarm-msg-input{display:block;width:calc(100% - 24px);margin:0 12px 6px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface2);color:var(--text);font-family:var(--font);font-size:.78rem}
-.alarm-msg-input:focus{outline:none;border-color:var(--accent)}
-/* Va metido dentro del panel, no a sangre: antes su borde inferior era el
-   del propio menu y no se distinguia donde acababa. */
-.alarm-create-btn{background:var(--accent)!important;color:#fff!important;
-  font-weight:700!important;font-size:.8rem!important;
-  border:1px solid var(--accent)!important;border-radius:var(--radius-sm)!important;
-  padding:10px 12px!important;margin:8px 4px 6px!important;
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  gap:6px;letter-spacing:.01em}
-.alarm-create-btn:active{background:var(--accent-bright)!important}
+.alarm-msg-input:focus{outline:none;border-color:var(--alarm-accent)}
+/* Crear alarma y Siesta: misma caja (ancho, alto, radio y margen), metidas
+   dentro del panel, no a sangre. Crear alarma es la acción principal: tinte
+   más intenso (o relleno con el estilo «relleno»); Siesta, un tinte suave. */
+.alarm-create-btn,.alarm-nap-btn{display:flex!important;align-items:center!important;gap:8px;
+  box-sizing:border-box;width:calc(100% - 24px)!important;min-height:46px;margin:8px 12px 0!important;
+  padding:10px 14px!important;border-radius:10px!important;font-size:.82rem!important;line-height:1.2;
+  font-family:var(--font);cursor:pointer}
+.alarm-create-btn{justify-content:center!important;font-weight:700!important;letter-spacing:.01em;
+  background:color-mix(in srgb,var(--alarm-accent) 20%,var(--surface))!important;color:var(--alarm-ink)!important;
+  border:1.5px solid color-mix(in srgb,var(--alarm-accent) 75%,transparent)!important}
+.alarm-create-btn:active{background:color-mix(in srgb,var(--alarm-accent) 32%,var(--surface))!important}
+[data-action-style="filled"] .alarm-create-btn{background:var(--alarm-accent)!important;color:var(--alarm-on-accent)!important;border-color:var(--alarm-accent)!important}
+[data-action-style="filled"] .alarm-create-btn:active{background:color-mix(in srgb,var(--alarm-accent) 85%,#000)!important}
 .alarm-days-row{padding:6px 12px 4px;border-top:1px solid var(--border)}
 .alarm-days-btns{display:flex;gap:4px}
 .alarm-day-btn{flex:1;padding:5px 2px;font-size:.65rem;font-weight:700;border:1px solid var(--border);border-radius:5px;background:var(--surface2);color:var(--text-muted);cursor:pointer;font-family:var(--font);line-height:1.2;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px}
-.alarm-day-btn.on{border-color:var(--accent);background:var(--accent-glow);color:var(--accent-bright)}
+.alarm-day-btn.on{border-color:var(--alarm-accent);background:color-mix(in srgb,var(--alarm-accent) 18%,var(--surface));color:var(--alarm-ink)}
 .alarm-day-date{font-size:.5rem;font-weight:400;opacity:.7;line-height:1;white-space:nowrap}
 /* ── Confirmación alarma en el pasado ── */
 .alarm-past-confirm{padding:10px 12px 8px;border-top:1px solid var(--border);background:rgba(255,107,107,.06)}
@@ -2471,8 +2480,11 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 [data-time-picker]{cursor:pointer;min-width:0}
 [data-time-picker]:disabled{cursor:default}
 .time-picker-drums .drum-picker:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
-.alarm-nap-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:calc(100% - 24px);margin:8px 12px 12px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--c-purple) 45%,var(--border));border-radius:10px;background:color-mix(in srgb,var(--c-purple) 10%,var(--surface));color:var(--text)}
-.alarm-nap-btn>span{display:flex;align-items:center;gap:6px;font-weight:600}.alarm-nap-btn>small{font-size:.62rem;color:var(--text-muted)}
+.alarm-nap-btn{justify-content:space-between!important;margin-bottom:12px!important;color:var(--text);
+  border:1.5px solid color-mix(in srgb,var(--alarm-accent) 40%,var(--border));background:color-mix(in srgb,var(--alarm-accent) 7%,var(--surface))}
+.alarm-cfg .alarm-nap-btn:is(:hover,:active){background:color-mix(in srgb,var(--alarm-accent) 14%,var(--surface))}
+.alarm-nap-btn>span{display:flex;align-items:center;gap:8px;font-weight:700}.alarm-nap-btn .line-icon{color:var(--alarm-ink)}
+.alarm-nap-btn>small{font-size:.68rem;color:var(--text-muted)}
 
 #evFormOv .ev-kind-btn{--kind-tone:#9470bc;gap:9px;padding:12px 8px;border-radius:14px;color:var(--kind-tone);border-color:color-mix(in srgb,var(--kind-tone) 35%,var(--border));background:color-mix(in srgb,var(--kind-tone) 5%,var(--surface));position:relative}
 #evFormOv .ev-kind-btn.selected{background:color-mix(in srgb,var(--kind-tone) 16%,var(--surface));border-color:var(--kind-tone);box-shadow:inset 0 0 0 .5px var(--kind-tone)}
@@ -3467,7 +3479,7 @@ input[type="checkbox"]:not(:checked){border-color:var(--chk,currentColor)}
 #homeBtn,.nav-bar-btn[data-nav="home"]{--nav-tone:var(--home-tone)}
 #eventsBtn,.nav-bar-btn[data-nav="events"]{--nav-tone:#65a367}
 #bdayBtn,.nav-bar-btn[data-nav="bday"]{--nav-tone:var(--birthday-tone)}
-#alarmTestBtn,.nav-bar-btn[data-nav="alarm"]{--nav-tone:#e5b600}
+#alarmTestBtn,.nav-bar-btn[data-nav="alarm"]{--nav-tone:var(--alarm-accent)}
 .data-btn.overlay-active,.nav-bar-btn.active,#alarmTestBtn[aria-expanded="true"],.nav-bar-btn[data-nav="alarm"][aria-expanded="true"]{
  color:var(--nav-tone,var(--accent))!important;
  background:color-mix(in srgb,var(--nav-tone,var(--accent)) 15%,var(--surface))!important;
@@ -4116,7 +4128,7 @@ body:has(#personalNotesOv.open) .tasks-fab{visibility:hidden}
 .alarm-panel-heading{display:grid;grid-template-columns:54px minmax(0,1fr) 54px;align-items:center;gap:4px;margin-bottom:12px;padding:6px 12px 0}
 .alarm-panel-heading .alarm-panel-title{grid-column:2;margin:0;padding:0;text-align:center}
 .alarm-panel-heading .alarm-now-btn{grid-column:3;padding-inline:8px}
-.alarm-now-btn{border:1px solid var(--c-yellow);background:color-mix(in srgb,var(--c-yellow) 10%,var(--surface));color:var(--c-yellow);border-radius:8px;padding:6px 10px;font:inherit;font-size:.75rem;cursor:pointer}
+.alarm-now-btn{border:1.5px solid color-mix(in srgb,var(--alarm-accent) 75%,transparent);background:color-mix(in srgb,var(--alarm-accent) 10%,var(--surface));color:var(--alarm-ink);font-weight:600;border-radius:8px;padding:6px 10px;font:inherit;font-size:.75rem;cursor:pointer}
 .boda-stat-link{font:inherit;cursor:pointer;color:inherit}
 #rutWkTimes[hidden]{display:none}
 #rutWkOv .ev-detail-sheet{height:min(720px,88dvh);max-height:88dvh;overflow-y:auto}
@@ -5105,7 +5117,7 @@ body:has(#invoiceOv.open) .tasks-fab{visibility:hidden}
 --festivo:#ac514e;--vacaciones:#906b30;--puente:var(--birthday-tone);--ausencia:#73536f;--normal:#536f8a;
 --c-orange:#aa5d43;--c-red:#ac514e;--c-green:#466f62;--c-blue:#536f8a;--c-purple:#73536f;--c-yellow:#906b30;
 --home-tone:#aa5d43;--birthday-tone:#a3536e;--study-tone:#906b30;
---household-tone:#536f8a;--calendar-tone:#466f62;--alarm-tone:#906b30;
+--household-tone:#536f8a;--calendar-tone:#466f62;--alarm-tone:#906b30;--alarm-accent:var(--alarm-tone);--alarm-ink:#7a5a24;--alarm-on-accent:#fff;
 --upcoming-tone:#536f8a;--upcoming-text:#456078;--wm-wine:#856148;
 --econ-contribution-tone:var(--c-purple);
 --radius:14px;--radius-sm:10px;

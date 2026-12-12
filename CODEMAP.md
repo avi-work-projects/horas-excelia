@@ -550,45 +550,45 @@
 
 > `css/styles.css` se genera: editar las fuentes listadas a continuación.
 
-### css/source/base.css  _(359 líneas)_
+### css/source/base.css  _(361 líneas)_
 
 **Secciones:**
 
 - TEMA OSCURO (por defecto):5
-- TEMA CLARO:21
-- El tema crema tiene sus propios tokens en theme-cream.css.:41
-- HEADER:45
-- JORNADA DEFECTO:55
-- Barra vertical que separa la campana del bloque de navegacion:93
-- Aro de color único por botón (nivel 1) — igual que nav-bar-btn.active[data-nav]:99
-- v611: con el botón flotante de tareas oculto, su símbolo vuelve a ponerlo (entre el tema y Recordatorios).:112
-- Estilo de Editar/Eliminar: dos opciones con vista previa (v575).:116
-- WEEK CARDS:119
-- WEEK ACTIONS:150
-- BOTTOM SHEET (day type selector):159
-- Cerrada queda fuera de la pantalla: también fuera del teclado y de los lectores (visibility tras la animación).:164
-- Cabecera del tipo de día: ← a la izquierda y título centrado en todo el ancho.:169
-- TOAST:186
-- Tema claro: el fondo oscuro con letra de color no se leia bien:196
-- SW UPDATE BUTTON (en menú ⋯):200
-- Aviso pulsable entero (el de nueva version): se nota que se puede tocar.:204
-- ANIMATIONS:208
-- Las semanas se desplazan con el mes, sin otra entrada vertical.:210
-- Los dias marcados (festivo/vacaciones/ausencia) mandan sobre la jornada:228
-- OVERLAY BASE (summary, econ, bday, events):234
-- SHARED OVERLAY HEADER:239
-- v610: z-index 1 para que la raya (sombra) no la tape el contenido mientras se desliza: el desplazamiento lo pasa a otra capa.:241
-- SHARED BODY:254
-- Días por día de la semana (v602):259
-- En Proximos la cabecera de semana manda sobre las de dia: va en pastilla:319
-- Vacaciones config:325
-- Quitar festivos/vacaciones checkboxes:329
-- La letra queda óptimamente 1 px por encima del centro de su caja: la casilla sube lo mismo.:351
-- Month summary breakdown:353
-- Ausencia list tag:357
+- TEMA CLARO:22
+- El tema crema tiene sus propios tokens en theme-cream.css.:43
+- HEADER:47
+- JORNADA DEFECTO:57
+- Barra vertical que separa la campana del bloque de navegacion:95
+- Aro de color único por botón (nivel 1) — igual que nav-bar-btn.active[data-nav]:101
+- v611: con el botón flotante de tareas oculto, su símbolo vuelve a ponerlo (entre el tema y Recordatorios).:114
+- Estilo de Editar/Eliminar: dos opciones con vista previa (v575).:118
+- WEEK CARDS:121
+- WEEK ACTIONS:152
+- BOTTOM SHEET (day type selector):161
+- Cerrada queda fuera de la pantalla: también fuera del teclado y de los lectores (visibility tras la animación).:166
+- Cabecera del tipo de día: ← a la izquierda y título centrado en todo el ancho.:171
+- TOAST:188
+- Tema claro: el fondo oscuro con letra de color no se leia bien:198
+- SW UPDATE BUTTON (en menú ⋯):202
+- Aviso pulsable entero (el de nueva version): se nota que se puede tocar.:206
+- ANIMATIONS:210
+- Las semanas se desplazan con el mes, sin otra entrada vertical.:212
+- Los dias marcados (festivo/vacaciones/ausencia) mandan sobre la jornada:230
+- OVERLAY BASE (summary, econ, bday, events):236
+- SHARED OVERLAY HEADER:241
+- v610: z-index 1 para que la raya (sombra) no la tape el contenido mientras se desliza: el desplazamiento lo pasa a otra capa.:243
+- SHARED BODY:256
+- Días por día de la semana (v602):261
+- En Proximos la cabecera de semana manda sobre las de dia: va en pastilla:321
+- Vacaciones config:327
+- Quitar festivos/vacaciones checkboxes:331
+- La letra queda óptimamente 1 px por encima del centro de su caja: la casilla sube lo mismo.:353
+- Month summary breakdown:355
+- Ausencia list tag:359
 
 **Rangos por prefijo de clase:**
-.action-btn:152-156 · .app-logo:50-50 · .app-version:117-117 · .bd-export:251-251 · .bottom-sheet:162-165 · .btn-icon:89-89 · .csv-export:61-62 · .data-actions:85-85 · .data-btn:86-101 · .data-menu:103-109 · .day-cell:130-232 · .day-date:135-135 · .day-hours:136-136 · .day-name:134-134 · .day-status:143-143 · .days-grid:129-129 · .default-hours:57-67 · .edit-pencil:65-65 · .ev-dot:148-148 · .ev-dots:147-147 · .ev-upcoming:324-324 · .ev-week:320-321 · .excl-item:350-352 · .excl-row:330-330 · .full-overlay:235-236 · .header:46-48 · .header-brand:49-49 · .hour-chip:76-77 · .hour-chips:75-75 · .hour-picker:73-74 · .hours-chip:70-71 · .hours-chips:69-69 · .hours-control:56-56 · .hours-label:68-68 · .hours-panel:72-72 · .ico-doc:63-63 · .ico-exportar:252-252 · .month-nav:51-53 · .month-stat:79-82 · .month-summary:78-78 · .ms-breakdown:354-355 · .ms-hrs:84-84 · .ms-label:83-83 · .ms-num:80-80 · .ms-sep:356-356 · .option-dot:177-181 · .option-hours:184-184 · .option-info:182-182 · .option-label:183-183 · .overlay:160-161 · .sent-badge:126-126 · .settings-quick:110-115 · .sheet-handle:166-166 · .sheet-head:170-172 · .sheet-option:174-176 · .sheet-options:173-173 · .sheet-subtitle:168-168 · .sheet-title:167-167 · .sw-upd:201-201 · .sy-body:255-255 · .sy-card:282-289 · .sy-cards3:258-258 · .sy-cards4:275-275 · .sy-chart:300-300 · .sy-hdr:245-245 · .sy-header:240-244 · .sy-lbl:291-291 · .sy-list:304-358 · .sy-month:318-318 · .sy-note:301-303 · .sy-pdf:249-250 · .sy-puente:310-314 · .sy-section:256-257 · .sy-spain:276-281 · .sy-suelto:315-317 · .sy-table:292-296 · .sy-td:297-297 · .sy-tr:298-299 · .sy-val:287-290 · .sy-wd:260-274 · .sy-year:242-248 · .toast:187-206 · .toast-undo:203-203 · .vac-config:326-328 · .week-actions:151-151 · .week-card:121-219 · .week-header:123-123 · .week-info:124-125 · .week-total:127-127 · .weeks-container:120-120
+.action-btn:154-158 · .app-logo:52-52 · .app-version:119-119 · .bd-export:253-253 · .bottom-sheet:164-167 · .btn-icon:91-91 · .csv-export:63-64 · .data-actions:87-87 · .data-btn:88-103 · .data-menu:105-111 · .day-cell:132-234 · .day-date:137-137 · .day-hours:138-138 · .day-name:136-136 · .day-status:145-145 · .days-grid:131-131 · .default-hours:59-69 · .edit-pencil:67-67 · .ev-dot:150-150 · .ev-dots:149-149 · .ev-upcoming:326-326 · .ev-week:322-323 · .excl-item:352-354 · .excl-row:332-332 · .full-overlay:237-238 · .header:48-50 · .header-brand:51-51 · .hour-chip:78-79 · .hour-chips:77-77 · .hour-picker:75-76 · .hours-chip:72-73 · .hours-chips:71-71 · .hours-control:58-58 · .hours-label:70-70 · .hours-panel:74-74 · .ico-doc:65-65 · .ico-exportar:254-254 · .month-nav:53-55 · .month-stat:81-84 · .month-summary:80-80 · .ms-breakdown:356-357 · .ms-hrs:86-86 · .ms-label:85-85 · .ms-num:82-82 · .ms-sep:358-358 · .option-dot:179-183 · .option-hours:186-186 · .option-info:184-184 · .option-label:185-185 · .overlay:162-163 · .sent-badge:128-128 · .settings-quick:112-117 · .sheet-handle:168-168 · .sheet-head:172-174 · .sheet-option:176-178 · .sheet-options:175-175 · .sheet-subtitle:170-170 · .sheet-title:169-169 · .sw-upd:203-203 · .sy-body:257-257 · .sy-card:284-291 · .sy-cards3:260-260 · .sy-cards4:277-277 · .sy-chart:302-302 · .sy-hdr:247-247 · .sy-header:242-246 · .sy-lbl:293-293 · .sy-list:306-360 · .sy-month:320-320 · .sy-note:303-305 · .sy-pdf:251-252 · .sy-puente:312-316 · .sy-section:258-259 · .sy-spain:278-283 · .sy-suelto:317-319 · .sy-table:294-298 · .sy-td:299-299 · .sy-tr:300-301 · .sy-val:289-292 · .sy-wd:262-276 · .sy-year:244-250 · .toast:189-208 · .toast-undo:205-205 · .vac-config:328-330 · .week-actions:153-153 · .week-card:123-221 · .week-header:125-125 · .week-info:126-127 · .week-total:129-129 · .weeks-container:122-122
 
 ### css/source/navigation-controls.css  _(36 líneas)_
 
@@ -810,7 +810,7 @@
 **Rangos por prefijo de clase:**
 .data-btn:2-2 · .ev-alarm:296-501 · .ev-ann:103-105 · .ev-annual:176-196 · .ev-badge:228-228 · .ev-badges:68-68 · .ev-bar:139-139 · .ev-bars:61-61 · .ev-bright:169-217 · .ev-btn:266-280 · .ev-car:83-477 · .ev-category:472-475 · .ev-cell:184-224 · .ev-char:255-255 · .ev-checkbox:260-260 · .ev-chip:120-120 · .ev-colors:256-256 · .ev-date:257-257 · .ev-day:71-130 · .ev-dcard:323-328 · .ev-delete:478-478 · .ev-detail:282-479 · .ev-dfich:337-338 · .ev-dgo:341-343 · .ev-drow:329-336 · .ev-edit:273-274 · .ev-event:395-406 · .ev-field:249-250 · .ev-fixed:417-423 · .ev-form:244-456 · .ev-hdr:3-5 · .ev-input:251-252 · .ev-io:299-300 · .ev-kind:476-476 · .ev-list:14-242 · .ev-main:6-6 · .ev-management:346-348 · .ev-month:22-168 · .ev-multi:65-170 · .ev-num:226-226 · .ev-otros:81-135 · .ev-pending:40-59 · .ev-puente:180-180 · .ev-quad:219-220 · .ev-repeat:261-261 · .ev-routine:480-480 · .ev-rut:126-482 · .ev-schedule:448-471 · .ev-stepped:171-205 · .ev-textarea:253-254 · .ev-title:143-438 · .ev-toggle:258-259 · .ev-trip:339-340 · .ev-types:17-19 · .ev-view:4-8 · .ev-wd:263-264 · .ev-week:30-178 · .ev-weekday:262-262 · .rut-marker:122-125 · .rut-week:487-489 · .rut-wpick:490-494 · .swipe-content:485-485 · .sy-body:484-484
 
-### css/source/dialogs-responsive.css  _(165 líneas)_
+### css/source/dialogs-responsive.css  _(175 líneas)_
 
 **Secciones:**
 
@@ -820,17 +820,17 @@
 - RESPONSIVE (mobile header):20
 - IVA trimestral: compactar celdas para que los 4 trimestres quepan sin scroll horizontal:22
 - ALARM PANEL:75
-- Drum picker (selector giratorio de hora/minuto):82
-- Confirmación alarma en el pasado:107
-- Botón flotante "Listo" en modo Editar VIPs:113
-- Controles inline long-press cumpleaños:116
-- Selector de clase en el formulario:124
-- Notas: general vs de un dia concreto:130
-- v599: «Clase de evento» y «Categoría», cada una en un panel blanco con cabecera tintada.:157
-- Formularios pequeños (catálogos de Bodas, eliminar o cancelar clases): cabecera con ← y título centrado.:162
+- Drum picker (selector giratorio de hora/minuto):85
+- Confirmación alarma en el pasado:114
+- Botón flotante "Listo" en modo Editar VIPs:120
+- Controles inline long-press cumpleaños:123
+- Selector de clase en el formulario:131
+- Notas: general vs de un dia concreto:137
+- v599: «Clase de evento» y «Categoría», cada una en un panel blanco con cabecera tintada.:167
+- Formularios pequeños (catálogos de Bodas, eliminar o cancelar clases): cabecera con ← y título centrado.:172
 
 **Rangos por prefijo de clase:**
-.alarm-cfg:76-79 · .alarm-colon:81-81 · .alarm-create:95-101 · .alarm-day:104-106 · .alarm-days:102-103 · .alarm-msg:91-92 · .alarm-nap:145-146 · .alarm-panel:78-78 · .alarm-past:108-112 · .alarm-time:80-80 · .bday-ic:118-122 · .bday-inline:117-117 · .bday-listo:114-114 · .btn-icon:29-65 · .data-actions:31-67 · .data-btn:27-63 · .drum-picker:84-87 · .drum-sel:90-90 · .drum-wrap:83-89 · .econ-qcell:24-26 · .econ-quarter:23-23 · .ev-daynote:132-132 · .ev-detail:133-134 · .ev-form:163-163 · .ev-kind:125-156 · .ev-note:131-131 · .ev-sheet:164-164 · .header:55-68 · .logo-gallery:11-18 · .logo-popup:2-9 · .nav-bar:32-72 · .time-picker:135-144
+.alarm-cfg:76-154 · .alarm-colon:84-84 · .alarm-create:99-106 · .alarm-day:111-113 · .alarm-days:109-110 · .alarm-msg:94-95 · .alarm-nap:152-156 · .alarm-panel:80-80 · .alarm-past:115-119 · .alarm-time:83-83 · .bday-ic:125-129 · .bday-inline:124-124 · .bday-listo:121-121 · .btn-icon:29-65 · .data-actions:31-67 · .data-btn:27-63 · .drum-picker:87-90 · .drum-sel:93-93 · .drum-wrap:86-92 · .econ-qcell:24-26 · .econ-quarter:23-23 · .ev-daynote:139-139 · .ev-detail:140-141 · .ev-form:173-173 · .ev-kind:132-166 · .ev-note:138-138 · .ev-sheet:174-174 · .header:55-68 · .logo-gallery:11-18 · .logo-popup:2-9 · .nav-bar:32-72 · .time-picker:142-151
 
 ### css/source/statistics.css  _(27 líneas)_
 
