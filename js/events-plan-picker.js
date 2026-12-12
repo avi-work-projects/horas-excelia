@@ -28,7 +28,7 @@ function renderEvPlanFlags(prefix,badge){
   return '<div class="ev-plan-flags">'
     +flag('Romantic','',evShapeSvg('heart'),'Plan romántico',p.mark==='romantic')
     +flag('Birthday',' ev-birthday-toggle',evShapeSvg('cake'),'Cumpleaños',p.mark==='birthday')
-    +flag('Doubt',' ev-doubt-toggle',evDoubtSymbolSvg(),'Duda',p.doubt)
+    +flag('Doubt','',evDoubtSymbolSvg(),'Duda',p.doubt)
     +'</div>';
 }
 function paintEvRomanticSymbols(scope,badge){

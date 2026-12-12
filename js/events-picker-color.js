@@ -198,10 +198,10 @@ function evBadgeForType(b,type){var p=evBadgeParts(b);return evBadge(p.mark==='b
 function evBadgeTitle(b){var p=evBadgeParts(b);return [p.mark==='birthday'?'Plan de cumpleaños':p.mark?'Plan romántico':'',p.doubt?'En duda':''].filter(Boolean).join(' · ');}
 function evPlanBadge(ev){return evBadge(evIsBirthdayPlan(ev)?'birthday':evIsRomantic(ev)?'romantic':null,evIsDoubtPlan(ev));}
 function evDoubtInner(){
-  /* v626 (modelo C2): disco crema con «?» ámbar perfilado al 72 %, separado del borde
-     del disco; se distingue del «?» suelto de ¡Sorpresa! y se lee en pequeño. */
-  var hook=' d="M-3.6,-2.6 C-3.6,-7.4 3.8,-7.4 3.8,-2.8 C3.8,0 0.2,.3 0.2,2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"';
-  return '<circle r="9.2" fill="#fff4d6" stroke="#000" '+evSymbolStroke(1.6)+'/><g transform="translate(-.05 -.15) scale(.72)"><path'+hook+' stroke="#000" stroke-width="5.4"/><path'+hook+' stroke="#f0a400" stroke-width="2.8"/><circle cx=".2" cy="6.4" r="2.1" fill="#f0a400" stroke="#000" stroke-width="1.2"/></g>';
+  /* El signo claro se lee también en el distintivo pequeño, sobre la pastilla naranja. */
+  return '<rect x="-8.5" y="-8.5" width="17" height="17" rx="4.5" fill="#b04b13" stroke="#542717" '+evSymbolStroke(1.6)+'/>'
+    +'<path d="M-3.1,-3.3 C-3.1,-5.1 -1.7,-6.1 .1,-6.1 C2,-6.1 3.3,-4.9 3.3,-3.3 C3.3,-.6 0,.1 0,1.8" fill="none" stroke="#fff8ef" stroke-width="2.3" stroke-linecap="round"/>'
+    +'<circle cy="5.1" r="1.25" fill="#fff8ef"/>';
 }
 function evDoubtBadgeSvg(){return '<g class="ev-doubt-badge" transform="translate(-7 7) scale(.44)"><circle r="11" fill="var(--surface,#fff)"/>'+evDoubtInner()+'</g>';}
 function evDoubtSymbolSvg(){return '<svg viewBox="-10 -10 20 20" preserveAspectRatio="xMidYMid meet">'+evDoubtInner()+'</svg>';}

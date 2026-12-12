@@ -67,15 +67,28 @@ test('Plan en duda: casilla independiente, «?» en los símbolos y se guarda',a
   await page.locator('#eventsBtn').click();await page.evaluate(()=>openEvForm(null));
   await page.locator('[data-picker="plans"]').click();
   const picker=page.locator('#evPlanPickerOv');
+  const orange='rgb(189, 97, 25)';
+  for(const name of ['Romantic','Birthday','Doubt']){
+    await expect(picker.locator('#evPlan'+name)).toHaveCSS('border-top-color',orange);
+  }
   await picker.locator('#evPlanRomantic').check();
+  await expect(picker.locator('#evPlanRomantic')).toHaveCSS('background-color',orange);
   await picker.locator('label[for="evPlanDoubt"] .ev-romantic-toggle-symbol').click();
   await expect(picker.locator('#evPlanDoubt')).toBeChecked();await expect(picker.locator('#evPlanRomantic')).toBeChecked();
   await picker.locator('#evPlanBirthday').check();
   await expect(picker.locator('#evPlanDoubt')).toBeChecked();await expect(picker.locator('#evPlanRomantic')).not.toBeChecked();
   await expect(picker.locator('[data-type="Cumpleaños"] .ev-doubt-badge')).toHaveCount(1);
   await expect(picker.locator('[data-type="Cumpleaños"] .ev-birthday-badge')).toHaveCount(0);
+  for(const width of [320,400,1280]){
+    await page.setViewportSize({width,height:880});
+    await expect(picker.locator('.ev-plan-flags')).toBeInViewport();
+  }
+  await page.setViewportSize({width:400,height:880});
   await picker.locator('[data-type="Cena"]').click();await picker.locator('#evPlanConfirm').click();
   await expect(page.locator('#evFDoubt')).toBeChecked();await expect(page.locator('#evFBirthday')).toBeChecked();
+  await expect(page.locator('#evFRomantic')).toHaveCSS('border-top-color',orange);
+  await expect(page.locator('#evFBirthday')).toHaveCSS('background-color',orange);
+  await expect(page.locator('#evFDoubt')).toHaveCSS('background-color',orange);
   await expect(page.locator('[data-quick="plans"] [data-type="Cena"] .ev-doubt-badge')).toHaveCount(1);
   await toDetails(page);await page.locator('#evFTitle').fill('Cena dudosa');
   await toDetails(page);await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);

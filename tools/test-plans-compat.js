@@ -38,7 +38,7 @@ const oldRomantic={id:'romantic-old',type:'Plan romántico',kind:'puntual',title
 const oldRomanticRaw=JSON.stringify(oldRomantic);
 assert.equal(a.getEvType(oldRomantic),'¡Sorpresa!');assert(a.evIsRomantic(oldRomantic));
 assert.equal(JSON.stringify(oldRomantic),oldRomanticRaw);
-assert.match(a.renderEvForm(oldRomantic),/id="evFRomantic" checked/);
+assert.match(a.renderEvForm(oldRomantic),/id="evFRomantic"[^>]*\schecked(?=[\s>])/);
 assert.match(a.renderEvForm(oldRomantic),/data-cur-type="¡Sorpresa!"/);
 assert.deepEqual(JSON.parse(JSON.stringify(a.validateEvPlanOrder([{type:'Plan romántico',time:'16:35'}]))),[{type:'¡Sorpresa!',time:'16:35',order:0}]);
 assert.doesNotThrow(()=>a.validateImport({events:[oldRomantic,{...oldRomantic,id:'new',type:'Cena',romantic:true}]}));

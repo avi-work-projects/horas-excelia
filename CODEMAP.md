@@ -680,7 +680,7 @@
 **Rangos por prefijo de clase:**
 .bd-detail:155-161 · .bday-add:108-109 · .bday-alarm:158-158 · .bday-badge:18-27 · .bday-buscar:70-72 · .bday-calendar:7-29 · .bday-cancel:55-56 · .bday-cell:11-111 · .bday-day:160-164 · .bday-detail:147-147 · .bday-filter:151-153 · .bday-group:132-154 · .bday-hdr:6-6 · .bday-header:30-39 · .bday-io:76-92 · .bday-list:42-66 · .bday-month:41-41 · .bday-num:15-15 · .bday-person:150-150 · .bday-search:73-75 · .bday-symbol:2-2 · .bday-upcoming:3-107 · .bday-vip:32-53 · .bday-week:8-10 · .data-btn:5-5 · .ev-btn:4-4 · .ev-cell:112-129 · .ev-io:78-78 · .io-peligro:83-91 · .io-primaria:82-89 · .vip-no:50-51
 
-### css/source/event-calendar.css  _(450 líneas)_
+### css/source/event-calendar.css  _(449 líneas)_
 
 **Secciones:**
 
@@ -724,14 +724,13 @@
 - Cada opción con el color de lo que enseña: puentes, vacaciones, festivos.:326
 - Linea que separa los chips de eventos grandes de los puntuales:331
 - Planes: cuatro accesos y cuadrícula ampliada con confirmación fija.:356
-- Romántico y Cumpleaños, uno al lado del otro.:376
-- v625: tres casillas (Romántico, Cumpleaños, Duda) sin texto: símbolo y casilla.:378
-- La selección pertenece al grupo; el símbolo conserva su color propio.:404
-- Selección rápida visible sin alterar los colores de cada símbolo.:424
-- Formulario de Monitoring: semana y días laborables:442
+- v625: tres casillas (Romántico, Cumpleaños, Duda) sin texto: símbolo y casilla.:377
+- La selección pertenece al grupo; el símbolo conserva su color propio.:403
+- Selección rápida visible sin alterar los colores de cada símbolo.:423
+- Formulario de Monitoring: semana y días laborables:441
 
 **Rangos por prefijo de clase:**
-.color-row:128-132 · .dp-actions:250-251 · .dp-counter:237-238 · .dp-day:245-249 · .dp-days:244-244 · .dp-grid:239-239 · .dp-handle:232-232 · .dp-hdr:233-233 · .dp-mhdr:242-243 · .dp-mname:241-241 · .dp-month:240-240 · .dp-overlay:227-231 · .dp-sheet:229-230 · .dp-title:234-234 · .dp-yearnav:235-236 · .ev-ann:283-329 · .ev-annual:19-352 · .ev-bar:434-435 · .ev-barsize:200-209 · .ev-birthday:383-383 · .ev-category:105-124 · .ev-chip:338-338 · .ev-color:118-148 · .ev-dates:222-224 · .ev-detail:150-361 · .ev-doubt:384-384 · .ev-edit:274-280 · .ev-filter:332-353 · .ev-hora:23-23 · .ev-io:281-281 · .ev-management:194-402 · .ev-monitoring:443-448 · .ev-otros:198-198 · .ev-picker:400-400 · .ev-plan:357-406 · .ev-quad:269-269 · .ev-quick:408-422 · .ev-romantic:369-374 · .ev-sep:56-56 · .ev-shape:210-217 · .ev-tax:415-427 · .ev-title:438-438 · .ev-transport:40-40 · .ev-type:99-426 · .ev-up:8-21 · .ev-upcoming:6-55 · .ev-vd:327-327 · .ev-viaje:25-39 · .ev-wk:43-97 · .monitoring-week:449-449 · .sy-body:61-312 · .sy-puente:2-272
+.color-row:128-132 · .dp-actions:250-251 · .dp-counter:237-238 · .dp-day:245-249 · .dp-days:244-244 · .dp-grid:239-239 · .dp-handle:232-232 · .dp-hdr:233-233 · .dp-mhdr:242-243 · .dp-mname:241-241 · .dp-month:240-240 · .dp-overlay:227-231 · .dp-sheet:229-230 · .dp-title:234-234 · .dp-yearnav:235-236 · .ev-ann:283-329 · .ev-annual:19-352 · .ev-bar:433-434 · .ev-barsize:200-209 · .ev-birthday:383-383 · .ev-category:105-124 · .ev-chip:338-338 · .ev-color:118-148 · .ev-dates:222-224 · .ev-detail:150-361 · .ev-edit:274-280 · .ev-filter:332-353 · .ev-hora:23-23 · .ev-io:281-281 · .ev-management:194-401 · .ev-monitoring:442-447 · .ev-otros:198-198 · .ev-picker:399-399 · .ev-plan:357-405 · .ev-quad:269-269 · .ev-quick:407-421 · .ev-romantic:369-374 · .ev-sep:56-56 · .ev-shape:210-217 · .ev-tax:414-426 · .ev-title:437-437 · .ev-transport:40-40 · .ev-type:99-425 · .ev-up:8-21 · .ev-upcoming:6-55 · .ev-vd:327-327 · .ev-viaje:25-39 · .ev-wk:43-97 · .monitoring-week:448-448 · .sy-body:61-312 · .sy-puente:2-272
 
 ### css/source/navigation-alarms.css  _(121 líneas)_
 
