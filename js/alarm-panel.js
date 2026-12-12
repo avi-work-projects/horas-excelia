@@ -31,6 +31,7 @@ function toggleAlarmPanel(anchor){
 function initAlarmPanel(prepare){
   ALARM_PANEL_PREPARE=prepare;
   var panel=document.getElementById('alarmPanel');if(!panel)return;
+  panel.querySelectorAll('[data-alarm-bell]').forEach(function(icon){icon.outerHTML=bellIconHtml('plain');});
   document.body.appendChild(panel);
   document.getElementById('alarmTestBtn').addEventListener('click',function(e){e.stopPropagation();toggleAlarmPanel(e.currentTarget);});
   document.addEventListener('keydown',function(e){

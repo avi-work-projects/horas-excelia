@@ -58,7 +58,7 @@ var BDAYS_FROM_SECRET=[];
       <div class="data-menu-wrap" id="alarmWrap">
         <button class="data-btn" id="alarmTestBtn" title="Crear alarma"><img src="icon-alarm.png" class="btn-icon" alt="Alarma"></button>
         <div class="data-menu alarm-cfg" id="alarmPanel">
-          <div class="alarm-panel-heading"><div class="alarm-panel-title">&#128276; Crear alarma</div><button type="button" class="alarm-now-btn" id="alarmNowBtn">Ahora</button></div>
+          <div class="alarm-panel-heading"><h2 class="alarm-panel-title"><span data-alarm-bell></span>Alarma</h2><button type="button" class="alarm-now-btn" id="alarmNowBtn">Ahora</button></div>
           <div class="alarm-time-row">
             <div class="drum-wrap">
               <div class="drum-picker" id="drumHour"></div>
@@ -72,13 +72,12 @@ var BDAYS_FROM_SECRET=[];
           </div>
           <input class="alarm-msg-input" id="alarmMsg" type="text" maxlength="40" placeholder="Mensaje de la alarma" value="">
           <div class="alarm-days-row">
-            <div class="alarm-days-label">Repetir (vac&#237;o = una vez)</div>
-            <div class="alarm-days-btns" id="alarmDaysBtns">
+            <div class="alarm-days-btns" id="alarmDaysBtns" role="group" aria-label="Repetir">
               <!-- generado dinámicamente al abrir (ordenado desde hoy) -->
             </div>
           </div>
-          <button class="data-menu-item alarm-create-btn" id="alarmCreateBtn">&#128276; Crear alarma</button>
-          <button class="data-menu-item alarm-nap-btn" id="alarmNapBtn" type="button"><span>🌙 Siesta</span><small>Alarma dentro de 22 minutos</small></button>
+          <button class="data-menu-item alarm-create-btn" id="alarmCreateBtn"><span data-alarm-bell></span>Crear alarma</button>
+          <button class="data-menu-item alarm-nap-btn" id="alarmNapBtn" type="button"><span><span data-line-icon="moon"></span>Siesta</span><small>Alarma dentro de 22 minutos</small></button>
         </div>
       </div>
       <div class="data-menu-wrap">

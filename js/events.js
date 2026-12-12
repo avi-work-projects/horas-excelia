@@ -916,10 +916,9 @@ var EV_TRANSPORTES = [
   {k:'coche', l:'Coche',   e:'\ud83d\ude97',icono:'assets/transporte/coche.svg'},
   {k:'avion', l:'Avión',   e:'\u2708',icono:'assets/transporte/avion.svg'}
 ];
-function evTransportIconHtml(medio){
-  return medio&&medio.icono?'<img class="ev-transport-svg" src="'+medio.icono+'" alt="">':'';
+function evTransportIconHtml(medio,label){
+  return medio&&medio.icono?'<img class="ev-transport-svg" src="'+medio.icono+'" alt="'+escHtml(label||'')+'">':'';
 }
-var EV_TRANS_EMOJI = (function(){var o={};EV_TRANSPORTES.forEach(function(t){o[t.k]=t.e;});return o;})();
 /* Hora de inicio de un evento, venga de donde venga */
 function evStartTime(ev){
   if(!ev)return null;
@@ -953,9 +952,10 @@ function evTramos(ev){
     out.push({k:'vuelta',lbl:'Vuelta',t:ev.viaje.vuelta,ds:ev.end||ev.start});
   return out;
 }
-function evTramoTexto(tr){
-  var m=tr.t.modo?EV_TRANS_EMOJI[tr.t.modo]:'';
-  var s=tr.lbl+' \u00b7 '+(m?m+' ':'')+(tr.t.time||'sin hora');
+function evTramoTexto(tr,conIconoSvg){
+  var medio=EV_TRANSPORTES.find(function(t){return t.k===tr.t.modo;});
+  var icono=medio&&(conIconoSvg===true?evTransportIconHtml(medio,medio.l):medio.e);
+  var s=tr.lbl+' \u00b7 '+(icono?icono+' ':'')+escHtml(tr.t.time||'sin hora');
   if(tr.t.modo==='coche'&&tr.t.conductor)s+=' ('+escHtml(tr.t.conductor)+')';
   return s;
 }

@@ -6,7 +6,7 @@
 
 ## JavaScript
 
-### js/alarm-panel.js  _(42 líneas)_
+### js/alarm-panel.js  _(43 líneas)_
 **Estado global:** ALARM_PANEL_ANCHOR:3 · ALARM_PANEL_BACK:4 · ALARM_PANEL_PREPARE:5
 
 **Funciones:** closeAlarmPanel:7 · positionAlarmPanel:17 · toggleAlarmPanel:20 · initAlarmPanel:31
@@ -292,9 +292,9 @@
 **Funciones:** evTaxTitle:3 · renderEvTaxFields:4 · evFormTaxCode:8 · bindEvTaxFields:9 · change:11 · close:18
 
 ### js/events.js  _(1003 líneas)_
-**Estado global:** EV_STORAGE_KEY:5 · EV_YEAR:6 · EV_MONTH:7 · EV_LIST_YEAR:8 · EV_LIST_LAST_YEAR:9 · EV_VIEW_STATE:13 · EV_SCROLL_RESET:18 · EV_VIEW:19 · EV_EDIT:20 · EV_EDIT_DS:21 · EV_FORM_CONTAINER:22 · EV_EDIT_MODE:23 · EV_BRIGHT_PAST:24 · EV_ANNUAL_VIEW:25 · EV_ANNUAL_FILTER_HIDDEN:26 · EV_FILTER_GROUPS:35 · EV_FILTER_SHORT:41 · EV_FILTER_COLOR:43 · EV_FILTER_SEP_AFTER:46 · EV_FILTER_CYCLE:47 · EV_PREV_VIEW:65 · EV_QUAD_YEAR:66 · EV_QUAD_MONTH:67 · EV_TO_SUBTAB:68 · EV_TYPES_FILTER:69 · EV_TYPES_PAST:70 · EV_LIST_SORT:71 · EV_LIST_SEARCH:72 · EV_COLORS:73 · EVENTS:74 · EV_ALARM_SK:103 · EV_ALARMS_SET:104 · EV_NO_RUT:208 · EV_MAX_BAR_DIA:264 · EV_MARK_ORDER:371 · EV_MAX_PUNT_DIA:413 · EV_MAX_RUT_DIA:414 · EV_CAL_CORNER_STACK:417 · EV_MAX_VIP_DIA:419 · EV_CAL_VIP_MAX:420 · EV_UP_SHOW_RUT:422 · EV_UP_SHOW_BODA:423 · EV_BAR_Z:475 · EV_COMPARTE_DIA:479 · EV_UNDER_SHIFT:588 · EV_BAR_RANK:656 · EV_HALO_SEQ:657 · EV_HALO_PAD:658 · EV_MNS:849 · EV_CAR:892 · EV_TRANSPORTES:912 · EV_TRANS_EMOJI:922 · EV_DATE_INDEX:989
+**Estado global:** EV_STORAGE_KEY:5 · EV_YEAR:6 · EV_MONTH:7 · EV_LIST_YEAR:8 · EV_LIST_LAST_YEAR:9 · EV_VIEW_STATE:13 · EV_SCROLL_RESET:18 · EV_VIEW:19 · EV_EDIT:20 · EV_EDIT_DS:21 · EV_FORM_CONTAINER:22 · EV_EDIT_MODE:23 · EV_BRIGHT_PAST:24 · EV_ANNUAL_VIEW:25 · EV_ANNUAL_FILTER_HIDDEN:26 · EV_FILTER_GROUPS:35 · EV_FILTER_SHORT:41 · EV_FILTER_COLOR:43 · EV_FILTER_SEP_AFTER:46 · EV_FILTER_CYCLE:47 · EV_PREV_VIEW:65 · EV_QUAD_YEAR:66 · EV_QUAD_MONTH:67 · EV_TO_SUBTAB:68 · EV_TYPES_FILTER:69 · EV_TYPES_PAST:70 · EV_LIST_SORT:71 · EV_LIST_SEARCH:72 · EV_COLORS:73 · EVENTS:74 · EV_ALARM_SK:103 · EV_ALARMS_SET:104 · EV_NO_RUT:208 · EV_MAX_BAR_DIA:264 · EV_MARK_ORDER:371 · EV_MAX_PUNT_DIA:413 · EV_MAX_RUT_DIA:414 · EV_CAL_CORNER_STACK:417 · EV_MAX_VIP_DIA:419 · EV_CAL_VIP_MAX:420 · EV_UP_SHOW_RUT:422 · EV_UP_SHOW_BODA:423 · EV_BAR_Z:475 · EV_COMPARTE_DIA:479 · EV_UNDER_SHIFT:588 · EV_BAR_RANK:656 · EV_HALO_SEQ:657 · EV_HALO_PAD:658 · EV_MNS:849 · EV_CAR:892 · EV_TRANSPORTES:912 · EV_DATE_INDEX:989
 
-**Funciones:** evCycleFilters:48 · evFilterGroup:54 · saveEvents:98 · loadEvAlarms:105 · saveEvAlarms:106 · _findBdayByEvId:107 · evAlarmRepeatKey:122 · isEvAlarmSet:128 · setEvAlarmState:135 · evDk:144 · _evClampDate:153 · eventOccursOn:157 · getEventsOn:201 · evSignature:216 · evMergeIncoming:226 · evMergeMsg:251 · _fmtDayEs:263 · evBarLimitExceeded:265 · evDayLimitExceeded:275 · rutDayCount:311 · hasUpcomingEvent:318 · updateEventsBtn:327 · evDefaultShape:341 · evMarkerHtml:349 · evMorePlusHtml:365 · evMarkPriority:372 · evBodaMinutes:380 · evSortMarks:391 · ev0:392 · evAnnualXsHtml:424 · vipStarSvgHtml:434 · vipIconHtml:443 · evIsoDate:449 · _isVipBdayTooFar:450 · evUpcomingMarkHtml:457 · _evRowOcc:476 · evComparteDia:480 · _evSoloSeRozan:485 · _evTrozosSeRozan:496 · _evAssignRow:504 · evBarTravelTimes:518 · _evMarcarMitades:523 · _evMitadesStyle:543 · evBarZ:550 · _evBarSegments:554 · _evBarBand:580 · _evItemExtent:589 · _evBarSegmentStyle:593 · _evBarExtent:598 · _evRoundedOutline:609 · near:618 · _evBarMutedColor:638 · _evBarPast:643 · _evBarEvDays:665 · _evBarHaloSame:666 · _evBarHaloRects:671 · _evBarHaloHtml:699 · _evBarNextToSame:711 · _evBarOverThicker:712 · _evSteppedBar:720 · wholeX:735 · position:761 · _evMonthBarTitle:792 · width:802 · _evMonthBarTitleRepeats:822 · _evAnnualCtx:852 · visible:853 · _evLoadPuentes:871 · _evScheduleRemove:899 · _evCancelRemove:900 · evTransportIconHtml:919 · evStartTime:924 · evCompareTime:930 · evEndTime:931 · evTimeLabel:938 · evTramos:945 · evTramoTexto:956 · evMinutosDe:963 · _positionEvBright:973 · withEventDateIndex:990
+**Funciones:** evCycleFilters:48 · evFilterGroup:54 · saveEvents:98 · loadEvAlarms:105 · saveEvAlarms:106 · _findBdayByEvId:107 · evAlarmRepeatKey:122 · isEvAlarmSet:128 · setEvAlarmState:135 · evDk:144 · _evClampDate:153 · eventOccursOn:157 · getEventsOn:201 · evSignature:216 · evMergeIncoming:226 · evMergeMsg:251 · _fmtDayEs:263 · evBarLimitExceeded:265 · evDayLimitExceeded:275 · rutDayCount:311 · hasUpcomingEvent:318 · updateEventsBtn:327 · evDefaultShape:341 · evMarkerHtml:349 · evMorePlusHtml:365 · evMarkPriority:372 · evBodaMinutes:380 · evSortMarks:391 · ev0:392 · evAnnualXsHtml:424 · vipStarSvgHtml:434 · vipIconHtml:443 · evIsoDate:449 · _isVipBdayTooFar:450 · evUpcomingMarkHtml:457 · _evRowOcc:476 · evComparteDia:480 · _evSoloSeRozan:485 · _evTrozosSeRozan:496 · _evAssignRow:504 · evBarTravelTimes:518 · _evMarcarMitades:523 · _evMitadesStyle:543 · evBarZ:550 · _evBarSegments:554 · _evBarBand:580 · _evItemExtent:589 · _evBarSegmentStyle:593 · _evBarExtent:598 · _evRoundedOutline:609 · near:618 · _evBarMutedColor:638 · _evBarPast:643 · _evBarEvDays:665 · _evBarHaloSame:666 · _evBarHaloRects:671 · _evBarHaloHtml:699 · _evBarNextToSame:711 · _evBarOverThicker:712 · _evSteppedBar:720 · wholeX:735 · position:761 · _evMonthBarTitle:792 · width:802 · _evMonthBarTitleRepeats:822 · _evAnnualCtx:852 · visible:853 · _evLoadPuentes:871 · _evScheduleRemove:899 · _evCancelRemove:900 · evTransportIconHtml:919 · evStartTime:923 · evCompareTime:929 · evEndTime:930 · evTimeLabel:937 · evTramos:944 · evTramoTexto:955 · evMinutosDe:963 · _positionEvBright:973 · withEventDateIndex:990
 
 ### js/export-files.js  _(91 líneas)_
 **Estado global:** EXPORT_DIRECTORY:3 · EXPORT_DIRECTORY_LABEL:4 · EXPORT_DIRECTORY_READY:5 · EXPORT_NAME_LAST:6
@@ -680,7 +680,7 @@
 **Rangos por prefijo de clase:**
 .bd-detail:155-161 · .bday-add:108-109 · .bday-alarm:158-158 · .bday-badge:18-27 · .bday-buscar:70-72 · .bday-calendar:7-29 · .bday-cancel:55-56 · .bday-cell:11-111 · .bday-day:160-164 · .bday-detail:147-147 · .bday-filter:151-153 · .bday-group:132-154 · .bday-hdr:6-6 · .bday-header:30-39 · .bday-io:76-92 · .bday-list:42-66 · .bday-month:41-41 · .bday-num:15-15 · .bday-person:150-150 · .bday-search:73-75 · .bday-symbol:2-2 · .bday-upcoming:3-107 · .bday-vip:32-53 · .bday-week:8-10 · .data-btn:5-5 · .ev-btn:4-4 · .ev-cell:112-129 · .ev-io:78-78 · .io-peligro:83-91 · .io-primaria:82-89 · .vip-no:50-51
 
-### css/source/event-calendar.css  _(443 líneas)_
+### css/source/event-calendar.css  _(447 líneas)_
 
 **Secciones:**
 
@@ -690,46 +690,47 @@
 - Marcador de la tarjeta de Proximos: la forma real del evento:17
 - Horas del evento y transporte de ida/vuelta:22
 - Ida y vuelta (v597): una ficha con un interruptor por trayecto.:24
-- Fallback declarativo para scrollIntoView cuando el JS aún no ha medido el sticky:62
-- Grid del mes: col fecha (48px) + col eventos (1fr):64
-- Columna fecha (col 1):66
-- Caja del multi-día: UN ÚNICO grid item que abarca varias filas → se ve como una unidad:75
-- Contenedor de chips puntuales — se monta ENCIMA del multi-día por z-index:82
-- Cuando el día está dentro de un viaje: padding extra y fondo transparente para que el viaje se vea continuo:86
-- Chip puntual: opaco con sombra para destacar sobre el viaje translúcido:92
-- Event color type picker:96
-- Tipos sin color fijo (Viaje, Otros): dot multicolor + borde neutro:114
-- Color picker avanzado (paleta 6×8 + color libre):123
-- Color contraído: fila con muestra que despliega la paleta (renderColorRow).:125
-- Detail color picker toggle:147
-- Annual events calendar:153
-- Badge punto: estilo "1 mes" reducido para anual/4-meses (reemplaza la X):183
-- Selector de formas en el formulario de evento (Otros):195
-- Selector de grosor de barra (grande | Otros):197
-- Previews del formulario: mismo SVG que los calendarios (borde uniforme):212
-- Tamaños en Calendario 1 mes: "lg" en la esquina, "ovf" en la fila de desborde:216
-- Inicio/Fin bloqueados cuando hay Selección Multidía:219
-- Mini-overlay para elegir días específicos (Otros):224
-- Estrella VIP vectorial (SVG): tamaño homogéneo con el resto de markers:252
-- Marcador "+" (más de 4 eventos puntuales en el mismo día):256
-- Barras multi-día en calendario anual/4meses: ocupa una franja vertical y se divide en filas con grid:258
-- Perímetro de días puente en vista anual: z-index:1, debajo de eventos:264
-- Calendario 4 meses: 2 columnas × 2 filas:266
-- Botón ir al calendario mensual en puentes del resumen:268
-- Botón editar (lápiz) en Anual/Quad — mismo aspecto que la bombilla pequeña de 1-mes/Semanal:280
-- Diagonales en anual/quad: attachment:fixed para que el patrón sea continuo entre celdas:284
-- Festivos/vac en vista anual: borde brillante + relleno suave por día individual:302
-- Dropdown de vista anual:312
-- Cada opción con el color de lo que enseña: puentes, vacaciones, festivos.:322
-- Linea que separa los chips de eventos grandes de los puntuales:327
-- Planes: cuatro accesos y cuadrícula ampliada con confirmación fija.:352
-- Romántico y Cumpleaños, uno al lado del otro.:372
-- La selección pertenece al grupo; el símbolo conserva su color propio.:397
-- Selección rápida visible sin alterar los colores de cada símbolo.:417
-- Formulario de Monitoring: semana y días laborables:435
+- Fallback declarativo para scrollIntoView cuando el JS aún no ha medido el sticky:64
+- Grid del mes: col fecha (48px) + col eventos (1fr):66
+- Columna fecha (col 1):68
+- Caja del multi-día: UN ÚNICO grid item que abarca varias filas → se ve como una unidad:77
+- Contenedor de chips puntuales — se monta ENCIMA del multi-día por z-index:84
+- Cuando el día está dentro de un viaje: padding extra y fondo transparente para que el viaje se vea continuo:88
+- Chip puntual: opaco con sombra para destacar sobre el viaje translúcido:94
+- Event color type picker:98
+- Tipos sin color fijo (Viaje, Otros): dot multicolor + borde neutro:116
+- Color picker avanzado (paleta 6×8 + color libre):125
+- Color contraído: fila con muestra que despliega la paleta (renderColorRow).:127
+- Detail color picker toggle:149
+- Annual events calendar:155
+- Badge punto: estilo "1 mes" reducido para anual/4-meses (reemplaza la X):185
+- Selector de formas en el formulario de evento (Otros):197
+- Selector de grosor de barra (grande | Otros):199
+- Previews del formulario: mismo SVG que los calendarios (borde uniforme):214
+- Tamaños en Calendario 1 mes: "lg" en la esquina, "ovf" en la fila de desborde:218
+- Inicio/Fin bloqueados cuando hay Selección Multidía:221
+- Mini-overlay para elegir días específicos (Otros):226
+- Estrella VIP vectorial (SVG): tamaño homogéneo con el resto de markers:254
+- Marcador "+" (más de 4 eventos puntuales en el mismo día):258
+- Barras multi-día en calendario anual/4meses: ocupa una franja vertical y se divide en filas con grid:260
+- Perímetro de días puente en vista anual: z-index:1, debajo de eventos:266
+- Calendario 4 meses: 2 columnas × 2 filas:268
+- Botón ir al calendario mensual en puentes del resumen:270
+- Botón editar (lápiz) en Anual/Quad — mismo aspecto que la bombilla pequeña de 1-mes/Semanal:282
+- Diagonales en anual/quad: attachment:fixed para que el patrón sea continuo entre celdas:286
+- Festivos/vac en vista anual: borde brillante + relleno suave por día individual:304
+- v618: en 4 meses (tarjetas con año, data-year) los meses bajan algo más: allí se veían pegados.:311
+- Dropdown de vista anual:316
+- Cada opción con el color de lo que enseña: puentes, vacaciones, festivos.:326
+- Linea que separa los chips de eventos grandes de los puntuales:331
+- Planes: cuatro accesos y cuadrícula ampliada con confirmación fija.:356
+- Romántico y Cumpleaños, uno al lado del otro.:376
+- La selección pertenece al grupo; el símbolo conserva su color propio.:401
+- Selección rápida visible sin alterar los colores de cada símbolo.:421
+- Formulario de Monitoring: semana y días laborables:439
 
 **Rangos por prefijo de clase:**
-.color-row:126-130 · .dp-actions:248-249 · .dp-counter:235-236 · .dp-day:243-247 · .dp-days:242-242 · .dp-grid:237-237 · .dp-handle:230-230 · .dp-hdr:231-231 · .dp-mhdr:240-241 · .dp-mname:239-239 · .dp-month:238-238 · .dp-overlay:225-229 · .dp-sheet:227-228 · .dp-title:232-232 · .dp-yearnav:233-234 · .ev-ann:281-325 · .ev-annual:19-348 · .ev-bar:427-428 · .ev-barsize:198-207 · .ev-birthday:377-377 · .ev-category:103-122 · .ev-chip:334-334 · .ev-color:116-146 · .ev-dates:220-222 · .ev-detail:148-357 · .ev-edit:272-278 · .ev-filter:328-349 · .ev-hora:23-23 · .ev-io:279-279 · .ev-management:192-395 · .ev-monitoring:436-441 · .ev-otros:196-196 · .ev-picker:393-393 · .ev-plan:353-399 · .ev-quad:267-267 · .ev-quick:401-415 · .ev-romantic:365-370 · .ev-sep:54-54 · .ev-shape:208-215 · .ev-tax:408-420 · .ev-title:431-431 · .ev-transport:40-40 · .ev-type:97-419 · .ev-up:8-21 · .ev-upcoming:6-53 · .ev-vd:323-323 · .ev-viaje:25-39 · .ev-wk:41-95 · .monitoring-week:442-442 · .sy-body:59-308 · .sy-puente:2-270
+.color-row:128-132 · .dp-actions:250-251 · .dp-counter:237-238 · .dp-day:245-249 · .dp-days:244-244 · .dp-grid:239-239 · .dp-handle:232-232 · .dp-hdr:233-233 · .dp-mhdr:242-243 · .dp-mname:241-241 · .dp-month:240-240 · .dp-overlay:227-231 · .dp-sheet:229-230 · .dp-title:234-234 · .dp-yearnav:235-236 · .ev-ann:283-329 · .ev-annual:19-352 · .ev-bar:431-432 · .ev-barsize:200-209 · .ev-birthday:381-381 · .ev-category:105-124 · .ev-chip:338-338 · .ev-color:118-148 · .ev-dates:222-224 · .ev-detail:150-361 · .ev-edit:274-280 · .ev-filter:332-353 · .ev-hora:23-23 · .ev-io:281-281 · .ev-management:194-399 · .ev-monitoring:440-445 · .ev-otros:198-198 · .ev-picker:397-397 · .ev-plan:357-403 · .ev-quad:269-269 · .ev-quick:405-419 · .ev-romantic:369-374 · .ev-sep:56-56 · .ev-shape:210-217 · .ev-tax:412-424 · .ev-title:435-435 · .ev-transport:40-40 · .ev-type:99-423 · .ev-up:8-21 · .ev-upcoming:6-55 · .ev-vd:327-327 · .ev-viaje:25-39 · .ev-wk:43-97 · .monitoring-week:446-446 · .sy-body:61-312 · .sy-puente:2-272
 
 ### css/source/navigation-alarms.css  _(121 líneas)_
 
@@ -819,7 +820,7 @@
 - RESPONSIVE (mobile header):20
 - IVA trimestral: compactar celdas para que los 4 trimestres quepan sin scroll horizontal:22
 - ALARM PANEL:75
-- Drum picker (selector giratorio de hora/minuto):81
+- Drum picker (selector giratorio de hora/minuto):82
 - Confirmación alarma en el pasado:107
 - Botón flotante "Listo" en modo Editar VIPs:113
 - Controles inline long-press cumpleaños:116
@@ -829,7 +830,7 @@
 - Formularios pequeños (catálogos de Bodas, eliminar o cancelar clases): cabecera con ← y título centrado.:162
 
 **Rangos por prefijo de clase:**
-.alarm-cfg:76-77 · .alarm-colon:80-80 · .alarm-create:94-100 · .alarm-day:104-106 · .alarm-days:101-103 · .alarm-msg:90-91 · .alarm-nap:145-146 · .alarm-panel:78-78 · .alarm-past:108-112 · .alarm-time:79-79 · .bday-ic:118-122 · .bday-inline:117-117 · .bday-listo:114-114 · .btn-icon:29-65 · .data-actions:31-67 · .data-btn:27-63 · .drum-picker:83-86 · .drum-sel:89-89 · .drum-wrap:82-88 · .econ-qcell:24-26 · .econ-quarter:23-23 · .ev-daynote:132-132 · .ev-detail:133-134 · .ev-form:163-163 · .ev-kind:125-156 · .ev-note:131-131 · .ev-sheet:164-164 · .header:55-68 · .logo-gallery:11-18 · .logo-popup:2-9 · .nav-bar:32-72 · .time-picker:135-144
+.alarm-cfg:76-79 · .alarm-colon:81-81 · .alarm-create:95-101 · .alarm-day:104-106 · .alarm-days:102-103 · .alarm-msg:91-92 · .alarm-nap:145-146 · .alarm-panel:78-78 · .alarm-past:108-112 · .alarm-time:80-80 · .bday-ic:118-122 · .bday-inline:117-117 · .bday-listo:114-114 · .btn-icon:29-65 · .data-actions:31-67 · .data-btn:27-63 · .drum-picker:84-87 · .drum-sel:90-90 · .drum-wrap:83-89 · .econ-qcell:24-26 · .econ-quarter:23-23 · .ev-daynote:132-132 · .ev-detail:133-134 · .ev-form:163-163 · .ev-kind:125-156 · .ev-note:131-131 · .ev-sheet:164-164 · .header:55-68 · .logo-gallery:11-18 · .logo-popup:2-9 · .nav-bar:32-72 · .time-picker:135-144
 
 ### css/source/statistics.css  _(27 líneas)_
 

@@ -1286,6 +1286,8 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .ev-viaje-modo-btn.on{border:1.5px solid var(--form-tone);background:var(--form-soft);color:var(--text)}
 .ev-viaje-modo-btn:focus-visible{outline:2px solid var(--form-tone);outline-offset:2px}
 .ev-transport-svg{width:26px;height:26px;display:block}
+.ev-upcoming-boda.ev-upcoming-trips{display:flex;flex-wrap:wrap;gap:2px 10px;white-space:normal;overflow-wrap:anywhere;line-height:1.55}
+.ev-upcoming-trips .ev-transport-svg{display:inline-block;width:18px;height:18px;vertical-align:middle}
 .ev-wk-multi-trans{font-size:.58rem;color:var(--text-muted);margin-top:1px;font-variant-numeric:tabular-nums}
 .ev-upcoming-color{width:14px;height:14px;border-radius:3px;flex-shrink:0}
 .ev-upcoming-info{flex:1;min-width:0}
@@ -2402,7 +2404,8 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 /* ── ALARM PANEL ── */
 .alarm-cfg{min-width:220px;padding:4px 0}
 .alarm-cfg>*{flex-shrink:0}
-.alarm-panel-title{font-size:.7rem;color:var(--text-muted);padding:6px 12px 4px;font-weight:600}
+.alarm-panel-title{display:flex;align-items:center;justify-content:center;gap:6px;font-size:.7rem;color:var(--text-muted);font-weight:600}
+.alarm-cfg .bell-icon,.alarm-nap-btn .line-icon{width:16px;height:16px;flex:none;margin:0}
 .alarm-time-row{display:flex;align-items:center;gap:10px;padding:8px 12px 4px;justify-content:center}
 .alarm-colon{font-family:var(--mono);font-size:1.6rem;font-weight:700;color:var(--accent-bright);user-select:none;line-height:1}
 /* ── Drum picker (selector giratorio de hora/minuto) ── */
@@ -2426,7 +2429,6 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
   gap:6px;letter-spacing:.01em}
 .alarm-create-btn:active{background:var(--accent-bright)!important}
 .alarm-days-row{padding:6px 12px 4px;border-top:1px solid var(--border)}
-.alarm-days-label{font-size:.65rem;color:var(--text-muted);margin-bottom:5px;text-align:center}
 .alarm-days-btns{display:flex;gap:4px}
 .alarm-day-btn{flex:1;padding:5px 2px;font-size:.65rem;font-weight:700;border:1px solid var(--border);border-radius:5px;background:var(--surface2);color:var(--text-muted);cursor:pointer;font-family:var(--font);line-height:1.2;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px}
 .alarm-day-btn.on{border-color:var(--accent);background:var(--accent-glow);color:var(--accent-bright)}
@@ -2470,7 +2472,7 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 [data-time-picker]:disabled{cursor:default}
 .time-picker-drums .drum-picker:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 .alarm-nap-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:calc(100% - 24px);margin:8px 12px 12px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--c-purple) 45%,var(--border));border-radius:10px;background:color-mix(in srgb,var(--c-purple) 10%,var(--surface));color:var(--text)}
-.alarm-nap-btn>span{font-weight:600}.alarm-nap-btn>small{font-size:.62rem;color:var(--text-muted)}
+.alarm-nap-btn>span{display:flex;align-items:center;gap:6px;font-weight:600}.alarm-nap-btn>small{font-size:.62rem;color:var(--text-muted)}
 
 #evFormOv .ev-kind-btn{--kind-tone:#9470bc;gap:9px;padding:12px 8px;border-radius:14px;color:var(--kind-tone);border-color:color-mix(in srgb,var(--kind-tone) 35%,var(--border));background:color-mix(in srgb,var(--kind-tone) 5%,var(--surface));position:relative}
 #evFormOv .ev-kind-btn.selected{background:color-mix(in srgb,var(--kind-tone) 16%,var(--surface));border-color:var(--kind-tone);box-shadow:inset 0 0 0 .5px var(--kind-tone)}

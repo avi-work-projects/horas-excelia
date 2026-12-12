@@ -54,6 +54,34 @@ test('Próximos y Recordatorios colocan los planes de un día bajo su fecha; los
   await page.screenshot({path:info.outputPath('recordatorios-v546.png'),animations:'disabled'});
 });
 
+test('Próximos muestra los SVG de los cuatro transportes y admite trayectos sin medio',async({page},info)=>{
+  await page.evaluate(()=>{
+    const base={kind:'grande',type:'Viaje',color:'#1946a0'};
+    EVENTS=[
+      {...base,id:'train-bus',title:'Viaje a Sevilla',start:'2026-11-09',end:'2026-11-10',viaje:{ida:{modo:'tren',time:'09:00'},vuelta:{modo:'bus',time:'18:30'}}},
+      {...base,id:'car-plane',title:'Viaje a Lisboa',start:'2026-11-11',end:'2026-11-12',viaje:{ida:{modo:'coche',time:'08:15',conductor:'Conductor de prueba'},vuelta:{modo:'avion',time:'20:45'}}},
+      {...base,id:'no-mode',title:'Trayecto pendiente',start:'2026-11-13',viaje:{ida:{modo:'ninguno',time:null}}}
+    ];
+  });
+  await page.locator('#eventsBtn').click();
+  await page.locator('#evViewUpcoming').click();
+  const trips=page.locator('.ev-upcoming-trips');
+  await expect(trips).toHaveCount(3);
+  for(const [name,file] of [['Tren','tren'],['Autobús','autobus'],['Coche','coche'],['Avión','avion']]){
+    const icon=trips.getByRole('img',{name,exact:true});
+    await expect(icon).toHaveAttribute('src','assets/transporte/'+file+'.svg');
+    await expect.poll(()=>icon.evaluate(el=>el.naturalWidth)).toBeGreaterThan(0);
+  }
+  await expect(trips.filter({hasText:'Conductor de prueba'})).toContainText('20:45');
+  const withoutMode=trips.filter({hasText:'sin hora'});
+  await expect(withoutMode.getByRole('img')).toHaveCount(0);
+  for(const width of [320,400,1280]){
+    await page.setViewportSize({width,height:880});
+    expect(await trips.evaluateAll(rows=>rows.every(row=>row.scrollWidth<=row.clientWidth+1))).toBe(true);
+    if(width===400)await page.screenshot({path:info.outputPath('proximos-transportes.png'),animations:'disabled'});
+  }
+});
+
 for(const width of [320,400,440])test('título completo centrado en dos líneas y esquinas compactas '+width,async({page},info)=>{
   await page.setViewportSize({width,height:880});
   await page.evaluate(()=>{EVENTS=EVENTS.filter(e=>e.id!=='range');EV_VIEW='cal';EV_YEAR=2026;EV_MONTH=10;openEventsAt();});

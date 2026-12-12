@@ -46,6 +46,11 @@ test('Separador continuo durante el arrastre, iniciales próximas y día actual 
 test('Crear alarma centra el título y deja márgenes a Ahora sin cambiar su acción',async({page},info)=>{
  for(const width of [320,400]){
   await page.setViewportSize({width,height:880});await page.locator('#alarmTestBtn').click();await settled(page);
+  await expect(page.getByRole('heading',{name:'Alarma',exact:true}).locator('.bell-icon')).toBeVisible();
+  await expect(page.getByRole('button',{name:'Crear alarma',exact:true}).locator('.bell-icon')).toBeVisible();
+  await expect(page.locator('#alarmNapBtn .line-icon')).toBeVisible();
+  await expect(page.getByText('Repetir (vacío = una vez)',{exact:true})).toHaveCount(0);
+  await expect(page.getByRole('group',{name:'Repetir',exact:true}).getByRole('button')).toHaveCount(7);
   const panel=await page.locator('#alarmPanel').boundingBox(),title=await page.locator('.alarm-panel-title').boundingBox(),now=await page.locator('#alarmNowBtn').boundingBox();
   expect(Math.abs(title.x+title.width/2-panel.x-panel.width/2)).toBeLessThan(1);expect(panel.x+panel.width-now.x-now.width).toBeGreaterThanOrEqual(12);expect(now.y-panel.y).toBeGreaterThanOrEqual(8);expect(title.x+title.width).toBeLessThan(now.x);
   await page.clock.setFixedTime(new Date('2026-10-16T19:42:00+02:00'));await page.locator('#alarmNowBtn').click();await expect(page.locator('#drumHour .drum-selected')).toHaveText('19');await expect(page.locator('#drumMin .drum-selected')).toHaveText('42');await page.screenshot({path:info.outputPath('alarma-'+width+'.png')});await page.keyboard.press('Escape');

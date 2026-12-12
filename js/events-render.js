@@ -82,8 +82,8 @@ function renderEvUpcoming(){
       s+='<div class="ev-upcoming-boda">\ud83d\udd52 '+_evT+'</div>';
     var _trs=evTramos(ev);
     if(_trs.length){
-      s+='<div class="ev-upcoming-boda">'
-        +_trs.map(function(tr){return evTramoTexto(tr);}).join(' \u00b7 ')+'</div>';
+      s+='<div class="ev-upcoming-boda ev-upcoming-trips">'
+        +_trs.map(function(tr){return '<span>'+evTramoTexto(tr,true)+'</span>';}).join('')+'</div>';
     }
     /* Ensayos de boda: hora y sala al pie de la tarjeta */
     if(getEvType(ev)==='Ensayos boda'&&typeof bodaPlaceOf==='function'){
