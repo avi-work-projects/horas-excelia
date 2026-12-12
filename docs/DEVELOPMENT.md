@@ -108,6 +108,22 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   de Copas e importación; se renuevan solo las tres referencias del selector.
   Las capturas de formulario y calendarios se conservan como representativas.
 
+## Planes en duda (v624)
+
+- «Duda» es la tercera casilla de los distintivos de plan, a la derecha de
+  «Plan romántico» y «Cumpleaños», en el formulario y en «Elige tu Plan». Es
+  independiente: romántico y cumpleaños siguen excluyéndose entre sí, pero la duda
+  se combina con cualquiera de ellos o con ninguno.
+- Se guarda como `doubt:true` en el evento (solo planes puntuales); la importación
+  valida que sea booleano y la firma de duplicados la distingue (`|duda:1`).
+- El símbolo del plan muestra un «?» ámbar abajo a la izquierda (`evDoubtBadgeSvg`);
+  el corazón o la tarta siguen abajo a la derecha. El distintivo se describe con
+  `evBadge`/`evPlanBadge` (`{mark,doubt}`), y `evBadgeForType` evita la tarta en
+  el tipo «Cumpleaños» conservando la duda.
+- Las tres casillas ocupan columnas iguales con símbolo y casilla arriba y el texto
+  debajo, para caber desde 320 px. No se recaptura el atlas: es una opción añadida
+  a un formulario existente, sin cambio sustancial del menú.
+
 ## Planes románticos y Sorpresa (v558)
 
 - «¡Sorpresa!» sustituye al tipo «Plan romántico». Por indicación de Ángel, los

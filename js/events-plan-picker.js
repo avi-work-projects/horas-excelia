@@ -17,30 +17,33 @@ function renderEvQuickPlans(type,key,extra,romantic){
     +group.quick.map(function(t){return _renderEvTypeButton('puntual',t,type,romantic);}).join('')
     +'<button type="button" data-picker="'+key+'" class="ev-plan-more'+(selection?' selected':'')+'" aria-label="Más Opciones de '+(key==='plans'?'planes':'gestiones')+'" aria-haspopup="dialog">'+evPickerMoreIcon()+'<span class="ev-type-name">Más Opciones</span></button></div>'+(key==='plans'?renderEvPlanFlags('evF',romantic):'')+'</section>';
 }
-/* Distintivo del plan: romántico o cumpleaños, excluyentes (v575). */
-function evFormBadge(o){return o&&o.birthday?'birthday':o&&o.romantic?'romantic':null;}
+/* Distintivo del plan: romántico o cumpleaños, excluyentes (v575); duda, independiente (v624). */
+function evFormBadge(o){return o?evBadge(o.birthday?'birthday':o.romantic?'romantic':null,o.doubt):null;}
 function renderEvPlanFlags(prefix,badge){
+  var p=evBadgeParts(badge);
   return '<div class="ev-plan-flags">'
-    +'<label class="ev-romantic-toggle" for="'+prefix+'Romantic"><span class="ev-romantic-toggle-symbol" aria-hidden="true">'+evShapeSvg('heart')+'</span><span>Plan romántico</span><input type="checkbox" id="'+prefix+'Romantic"'+(badge==='romantic'?' checked':'')+'></label>'
-    +'<label class="ev-romantic-toggle ev-birthday-toggle" for="'+prefix+'Birthday"><span class="ev-romantic-toggle-symbol" aria-hidden="true">'+evShapeSvg('cake')+'</span><span>Cumpleaños</span><input type="checkbox" id="'+prefix+'Birthday"'+(badge==='birthday'?' checked':'')+'></label>'
+    +'<label class="ev-romantic-toggle" for="'+prefix+'Romantic"><span class="ev-romantic-toggle-symbol" aria-hidden="true">'+evShapeSvg('heart')+'</span><span>Plan romántico</span><input type="checkbox" id="'+prefix+'Romantic"'+(p.mark==='romantic'?' checked':'')+'></label>'
+    +'<label class="ev-romantic-toggle ev-birthday-toggle" for="'+prefix+'Birthday"><span class="ev-romantic-toggle-symbol" aria-hidden="true">'+evShapeSvg('cake')+'</span><span>Cumpleaños</span><input type="checkbox" id="'+prefix+'Birthday"'+(p.mark==='birthday'?' checked':'')+'></label>'
+    +'<label class="ev-romantic-toggle ev-doubt-toggle" for="'+prefix+'Doubt"><span class="ev-romantic-toggle-symbol" aria-hidden="true">'+evDoubtSymbolSvg()+'</span><span>Duda</span><input type="checkbox" id="'+prefix+'Doubt"'+(p.doubt?' checked':'')+'></label>'
     +'</div>';
 }
 function paintEvRomanticSymbols(scope,badge){
   scope.querySelectorAll('[data-type]').forEach(function(button){
     var t=button.dataset.type;if(!evIsPlan(t))return;
-    var symbol=button.querySelector('.ev-type-dot');if(symbol)symbol.innerHTML=evShapeSvg(evDefaultShape({type:t}),badge==='birthday'&&t==='Cumpleaños'?false:badge);
+    var symbol=button.querySelector('.ev-type-dot');if(symbol)symbol.innerHTML=evShapeSvg(evDefaultShape({type:t}),evBadgeForType(badge,t));
   });
 }
-/* Engancha las dos casillas sobre un estado {romantic,birthday}: marcar una desmarca la otra. */
+/* Engancha las casillas sobre un estado {romantic,birthday,doubt}: romántico y
+   cumpleaños se excluyen entre sí; duda es independiente. */
 function bindEvPlanFlags(root,prefix,state,scope){
-  var r=root.querySelector('#'+prefix+'Romantic'),b=root.querySelector('#'+prefix+'Birthday');if(!r||!b)return;
+  var r=root.querySelector('#'+prefix+'Romantic'),b=root.querySelector('#'+prefix+'Birthday'),d=root.querySelector('#'+prefix+'Doubt');if(!r||!b||!d)return;
   function sync(changed){
     if(changed===r&&r.checked)b.checked=false;
     if(changed===b&&b.checked)r.checked=false;
-    state.romantic=r.checked;state.birthday=b.checked;
+    state.romantic=r.checked;state.birthday=b.checked;state.doubt=d.checked;
     paintEvRomanticSymbols(scope(),evFormBadge(state));
   }
-  r.onchange=function(){sync(r);};b.onchange=function(){sync(b);};
+  r.onchange=function(){sync(r);};b.onchange=function(){sync(b);};d.onchange=function(){sync(d);};
 }
 function bindEvRomanticField(form){
   bindEvPlanFlags(form.root,'evF',form,function(){return form.root.querySelector('[data-group="plans"]')||form.root;});
@@ -78,7 +81,7 @@ function evPlanPickerKey(e){
 function openEvPlanPicker(form,key){
   key=key||'plans';var group=EV_PICKER_GROUPS[key];
   var current=form.root.querySelector('.ev-kind-picker').dataset.curType;
-  EV_PLAN_PICK={form:form,type:evPickerHas(group,current)?current:null,romantic:key==='plans'&&form.romantic,birthday:key==='plans'&&!!form.birthday,back:NAV_BACK};
+  EV_PLAN_PICK={form:form,type:evPickerHas(group,current)?current:null,romantic:key==='plans'&&form.romantic,birthday:key==='plans'&&!!form.birthday,doubt:key==='plans'&&!!form.doubt,back:NAV_BACK};
   var h='<div class="ev-detail-overlay ev-plan-overlay" id="evPlanPickerOv"><section class="ev-detail-sheet ev-plan-sheet" style="--picker-accent:'+group.accent+'" role="dialog" aria-modal="true" aria-labelledby="evPlanTitle"><header class="ev-plan-header ev-type-picker"><button type="button" class="ev-color-swatch ev-picker-generic'+(current===group.generic?' selected':'')+'" data-type="'+group.generic+'" aria-label="'+group.generic+'" title="'+group.generic+'" style="color:'+evTypeColor('puntual',group.generic)+'"><span class="ev-type-dot">'+evShapeSvg(evDefaultShape({type:group.generic}),evFormBadge(EV_PLAN_PICK))+'</span></button><h2 id="evPlanTitle">'+group.title+'</h2><button class="sy-back" id="evPlanCancel" aria-label="Cerrar selector">×</button></header>'+(key==='plans'?renderEvPlanFlags('evPlan',evFormBadge(EV_PLAN_PICK)):'')+'<div class="ev-plan-options ev-type-picker">'+renderEvPlanOptions(EV_PLAN_PICK.type,key,evFormBadge(EV_PLAN_PICK))+'</div><footer class="ev-plan-footer"><button class="ev-btn ev-plan-confirm" id="evPlanConfirm"'+(!EV_PLAN_PICK.type?' disabled':'')+'>Confirmar</button></footer></section></div>';
   var wrap=abrirPanel('evPlanPickerWrap',h,{contenedor:document.body,overlay:'evPlanPickerOv',alCerrar:closeEvPlanPicker});
   wrap.querySelector('.ev-plan-sheet').dataset.pickerKind=key;
@@ -95,7 +98,7 @@ function openEvPlanPicker(form,key){
   });
   wrap.querySelector('#evPlanConfirm').onclick=function(){
     var type=EV_PLAN_PICK.type;if(!type)return;
-    if(key==='plans'){form.romantic=EV_PLAN_PICK.romantic;form.birthday=EV_PLAN_PICK.birthday;}
+    if(key==='plans'){form.romantic=EV_PLAN_PICK.romantic;form.birthday=EV_PLAN_PICK.birthday;form.doubt=EV_PLAN_PICK.doubt;}
     if(evQuickSelection(type,group))form.quickExtras[key]=type;
     evFormRenderTypes(form,'puntual',type);
     _bindEvFormTypes(form);_evFormTypeUI(form,'puntual',type);_evFormSuggestTitle(form,type);

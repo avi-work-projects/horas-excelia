@@ -62,3 +62,33 @@ test('Nuevo evento: los accesos rápidos de cada grupo no lanzan errores (regres
   for(const t of ['Llamada','Cita','Peluquería','Comida','Tomar algo','Cena']){await toCategory(page);await page.locator('#evFTypePicker [data-type="'+t+'"]').first().click();}
   expect(errs).toEqual([]);
 });
+
+test('Plan en duda: casilla independiente, «?» en los símbolos y se guarda',async({page})=>{
+  await page.locator('#eventsBtn').click();await page.evaluate(()=>openEvForm(null));
+  await page.locator('[data-picker="plans"]').click();
+  const picker=page.locator('#evPlanPickerOv');
+  await picker.locator('#evPlanRomantic').check();
+  await picker.locator('label[for="evPlanDoubt"] >> text=Duda').click();
+  await expect(picker.locator('#evPlanDoubt')).toBeChecked();await expect(picker.locator('#evPlanRomantic')).toBeChecked();
+  await picker.locator('#evPlanBirthday').check();
+  await expect(picker.locator('#evPlanDoubt')).toBeChecked();await expect(picker.locator('#evPlanRomantic')).not.toBeChecked();
+  await expect(picker.locator('[data-type="Cumpleaños"] .ev-doubt-badge')).toHaveCount(1);
+  await expect(picker.locator('[data-type="Cumpleaños"] .ev-birthday-badge')).toHaveCount(0);
+  await picker.locator('[data-type="Cena"]').click();await picker.locator('#evPlanConfirm').click();
+  await expect(page.locator('#evFDoubt')).toBeChecked();await expect(page.locator('#evFBirthday')).toBeChecked();
+  await expect(page.locator('[data-quick="plans"] [data-type="Cena"] .ev-doubt-badge')).toHaveCount(1);
+  await toDetails(page);await page.locator('#evFTitle').fill('Cena dudosa');
+  await toDetails(page);await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);
+  const ev=await page.evaluate(()=>EVENTS.find(e=>e.title==='Cena dudosa'));
+  expect(ev).toMatchObject({doubt:true,birthday:true});
+  await page.reload();
+  expect(await page.evaluate(id=>JSON.parse(appStorage.getItem('excelia-events-v1')).find(e=>e.id===id).doubt,ev.id)).toBe(true);
+  await page.locator('#eventsBtn').click();
+  await page.evaluate(id=>openEvForm(EVENTS.find(e=>e.id===id)),ev.id);
+  await expect(page.locator('#evFDoubt')).toBeChecked();
+  await toCategory(page);await page.locator('#evFDoubt').uncheck();
+  await expect(page.locator('[data-group="plans"] .ev-doubt-badge')).toHaveCount(0);
+  await toDetails(page);await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);
+  expect(await page.evaluate(id=>EVENTS.find(e=>e.id===id),ev.id)).toMatchObject({birthday:true});
+  expect(await page.evaluate(id=>EVENTS.find(e=>e.id===id).doubt,ev.id)).toBeUndefined();
+});

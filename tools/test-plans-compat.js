@@ -56,4 +56,14 @@ assert.equal(a.evSignature(oldRomantic),a.evSignature(modernRomantic));
 assert.notEqual(a.evSignature(modernRomantic),a.evSignature({...modernRomantic,romantic:false}));
 a.EVENTS=[oldRomantic];assert.equal(a.evMergeIncoming([{...modernRomantic,id:'other-device'}]).duplicados,1);
 assert.equal(a.EVENTS.length,1);assert.equal(a.EVENTS[0].id,'romantic-old');assert(a.evIsRomantic(a.EVENTS[0]));
+// Plan en duda (v624): independiente de romántico/cumpleaños, «?» abajo a la izquierda y validado en backups.
+const doubtful={id:'doubt-1',kind:'puntual',type:'Cena',title:'Cena',start:'2026-12-20',end:'2026-12-20',romantic:true,doubt:true};
+assert(a.evIsDoubtPlan(doubtful));assert(a.evIsRomantic(doubtful));assert(!a.evIsDoubtPlan({...doubtful,doubt:undefined}));
+assert(!a.evIsDoubtPlan({...doubtful,kind:'grande',type:'Viaje'}));
+const doubtMark=a.evMarkerHtml(doubtful,'','','circle');assert.match(doubtMark,/ev-doubt-badge/);assert.match(doubtMark,/ev-romantic-badge/);assert.match(doubtMark,/title="Plan romántico · En duda"/);
+assert.match(a.evShapeSvg('circle',a.evBadge(null,true)),/translate\(-7 7\)/);assert.doesNotMatch(a.evShapeSvg('circle',a.evBadge(null,true)),/ev-romantic-badge/);
+assert.equal(a.evShapeSvg('circle','birthday'),a.evShapeSvg('circle',a.evBadge('birthday',false)));
+assert.deepEqual(JSON.parse(JSON.stringify(a.evBadgeForType(a.evBadge('birthday',true),'Cumpleaños'))),{mark:null,doubt:true});
+assert.notEqual(a.evSignature(doubtful),a.evSignature({...doubtful,doubt:undefined}));
+assert.doesNotThrow(()=>a.validateImport({events:[doubtful]}));assert.throws(()=>a.validateImport({events:[{...doubtful,doubt:'sí'}]}),/duda/);
 console.log('Planes: catálogo, alias Baile, preferencias intactas, altas al final sin hora y backup anterior OK');

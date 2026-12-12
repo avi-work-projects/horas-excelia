@@ -187,7 +187,21 @@ function evHeartShapeInner(color,bw){
 /* Plan de cumpleaños (v575): como el romántico, pero con la tarta. Son
    excluyentes y el plan «Cumpleaños» no repite la tarta. */
 function evIsBirthdayPlan(ev){return !!ev&&getEvKind(ev)==='puntual'&&evIsPlan(getEvType(ev))&&getEvType(ev)!=='Cumpleaños'&&ev.birthday===true;}
-function evPlanBadge(ev){return evIsBirthdayPlan(ev)?'birthday':evIsRomantic(ev)?'romantic':null;}
+/* Plan en duda: independiente de romántico/cumpleaños; añade «?» abajo a la izquierda. */
+function evIsDoubtPlan(ev){return !!ev&&getEvKind(ev)==='puntual'&&evIsPlan(getEvType(ev))&&ev.doubt===true;}
+/* Distintivo de un plan: null o {mark:'romantic'|'birthday'|null,doubt:bool}.
+   Acepta también los valores antiguos true/'romantic'/'birthday'. */
+function evBadge(mark,doubt){return mark||doubt?{mark:mark||null,doubt:!!doubt}:null;}
+function evBadgeParts(b){return !b?{mark:null,doubt:false}:typeof b==='object'?{mark:b.mark||null,doubt:!!b.doubt}:{mark:b==='birthday'?'birthday':'romantic',doubt:false};}
+/* El tipo «Cumpleaños» no repite la tarta, pero sí conserva la duda. */
+function evBadgeForType(b,type){var p=evBadgeParts(b);return evBadge(p.mark==='birthday'&&type==='Cumpleaños'?null:p.mark,p.doubt);}
+function evBadgeTitle(b){var p=evBadgeParts(b);return [p.mark==='birthday'?'Plan de cumpleaños':p.mark?'Plan romántico':'',p.doubt?'En duda':''].filter(Boolean).join(' · ');}
+function evPlanBadge(ev){return evBadge(evIsBirthdayPlan(ev)?'birthday':evIsRomantic(ev)?'romantic':null,evIsDoubtPlan(ev));}
+function evDoubtInner(){
+  return '<circle r="8.6" fill="#e8a317" stroke="#000" stroke-width="1.6"/><path d="M-3.2,-2.6 C-3.2,-6.6 3.4,-6.6 3.4,-2.6 C3.4,0 0,0 0,2.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cy="5.9" r="1.55" fill="#fff"/>';
+}
+function evDoubtBadgeSvg(){return '<g class="ev-doubt-badge" transform="translate(-7 7) scale(.44)"><circle r="11" fill="var(--surface,#fff)"/>'+evDoubtInner()+'</g>';}
+function evDoubtSymbolSvg(){return '<svg viewBox="-10 -10 20 20" preserveAspectRatio="xMidYMid meet">'+evDoubtInner()+'</svg>';}
 function evBirthdayBadgeSvg(){
   var cake=evShapeSvg('cake').replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
   return '<g class="ev-birthday-badge" transform="translate(7 7) scale(.44)"><circle r="11" fill="var(--surface,#fff)"/><g transform="scale(.9)">'+cake+'</g></g>';
@@ -278,8 +292,9 @@ function evShapeSvg(shape,romantic){
   } else { /* rounded */
     inner='<rect x="-9" y="-6" width="18" height="12" rx="4" fill="currentColor" stroke="#000" '+evSymbolStroke(bw)+'/>';
   }
-  /* romantic: true/'romantic' pinta el corazón; 'birthday', la tarta. */
-  var badge=romantic==='birthday'?evBirthdayBadgeSvg():romantic?evRomanticBadgeSvg():'';
+  /* romantic: distintivo de evBadge (o true/'romantic'/'birthday'): corazón o
+     tarta abajo a la derecha; la duda, «?» abajo a la izquierda. */
+  var parts=evBadgeParts(romantic),badge=(parts.mark==='birthday'?evBirthdayBadgeSvg():parts.mark?evRomanticBadgeSvg():'')+(parts.doubt?evDoubtBadgeSvg():'');
   return '<svg viewBox="-10 -10 20 20" preserveAspectRatio="xMidYMid meet"'+(badge?' overflow="visible"':'')+'>'+inner+badge+'</svg>';
 }
 /* Marcador "+N" (4ª posición cuando hay más de 4 eventos puntuales en un día):
