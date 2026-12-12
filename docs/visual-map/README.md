@@ -1,5 +1,35 @@
 # Mapa visual de Gestify
 
+## Atlas completo de v623 · 12 de diciembre de 2026
+
+[Abrir el mapa interactivo](index.html) · [Ver el mapa general](map-general.png) · [Recorrer un evento](map-flow.png)
+
+La edición recoge **253 escenas y 286 conexiones en 13 áreas** sobre Gestify v623
+(`4d8a9a3`). Las capturas son de Edge a 400 × 880, en tema claro y con datos
+ficticios. El selector **Sección** abre las láminas de cada área y **Inventario**
+permite buscar una pantalla por nombre. Los vínculos de **Se abre desde**
+reúnen los accesos que comparten captura.
+
+Entre los recorridos añadidos están **Sync Kairo**, **Alarma → Dentro de** y
+la confirmación de hora pasada, exportación de calendario por fechas y por
+rutinas, los dos pasos de **Nuevo evento**, selección de modelos y planes
+culturales, cancelación y recuperación de clases, pestañas de Fiscal e
+importación del histórico de energía. Las vistas de menú, desplegables y
+variantes con acciones propias tienen su referencia. Cuando solo cambia
+el acceso, la flecha lleva al panel compartido. Se conservan las revisiones
+históricas por imagen. Las capturas nuevas quedan para revisión de Ángel.
+
+Los selectores del sistema, avisos nativos y ventanas de compartir se
+documentan desde su control en Gestify. Los servicios autenticados de
+Kairo y Outlook tienen [recorridos ficticios](review/kairo-v533.html). El
+inventario señala las funciones antiguas de energía sin entrada visible.
+
+Para abrirlo en el repositorio, ejecutar `npm run map:serve`. La app publicada
+conserva los mismos recursos y su versión. `npm run map:check` comprueba la
+vigencia de las capturas y `npm run map:verify` revisa el visor, sus enlaces y
+las exportaciones.
+
+
 ## Atlas completo de v588 · 2 de diciembre de 2026
 
 [Abrir el mapa interactivo](index.html) · [Ver el mapa general](map-general.png) · [Recorrer un evento](map-flow.png)

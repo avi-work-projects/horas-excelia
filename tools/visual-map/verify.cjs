@@ -24,6 +24,10 @@ async function main(){
   for(const s of data.scenes){if(!s.image||!fs.existsSync(path.join(out,s.image)))throw new Error('Falta captura: '+s.id);if(!tracker.fresh(scenes.find(scene=>scene.id===s.id),s))stale.push(s.id);if(s.imageHash!==digest(fs.readFileSync(path.join(out,s.image))))throw Error('Imagen alterada sin comprobar: '+s.id);}
   if(stale.length&&!process.argv.includes('--representative'))throw Error('Captura desfasada: '+stale[0]);
   if(stale.length)console.log('Referencias conservadas por criterio editorial: '+stale.length+'. La diferencia de fuentes sigue visible en el mapa.');
+  const edgesIn=(ids,returns=false)=>data.edges.filter(e=>ids.has(e.from)&&ids.has(e.to)&&(returns||e.view!=='return')).length;
+  const generalIds=new Set(data.scenes.filter(s=>s.layout).map(s=>s.id)),flowIds=new Set(data.scenes.filter(s=>s.flow).map(s=>s.id));
+  const pairs=data.edges.map(e=>e.from+' → '+e.to);
+  if(new Set(pairs).size!==pairs.length)throw Error('Hay conexiones duplicadas entre dos capturas');
   for(const e of data.edges){const s=data.scenes.find(s=>s.id===e.from),t=data.scenes.find(s=>s.id===e.to);if(!s.anchors[e.to]||!s.verifiedEdges.includes(e.to))throw new Error('Relación no comprobada: '+e.from+' → '+e.to);if(t.route.length===s.route.length+1&&JSON.stringify(t.route.slice(0,-1))===JSON.stringify(s.route)){const step=t.route.at(-1);if(e.action==='scroll'?!step.scroll:JSON.stringify(step)!==JSON.stringify(e.step||e.selector))throw Error('El control de la flecha no corresponde a la ruta: '+e.from+' → '+e.to);}}
   if(data.inventory.some(x=>x.status==='Pendiente de captura'))throw Error('Quedan entradas del inventario pendientes de captura');
   const server=await startServer(),url='http://127.0.0.1:'+server.address().port;let browser;
@@ -31,13 +35,13 @@ async function main(){
     browser=await chromium.launch({channel:process.platform==='win32'?'msedge':undefined,headless:true});
     const page=await browser.newPage({viewport:{width:1500,height:1100}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.goto(url+'/docs/visual-map/index.html');await page.locator('#nodes img').first().waitFor();
-    await expect(page.locator('.screen-node')).toHaveCount(7);await expect(page.locator('#connections > g')).toHaveCount(6);
+    await expect(page.locator('.screen-node')).toHaveCount(generalIds.size);await expect(page.locator('#connections > g')).toHaveCount(edgesIn(generalIds));
     await page.screenshot({path:path.join(qa,'preview-general.png'),fullPage:true});
     await page.locator('[data-scene="home"] [data-target="calendar"]').click();await expect(page.locator('#selectedTitle')).toHaveText('Calendario · 1 mes');
     await page.locator('[data-view="flow"]').click();
     await expect(page.locator('[data-view="flow"]')).toHaveAttribute('aria-pressed','true');
-    await expect(page.locator('.screen-node')).toHaveCount(6);await page.locator('#fit').click();await page.screenshot({path:path.join(qa,'preview-flow.png'),fullPage:true});
-    await page.locator('#returns').check();await expect(page.locator('#connections > g')).toHaveCount(8);await page.locator('#returns').uncheck();
+    await expect(page.locator('.screen-node')).toHaveCount(flowIds.size);await page.locator('#fit').click();await page.screenshot({path:path.join(qa,'preview-flow.png'),fullPage:true});
+    await page.locator('#returns').check();await expect(page.locator('#connections > g')).toHaveCount(edgesIn(flowIds,true));await page.locator('#returns').uncheck();
     await page.locator('[data-scene="calendar"] img').click();await expect(page.locator('#screenDialog')).toBeVisible();await page.locator('.close-dialog').click();
     await page.locator('#zoomIn').click();const z=await page.locator('#zoomValue').textContent();await page.locator('#zoomOut').click();if(z===await page.locator('#zoomValue').textContent())throw new Error('No cambia el zoom');
     await page.locator('[data-view="compare"]').click();await expect(page.locator('#compareGrid img')).toHaveCount(3);await page.screenshot({path:path.join(qa,'preview-comparison.png'),fullPage:true});
@@ -81,6 +85,15 @@ async function main(){
     await page.locator('[data-view="inventory"]').click();await page.locator('#inventorySearch').fill('Ficha de sesión');await page.locator('[data-inventory-scene="routine-session"]').click();await expect(page.locator('#selectedTitle')).toHaveText('Ficha de sesión');
     await page.locator('#destinations [data-target="calendar"]').click();await expect(page.locator('#selectedTitle')).toHaveText('Calendario · 1 mes');
     await page.locator('[data-view="inventory"]').click();await page.locator('#inventorySearch').fill('Ficha de clase');await page.locator('[data-inventory-scene="wedding-class"]').click();await expect(page.locator('#selectedNote')).not.toContainText('P1');
+    await page.locator('[data-view="inventory"]').click();
+    await page.locator('#inventorySearch').fill('Dentro de');
+    await page.locator('[data-inventory-scene="alarm-in"]').click();
+    await expect(page.locator('#selectedTitle')).toHaveText('Alarma · Dentro de');
+    await expect(page.locator('#destinations [data-target="alarm"]').first()).toBeVisible();
+    await page.locator('#destinations [data-target="alarm"]').first().click();
+    for(const id of ['home','calendar','household','study','economics','fiscal']){
+      await expect(page.locator('#destinations [data-target="'+id+'"]').first()).toBeVisible();
+    }
     const historical=data.scenes.find(s=>s.reviewHistory?.length);
     if(historical){await page.locator('[data-view="inventory"]').click();await page.locator('#inventorySearch').fill(historical.title);await page.locator('[data-inventory-scene="'+historical.id+'"]').click();await expect(page.locator('#selectedMeta')).toContainText('revisión anterior conservada');}
     await page.locator('[data-view="compare"]').click();await page.locator('#compareGroup').selectOption('Rutinas');if(await page.locator('#compareChoices input').count()<10)throw Error('Falta filtro de comparación por sección');

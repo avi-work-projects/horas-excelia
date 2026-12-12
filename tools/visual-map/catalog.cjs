@@ -2,7 +2,8 @@
 const home=[],calendar=['#eventsBtn'],events=[...calendar,'#evViewUpcoming'];
 const day=[...calendar,'.ev-cell[data-ds="2026-08-21"] [data-id="map-demo"]'];
 const edit=[...day,'#evDEdit'];
-const lower=[...edit,{scroll:'#evFTypePicker [data-ev-multiday="Otros"]'}];
+const multi='#evFTypePicker [data-ev-multiday="Otros"]';
+const lower=[...edit,'#evFCatSummary',{scroll:multi}];
 const scenes=[
   {id:'home',title:'Inicio',group:'Inicio',route:home,ready:'#homeBtn',sources:['js/core.js','js/init.js','js/home-week-actions.js'],layout:[850,65]},
   {id:'household',hidesHome:true,title:'Gastos del hogar',group:'Hogar',route:['#householdBtn'],ready:'#householdOverlay.open',sources:['js/household.js','js/household-summary.js','js/economics-fiscal-hip.js','css/household.css'],layout:[40,705]},
@@ -15,7 +16,7 @@ const scenes=[
   {id:'day',title:'Ficha del día',group:'Eventos',route:day,ready:'#evDetailOv.open',entry:'.ev-car-sheet',sources:['js/events-detail.js','js/events.js'],flow:[390,65]},
   {id:'edit',title:'Editar evento · inicio',group:'Eventos',route:edit,ready:'#evFormOv.open',entry:'.ev-event-form-header',sources:['js/events-form.js','js/events-form-schedule.js','js/events-form-controls.js'],flow:[740,65]},
   {id:'time',title:'Elegir hora',group:'Eventos',route:[...edit,'#evFTime'],ready:'#timePickerOv.open',entry:'.time-picker-sheet',sources:['js/time-picker.js'],flow:[1090,65]},
-  {id:'edit-scroll',title:'Editar evento · categorías',group:'Eventos',route:lower,ready:'#evFTypePicker [data-ev-multiday="Otros"]',entry:'.ev-event-form-header',sources:['js/events-form.js','js/events-form-schedule.js','js/events-form-controls.js'],flow:[740,705],note:'Mismo formulario, desplazado hasta el botón Multidía.'},
+  {id:'edit-scroll',title:'Editar evento · categorías',group:'Eventos',route:lower,ready:'#evFTypePicker [data-ev-multiday="Otros"]',entry:'.ev-event-form-header',sources:['js/events-form.js','js/events-form-schedule.js','js/events-form-controls.js'],flow:[740,705],note:'Paso de categoría de un evento existente, abierto desde Cambiar y desplazado hasta Multidía.'},
   {id:'dates',title:'Selección Multidía',group:'Eventos',route:[...lower,'#evFTypePicker [data-ev-multiday="Otros"]'],ready:'#dpOv.open',entry:'.dp-hdr',sources:['js/events-picker-date.js'],flow:[1090,705]}
 ];
 const edges=[
@@ -25,7 +26,7 @@ const edges=[
   {from:'calendar',to:'day',selector:day.at(-1),label:'Pulsar el marcador',view:'flow'},
   {from:'day',to:'edit',selector:'#evDEdit',label:'Editar evento',view:'flow'},
   {from:'edit',to:'time',selector:'#evFTime',label:'Hora',view:'flow'},
-  {from:'edit',to:'edit-scroll',selector:'.ev-event-form-body',label:'Deslizar hacia abajo',action:'scroll',view:'flow'},
+  {from:'edit',to:'edit-scroll',selector:'#evFCatSummary',label:'Cambiar categoría',view:'flow'},
   {from:'edit-scroll',to:'dates',selector:'#evFTypePicker [data-ev-multiday="Otros"]',label:'Multidía',view:'flow'},
   {from:'time',to:'edit',selector:'#timePickerCancel',label:'Cancelar · volver',view:'return'},
   {from:'dates',to:'edit-scroll',selector:'#dpClose',label:'Atrás · volver',view:'return'},

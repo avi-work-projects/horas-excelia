@@ -10,14 +10,14 @@ const ROOT=path.resolve(__dirname,'../..'),OUT=path.join(ROOT,'docs/visual-map')
 const options=process.argv.slice(2),only=options.find(x=>x.startsWith('--scene='))?.slice(8);
 const appVersion=fs.readFileSync(path.join(ROOT,'js/core.js'),'utf8').match(/^var APP_VERSION = ['"](v\d+)\b/m)[1];
 let referenceCommit;
-const sha=()=>referenceCommit||(referenceCommit=execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim());
+const sha=()=>referenceCommit||(referenceCommit=execFileSync('git',['log','-1','--format=%H','--','index.html','js','css','assets','app-assets.json','manifest.json','sw.js'],{cwd:ROOT,encoding:'utf8'}).trim());
 const tracker=createTracker({root:ROOT,scenes,edges,assets:require('../../app-assets.json')});
 const dependencies=scene=>tracker.dependencies(scene);
 function census(){
   const openers=[];
   for(const file of fs.readdirSync(path.join(ROOT,'js')).filter(x=>x.endsWith('.js'))){
     fs.readFileSync(path.join(ROOT,'js',file),'utf8').split(/\r?\n/).forEach((line,i)=>{
-      const match=line.match(/^function\s+(open\w+|toggleSettingsMenu|toggleAlarmPanel|askImportMode)\(/);
+      const match=line.match(/^(?:async )?function\s+(open\w+|toggleSettingsMenu|toggleAlarmPanel|askImportMode)\(/);
       if(match)openers.push({symbol:match[1],file:'js/'+file,line:i+1});
     });
   }
@@ -29,15 +29,18 @@ function inventory(captures){
   const aliases={home:'Jornada y horas del mes',household:'Resumen del hogar',study:'Comparar escenarios',events:'Próximos',economics:'Resumen económico',calendar:'Calendario 1 mes',day:'Ficha del día',edit:'Editar evento',time:'Elegir hora'};
   const canonical=g=>g==='Fiscal'?'Economía':g.startsWith('Energía')?'Energía':g;
   const coverage={'Eventos|Exportar calendario':'calendar-export','Eventos|Detalle evento':'day','Eventos|Asignar sesión de rutina':'routine-extra-day','Bodas|Catálogos de bodas':'wedding-pack','Cumpleaños|Selector de día o mes':'birthday-day','Economía|Configuración fiscal':'fiscal','Energía|Editor de tarifa':'energy-tariff','Ajustes|Previsualización de importación':'import-preview','Ajustes|Añadir o reemplazar al importar':'import-preview','Ajustes|Tareas pendientes y completadas':'tasks'};
-  ['Correos al día y programación individual/conjunta','Actualización manual de estados','Estado y envío de factura'].forEach(title=>{coverage['Inicio|'+title]='home-october';});
+  coverage['Inicio|Correos al día y programación individual/conjunta']='home-october';
+  coverage['Inicio|Actualización manual de estados']='home-sync';
+  coverage['Inicio|Estado y envío de factura']='invoice-current';
   for(const row of result){const id=coverage[row.group+'|'+row.title];if(id){row.scene=id;row.status='Capturada · sin revisar';}if(row.title.startsWith('Archivo de ')){row.status='Sin entrada visible';row.note='Existe la función de archivo en código, pero la versión actual no presenta un botón ni pestaña que la abra. No se ha inventado un acceso.';}}
   for(const scene of scenes){const match=result.find(x=>x.group===canonical(scene.group)&&x.title===(aliases[scene.id]||scene.title));if(match){match.scene=scene.id;match.status='Capturada · sin revisar';}else if(!result.some(x=>x.scene===scene.id))result.push({group:canonical(scene.group),title:scene.title,file:scene.sources[0],scene:scene.id,status:'Capturada · sin revisar'});}
   result.push({group:'Ajustes',title:'Selectores nativos y aplicaciones externas',status:'Límite del atlas',note:'Los selectores de fecha, archivo y carpeta y el destino de compartir/correo pertenecen al navegador o al sistema. Se captura el control y el panel de la app hasta ese límite.'});
+  result.push({group:'Energía',title:'Editor avanzado independiente de tarifas',status:'Sin entrada visible',note:'El editor antiguo conserva su función en código. Las tarifas se editan desde los formularios de Hogar y las tarjetas de Comparar gas y Comparar electricidad.'});
   result.push({group:'Inicio',title:'Revisión privada de programación en Kairo',status:'Límite del atlas',note:'Home representa la entrada y el estado guardado. El servicio privado autenticado se documenta con ejemplos ficticios en review/updates-v516.html y las revisiones de horas anteriores; no se captura el buzón real.'});
   return result.map(x=>x.scene?(!captures[x.scene]?{...x,status:'Pendiente de captura',scene:undefined}:{...x,status:'Capturada · '+captures[x.scene].review}):x);
 }
 function assemble(captures){
-  return {schemaVersion:2,title:'Gestify · mapa visual',generatedAt:new Date().toISOString(),referenceCommit:sha(),appVersion,date:DATE,viewport:VIEWPORT,theme:'light',icons:'professional',scope:'Atlas de las secciones de la app y sus paneles secundarios, con capturas reales y recorridos comprobados. Estados condicionales y selectores nativos se identifican en el inventario.',scenes:scenes.map(s=>({...s,...captures[s.id],fresh:tracker.fresh(s,captures[s.id]),route:s.route})),edges,inventory:inventory(captures),openers:census()};
+  return {schemaVersion:2,title:'Gestify · mapa visual',generatedAt:new Date().toISOString(),referenceCommit:sha(),appVersion,date:DATE,viewport:VIEWPORT,theme:'light',icons:'professional',scope:'Pestañas, desplegables, fichas, formularios y estados de Gestify. Cuando se reutiliza un panel, sus accesos apuntan a la misma captura. El inventario indica los límites de los selectores nativos y servicios externos.',scenes:scenes.map(s=>({...s,...captures[s.id],fresh:tracker.fresh(s,captures[s.id]),route:s.route})),edges,inventory:inventory(captures),openers:census()};
 }
 function writeData(captures){
   const data=assemble(captures);fs.mkdirSync(OUT,{recursive:true});
@@ -96,7 +99,8 @@ async function main(){
           const check=await setup(browser,url);
           try{
             for(const action of scene.route)await perform(check.page,action);
-            await perform(check.page,edge.step||(edge.action==='scroll'?target.route.at(-1):edge.selector));
+            const steps=edge.steps||[edge.step||(edge.action==='scroll'?target.route.at(-1):edge.selector)];
+            for(const step of steps)await perform(check.page,step);
             await expect(check.page.locator(target.ready).first()).toBeVisible();
             if(edge.view==='return')await expect(check.page.locator(scene.ready).first()).not.toBeVisible();
             if(check.errors.length)throw new Error(check.errors.join('\n'));verifiedEdges.push(edge.to);
