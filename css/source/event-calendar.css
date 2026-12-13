@@ -451,3 +451,8 @@
 .ev-monitoring-day b{font-size:.8rem}.ev-monitoring-day small{font-size:.66rem}
 .ev-monitoring-day.on{border-color:#ff0f7b;background:color-mix(in srgb,#ff0f7b 16%,var(--surface));color:var(--text)}
 .monitoring-week-icon i{display:block;width:26px;height:6px;border-radius:3px}
+/* v633: calendario 1 mes continuo. La vista recorta las semanas a la altura del mes de partida;
+   la tira se mueve con el dedo por debajo de la cabecera de días. */
+.ev-month-view{position:relative;overflow-x:visible;overflow-y:clip}
+.ev-month-strip{will-change:transform}
+.sy-year-2line.ev-title-two{font-size:.74em;white-space:nowrap;min-width:0}

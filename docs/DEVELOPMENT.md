@@ -108,6 +108,27 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   de Copas e importación; se renuevan solo las tres referencias del selector.
   Las capturas de formulario y calendarios se conservan como representativas.
 
+## Calendario de 1 mes continuo (v633)
+
+- Petición de Ángel (13/12/2026): enseñar «los próximos 15 días» aunque crucen de mes.
+  Arrastrar en vertical con un dedo sobre el mes desplaza las semanas y deja ver las del
+  mes anterior (hacia abajo) o siguiente (hacia arriba). Al soltar, si el desplazamiento
+  pasa de la mitad del camino hasta el mes vecino, la vista cambia a ese mes; si no,
+  vuelve (opción A elegida por Ángel). Mientras se ven dos meses, el título dice
+  «Agosto – Septiembre» (y «2026 – 2027» al cruzar de año).
+- `js/events-cal-continuous.js`: el gesto, la tira y el encaje. `_renderEvCalMonth`
+  acepta `year/month`, `continuous` (todos los días como propios: sin `.out-m`; el
+  pasado sigue la bombilla), `noHeader`, `skipLead/skipTail` (la semana compartida
+  la pinta un solo tramo). En el tramo continuo el contorno de hoy no se desvanece al
+  final del mes y los raíles de meses futuros no llevan puntos intermedios.
+- El mes original se oculta (no se retira) mientras dura el gesto: el dedo sigue
+  apuntando a una casilla suya y, fuera del documento, el navegador dejaría de entregar
+  los movimientos. Cancelar lo devuelve con sus listeners; al cambiar de mes se usa el
+  mismo camino que las flechas (`EV_MONTH` + `refreshEvents`).
+- No se activa con dos dedos (pellizco al Anual), con gestos horizontales (cambio de mes
+  por deslizamiento), dentro de paneles abiertos, ni mientras `.sy-body` tenga recorrido
+  de scroll propio en esa dirección. Prueba: `tools/browser/calendar-continuous.spec.js`.
+
 ## Acento de sección (v630)
 
 - Revisión del atlas con Ángel (13/12/2026). Cada ventana declara una sola variable,

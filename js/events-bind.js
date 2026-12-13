@@ -658,6 +658,7 @@ function _bindEvGestos(){
     var b=document.getElementById('evPrev');if(b)b.click();
   });
   _bindEvPinch(document.getElementById('eventsOverlay'));
+  _bindEvContinuous(document.getElementById('eventsOverlay'));
   requestAnimationFrame(function(){ _positionEvBright(); });
 }
 /* v611/v614/v615: en Calendario 1 mes o 4 meses, juntar dos dedos (zoom out) abre el Calendario Anual.

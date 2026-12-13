@@ -69,6 +69,8 @@ test('precios finales, identidad de compañía, espacio entre campos y recordato
     loadDespacho();DESPACHO.elect=energyTariffDefaults({precioKwh:.1,ivaElect:21,otherTaxPct:5.11});
     DESPACHO.electComparaciones=[energyTariffDefaults({nombre:'',precioKwh:.1,precioPotP1:.08,precioPotP2:.02,useOwnPower:true})];saveDespacho();ECON_ESTUDIO_SUB='elect';openEstudio();
   });
+  /* Los campos se conectan al abrirse la ventana (dos fotogramas después de pintarla). */
+  await expect(page.locator('#estudioOverlay')).toHaveClass(/open/);
   const card=page.locator('[data-electric-card="0"]');
   await card.getByLabel('Nombre de la tarifa 1',{exact:true}).fill('Compañía de prueba');
   await expect(card.locator('[data-electric-source-label]')).toHaveText('Compañía de prueba');

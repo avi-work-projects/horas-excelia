@@ -4,7 +4,7 @@
    → Cambiar CACHE_VER en cada deploy para forzar actualización
    ============================================================ */
 
-var CACHE_VER = 'v632';
+var CACHE_VER = 'v633';
 var CACHE_NAME = 'horas-excelia-' + CACHE_VER;
 
 /* Generado desde app-assets.json: npm run assets */
@@ -113,6 +113,7 @@ var ASSETS = [
   "./js/events-alarm-policy.js",
   "./js/events-calendar-export.js",
   "./js/events-cal.js",
+  "./js/events-cal-continuous.js",
   "./js/events-render.js",
   "./js/events-statistics.js",
   "./js/events-tax-model.js",

@@ -217,15 +217,20 @@
 
 **Funciones:** evAppearanceDefaults:10 · validateEventAppearance:13 · loadEventAppearance:19 · applyEventAppearance:24 · setEventAppearance:28 · evSymbolStroke:37
 
-### js/events-bind.js  _(783 líneas)_
-**Estado global:** EV_RENDER_DAY:7 · EV_MONTH_TITLE_OBSERVER:449 · EV_PINCH_OUT:668 · EV_PINCH_MIN:669
+### js/events-bind.js  _(784 líneas)_
+**Estado global:** EV_RENDER_DAY:7 · EV_MONTH_TITLE_OBSERVER:449 · EV_PINCH_OUT:669 · EV_PINCH_MIN:670
 
-**Funciones:** refreshCalendarDate:8 · initCalendarDateRefresh:14 · resume:16 · _switchEvView:28 · openEvents:46 · closeEvents:56 · openEventsAt:63 · refreshEvents:70 · bindEvYearHeader:91 · setYear:96 · bindEvEvents:108 · _bindEvNav:118 (!202) · _scrollWeekToMonth:127 · _scrollWeekToToday:174 · doScroll:184 · _bindEvCal:320 (!93) · evLayoutWeekTitles:413 · evLayoutMonthDayTitles:437 · _bindEvMonthDayTitles:450 · layout:454 · _bindEvWeekTitleBackground:462 · update:468 · schedule:469 · evFilterCategories:474 · evFilterCategoryFor:483 · evListFilterLabel:484 · evListFilterMatches:492 · evToggleListFilter:498 · openEvTypeFilter:510 · isSelected:512 · option:513 · close:522 · paint:525 · _bindEvListas:529 (!122) · apply:639 · _bindEvGestos:651 · _evPinchReduced:670 · _evPinchLook:672 · _evPinchTargets:675 · _evPinchSet:678 · _evPinchClear:679 · _evPinchAnimate:680 · _evPinchAnnualFrame:689 · _evPinchDrop:711 · _evPinchProgress:713 · _evPinchAnnualLook:714 · _evPinchFrameSet:715 · _bindEvPinch:716 · dist:719 · release:720 · go:725 · _evSwipeUpcoming:763 · _evSwipeBodas:770 · _evSwipeRutinas:777
+**Funciones:** refreshCalendarDate:8 · initCalendarDateRefresh:14 · resume:16 · _switchEvView:28 · openEvents:46 · closeEvents:56 · openEventsAt:63 · refreshEvents:70 · bindEvYearHeader:91 · setYear:96 · bindEvEvents:108 · _bindEvNav:118 (!202) · _scrollWeekToMonth:127 · _scrollWeekToToday:174 · doScroll:184 · _bindEvCal:320 (!93) · evLayoutWeekTitles:413 · evLayoutMonthDayTitles:437 · _bindEvMonthDayTitles:450 · layout:454 · _bindEvWeekTitleBackground:462 · update:468 · schedule:469 · evFilterCategories:474 · evFilterCategoryFor:483 · evListFilterLabel:484 · evListFilterMatches:492 · evToggleListFilter:498 · openEvTypeFilter:510 · isSelected:512 · option:513 · close:522 · paint:525 · _bindEvListas:529 (!122) · apply:639 · _bindEvGestos:651 · _evPinchReduced:671 · _evPinchLook:673 · _evPinchTargets:676 · _evPinchSet:679 · _evPinchClear:680 · _evPinchAnimate:681 · _evPinchAnnualFrame:690 · _evPinchDrop:712 · _evPinchProgress:714 · _evPinchAnnualLook:715 · _evPinchFrameSet:716 · _bindEvPinch:717 · dist:720 · release:721 · go:726 · _evSwipeUpcoming:764 · _evSwipeBodas:771 · _evSwipeRutinas:778
 
-### js/events-cal.js  _(420 líneas)_
-**Estado global:** DN7:33
+### js/events-cal-continuous.js  _(142 líneas)_
+**Estado global:** EV_CONT_AXIS:8 · EV_CONT_SNAP_MS:9
 
-**Funciones:** _renderEvCalMonth:14 (!186) · _renderEvMonthCard:200 (!164) · _renderEvAnnual:364 · _renderEvQuad:373 · _evMonthRemainingOutline:395 · _evMonthRailOutline:411 · renderEvCalMonth:417 · renderEvAnnual:418 · renderEvQuad:419
+**Funciones:** _evContReduced:11 · _evContShift:12 · _evContWeeksHtml:15 · _evContBuild:24 · _evContTarget:47 · _evContPlace:54 · _evContVisibleMonths:60 · _evContTitle:70 · _evContRestore:80 · _evContRelease:87 · done:91 · _bindEvContinuous:103 · wrapFor:107 · end:135
+
+### js/events-cal.js  _(427 líneas)_
+**Estado global:** DN7:38
+
+**Funciones:** _renderEvCalMonth:17 (!190) · _renderEvMonthCard:207 (!164) · _renderEvAnnual:371 · _renderEvQuad:380 · _evMonthRemainingOutline:402 · _evMonthRailOutline:418 · renderEvCalMonth:424 · renderEvAnnual:425 · renderEvQuad:426
 
 ### js/events-calendar-export.js  _(230 líneas)_
 **Estado global:** EV_CAL_EXPORT:3 · EV_ICS_KEY:4 · EV_ICS_UPPER_KEY:5 · EV_ICS_NOTES_KEY:6 · EV_ICS_AUTHOR_KEY:7
@@ -680,7 +685,7 @@
 **Rangos por prefijo de clase:**
 .bd-detail:156-162 · .bday-add:109-110 · .bday-alarm:159-159 · .bday-badge:18-27 · .bday-buscar:71-73 · .bday-calendar:7-29 · .bday-cancel:56-57 · .bday-cell:11-112 · .bday-day:161-165 · .bday-detail:148-148 · .bday-filter:152-154 · .bday-group:133-155 · .bday-hdr:6-6 · .bday-header:30-39 · .bday-io:77-93 · .bday-list:42-67 · .bday-month:41-41 · .bday-num:15-15 · .bday-person:151-151 · .bday-search:74-76 · .bday-symbol:2-2 · .bday-upcoming:3-108 · .bday-vip:32-53 · .bday-week:8-10 · .data-btn:5-5 · .ev-btn:4-4 · .ev-cell:113-130 · .ev-io:79-79 · .io-peligro:84-92 · .io-primaria:83-90 · .vip-no:50-51
 
-### css/source/event-calendar.css  _(454 líneas)_
+### css/source/event-calendar.css  _(459 líneas)_
 
 **Secciones:**
 
@@ -730,7 +735,7 @@
 - Formulario de Monitoring: semana y días laborables:446
 
 **Rangos por prefijo de clase:**
-.color-row:129-133 · .dp-actions:255-256 · .dp-counter:242-243 · .dp-day:250-254 · .dp-days:249-249 · .dp-grid:244-244 · .dp-handle:237-237 · .dp-hdr:238-238 · .dp-mhdr:247-248 · .dp-mname:246-246 · .dp-month:245-245 · .dp-overlay:232-236 · .dp-sheet:234-235 · .dp-title:239-239 · .dp-yearnav:240-241 · .ev-ann:288-334 · .ev-annual:19-357 · .ev-bar:438-439 · .ev-barsize:205-214 · .ev-birthday:388-388 · .ev-category:106-125 · .ev-chip:343-343 · .ev-color:119-149 · .ev-dates:227-229 · .ev-detail:151-366 · .ev-edit:279-285 · .ev-filter:337-358 · .ev-hora:23-23 · .ev-io:286-286 · .ev-management:195-406 · .ev-monitoring:447-452 · .ev-otros:203-203 · .ev-picker:404-404 · .ev-plan:362-410 · .ev-quad:274-274 · .ev-quick:412-426 · .ev-romantic:374-379 · .ev-sep:56-56 · .ev-shape:215-222 · .ev-tax:419-431 · .ev-title:442-442 · .ev-transport:40-40 · .ev-type:100-430 · .ev-up:8-21 · .ev-upcoming:6-55 · .ev-vd:332-332 · .ev-viaje:25-39 · .ev-wk:43-98 · .monitoring-week:453-453 · .sy-body:61-317 · .sy-puente:2-277
+.color-row:129-133 · .dp-actions:255-256 · .dp-counter:242-243 · .dp-day:250-254 · .dp-days:249-249 · .dp-grid:244-244 · .dp-handle:237-237 · .dp-hdr:238-238 · .dp-mhdr:247-248 · .dp-mname:246-246 · .dp-month:245-245 · .dp-overlay:232-236 · .dp-sheet:234-235 · .dp-title:239-239 · .dp-yearnav:240-241 · .ev-ann:288-334 · .ev-annual:19-357 · .ev-bar:438-439 · .ev-barsize:205-214 · .ev-birthday:388-388 · .ev-category:106-125 · .ev-chip:343-343 · .ev-color:119-149 · .ev-dates:227-229 · .ev-detail:151-366 · .ev-edit:279-285 · .ev-filter:337-358 · .ev-hora:23-23 · .ev-io:286-286 · .ev-management:195-406 · .ev-monitoring:447-452 · .ev-month:456-457 · .ev-otros:203-203 · .ev-picker:404-404 · .ev-plan:362-410 · .ev-quad:274-274 · .ev-quick:412-426 · .ev-romantic:374-379 · .ev-sep:56-56 · .ev-shape:215-222 · .ev-tax:419-431 · .ev-title:442-442 · .ev-transport:40-40 · .ev-type:100-430 · .ev-up:8-21 · .ev-upcoming:6-55 · .ev-vd:332-332 · .ev-viaje:25-39 · .ev-wk:43-98 · .monitoring-week:453-453 · .sy-body:61-317 · .sy-puente:2-277 · .sy-year:458-458
 
 ### css/source/navigation-alarms.css  _(121 líneas)_
 

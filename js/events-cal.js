@@ -11,9 +11,14 @@
    ============================================================ */
 
 /* ── Render: calendario mensual ─────────────────────────── */
+/* opts.year/opts.month: mes que se pinta (por defecto el de la vista). opts.continuous (v633):
+   tramo del calendario continuo; todos los días se pintan como propios (sin .out-m) y
+   skipLead/skipTail omiten la semana compartida con el mes vecino, que ya pinta el otro tramo. */
 function _renderEvCalMonth(opts){
+  opts=opts||{};
+  var Y=opts.year!=null?opts.year:EV_YEAR,M=opts.month!=null?opts.month:EV_MONTH,all=!!opts.continuous;
   var today=new Date();today.setHours(0,0,0,0);
-  var first=new Date(EV_YEAR,EV_MONTH,1),last=new Date(EV_YEAR,EV_MONTH+1,0),cur=new Date(first);
+  var first=new Date(Y,M,1),last=new Date(Y,M+1,0),cur=new Date(first);
   var dow=cur.getDay();var off=dow===0?6:dow-1;
   cur.setDate(cur.getDate()-off);
   // También en el mes siguiente si hoy está en su primera semana compartida.
@@ -23,7 +28,7 @@ function _renderEvCalMonth(opts){
   var rails=(!opts||opts.remaining!==false)&&first>today;
   var puenteMap={};
   if(typeof computePuentes==='function'){
-    computePuentes(EV_YEAR).puentes.forEach(function(seq){
+    computePuentes(Y).puentes.forEach(function(seq){
       seq.forEach(function(x){puenteMap[evDk(x.date)]=true;});
     });
   }
@@ -34,13 +39,14 @@ function _renderEvCalMonth(opts){
   /* Contenedor propio: evita el gap:16px de .sy-body entre semanas (así caben
      las 6 semanas de meses como agosto 2026) y acota el sticky de la cabecera */
   var h='<div class="ev-month-wrap'+(remaining?' ev-month-current':'')+'">';
-  h+='<div class="ev-week-hdr">';
+  if(!opts.noHeader){h+='<div class="ev-week-hdr">';
   DN7.forEach(function(n,i){var current=showsToday&&i===(today.getDay()+6)%7;h+='<div><span'+(current?' class="ev-current-weekday" aria-label="Día de la semana actual"':'')+'>'+n+'</span></div>';});
-  h+='</div>';
+  h+='</div>';}
   while(cur<=last){
     // Build week days array
     var wk=[];
     for(var wi=0;wi<7;wi++){wk.push(new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+wi));}
+    if((opts.skipLead&&wk[0]<first)||(opts.skipTail&&wk[6]>last)){cur.setDate(cur.getDate()+7);continue;}
     var wStart=wk[0],wEnd=wk[6];
     // Find intersecting multi-day events
     var wMulti=[];
@@ -64,14 +70,14 @@ function _renderEvCalMonth(opts){
     _evMarcarMitades(wMulti,true);
     var activeRows=0;wMulti.forEach(function(it){if(it.row>=0)activeRows=Math.max(activeRows,it.row+1);});
     // Pre-compute which columns are in-month (for bar dimming)
-    var inMCols=[];for(var ci=0;ci<7;ci++){inMCols.push(wk[ci].getMonth()===EV_MONTH);}
-    h+='<div class="ev-week-outer">';
+    var inMCols=[];for(var ci=0;ci<7;ci++){inMCols.push(all||wk[ci].getMonth()===M);}
+    h+='<div class="ev-week-outer" data-week="'+evDk(wk[0])+'">';
     h+='<div class="ev-week-grid">';
     var bspanStart=-1,bspans=[];
     var stackHigh=[]; /* días cuyos marcadores llegan a la altura del título de una barra */
     for(var di=0;di<7;di++){
       var d=wk[di];
-      var inM=d.getMonth()===EV_MONTH;
+      var inM=all||d.getMonth()===M;
       var isTod=d.getTime()===today.getTime();
       var past=inM&&d<today;
       var ds=evDk(d);
@@ -183,13 +189,14 @@ function _renderEvCalMonth(opts){
       h+='</div>';
     }
     if(remaining){
-      h+=_evMonthRemainingOutline(wk,today,last);
+      /* En el tramo continuo el contorno sigue por el mes siguiente: no se desvanece al final. */
+      h+=_evMonthRemainingOutline(wk,today,all?new Date(9999,0,1):last);
       /* v609: si una barra cruza el giro del contorno (dibujado en la semana siguiente),
          esta semana sube por encima para que la barra lo tape como al resto de la línea. */
       var _tc=(today.getDay()+6)%7;
       if(wk[0]<=today&&wk[6]>=today&&_tc>0&&wMulti.some(function(it){return it.row>=0&&it.cs<=_tc&&it.ce>=_tc-1;}))h+='<i class="ev-turn-covered" hidden></i>';
     }
-    else if(rails)h+=_evMonthRailOutline(wk[0]<=first,wk[6]>=last);
+    else if(rails)h+=_evMonthRailOutline(!all&&wk[0]<=first,!all&&wk[6]>=last);
     h+='</div>'; // ev-week-outer
     cur.setDate(cur.getDate()+7);
   }
@@ -414,6 +421,6 @@ function _evMonthRailOutline(isFirst,isLast){
     +(isFirst?'<span class="ev-pending-fade ev-fade-up ev-fade-l"></span><span class="ev-pending-fade ev-fade-up ev-fade-r"></span>':'')
     +(isLast?'<span class="ev-pending-fade ev-fade-down ev-fade-l"></span><span class="ev-pending-fade ev-fade-down ev-fade-r"></span>':'')+'</div>';
 }
-function renderEvCalMonth(opts){return withEventDateIndex(new Date(EV_YEAR,EV_MONTH, -6),new Date(EV_YEAR,EV_MONTH+1,7),function(){return _renderEvCalMonth(opts);});}
+function renderEvCalMonth(opts){var y=opts&&opts.year!=null?opts.year:EV_YEAR,m=opts&&opts.month!=null?opts.month:EV_MONTH;return withEventDateIndex(new Date(y,m,-6),new Date(y,m+1,7),function(){return _renderEvCalMonth(opts);});}
 function renderEvAnnual(){return withEventDateIndex(new Date(EV_YEAR,0,1),new Date(EV_YEAR,11,31),_renderEvAnnual);}
 function renderEvQuad(){return withEventDateIndex(new Date(EV_QUAD_YEAR,EV_QUAD_MONTH,1),new Date(EV_QUAD_YEAR,EV_QUAD_MONTH+4,0),_renderEvQuad);}
