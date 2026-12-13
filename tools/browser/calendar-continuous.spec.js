@@ -22,10 +22,14 @@ test('arrastrar hacia arriba más de la mitad pasa al mes siguiente con título 
   await expect(page.locator('#eventsOverlay .ev-month-continuous')).toHaveCount(1);
   await expect(page.locator('#eventsOverlay .sy-year-2line')).toContainText('Noviembre – Diciembre');
   await expect(page.locator('#eventsOverlay .ev-month-continuous .out-m')).toHaveCount(0);
+  /* v634: frontera marcada con la línea en escalón y la etiqueta del día 1. */
+  await expect(page.locator('#eventsOverlay .ev-month-continuous .ev-cell[data-ds="2026-12-01"] .ev-month-tag')).toHaveText('Diciembre');
+  expect(await page.locator('#eventsOverlay .ev-month-continuous .ev-month-edge-top').count()).toBeGreaterThan(0);
   await touch(cdp,'touchEnd');
   await expect.poll(()=>page.evaluate(()=>EV_YEAR+'-'+EV_MONTH)).toBe('2026-11');
   await expect(page.locator('#eventsOverlay .ev-month-continuous')).toHaveCount(0);
   await expect(page.locator('#eventsOverlay .sy-year-2line')).toContainText('Diciembre');
+  await expect(page.locator('#eventsOverlay .ev-month-tag, #eventsOverlay .ev-month-edge-top')).toHaveCount(0);
 });
 
 test('un arrastre corto vuelve al mes de partida y conserva el calendario original',async({page})=>{

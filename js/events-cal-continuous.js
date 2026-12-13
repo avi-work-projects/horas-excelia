@@ -2,7 +2,8 @@
    Arrastrar en vertical con un dedo desplaza las semanas y deja ver las del mes anterior
    (hacia abajo) o siguiente (hacia arriba). Al soltar, si el mes vecino ocupa más de la mitad
    del calendario, la vista pasa a ese mes; si no, vuelve al de partida. Mientras se ven dos
-   meses, el título los nombra a los dos («Agosto – Septiembre»).
+   meses, el título los nombra a los dos («Agosto – Septiembre») y una línea en escalón con la
+   etiqueta del mes marca la frontera (v634).
    Los tramos vecinos se pintan con _renderEvCalMonth({continuous}) y el gesto no escribe
    estado hasta soltar: cancelar devuelve el mismo nodo que había, con sus listeners. */
 var EV_CONT_AXIS=10;     // px antes de decidir si el gesto es vertical
@@ -28,6 +29,7 @@ function _evContBuild(wrap){
     tmp.innerHTML=parts[k];
     Array.from(tmp.firstElementChild.children).forEach(function(w){w.dataset.part=k;strip.appendChild(w);});
   });
+  _evContMarkMonths(strip);
   var hdr=wrap.querySelector('.ev-week-hdr'),weeks=wrap.querySelectorAll('.ev-week-outer');
   var top=weeks[0].offsetTop,height=weeks[weeks.length-1].offsetTop+weeks[weeks.length-1].offsetHeight-top;
   var clone=wrap.cloneNode(false);clone.classList.add('ev-month-continuous');
@@ -40,6 +42,26 @@ function _evContBuild(wrap){
   var curWeeks=strip.querySelectorAll('.ev-week-outer[data-part="cur"]');
   var base=curWeeks[0].offsetTop;
   return {wrap:clone,original:wrap,strip:strip,view:view,height:height,base:base,dy:0};
+}
+
+/* Frontera entre meses (opción A + B de Ángel, 13/12/2026): una línea en escalón sigue el
+   borde exacto entre el último día de un mes y el primero del siguiente, y el día 1 lleva una
+   etiqueta con el nombre del mes (con el año si cambia). Solo existe mientras dura el gesto. */
+function _evContMarkMonths(strip){
+  var cells=Array.from(strip.querySelectorAll('.ev-cell[data-ds]')),by={};
+  cells.forEach(function(c){by[c.dataset.ds]=c;});
+  cells.forEach(function(c){
+    var d=new Date(c.dataset.ds+'T00:00:00'),m=c.dataset.ds.slice(0,7);
+    var up=new Date(d.getFullYear(),d.getMonth(),d.getDate()-7),left=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1);
+    var u=by[evDk(up)],l=d.getDay()!==1?by[evDk(left)]:null;
+    if(u&&u.dataset.ds.slice(0,7)!==m)c.classList.add('ev-month-edge-top');
+    if(l&&l.dataset.ds.slice(0,7)!==m)c.classList.add('ev-month-edge-left');
+    if(d.getDate()===1){
+      var label=MN[d.getMonth()]+(d.getMonth()===0?' '+d.getFullYear():'');
+      c.classList.add('ev-month-first');
+      c.insertAdjacentHTML('beforeend','<span class="ev-month-tag" aria-hidden="true">'+label+'</span>');
+    }
+  });
 }
 
 /* Posición (dy) en la que el calendario muestra el mes vecino tal y como lo pinta su vista:

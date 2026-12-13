@@ -128,6 +128,10 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
 - No se activa con dos dedos (pellizco al Anual), con gestos horizontales (cambio de mes
   por deslizamiento), dentro de paneles abiertos, ni mientras `.sy-body` tenga recorrido
   de scroll propio en esa dirección. Prueba: `tools/browser/calendar-continuous.spec.js`.
+- v634 (opción A + B de Ángel): mientras dura el gesto, una línea en escalón sigue el borde
+  exacto entre los dos meses (`.ev-month-edge-top/left`, pseudoelementos que cubren el hueco
+  entre casillas) y el día 1 lleva la etiqueta del mes (`.ev-month-tag`, con el año en enero).
+  Color `--month-edge`: pizarra en claro y gris, gris azulado claro en oscuro. Al soltar desaparecen.
 
 ## Acento de sección (v630)
 

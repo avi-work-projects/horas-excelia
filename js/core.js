@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v633 — Calendario de 1 mes continuo al arrastrar';
+var APP_VERSION = 'v634 — Frontera entre meses al arrastrar el calendario';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){
