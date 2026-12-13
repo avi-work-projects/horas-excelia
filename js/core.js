@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v635 — La frontera entre meses aparece de forma gradual';
+var APP_VERSION = 'v636 — Mover la etiqueta del mes con el dedo en el borde';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

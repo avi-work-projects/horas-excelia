@@ -9,6 +9,10 @@
 var EV_CONT_AXIS=10;     // px antes de decidir si el gesto es vertical
 var EV_CONT_SNAP_MS=200;
 var EV_CONT_EDGE_FADE=90; // px de arrastre hasta que la frontera se ve entera (v635)
+/* v636: con el dedo pegado a un borde lateral (EV_CONT_SIDE px) durante EV_CONT_SIDE_HOLD ms,
+   la etiqueta del mes salta una casilla cada EV_CONT_SIDE_STEP ms hacia ese lado, siguiendo la
+   línea en escalón, hasta que el dedo vuelve al centro o se suelta. */
+var EV_CONT_SIDE=48,EV_CONT_SIDE_HOLD=1000,EV_CONT_SIDE_STEP=350;
 
 function _evContReduced(){return typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;}
 function _evContShift(y,m,d){var x=new Date(y,m+d,1);return {year:x.getFullYear(),month:x.getMonth()};}
@@ -59,10 +63,30 @@ function _evContMarkMonths(strip){
     if(l&&l.dataset.ds.slice(0,7)!==m)c.classList.add('ev-month-edge-left');
     if(d.getDate()===1){
       var label=MN[d.getMonth()]+(d.getMonth()===0?' '+d.getFullYear():'');
-      c.classList.add('ev-month-first');
-      c.insertAdjacentHTML('beforeend','<span class="ev-month-tag" aria-hidden="true">'+label+'</span>');
+      c.classList.add('ev-month-tag-host');
+      c.insertAdjacentHTML('beforeend','<span class="ev-month-tag'+((d.getDay()+6)%7>=5?' ev-month-tag-end':'')+'" data-first="'+c.dataset.ds+'" aria-hidden="true">'+label+'</span>');
     }
   });
+}
+
+/* Casilla que sostiene la etiqueta en la columna col: la línea en escalón pasa por encima de
+   la fila del día 1 desde su columna y por encima de la fila siguiente antes de ella. */
+function _evContTagCell(strip,first,col){
+  var c1=(first.getDay()+6)%7,off=col>=c1?col-c1:7-c1+col;
+  return strip.querySelector('.ev-cell[data-ds="'+evDk(new Date(first.getFullYear(),first.getMonth(),first.getDate()+off))+'"]');
+}
+function _evContShiftTags(st,dir){
+  var next=Math.max(-6,Math.min(6,(st.tagShift||0)+dir)),moved=false;
+  st.strip.querySelectorAll('.ev-month-tag').forEach(function(tag){
+    var first=new Date(tag.dataset.first+'T00:00:00'),c1=(first.getDay()+6)%7;
+    var col=Math.max(0,Math.min(6,c1+next)),cell=_evContTagCell(st.strip,first,col);
+    if(!cell||cell===tag.parentNode)return;
+    var host=tag.parentNode;host.removeChild(tag);if(!host.querySelector('.ev-month-tag'))host.classList.remove('ev-month-tag-host');
+    cell.classList.add('ev-month-tag-host');cell.appendChild(tag);
+    tag.classList.toggle('ev-month-tag-end',col>=5);moved=true;
+  });
+  if(moved)st.tagShift=next;
+  return moved;
 }
 
 /* Posición (dy) en la que el calendario muestra el mes vecino tal y como lo pinta su vista:
@@ -129,7 +153,17 @@ function _evContRelease(st){
 function _bindEvContinuous(ov){
   if(!ov||ov._evContAdded)return;
   ov._evContAdded=true;
-  var sx=0,sy=0,mode=null,st=null,body=null;
+  var sx=0,sy=0,mode=null,st=null,body=null,side=0,sideTimer=null;
+  function stopSide(){clearTimeout(sideTimer);clearInterval(sideTimer);sideTimer=null;side=0;}
+  function watchSide(x){
+    var zone=x>=window.innerWidth-EV_CONT_SIDE?1:x<=EV_CONT_SIDE?-1:0;
+    if(zone===side)return;
+    stopSide();side=zone;if(!zone)return;
+    sideTimer=setTimeout(function(){
+      if(!st||!_evContShiftTags(st,zone))return;
+      sideTimer=setInterval(function(){if(!st||!_evContShiftTags(st,zone))stopSide();},EV_CONT_SIDE_STEP);
+    },EV_CONT_SIDE_HOLD);
+  }
   function wrapFor(target){
     if(EV_VIEW!=='cal'||!target.closest)return null;
     if(target.closest('.ev-detail-overlay,.ev-form-overlay,.ev-alarm-overlay,.bd-alarm-overlay,.dp-overlay,[data-swipe-lock]'))return null;
@@ -157,11 +191,13 @@ function _bindEvContinuous(ov){
     if(mode!=='drag')return;
     if(e.cancelable)e.preventDefault();
     _evContPlace(st,dy);
+    watchSide(e.touches[0].clientX);
   },{passive:false});
   function end(){
+    stopSide();
     if(mode==='drag'&&st){var s=st;st=null;_evContRelease(s);}
     mode=null;
   }
   ov.addEventListener('touchend',end,{passive:true});
-  ov.addEventListener('touchcancel',function(){if(st){_evContPlace(st,0);_evContRestore(st);st=null;}mode=null;},{passive:true});
+  ov.addEventListener('touchcancel',function(){stopSide();if(st){_evContPlace(st,0);_evContRestore(st);st=null;}mode=null;},{passive:true});
 }

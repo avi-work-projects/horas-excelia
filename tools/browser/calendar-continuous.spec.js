@@ -55,3 +55,21 @@ test('arrastrar hacia abajo pasa al mes anterior y dos dedos no activan el arras
   await touch(cdp,'touchEnd');
   await expect.poll(()=>page.evaluate(()=>EV_YEAR+'-'+EV_MONTH)).toBe('2026-9');
 });
+
+test('con el dedo en el borde derecho un segundo, la etiqueta del mes salta hacia la derecha hasta volver al centro',async({page})=>{
+  const cdp=await page.context().newCDPSession(page),top=await weekTop(page);
+  await drag(page,cdp,top+330,top+60);
+  const tag=page.locator('#eventsOverlay .ev-month-continuous .ev-month-tag[data-first="2026-12-01"]');
+  await expect(tag).toHaveCount(1);
+  const host=()=>tag.evaluate(t=>t.parentNode.dataset.ds);
+  expect(await host()).toBe('2026-12-01');
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:395,y:top+60}]});
+  await page.waitForTimeout(700);
+  expect(await host()).toBe('2026-12-01');
+  await expect.poll(host,{timeout:3000}).toBe('2026-12-03');
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:200,y:top+60}]});
+  const stopped=await host();await page.waitForTimeout(900);
+  expect(await host()).toBe(stopped);
+  await touch(cdp,'touchEnd');
+  await expect(page.locator('#eventsOverlay .ev-month-tag')).toHaveCount(0);
+});

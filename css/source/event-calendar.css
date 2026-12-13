@@ -459,9 +459,11 @@
 /* v634: frontera entre meses en la tira (línea en escalón + etiqueta del día 1). */
 .ev-month-continuous{--month-edge:#526477;--month-edge-ink:#fff;--month-edge-o:0}
 [data-theme="dark"] .ev-month-continuous,:root:not([data-theme]) .ev-month-continuous{--month-edge:#a9b7c8;--month-edge-ink:#16191f}
-.ev-month-continuous .ev-cell:is(.ev-month-edge-top,.ev-month-edge-left,.ev-month-first){position:relative;overflow:visible}
+.ev-month-continuous .ev-cell:is(.ev-month-edge-top,.ev-month-edge-left,.ev-month-tag-host){position:relative;overflow:visible}
 .ev-month-continuous .ev-month-edge-top::before{content:'';position:absolute;left:-2px;right:-2px;top:-3px;height:3px;border-radius:2px;background:var(--month-edge);z-index:4;pointer-events:none;opacity:var(--month-edge-o)}
 .ev-month-continuous .ev-month-edge-left::after{content:'';position:absolute;top:-3px;bottom:-2px;left:-3px;width:3px;border-radius:2px;background:var(--month-edge);z-index:4;pointer-events:none;opacity:var(--month-edge-o)}
 .ev-month-tag{position:absolute;top:-10px;left:2px;z-index:6;padding:1px 7px;border-radius:9px;background:var(--month-edge);color:var(--month-edge-ink);font-size:.58rem;font-weight:700;line-height:1.45;white-space:nowrap;pointer-events:none;opacity:var(--month-edge-o)}
 /* v635: al soltar, la frontera se desvanece mientras la tira encaja. */
 .ev-month-settling .ev-month-edge-top::before,.ev-month-settling .ev-month-edge-left::after,.ev-month-settling .ev-month-tag{transition:opacity .18s ease-out}
+/* v636: en las dos últimas columnas la etiqueta se alinea a la derecha para no salirse. */
+.ev-month-tag.ev-month-tag-end{left:auto;right:2px}

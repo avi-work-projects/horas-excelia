@@ -134,6 +134,10 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   Color `--month-edge`: pizarra en claro y gris, gris azulado claro en oscuro. Al soltar desaparecen.
 - v635: la frontera aparece de forma gradual (`--month-edge-o` = desplazamiento / `EV_CONT_EDGE_FADE`, 90 px),
   vuelve a apagarse si el dedo regresa y se desvanece en 0,18 s mientras la tira encaja.
+- v636 (idea de Ángel): sin soltar, con el dedo pegado al borde derecho o izquierdo (48 px)
+  durante 1 s, la etiqueta del mes salta una casilla cada 350 ms hacia ese lado siguiendo
+  la línea en escalón (`_evContShiftTags`, `_evContTagCell`), hasta que el dedo vuelve al
+  centro o se suelta. En las dos últimas columnas se alinea a la derecha (`.ev-month-tag-end`).
 
 ## Acento de sección (v630)
 
