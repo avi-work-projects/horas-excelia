@@ -15,7 +15,7 @@ function renderEvQuickPlans(type,key,extra,romantic){
   return '<section class="ev-category-group ev-quick-group'+(evPickerHas(group,type)?' chosen':'')+'" data-group="'+key+'" style="--category-tone:'+evTypeColor('puntual',group.generic)+';--picker-accent:'+group.accent+'" aria-label="'+group.generic+'"><div class="ev-quick-header">'+_renderEvTypeButton('puntual',group.generic,type,romantic)
     +(remembered?'<div class="ev-quick-selection">'+_renderEvTypeButton('puntual',remembered,type,romantic)+'</div>':'')+'</div><div class="ev-category-children ev-plan-quick" data-quick="'+key+'">'
     +group.quick.map(function(t){return _renderEvTypeButton('puntual',t,type,romantic);}).join('')
-    +'<button type="button" data-picker="'+key+'" class="ev-plan-more'+(selection?' selected':'')+'" aria-label="Más Opciones de '+(key==='plans'?'planes':'gestiones')+'" aria-haspopup="dialog">'+evPickerMoreIcon()+'<span class="ev-type-name">Más Opciones</span></button></div>'+(key==='plans'?renderEvPlanFlags('evF',romantic):'')+'</section>';
+    +'<button type="button" data-picker="'+key+'" class="ev-plan-more'+(selection?' selected':'')+'" aria-label="'+(key==='plans'?'Otros planes':'Otras gestiones')+'" aria-haspopup="dialog">'+evPickerMoreIcon()+'<span class="ev-type-name">Otros</span></button></div>'+(key==='plans'?renderEvPlanFlags('evF',romantic):'')+'</section>';
 }
 /* Distintivo del plan: romántico o cumpleaños, excluyentes (v575); duda, independiente (v624). */
 function evFormBadge(o){return o?evBadge(o.birthday?'birthday':o.romantic?'romantic':null,o.doubt):null;}
@@ -26,7 +26,7 @@ function renderEvPlanFlags(prefix,badge){
     return '<label class="ev-romantic-toggle" for="'+prefix+id+'" title="'+name+'"><span class="ev-romantic-toggle-symbol" aria-hidden="true">'+symbol+'</span><input type="checkbox" id="'+prefix+id+'" aria-label="'+name+'"'+(checked?' checked':'')+'></label>';
   }
   return '<div class="ev-plan-flags">'
-    +flag('Romantic',evShapeSvg('heart'),'Plan romántico',p.mark==='romantic')
+    +flag('Romantic',evPlanFlagSvg(evRomanticFlagInner()),'Plan romántico',p.mark==='romantic')
     +flag('Birthday',evPlanFlagSvg(evBirthdayFlagInner()),'Cumpleaños',p.mark==='birthday')
     +flag('Doubt',evPlanFlagSvg(evDoubtInner()),'Duda',p.doubt)
     +'</div>';
@@ -52,7 +52,7 @@ function bindEvPlanFlags(root,prefix,state,scope){
 function bindEvRomanticField(form){
   bindEvPlanFlags(form.root,'evF',form,function(){return form.root.querySelector('[data-group="plans"]')||form.root;});
 }
-/* Marca «Más Opciones» del grupo que tiene elegido un tipo fuera de los accesos rápidos.
+/* Marca «Otros» del grupo que tiene elegido un tipo fuera de los accesos rápidos.
    (Se perdió al reescribir las casillas en v575 y rompía al elegir un acceso rápido.) */
 function updateEvQuickPlan(form,type){
   form.root.querySelectorAll('.ev-quick-group').forEach(function(section){

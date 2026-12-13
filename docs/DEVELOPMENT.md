@@ -211,6 +211,9 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
 - «En mi casa» es un plan separado de «Ir a casa de». En el selector ocupa
   el antiguo hueco de «¡Sorpresa!», que pasa al de «Ver partido fútbol».
   «Ver partido fútbol» cierra el catálogo.
+- v641: el corazón pequeño comparte el dibujo y el rosa de la casilla,
+  con más margen respecto al respaldo. «Otros» centra y acorta el acceso
+  al selector de Plan/Quedada y al de Recordatorio Gestiones.
 
 ## Planes románticos y Sorpresa (v558)
 

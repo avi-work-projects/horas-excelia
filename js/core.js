@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v640 — El calendario continuo empieza subiendo y bajando el dedo';
+var APP_VERSION = 'v641 — Corazón de plan y acceso Otros';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

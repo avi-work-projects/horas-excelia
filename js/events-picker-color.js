@@ -216,8 +216,9 @@ function evBirthdayFlagInner(){return evCakeShapeInner(evTypeColor('puntual','Cu
 function evBirthdayBadgeSvg(){
   return '<g class="ev-birthday-badge" transform="translate(7 7) scale(.44)"><circle r="11" fill="var(--surface,#fff)"/><g transform="scale(.9)">'+evBirthdayFlagInner()+'</g></g>';
 }
+function evRomanticFlagInner(){return evHeartShapeInner('#b43768');}
 function evRomanticBadgeSvg(){
-  return '<g class="ev-romantic-badge" transform="translate(7 7) scale(.44)"><circle r="11" fill="var(--surface,#fff)"/>'+evHeartShapeInner('#e2527a',1.6)+'</g>';
+  return '<g class="ev-romantic-badge" transform="translate(7 7) scale(.44)"><circle r="11" fill="var(--surface,#fff)"/><g transform="scale(.86)">'+evRomanticFlagInner()+'</g></g>';
 }
 function evShapeSvg(shape,romantic){
   /* Las siluetas de rutina (mancuerna, pala, bailarin) tambien se pueden
