@@ -55,6 +55,9 @@ test('planes compactos: grupos contiguos, scroll interior y actividades sin marc
   await page.setViewportSize({width,height:800});await page.locator('[data-picker="plans"]').click();
   expect((await page.locator('.ev-plan-options [data-type]').evaluateAll(els=>els.map(el=>el.dataset.type))).slice(0,8)).toEqual(['Comida','Tomar algo','Cena','Barbacoa','Desayunar','Brunch','Merendar','Cumpleaños']);
   const types=await page.locator('.ev-plan-options [data-type]').evaluateAll(es=>es.map(el=>el.dataset.type));
+  expect(types.slice(8,10)).toEqual(['En mi casa','Ir a casa de']);
+  expect(types[15]).toBe('¡Sorpresa!');
+  expect(types.at(-1)).toBe('Ver partido fútbol');
   for(const group of [['Navidad','Fiesta','Boda'],['Juegos de mesa','Torneo'],['Montaña','Plan exterior','Salir a Correr','Carrera','Pádel','Ping pong','Fútbol','Hacer deporte']])expect(types.slice(types.indexOf(group[0]),types.indexOf(group[0])+group.length)).toEqual(group);
   await expect(page.locator('#evPlanPickerOv')).toHaveClass(/open/);await expect(page.locator('.ev-plan-sheet')).toBeVisible();
   await page.locator('.ev-plan-sheet').evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished)));

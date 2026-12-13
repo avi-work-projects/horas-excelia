@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),{cargarApp}=require('./entorno');
-const a=cargarApp({}),added=['Fiesta','Plan exterior','Navidad','Torneo','Fútbol','Hacer deporte'];
+const a=cargarApp({}),added=['Fiesta','Plan exterior','Navidad','Torneo','Fútbol','Hacer deporte','En mi casa'];
 const oldTypes=['Cena','Baile','Comida',...Object.keys(a.EV_PLAN_SUBTYPES).filter(t=>!added.includes(t)&&!['Cena','Salir a bailar','Comida'].includes(t))].map(type=>type==='Ir a casa de'?'Copas':type);
 const oldRows=oldTypes.map((type,i)=>({type,time:i===0?'07:20':i===1?'10:35':i===2?null:'19:45'}));
 const raw=JSON.stringify(oldRows);a.appStorage.setItem(a.EV_PLAN_ORDER_KEY,raw);
@@ -34,6 +34,11 @@ assert.equal(a.evTypeColor('puntual','Copas'),'#9f62bc');assert(a.evIsRomantic(o
 assert.equal(a.evSignature(oldVisit),a.evSignature({...oldVisit,type:'Ir a casa de'}));
 assert.match(a.renderEvForm(oldVisit),/data-cur-type="Ir a casa de"/);
 assert(!a.EV_PICKER_GROUPS.plans.types.includes('Copas'));
+const atHome={...oldVisit,type:'En mi casa'};
+assert.notEqual(a.evFixedSymbol(atHome.type),a.evFixedSymbol('Ir a casa de'));
+assert.match(a.evMarkerHtml(atHome),/ev-shape-my-home/);
+assert.match(a.renderEvForm(atHome),/data-cur-type="En mi casa"/);
+assert.doesNotThrow(()=>a.validateImport({events:[atHome],planOrder:[{type:atHome.type,time:null}]}));
 const oldRomantic={id:'romantic-old',type:'Plan romántico',kind:'puntual',title:'Nuestro plan',start:'2026-08-23',end:'2026-08-23',time:'18:30',note:'Nota anterior',color:'#e03131'};
 const oldRomanticRaw=JSON.stringify(oldRomantic);
 assert.equal(a.getEvType(oldRomantic),'¡Sorpresa!');assert(a.evIsRomantic(oldRomantic));

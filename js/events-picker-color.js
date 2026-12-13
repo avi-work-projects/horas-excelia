@@ -40,7 +40,7 @@ var EV_COLOR_TYPES = {
    - puntual: se dibuja UN MARCADOR POR D\u00cdA (aunque abarque varios d\u00edas)
    - grande:  se dibuja como BARRA continua (formato actual de Viaje/Asturias) */
 var EV_MANAGEMENT_SUBTYPES={'Llamada':'phone','Peluquería':'scissors','Médico':'medical','Dentista':'tooth','Pago Hacienda':'tax','Pago':'payment','Contratar seguro':'insurance','Contratar gas/electricidad':'utilities','Enviar factura':'invoice','Cita':'appointment','Presentar Modelo':'tax-form','Contratar gas':'gas-home','Contratar electricidad':'electric-home'};
-var EV_PLAN_SUBTYPES={'¡Sorpresa!':'surprise','Comida':'meal','Cena':'dinner','Salir de fiesta':'disco','Ir a casa de':'visit-home','Tomar algo':'beer','Montaña':'mountain','Barbacoa':'barbecue','Cumpleaños':'cake','Brunch':'brunch','Bolos':'bowling','Cine':'cinema','Ping pong':'pingpong','Ver partido fútbol':'football-tv','Juegos de mesa':'boardgames','Ponencia':'lecture','Carrera':'race','Merendar':'snack','Plan cultural':'culture','Desayunar':'breakfast','Salir a Correr':'running','Pádel':'plan-padel','Salir a bailar':'plan-dance','Boda':'rings','Fiesta':'celebration','Plan exterior':'outdoors','Navidad':'christmas','Torneo':'trophy','Fútbol':'football','Hacer deporte':'sport'};
+var EV_PLAN_SUBTYPES={'¡Sorpresa!':'surprise','Comida':'meal','Cena':'dinner','Salir de fiesta':'disco','Ir a casa de':'visit-home','Tomar algo':'beer','Montaña':'mountain','Barbacoa':'barbecue','Cumpleaños':'cake','Brunch':'brunch','Bolos':'bowling','Cine':'cinema','Ping pong':'pingpong','Ver partido fútbol':'football-tv','Juegos de mesa':'boardgames','Ponencia':'lecture','Carrera':'race','Merendar':'snack','Plan cultural':'culture','Desayunar':'breakfast','Salir a Correr':'running','Pádel':'plan-padel','Salir a bailar':'plan-dance','Boda':'rings','Fiesta':'celebration','Plan exterior':'outdoors','Navidad':'christmas','Torneo':'trophy','Fútbol':'football','Hacer deporte':'sport','En mi casa':'my-home'};
 // Alias de lectura: conserva eventos y preferencias anteriores sin reescribirlos.
 function evPlanType(type){return type==='Baile'?'Salir a bailar':type==='Plan romántico'?'¡Sorpresa!':type==='Copas'?'Ir a casa de':type;}
 function evIsManagement(type){return type==='Rec. Gestiones'||Object.prototype.hasOwnProperty.call(EV_MANAGEMENT_SUBTYPES,type);}
@@ -73,10 +73,11 @@ var EV_TYPE_COLORS = {
   'puntual|Cena'          :'#6574c4',
   'puntual|Salir de fiesta':'#c553a5',
   'puntual|Ir a casa de' :'#9f62bc',
+  'puntual|En mi casa'    :'#c7724d',
   'puntual|Tomar algo'    :'#f5c232',
   'puntual|Montaña'       :'#8b5e34',
   'puntual|Barbacoa'      :'#d46535',
-  'puntual|Cumpleaños'    :'#ad396b',
+  'puntual|Cumpleaños'    :'#c0507a',
   'puntual|Brunch'        :'#efb34c',
   'puntual|Bolos'         :'#895ac4',
   'puntual|Cine'          :'#d95365',
@@ -157,6 +158,7 @@ function evPlanShapeInner(shape){
   var shapes={
     surprise:'<g transform="scale(.86)"><path d="M-7,-4 C-7,-12 7,-12 7,-4 C7,0 2,1 2,4 H-2 V2 C-2,-2 2,-2 2,-5 C2,-8 -2,-8 -2,-4 Z" fill="currentColor"'+outline+'/><circle cy="8" r="1.8" fill="currentColor"'+outline+'/></g>',
     'visit-home':'<path d="M-7,-1 H7 V9 H-7 Z" fill="currentColor"'+outline+'/><path d="M3,-7 V-10 H6 V-4" fill="currentColor"'+outline+'/><path d="M-10,0 L0,-9 L10,0 Z" fill="#f1bc73"'+outline+'/><path d="M-1,9 V3 H4 V9" fill="#fff2db" stroke="#000" stroke-width="1.3"/><rect x="-5" y="2" width="3" height="3" rx=".4" fill="#c9edf4" stroke="#000" stroke-width="1.1"/><circle cx="2.5" cy="6" r=".5" fill="#000"/>',
+    'my-home':'<path d="M-7,-1 L0,-8 L7,-1 V8 H-7 Z" fill="#ffe6bf"'+outline+'/><path d="M-9,-.6 L0,-8.7 L9,-.6 L7.8,.65 L0,-6.8 L-7.8,.65 Z" fill="currentColor" stroke="#000" '+evSymbolStroke(1.35)+' stroke-linejoin="round"/><path d="M-2.7,8 V3 Q0,.5 2.7,3 V8 Z" fill="currentColor" stroke="#000" stroke-width="1.25"/><circle cy="-3.2" r="1.15" fill="#88b9c9" stroke="#000" stroke-width="1"/>',
     sport:'<g transform="translate(0 -3.5)"><path d="M-5,-2 C-11,2 -9,9 -5,9 H5 C9,9 11,2 5,-2 Z" fill="currentColor"'+outline+'/><path d="M1,0 L-3,4 H0 L-1,7 L4,2 H1 Z" fill="#f5d17b" stroke="#000" stroke-width=".9" stroke-linejoin="round"/></g>',
     celebration:'<path d="M-7,6 L-1,-7 L7,6 Z" fill="currentColor"'+outline+'/><path d="M-4,-.5 L2,3 M-6,3 L-1,6" fill="none" stroke="#f6d88b" stroke-width="2.2"/><ellipse cy="6.5" rx="8" ry="2" fill="#f6d88b"'+outline+'/><circle cx="-1" cy="-7" r="1.8" fill="#f6d88b"'+outline+'/><path d="M-8,-6 L-7,-3 M5,-7 L7,-8 M7,-3 L9,-1" fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="round"/><circle cx="-8" cy="1" r="1" fill="#e77867"/><circle cx="4" cy="-4" r="1" fill="#e4b74f"/>',
     outdoors:'<circle cx="6" cy="-6" r="3" fill="#f2c756"'+outline+'/><path d="M-4,1 V8" stroke="#694c34" stroke-width="3"/><path d="M-4,-8 C-10,-8 -11,-1 -7,2 C-5,5 2,3 2,-1 C5,-6 -1,-10 -4,-8 Z" fill="currentColor"'+outline+'/><path d="M-10,9 Q0,6 10,9" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>',
@@ -184,6 +186,11 @@ function evPlanShapeInner(shape){
 function evHeartShapeInner(color,bw){
   return '<path d="M0,8 C-3,5 -9,1 -9,-3 C-9,-9 -2,-10 0,-5 C2,-10 9,-9 9,-3 C9,1 3,5 0,8 Z" fill="'+(color||'currentColor')+'" stroke="#000" '+evSymbolStroke(bw||EV_SHAPE_BW)+' stroke-linejoin="round"/>';
 }
+function evCakeShapeInner(color){
+  return '<path d="M0,-9 C-4,-5 3,-4 2,-7 Z" fill="#ffcc52" stroke="#000" '+evSymbolStroke(1.5)+' stroke-linejoin="round"/>'
+    +'<path d="M0,-4 V0" stroke="#000" '+evSymbolStroke(2)+'/><rect x="-8" y="-1" width="16" height="9" rx="1.5" fill="'+(color||'currentColor')+'" stroke="#000" '+evSymbolStroke(EV_SHAPE_BW)+'/>'
+    +'<path d="M-8,0 Q-8,-2 -6,-2 H6 Q8,-2 8,0 V2 Q6,4 4,2 Q2,0 0,2 Q-2,4 -4,2 Q-6,0 -8,2 Z" fill="#fff0d6" stroke="#000" '+evSymbolStroke(1.5)+' stroke-linejoin="round"/>';
+}
 /* Plan de cumpleaños (v575): como el romántico, pero con la tarta. Son
    excluyentes y el plan «Cumpleaños» no repite la tarta. */
 function evIsBirthdayPlan(ev){return !!ev&&getEvKind(ev)==='puntual'&&evIsPlan(getEvType(ev))&&getEvType(ev)!=='Cumpleaños'&&ev.birthday===true;}
@@ -204,10 +211,10 @@ function evDoubtInner(){
     +'<circle cy="4.3" r="1.05" fill="#fff8eb"/>';
 }
 function evDoubtBadgeSvg(){return '<g class="ev-doubt-badge" transform="translate(-7 7) scale(.44)"><circle r="11" fill="var(--surface,#fff)"/>'+evDoubtInner()+'</g>';}
-function evDoubtSymbolSvg(){return '<svg viewBox="-10 -10 20 20" preserveAspectRatio="xMidYMid meet">'+evDoubtInner()+'</svg>';}
+function evPlanFlagSvg(inner){return '<svg viewBox="-10 -10 20 20" preserveAspectRatio="xMidYMid meet">'+inner+'</svg>';}
+function evBirthdayFlagInner(){return evCakeShapeInner(evTypeColor('puntual','Cumpleaños'));}
 function evBirthdayBadgeSvg(){
-  var cake=evShapeSvg('cake').replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
-  return '<g class="ev-birthday-badge" transform="translate(7 7) scale(.44)"><circle r="11" fill="var(--surface,#fff)"/><g transform="scale(.9)">'+cake+'</g></g>';
+  return '<g class="ev-birthday-badge" transform="translate(7 7) scale(.44)"><circle r="11" fill="var(--surface,#fff)"/><g transform="scale(.9)">'+evBirthdayFlagInner()+'</g></g>';
 }
 function evRomanticBadgeSvg(){
   return '<g class="ev-romantic-badge" transform="translate(7 7) scale(.44)"><circle r="11" fill="var(--surface,#fff)"/>'+evHeartShapeInner('#e2527a',1.6)+'</g>';
@@ -221,9 +228,7 @@ function evShapeSvg(shape,romantic){
   var bw=EV_SHAPE_BW,inner=evPlanShapeInner(shape)||evManagementShapeInner(shape);
   if(inner){ /* Símbolos de planes con su relleno propio. */
   } else if(shape==='cake'){
-    inner='<path d="M0,-9 C-4,-5 3,-4 2,-7 Z" fill="#ffcc52" stroke="#000" '+evSymbolStroke(1.5)+' stroke-linejoin="round"/>'
-      +'<path d="M0,-4 V0" stroke="#000" '+evSymbolStroke(2)+'/><rect x="-8" y="-1" width="16" height="9" rx="1.5" fill="currentColor" stroke="#000" '+evSymbolStroke(bw)+'/>'
-      +'<path d="M-8,0 Q-8,-2 -6,-2 H6 Q8,-2 8,0 V2 Q6,4 4,2 Q2,0 0,2 Q-2,4 -4,2 Q-6,0 -8,2 Z" fill="#fff0d6" stroke="#000" '+evSymbolStroke(1.5)+' stroke-linejoin="round"/>';
+    inner=evCakeShapeInner();
   } else if(shape==='medical'){
     inner='<rect x="-9" y="-7.5" width="18" height="15" rx="2" fill="#fff" stroke="#000" '+evSymbolStroke(bw)+'/><path d="M-5,0 H5 M0,-5 V5" fill="none" stroke="#e03131" '+evSymbolStroke(3.4,'cross')+'/>';
   } else if(shape==='phone'){

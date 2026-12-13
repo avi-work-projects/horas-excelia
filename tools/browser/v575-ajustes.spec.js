@@ -26,6 +26,11 @@ test('Elige tu Plan: Cumpleaños excluye a Romántico, pinta la tarta salvo en C
   await expect(picker.locator('.ev-romantic-badge')).toHaveCount(0);
   await expect(picker.locator('[data-type="Cena"] .ev-birthday-badge')).toHaveCount(1);
   await expect(picker.locator('[data-type="Cumpleaños"] .ev-birthday-badge')).toHaveCount(0);
+  const flagCake=picker.locator('label[for="evPlanBirthday"] svg rect');
+  const cakeColor=await flagCake.evaluate(node=>getComputedStyle(node).fill);
+  const planCakes=picker.locator('.ev-plan-options .ev-birthday-badge rect');
+  expect(new Set(await planCakes.evaluateAll(nodes=>nodes.map(node=>getComputedStyle(node).fill)))).toEqual(new Set([cakeColor]));
+  await expect(picker.locator('[data-type="Cumpleaños"] svg rect')).toHaveCSS('fill',cakeColor);
   await picker.locator('[data-type="Cena"]').click();await picker.locator('#evPlanConfirm').click();
   await expect(page.locator('#evFBirthday')).toBeChecked();await expect(page.locator('#evFRomantic')).not.toBeChecked();
   await toDetails(page);await page.locator('#evFTitle').fill('Cena de cumpleaños');
@@ -73,7 +78,16 @@ test('Plan en duda: casilla independiente, «?» en los símbolos y se guarda',a
   }
   await picker.locator('#evPlanRomantic').check();
   await expect(picker.locator('#evPlanRomantic')).toHaveCSS('background-color',orange);
-  await picker.locator('label[for="evPlanDoubt"] .ev-romantic-toggle-symbol').click();
+  const doubtFlag=picker.locator('label[for="evPlanDoubt"]');
+  const doubtSymbol=doubtFlag.locator('.ev-romantic-toggle-symbol');
+  await doubtSymbol.tap();
+  await expect(picker.locator('#evPlanDoubt')).toBeChecked();
+  await expect(doubtFlag).toHaveCSS('box-shadow','rgb(189, 97, 25) 0px 0px 0px 1px inset');
+  await doubtSymbol.tap();
+  await expect(picker.locator('#evPlanDoubt')).not.toBeChecked();
+  await expect(doubtFlag).toHaveCSS('box-shadow','none');
+  await expect(doubtFlag).toHaveCSS('outline-style','none');
+  await doubtSymbol.tap();
   await expect(picker.locator('#evPlanDoubt')).toBeChecked();await expect(picker.locator('#evPlanRomantic')).toBeChecked();
   await picker.locator('#evPlanBirthday').check();
   await expect(picker.locator('#evPlanDoubt')).toBeChecked();await expect(picker.locator('#evPlanRomantic')).not.toBeChecked();
@@ -134,6 +148,13 @@ test('Los distintivos del plan se comparten y Duda parpadea solo en calendarios'
     await expect(marker('marked-romantic').locator('svg')).toHaveCSS('animation-name','ev-plan-doubt-pulse');
     await expect(marker('marked-birthday').locator('svg')).toHaveCSS('animation-name','ev-plan-doubt-pulse');
     await expect(marker('plain-plan').locator('svg')).toHaveCSS('animation-name','none');
+    const opacity=await marker('marked-romantic').locator('svg').evaluate(svg=>{
+      const pulse=svg.getAnimations()[0];
+      pulse.pause();
+      pulse.currentTime=pulse.effect.getTiming().duration*.6;
+      return Number(getComputedStyle(svg).opacity);
+    });
+    expect(opacity).toBeLessThan(.12);
   }
   await page.emulateMedia({reducedMotion:'reduce'});
   await expect(marker('marked-romantic').locator('svg')).toHaveCSS('animation-name','none');

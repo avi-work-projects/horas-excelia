@@ -2,7 +2,7 @@
 var EV_PLAN_PICK=null;
 var EV_QUICK_PLANS=['Comida','Tomar algo','Cena'];
 var EV_PICKER_GROUPS={
-  plans:{accent:'#bd6119',generic:'Plan/Quedada',title:'Elige tu Plan',label:'Plan / Quedada',quick:EV_QUICK_PLANS,types:['Comida','Tomar algo','Cena','Barbacoa','Desayunar','Brunch','Merendar','Cumpleaños','¡Sorpresa!','Ir a casa de','Salir de fiesta','Salir a bailar','Navidad','Fiesta','Boda','Ver partido fútbol','Plan cultural','Ponencia','Cine','Bolos','Juegos de mesa','Torneo','Montaña','Plan exterior','Salir a Correr','Carrera','Pádel','Ping pong','Fútbol','Hacer deporte']},
+  plans:{accent:'#bd6119',generic:'Plan/Quedada',title:'Elige tu Plan',label:'Plan / Quedada',quick:EV_QUICK_PLANS,types:['Comida','Tomar algo','Cena','Barbacoa','Desayunar','Brunch','Merendar','Cumpleaños','En mi casa','Ir a casa de','Salir de fiesta','Salir a bailar','Navidad','Fiesta','Boda','¡Sorpresa!','Plan cultural','Ponencia','Cine','Bolos','Juegos de mesa','Torneo','Montaña','Plan exterior','Salir a Correr','Carrera','Pádel','Ping pong','Fútbol','Hacer deporte','Ver partido fútbol']},
   management:{accent:'#27845c',generic:'Rec. Gestiones',title:'Elige tu Gestión',label:'Rec. Gestiones',quick:['Llamada','Cita','Peluquería'],legacy:['Contratar gas/electricidad'],types:['Peluquería','Médico','Dentista','Cita','Llamada','Contratar seguro','Contratar gas','Contratar electricidad','Enviar factura','Pago','Pago Hacienda','Presentar Modelo']}
 };
 function evPickerHas(group,type){return type===group.generic||group.types.indexOf(type)>=0||(group.legacy||[]).indexOf(type)>=0;}
@@ -22,13 +22,13 @@ function evFormBadge(o){return o?evBadge(o.birthday?'birthday':o.romantic?'roman
 function renderEvPlanFlags(prefix,badge){
   var p=evBadgeParts(badge);
   /* v625: solo símbolo y casilla; el nombre queda como etiqueta accesible y tooltip. */
-  function flag(id,cls,symbol,name,checked){
-    return '<label class="ev-romantic-toggle'+cls+'" for="'+prefix+id+'" title="'+name+'"><span class="ev-romantic-toggle-symbol" aria-hidden="true">'+symbol+'</span><input type="checkbox" id="'+prefix+id+'" aria-label="'+name+'"'+(checked?' checked':'')+'></label>';
+  function flag(id,symbol,name,checked){
+    return '<label class="ev-romantic-toggle" for="'+prefix+id+'" title="'+name+'"><span class="ev-romantic-toggle-symbol" aria-hidden="true">'+symbol+'</span><input type="checkbox" id="'+prefix+id+'" aria-label="'+name+'"'+(checked?' checked':'')+'></label>';
   }
   return '<div class="ev-plan-flags">'
-    +flag('Romantic','',evShapeSvg('heart'),'Plan romántico',p.mark==='romantic')
-    +flag('Birthday',' ev-birthday-toggle',evShapeSvg('cake'),'Cumpleaños',p.mark==='birthday')
-    +flag('Doubt','',evDoubtSymbolSvg(),'Duda',p.doubt)
+    +flag('Romantic',evShapeSvg('heart'),'Plan romántico',p.mark==='romantic')
+    +flag('Birthday',evPlanFlagSvg(evBirthdayFlagInner()),'Cumpleaños',p.mark==='birthday')
+    +flag('Doubt',evPlanFlagSvg(evDoubtInner()),'Duda',p.doubt)
     +'</div>';
 }
 function paintEvRomanticSymbols(scope,badge){
