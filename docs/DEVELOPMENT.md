@@ -138,6 +138,9 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   durante 1 s, la etiqueta del mes salta una casilla cada 350 ms hacia ese lado siguiendo
   la línea en escalón (`_evContShiftTags`, `_evContTagCell`), hasta que el dedo vuelve al
   centro o se suelta. En las dos últimas columnas se alinea a la derecha (`.ev-month-tag-end`).
+- v637: la prueba del gesto lleva el scroll de `.sy-body` a su tope antes de arrastrar y parte de
+  la zona visible del mes; en CI (otras fuentes) el mes tiene scroll y el gesto, como debe,
+  cedía primero al scroll. Comprobado también a 400 × 620.
 
 ## Acento de sección (v630)
 
