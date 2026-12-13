@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v627 — Interrogación de Duda y casillas de plan en naranja';
+var APP_VERSION = 'v628 — Círculo naranja para los planes en duda';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

@@ -116,8 +116,8 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   se combina con cualquiera de ellos o con ninguno.
 - Se guarda como `doubt:true` en el evento (solo planes puntuales); la importación
   valida que sea booleano y la firma de duplicados la distingue (`|duda:1`).
-- En v627, Duda usa una interrogación clara sobre una pastilla naranja de
-  esquinas redondeadas. `evDoubtInner` se comparte entre la casilla y el
+- En v628, Duda usa el círculo naranja de la opción B, con la interrogación
+  clara más pequeña y centrada. `evDoubtInner` se comparte entre la casilla y el
   distintivo pequeño de la esquina inferior izquierda del plan. El corazón
   o la tarta siguen abajo a la derecha. El distintivo se describe con
   `evBadge`/`evPlanBadge` (`{mark,doubt}`), y `evBadgeForType` evita la tarta en

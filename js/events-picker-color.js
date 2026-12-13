@@ -198,10 +198,10 @@ function evBadgeForType(b,type){var p=evBadgeParts(b);return evBadge(p.mark==='b
 function evBadgeTitle(b){var p=evBadgeParts(b);return [p.mark==='birthday'?'Plan de cumpleaños':p.mark?'Plan romántico':'',p.doubt?'En duda':''].filter(Boolean).join(' · ');}
 function evPlanBadge(ev){return evBadge(evIsBirthdayPlan(ev)?'birthday':evIsRomantic(ev)?'romantic':null,evIsDoubtPlan(ev));}
 function evDoubtInner(){
-  /* El signo claro se lee también en el distintivo pequeño, sobre la pastilla naranja. */
-  return '<rect x="-8.5" y="-8.5" width="17" height="17" rx="4.5" fill="#b04b13" stroke="#542717" '+evSymbolStroke(1.6)+'/>'
-    +'<path d="M-3.1,-3.3 C-3.1,-5.1 -1.7,-6.1 .1,-6.1 C2,-6.1 3.3,-4.9 3.3,-3.3 C3.3,-.6 0,.1 0,1.8" fill="none" stroke="#fff8ef" stroke-width="2.3" stroke-linecap="round"/>'
-    +'<circle cy="5.1" r="1.25" fill="#fff8ef"/>';
+  /* Opción B: deja margen entre el signo y el contorno incluso en el distintivo. */
+  return '<circle r="8.6" fill="#a94a15" stroke="#64321b" stroke-width="1.45"/>'
+    +'<path d="M-2.65,-2.05 C-2.65,-3.6 -1.35,-4.55 .1,-4.55 C1.65,-4.55 2.65,-3.6 2.65,-2.25 C2.65,-.45 0,-.17 0,1.35" fill="none" stroke="#fff8eb" stroke-width="1.85" stroke-linecap="round"/>'
+    +'<circle cy="4.3" r="1.05" fill="#fff8eb"/>';
 }
 function evDoubtBadgeSvg(){return '<g class="ev-doubt-badge" transform="translate(-7 7) scale(.44)"><circle r="11" fill="var(--surface,#fff)"/>'+evDoubtInner()+'</g>';}
 function evDoubtSymbolSvg(){return '<svg viewBox="-10 -10 20 20" preserveAspectRatio="xMidYMid meet">'+evDoubtInner()+'</svg>';}
