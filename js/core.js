@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v634 — Frontera entre meses al arrastrar el calendario';
+var APP_VERSION = 'v635 — La frontera entre meses aparece de forma gradual';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

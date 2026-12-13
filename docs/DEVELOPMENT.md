@@ -132,6 +132,8 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   exacto entre los dos meses (`.ev-month-edge-top/left`, pseudoelementos que cubren el hueco
   entre casillas) y el día 1 lleva la etiqueta del mes (`.ev-month-tag`, con el año en enero).
   Color `--month-edge`: pizarra en claro y gris, gris azulado claro en oscuro. Al soltar desaparecen.
+- v635: la frontera aparece de forma gradual (`--month-edge-o` = desplazamiento / `EV_CONT_EDGE_FADE`, 90 px),
+  vuelve a apagarse si el dedo regresa y se desvanece en 0,18 s mientras la tira encaja.
 
 ## Acento de sección (v630)
 

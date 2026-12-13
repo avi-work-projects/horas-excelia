@@ -8,6 +8,7 @@
    estado hasta soltar: cancelar devuelve el mismo nodo que había, con sus listeners. */
 var EV_CONT_AXIS=10;     // px antes de decidir si el gesto es vertical
 var EV_CONT_SNAP_MS=200;
+var EV_CONT_EDGE_FADE=90; // px de arrastre hasta que la frontera se ve entera (v635)
 
 function _evContReduced(){return typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;}
 function _evContShift(y,m,d){var x=new Date(y,m+d,1);return {year:x.getFullYear(),month:x.getMonth()};}
@@ -75,6 +76,8 @@ function _evContTarget(st,dir){
 
 function _evContPlace(st,dy){
   st.dy=dy;st.strip.style.transform='translateY('+(dy-st.base)+'px)';
+  /* La línea y la etiqueta aparecen poco a poco con el desplazamiento, no de golpe. */
+  st.wrap.style.setProperty('--month-edge-o',String(Math.min(1,Math.abs(dy)/EV_CONT_EDGE_FADE)));
   _evContTitle(st);
 }
 
@@ -117,6 +120,7 @@ function _evContRelease(st){
   }
   if(_evContReduced()||!st.strip.animate){_evContPlace(st,to);done();return;}
   var from=st.dy;st.dy=to;_evContTitle(st);
+  st.wrap.classList.add('ev-month-settling');st.wrap.style.setProperty('--month-edge-o','0');
   var anim=st.strip.animate([{transform:'translateY('+(from-st.base)+'px)'},{transform:'translateY('+(to-st.base)+'px)'}],{duration:EV_CONT_SNAP_MS,easing:'cubic-bezier(.2,.8,.2,1)'});
   st.strip.style.transform='translateY('+(to-st.base)+'px)';
   anim.onfinish=done;anim.oncancel=done;
