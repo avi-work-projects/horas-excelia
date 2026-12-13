@@ -492,7 +492,6 @@ input[type="checkbox"]:disabled{opacity:.4;cursor:default}
 .est-group-label{font-size:.68rem;color:var(--text-muted);font-weight:600;text-align:left;margin-bottom:2px}
 .est-btn:not(.est-casa):not(.active){background:rgba(96,165,250,.07);border-color:rgba(96,165,250,.25);color:rgba(96,165,250,.85)}
 .est-group-casa .est-btn:not(.active){background:rgba(20,184,166,.07);border-color:rgba(20,184,166,.25);color:rgba(20,184,166,.85)}
-.est-group-casa .est-btn.active{border-color:#14b8a6!important;background:rgba(20,184,166,.22)!important;color:#14b8a6!important}
 .est-btn{min-height:44px;font-size:.75rem;padding:8px 6px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text-muted);cursor:pointer;transition:all .15s;text-align:center;-webkit-user-select:none;user-select:none}
 .est-btn.active{border-color:var(--accent);background:var(--accent-glow);color:var(--accent-bright)}
 /* Estudio — tariff comparison cards */

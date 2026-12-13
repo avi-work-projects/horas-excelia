@@ -123,6 +123,8 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
 - Herramientas: `--study-tone` se redefine por herramienta en `finance-views.css`;
   el acento de la ventana se toma de `--study-accent`, fijado en la raíz. Los accesos
   de Trabajo usan el ocre y los de Hogar un ocre más tostado (`--study-tone-home`).
+  v631: se quita el verde fijo del acceso de Hogar seleccionado (`.est-group-casa .est-btn.active`);
+  la selección solo cambia el fondo, como en el resto de pestañas.
 - Textos: Cumpleaños dice siempre «categoría» (no «etiqueta») en botones, títulos y
   avisos; «1 clase» en singular al cancelar o eliminar rutinas.
 - La comercializadora y el banco (`_hipText`) usan la letra de la app; la monoespaciada
