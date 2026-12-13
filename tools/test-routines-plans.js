@@ -15,7 +15,7 @@ for(const times of [{1:'25:00'},{7:'17:00'}])assert.throws(()=>a.validateImport(
 let changed=a.rutEditSession(r,'2026-08-20','19:00',45,false);
 assert(a.rutSessionMoved(changed,a.rutSessionByKey(changed,'2026-08-20')));
 let html=a.renderRutHistorySession(changed,a.rutSessionByKey(changed,'2026-08-20'),'2026-08-21');
-assert(html.includes('Horario original'));assert(html.includes('Horario nuevo'));assert(html.includes('18:00–19:00'));assert(html.includes('19:00–19:45'));
+assert(html.includes('Horario original'));assert(html.includes('Horario nuevo'));assert(html.includes('18:00 – 19:00'));assert(html.includes('19:00 – 19:45'));
 changed=a.rutEditSession(changed,'2026-08-20','18:00',60,false);
 assert(!a.rutSessionMoved(changed,a.rutSessionByKey(changed,'2026-08-20')));assert(!changed.keptSessions['2026-08-20']);
 changed=a.rutEditSession(changed,'2026-08-20','18:00',60,true);

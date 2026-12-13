@@ -160,6 +160,14 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   con otro al encajar (`.ev-cont-unout`, `.ev-month-arrive`). Si al encajar solo se ve el mes nuevo, el
   título ya lo nombra.
 
+## Rangos de horas (v644)
+
+- Decisión de Ángel (13/12/2026): todos los rangos de horas llevan espacios alrededor del guion,
+  «07:30 – 08:30». Una sola función, `fmtTimeRange(a,b)` en `core.js`, la usan `evTimeLabel`
+  (eventos, ficha, Próximos, Recordatorios, Agenda), las sesiones de rutina (Agenda, histórico,
+  planificación flexible, alta de extras y recuperaciones) y las notas de Próximos. Las clases de
+  Bodas ya usaban ese formato. Los rangos de fechas («10/08–22/08») no cambian.
+
 ## Línea entre barras del mismo grosor (v643)
 
 - Petición de Ángel (13/12/2026): entre «Asturias» y «Viaje que acaba» faltaba la línea blanca

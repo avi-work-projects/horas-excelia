@@ -941,7 +941,7 @@ function evTimeLabel(ev){
   var t=evStartTime(ev);
   if(!t)return '';
   var f=evEndTime(ev);
-  return t+(f?('\u2013'+f):'');
+  return fmtTimeRange(t,f);
 }
 /* Tramos de transporte de un evento grande, ya normalizados */
 function evTramos(ev){

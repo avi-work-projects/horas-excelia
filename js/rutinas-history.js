@@ -49,8 +49,8 @@ function renderRutHistorySession(r,x,today,state){
   var override=rutWeekCfg(r,x.ds).cambiada,original=rutSessionOriginal(r,x),edited=rutSessionMoved(r,x);
   var recovered=rutRecoveryNote(r,x.key),currentWeek=rutWeekKey(x.ds)===rutWeekKey(today);
   var h='<div class="rut-history-session'+(x.skip?' cancelled':'')+(currentWeek?' current-week':'')+'" data-history-week="'+rutWeekKey(x.ds)+'" data-history-date="'+x.ds+'">'+(state.bulk?'<input type="checkbox" data-history-select="'+x.key+'" aria-label="Seleccionar '+x.ds+' '+x.time+'"'+((state.selected||[]).indexOf(x.key)>=0?' checked':'')+'>':'')+'<div><strong>'+_rutFmtCorto(x.ds)+'</strong>';
-  if(edited)h+='<span class="rut-history-time"><small>Horario original'+(original.ds!==x.ds?' · '+_rutFmtCorto(original.ds):'')+'</small>'+original.time+'–'+rutFin(original.time,original.dur)+'</span><span class="rut-history-time"><small>Horario nuevo</small>'+x.time+'–'+rutFin(x.time,x.dur)+'</span>';
-  else h+='<span>'+x.time+'–'+rutFin(x.time,x.dur)+'</span>';
+  if(edited)h+='<span class="rut-history-time"><small>Horario original'+(original.ds!==x.ds?' · '+_rutFmtCorto(original.ds):'')+'</small>'+fmtTimeRange(original.time,rutFin(original.time,original.dur))+'</span><span class="rut-history-time"><small>Horario nuevo</small>'+fmtTimeRange(x.time,rutFin(x.time,x.dur))+'</span>';
+  else h+='<span>'+fmtTimeRange(x.time,rutFin(x.time,x.dur))+'</span>';
   if(x.extra)h+='<small class="rut-session-tag">'+escHtml(rutSessionTag(r,x))+'</small>';
   if(recovered)h+='<em class="rut-recovery-note">'+escHtml(recovered)+'</em>';
   h+='</div><div class="rut-history-status">'+(x.skip?'Cancelada'+(!recovered?' (sin recuperar)':''):x.ds<today?'Realizada':x.ds===today?'Hoy':'Prevista')+(edited?'<small>Editada</small>':override?'<small>Excepción semanal</small>':'')+'</div>';

@@ -461,8 +461,7 @@ function renderEvWeek(){
         if(_wt)h+='<span class="ev-wk-chip-meta">'+escHtml(_wt)+'</span>';
         /* Sesion de rutina: hora de inicio y fin junto al nombre */
         if(ev._rut&&ev._rutTime){
-          h+='<span class="ev-wk-chip-meta">'+escHtml(ev._rutTime)
-            +'–'+escHtml(rutFin(ev._rutTime,ev._rutDur||rutDurationOn(ev._rut,ev.start)))
+          h+='<span class="ev-wk-chip-meta">'+escHtml(fmtTimeRange(ev._rutTime,rutFin(ev._rutTime,ev._rutDur||rutDurationOn(ev._rut,ev.start))))
             +'</span>';
         }
         /* Ensayos de boda: hora y sala junto al nombre */

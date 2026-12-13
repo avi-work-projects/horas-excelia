@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v643 — Borde blanco entre barras del mismo grosor';
+var APP_VERSION = 'v644 — Rangos de horas con espacios alrededor del guion';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){
@@ -169,6 +169,8 @@ var SK='excelia-horas-v3', CY=(new Date()).getFullYear(), CM=(new Date()).getMon
 var ECON_YEAR_CONFIG={}; // {year: {rate, exclFest, exclVac, multiRate, ratePeriods, salary, rateMode}}
 var MN=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 var MN_SHORT=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+/* Rango de horas con espacios alrededor del guion: «07:30 – 08:30» (Ángel, 13/12/2026). */
+function fmtTimeRange(a,b){return b?a+' – '+b:a;}
 var DN=['D','L','M','X','J','V','S'];
 var DF=['Domingo','Lunes','Martes','Mi\u00e9rcoles','Jueves','Viernes','S\u00e1bado'];
 

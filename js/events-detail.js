@@ -138,7 +138,7 @@ function renderEvDetail(ev,fromSummary,car,occurrenceDs){
   } else h+=_row('calendar','Día',isBirthday?dateStr:evDetailDayText((car&&car.ds)||ev.start));
   /* En una clase de boda la hora sale abajo en su ficha, no aqui */
   var _dt=_evType==='Ensayos boda'?'':evTimeLabel(ev);
-  if(_dt)h+=_row('clock','Horario',_dt.replace(/\s*[–-]\s*/,' – '));
+  if(_dt)h+=_row('clock','Horario',_dt);
   if(ev.type==='Presentar Modelo'&&ev.taxModel)h+=_row('note','Modelo',escHtml(ev.taxModel));
   if(repeatStr&&!isBirthday)h+=_row('repeat','Repetición',repeatStr.replace(/^🔁\s*/,''));
   if(managementCheck)h+='<div class="ev-drow ev-drow-check">'+managementCheck+'</div>';

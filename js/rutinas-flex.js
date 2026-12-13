@@ -131,7 +131,7 @@ function renderRutPlan(r){
   h+='</div>';
   var list=Object.keys(r.flex.sessions).filter(function(day){return day.slice(0,7)===month;}).sort();
   if(list.length)h+='<details class="rut-plan-list"><summary>'+list.length+' sesiones planificadas</summary>';
-  list.forEach(function(day){var s=r.flex.sessions[day];h+='<div class="rut-plan-row"><button class="ev-btn" data-redit="'+day+'">'+_rutFmtCorto(day)+' · '+s.time+'–'+rutFin(s.time,s.dur)+(rutIsSkipped(r,day)?' · Cancelada':'')+'<span>Editar →</span></button></div>';});
+  list.forEach(function(day){var s=r.flex.sessions[day];h+='<div class="rut-plan-row"><button class="ev-btn" data-redit="'+day+'">'+_rutFmtCorto(day)+' · '+fmtTimeRange(s.time,rutFin(s.time,s.dur))+(rutIsSkipped(r,day)?' · Cancelada':'')+'<span>Editar →</span></button></div>';});
   if(list.length)h+='</details>';
   return h+'</div><div class="rut-plan-footer"><span aria-live="polite">'+selected.length+' días seleccionados</span><button class="ev-btn primary" id="rutPlanSave"'+(!selected.length?' disabled':'')+'>Guardar '+(selected.length===1?'1 sesión':selected.length+' sesiones')+'</button></div></div></div>';
 }

@@ -50,7 +50,7 @@ function openEvRoutineSession(r,date,onSaved){
     var ds=wrap.querySelector('#evRoutineDate').value;if(!validIsoDate(ds))return;
     var range=rutFlexRange(ds,'week'),list=rutSessions(r,range.start,range.end).filter(function(s){return !s.extra&&!s.skip;});
     var body=list.length?'<p class="sy-note warn">Ya tienes '+list.length+' sesiones planificadas esta semana. Puedes cambiar uno de los horarios comprometidos o añadir otra sesión.</p>':'';
-    if(list.length){body+='<div class="rut-addition-choices"><label><input type="radio" name="routineReplace" value="" checked> Añadir otra sesión planificada</label>';list.forEach(function(s){body+='<label><input type="radio" name="routineReplace" value="'+s.key+'"> Cambiar '+_rutFmtCorto(s.ds)+' · '+s.time+'–'+rutFin(s.time,s.dur)+'</label>';});body+='</div>';}
+    if(list.length){body+='<div class="rut-addition-choices"><label><input type="radio" name="routineReplace" value="" checked> Añadir otra sesión planificada</label>';list.forEach(function(s){body+='<label><input type="radio" name="routineReplace" value="'+s.key+'"> Cambiar '+_rutFmtCorto(s.ds)+' · '+fmtTimeRange(s.time,rutFin(s.time,s.dur))+'</label>';});body+='</div>';}
     wrap.querySelector('#evRoutineWeek').innerHTML=body;
   }
   wrap.querySelector('#evRoutineDate').onchange=week;week();

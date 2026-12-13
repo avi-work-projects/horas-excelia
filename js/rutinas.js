@@ -210,7 +210,7 @@ function rutEventsOn(ds){
       out.push({
       id:'rut-'+r.id+'-'+ds+(s.extra?'~'+s.key:''),
       title:r.name+(tag?' '+tag:''),
-      note:(r.flex?'Rutina flexible':'Rutina semanal')+' · '+s.time+'–'+rutFin(s.time,s.dur),
+      note:(r.flex?'Rutina flexible':'Rutina semanal')+' · '+fmtTimeRange(s.time,rutFin(s.time,s.dur)),
       color:rutDisplayColor(r),
       kind:'puntual', type:'Rutina',
       start:ds, end:ds, repeat:null,
@@ -288,7 +288,7 @@ function _renderRutSchedule(r,ds){
   var h='<div class="rut-days"><div class="rut-weekdays">';
   for(var wd=1;wd<=7;wd++){
     var day=wd%7,on=(cfg.weekDays||[]).indexOf(day)!==-1;
-    var time=rutTimeOfDay(cfg,day),label=RUT_DN_LARGO[day]+(on?' '+time+'–'+rutFin(time,cfg.dur):'');
+    var time=rutTimeOfDay(cfg,day),label=RUT_DN_LARGO[day]+(on?' '+fmtTimeRange(time,rutFin(time,cfg.dur)):'');
     h+='<span class="rut-day'+(on?' on':'')+'" title="'+escHtml(label)+'" aria-label="'+escHtml(label)+'"'
       +(on?' style="background:'+color+'22;border-color:'+color+';color:'+color+'"':'')+'>'+RUT_DN[day]+'</span>';
   }
