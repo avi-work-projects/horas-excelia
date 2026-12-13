@@ -373,7 +373,7 @@ input[type="checkbox"]:not(:checked){border-color:var(--chk,currentColor)}
 .nav-style-setting{display:flex;align-items:center;gap:8px}
 #navIconStyleValue{margin-left:auto;font-size:.7rem;color:var(--text-muted)}
 .nav-icon-picker-head{display:flex;align-items:center;gap:12px;margin:12px 0}
-.nav-icon-picker-head h2{font-size:1rem;font-weight:600}
+.nav-icon-picker-head h2{flex:1;margin:0 32px 0 0;text-align:center;font-size:1rem;font-weight:600}
 .nav-icon-choice{display:flex;flex-direction:column;width:100%;gap:16px;text-align:left;padding:16px;margin:12px 0;border:1px solid var(--border);border-radius:14px;background:var(--surface2);color:var(--text);cursor:pointer;font:inherit}
 .nav-icon-choice.selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
 .nav-icon-choice-head{display:flex;align-items:center;justify-content:space-between;font-size:.9rem}

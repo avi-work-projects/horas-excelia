@@ -444,7 +444,7 @@ function _renderHipSectionContent(sectionId,isEditing,editable){
 
 function _renderCompraSection(comp,isEditing,editable){
   var h='<div class="hip-section-hdr"><span class="fiscal-section-title">'+lineIconHtml('house','hogar-icon')+'Compra de vivienda</span>';
-  if(editable!==false&&!isEditing)h+='<button class="hip-edit-btn" data-editsection="compra">Editar</button>';
+  if(editable!==false&&!isEditing)h+='<button class="hip-edit-btn" data-editsection="compra">'+editPencilHtml()+' Editar</button>';
   h+='</div>';
   if(isEditing){
     h+='<div class="hip-g2">';
@@ -484,7 +484,7 @@ function _hipRateDetail(base,vinc){
 function _renderPrestamoSection(comp,isEditing,editable){
   var vinc=comp.vinculaciones||{nomina:{enabled:false,costeAnual:0,reduccion:0},segHogar:{enabled:false,costeAnual:0,reduccion:0},segSalud:{enabled:false,costeAnual:0,reduccion:0},segVida:{enabled:false,costeAnual:0,reduccion:0}};
   var h='<div class="hip-section-hdr"><span class="fiscal-section-title">'+lineIconHtml('bank','hogar-icon')+'Pr\u00e9stamo original</span>';
-  if(editable!==false&&!isEditing)h+='<button class="hip-edit-btn" data-editsection="prestamo">Editar</button>';
+  if(editable!==false&&!isEditing)h+='<button class="hip-edit-btn" data-editsection="prestamo">'+editPencilHtml()+' Editar</button>';
   h+='</div>';
   if(isEditing){
     h+='<div class="hip-g2">';
@@ -529,7 +529,7 @@ function _renderPrestamoSection(comp,isEditing,editable){
 function _renderSubSection(comp,sub,idx,isEditing,editable){
   var pfx='sub'+idx;
   var h='<div class="hip-section-hdr"><span class="fiscal-section-title">\uD83D\uDD04 Subrogaci\u00f3n '+(idx+1)+(sub.entidadBanco?' \u2014 '+escHtml(sub.entidadBanco):'')+'</span>';
-  if(editable!==false&&!isEditing)h+='<button class="hip-edit-btn" data-editsection="sub-'+idx+'">Editar</button>';
+  if(editable!==false&&!isEditing)h+='<button class="hip-edit-btn" data-editsection="sub-'+idx+'">'+editPencilHtml()+' Editar</button>';
   h+='</div>';
   if(isEditing){
     h+='<div class="hip-g2">';

@@ -130,6 +130,15 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
 - La comercializadora y el banco (`_hipText`) usan la letra de la app; la monoespaciada
   queda para cifras. El histórico de Rutinas ya no marca la semana actual con una
   barra lateral.
+- v632 (segunda ronda): «Orden de planes sin hora» pierde su texto de ayuda y usa el
+  naranja de Plan/Quedada (#bd6119); «Filtrar Eventos» usa el verde de Eventos. Ambos
+  declaran su `--section-accent`. «Ruta de Guardado» sin aclaración. El «Editar» del pie
+  compartido de Ajustes (`settingsEditorActions`) y el de Hogar (`hip-edit-btn`) llevan
+  lápiz y el naranja suave de edición. «Configurar» de la alarma del evento es un botón
+  con contorno, como en Cumpleaños. El título de Iconos de Navegación va centrado.
+  Ángel prefiere los rangos horarios con espacios alrededor del guion; no se adoptó
+  «18:30–19:30». Rechazados: «Total» de Hogar en monoespaciada, «Hoy» del calendario de
+  Cumpleaños con tamaño estándar y cabeceras con ← en Recordatorios, Mis tareas y Elige tu Plan.
 - Rechazadas en la misma revisión (no volver a proponer): botones neutros en las
   tarjetas de Rutinas; título, flechas y colores de sección de Fiscal; mayúscula en
   los nombres de Recordatorios; «✓ En uso» en verde; meses en minúscula.

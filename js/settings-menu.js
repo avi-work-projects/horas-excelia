@@ -49,7 +49,7 @@ function settingsPanelBack(){
   };
 }
 function settingsEditorActions(prefix){
-  return '<footer class="settings-editor-actions"><button class="ev-btn" id="'+prefix+'Edit">Editar</button><button class="ev-btn" id="'+prefix+'Cancel" hidden>Cancelar</button><button class="ev-btn primary" id="'+prefix+'Save" hidden>Guardar</button></footer>';
+  return '<footer class="settings-editor-actions"><button class="action-edit action-edit-text ev-btn ev-edit-orange" id="'+prefix+'Edit">'+editPencilHtml()+' Editar</button><button class="ev-btn" id="'+prefix+'Cancel" hidden>Cancelar</button><button class="ev-btn primary" id="'+prefix+'Save" hidden>Guardar</button></footer>';
 }
 function settingsPanelHtml(prefix,title,body,tone){
   return '<div class="bd-form-overlay" id="'+prefix+'Ov"><section class="bd-form-sheet settings-editor-sheet" style="--settings-tone:'+tone+'" role="dialog" aria-modal="true" aria-labelledby="'+prefix+'Title"><header class="bd-panel-header panel-header-centered"><button class="sy-back" id="'+prefix+'Close" aria-label="Volver">←</button><h2 id="'+prefix+'Title">'+title+'</h2></header><div class="settings-editor-body">'+body+'</div>'+settingsEditorActions(prefix)+'</section></div>';

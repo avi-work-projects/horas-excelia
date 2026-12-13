@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v631 — Hogar seleccionado en ocre en Herramientas';
+var APP_VERSION = 'v632 — Editar con lápiz y acentos de Orden y Filtrar';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

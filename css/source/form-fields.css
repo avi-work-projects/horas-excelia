@@ -10,8 +10,11 @@
 :is([data-theme="light"],[data-theme="grey"]) .bd-form-overlay{--section-accent-ink:#fff}
 .ev-detail-overlay[id^="boda"]{--section-accent:var(--wm-wine);--section-accent-ink:#fff}
 /* v599: formulario de evento abierto desde Calendario 1 mes, en su verde. */
+/* v632: Orden de planes en el naranja de Plan/Quedada; Filtrar eventos en el verde de Eventos. */
+#evPlanOrderOv{--section-accent:#bd6119;--section-accent-ink:#fff;--accent:#bd6119;--accent-bright:#bd6119;--accent-glow:color-mix(in srgb,#bd6119 12%,transparent)}
+#evTypeFilterOv{--section-accent:#65a367;--section-accent-ink:#fff;--accent:#65a367;--accent-bright:#65a367;--accent-glow:color-mix(in srgb,#65a367 12%,transparent)}
 #evFormOv.ev-form-cal{--section-accent:#65a367;--section-accent-ink:#fff;--accent:#65a367;--accent-bright:#65a367;--accent-glow:color-mix(in srgb,#65a367 12%,transparent)}
-:is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"],.bd-form-overlay,.ev-detail-overlay[id^="boda"],#evFormOv.ev-form-cal,.tasks-overlay,.study-workspace{--form-tone:var(--section-accent);--form-tone-ink:var(--section-accent-ink);--io-primary:var(--section-accent);--io-primary-ink:var(--section-accent-ink)}
+:is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"],.bd-form-overlay,.ev-detail-overlay[id^="boda"],#evFormOv.ev-form-cal,#evPlanOrderOv,#evTypeFilterOv,.tasks-overlay,.study-workspace{--form-tone:var(--section-accent);--form-tone-ink:var(--section-accent-ink);--io-primary:var(--section-accent);--io-primary-ink:var(--section-accent-ink)}
 :is(.ev-form-overlay,.ev-detail-overlay,.bd-form-overlay){--form-line:color-mix(in srgb,var(--form-tone) 26%,var(--border));--form-soft:color-mix(in srgb,var(--form-tone) 8%,var(--surface))}
 
 :is(.ev-form-overlay,.ev-detail-overlay,.bd-form-overlay) :is(.ev-input,.ev-textarea){background-color:var(--surface);border:1px solid var(--form-line);color:var(--text);font-weight:600}

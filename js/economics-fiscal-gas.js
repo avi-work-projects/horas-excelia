@@ -27,7 +27,7 @@ function _renderGasDetalle(editable){
   var sc=g.consumo;
   h+='<div class="fiscal-section household-gas-option'+(g.activo==='consumo'?' is-current':'')+'">';
   h+='<div class="hip-section-hdr"><span class="fiscal-section-title">Por consumo'+(g.activo==='consumo'?'<span class="household-active-badge">✓ En uso</span>':'')+'</span>';
-  if(editable&&FISCAL_GAS_EDITING!=='consumo')h+='<button class="hip-edit-btn" data-gasedit="consumo">Editar</button>';
+  if(editable&&FISCAL_GAS_EDITING!=='consumo')h+='<button class="hip-edit-btn" data-gasedit="consumo">'+editPencilHtml()+' Editar</button>';
   h+='</div>';
   if(editable&&FISCAL_GAS_EDITING==='consumo'){
     h+='<div class="hip-g2">';
@@ -47,7 +47,7 @@ function _renderGasDetalle(editable){
   var sf=g.fijo;
   h+='<div class="fiscal-section household-gas-option'+(g.activo==='fijo'?' is-current':'')+'">';
   h+='<div class="hip-section-hdr"><span class="fiscal-section-title">Cuota fija'+(g.activo==='fijo'?'<span class="household-active-badge">✓ En uso</span>':'')+'</span>';
-  if(editable&&FISCAL_GAS_EDITING!=='fijo')h+='<button class="hip-edit-btn" data-gasedit="fijo">Editar</button>';
+  if(editable&&FISCAL_GAS_EDITING!=='fijo')h+='<button class="hip-edit-btn" data-gasedit="fijo">'+editPencilHtml()+' Editar</button>';
   h+='</div>';
   if(editable&&FISCAL_GAS_EDITING==='fijo'){
     h+='<div class="hip-g2">';

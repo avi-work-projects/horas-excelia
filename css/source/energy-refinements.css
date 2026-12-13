@@ -233,10 +233,9 @@ body:has(#energyAnalysisOverlay.open){overflow:hidden}
 .ev-routine-choice svg{width:100%;height:100%}
 #evRoutinesMore{width:100%;margin:8px 0 0;font-size:.72rem}
 .ev-order-sheet{height:85dvh;display:flex;flex-direction:column;overflow:hidden;--tasks-accent:var(--upcoming-text)}
-.ev-order-sheet>.bd-panel-header,.ev-order-sheet>.ev-order-note,.ev-order-sheet>.ev-form-actions{flex-shrink:0}
+.ev-order-sheet>.bd-panel-header,.ev-order-sheet>.ev-form-actions{flex-shrink:0}
 .ev-order-sheet>.bd-panel-header{margin:12px 0 16px;min-height:44px}
 .ev-order-sheet>.bd-panel-header h2{font-size:1rem;line-height:1.2;margin:0}
-.ev-order-note{margin:0 0 12px;font-size:.7rem;line-height:1.45}
 .ev-order-list{flex:1;min-height:0;overflow-y:auto}
 .ev-order-row{display:grid;grid-template-columns:22px 24px minmax(0,1fr) 78px;gap:6px;align-items:center;padding:9px 0;box-shadow:0 1px 0 var(--border);background:var(--surface);min-width:0}
 .ev-order-row>span,.ev-order-row svg{width:24px;height:24px}

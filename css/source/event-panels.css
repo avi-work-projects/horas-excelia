@@ -383,8 +383,7 @@
 .ev-detail-alarm-copy{flex:1;min-width:0}
 .ev-detail-alarm-copy strong{display:block;font-size:.85rem}
 .ev-detail-alarm-copy small{display:block;margin-top:3px;font-size:.72rem;color:var(--text-muted)}
-.ev-detail-alarm-action{display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;color:var(--text-muted)}
-.ev-detail-alarm-action::after{content:'';width:6px;height:6px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+.ev-detail-alarm-action{display:flex;align-items:center;font-size:.78rem;font-weight:600;color:var(--text);padding:7px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
 .ev-car-sheet{touch-action:pan-y}
 #evDetailOv{overflow:hidden}
 #evDetailOv .ev-car-preview{position:absolute;bottom:0;margin:0;pointer-events:none}
