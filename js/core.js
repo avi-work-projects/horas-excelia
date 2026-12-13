@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v642 — Calendario continuo con pulsación larga y sin destellos';
+var APP_VERSION = 'v643 — Borde blanco entre barras del mismo grosor';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

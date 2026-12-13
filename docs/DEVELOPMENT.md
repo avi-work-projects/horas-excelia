@@ -160,6 +160,18 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   con otro al encajar (`.ev-cont-unout`, `.ev-month-arrive`). Si al encajar solo se ve el mes nuevo, el
   título ya lo nombra.
 
+## Línea entre barras del mismo grosor (v643)
+
+- Petición de Ángel (13/12/2026): entre «Asturias» y «Viaje que acaba» faltaba la línea blanca
+  que sí tiene «Casa que empieza». La regla de v610 (`haloSame`: la barra más corta de dos del
+  mismo grosor lleva la línea) se decidía dentro del bucle que coloca las barras, cuando las
+  siguientes aún no tenían fila: dependía del orden de la lista. Ahora se decide en una pasada
+  posterior (mes y Anual).
+- La barra que lleva esa línea, su línea y su título van una capa por encima (`evItemZ`); si no,
+  la otra barra se pintaba después y la tapaba.
+- Efecto aprobado por Ángel: un plan grande de un día encajado en otra barra del mismo grosor
+  (p. ej. «Plan exterior» dentro de «Casa rural») deja de quedar escondido y se ve con su línea.
+
 ## Acento de sección (v630)
 
 - Revisión del atlas con Ángel (13/12/2026). Cada ventana declara una sola variable,
