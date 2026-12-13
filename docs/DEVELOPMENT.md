@@ -141,6 +141,11 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
 - v637: la prueba del gesto lleva el scroll de `.sy-body` a su tope antes de arrastrar y parte de
   la zona visible del mes; en CI (otras fuentes) el mes tiene scroll y el gesto, como debe,
   cedía primero al scroll. Comprobado también a 400 × 620.
+- v640 (petición de Ángel, corregida por él: primero arriba): el gesto se inicia subiendo un poco el
+  dedo (10 px) y bajándolo otros 10 px; a partir de ahí sigue al dedo en ambos sentidos. Un arrastre
+  que empieza hacia abajo no se intercepta nunca (sin preventDefault), para que funcione el refresco
+  del navegador. No se inicia si la vista tiene scroll por debajo. La prueba usa 400 × 1000 para que el mes quepa. Con un mes que no cabe en
+  pantalla, tras la fase sin interceptar el navegador puede seguir desplazando la vista a la vez.
 
 ## Acento de sección (v630)
 

@@ -222,10 +222,10 @@
 
 **Funciones:** refreshCalendarDate:8 · initCalendarDateRefresh:14 · resume:16 · _switchEvView:28 · openEvents:46 · closeEvents:56 · openEventsAt:63 · refreshEvents:70 · bindEvYearHeader:91 · setYear:96 · bindEvEvents:108 · _bindEvNav:118 (!202) · _scrollWeekToMonth:127 · _scrollWeekToToday:174 · doScroll:184 · _bindEvCal:320 (!93) · evLayoutWeekTitles:413 · evLayoutMonthDayTitles:437 · _bindEvMonthDayTitles:450 · layout:454 · _bindEvWeekTitleBackground:462 · update:468 · schedule:469 · evFilterCategories:474 · evFilterCategoryFor:483 · evListFilterLabel:484 · evListFilterMatches:492 · evToggleListFilter:498 · openEvTypeFilter:510 · isSelected:512 · option:513 · close:522 · paint:525 · _bindEvListas:529 (!122) · apply:639 · _bindEvGestos:651 · _evPinchReduced:671 · _evPinchLook:673 · _evPinchTargets:676 · _evPinchSet:679 · _evPinchClear:680 · _evPinchAnimate:681 · _evPinchAnnualFrame:690 · _evPinchDrop:712 · _evPinchProgress:714 · _evPinchAnnualLook:715 · _evPinchFrameSet:716 · _bindEvPinch:717 · dist:720 · release:721 · go:726 · _evSwipeUpcoming:764 · _evSwipeBodas:771 · _evSwipeRutinas:778
 
-### js/events-cal-continuous.js  _(204 líneas)_
-**Estado global:** EV_CONT_AXIS:9 · EV_CONT_SNAP_MS:10 · EV_CONT_EDGE_FADE:11 · EV_CONT_SIDE:15
+### js/events-cal-continuous.js  _(213 líneas)_
+**Estado global:** EV_CONT_AXIS:10 · EV_CONT_SNAP_MS:11 · EV_CONT_EDGE_FADE:12 · EV_CONT_SIDE:16
 
-**Funciones:** _evContReduced:17 · _evContShift:18 · _evContWeeksHtml:21 · _evContBuild:30 · _evContMarkMonths:55 · _evContTagCell:74 · _evContShiftTags:78 · _evContTarget:94 · _evContPlace:101 · _evContVisibleMonths:109 · _evContTitle:119 · _evContRestore:129 · _evContRelease:136 · done:140 · _bindEvContinuous:153 · stopSide:157 · watchSide:158 · wrapFor:167 · end:196
+**Funciones:** _evContReduced:18 · _evContShift:19 · _evContWeeksHtml:22 · _evContBuild:31 · _evContMarkMonths:56 · _evContTagCell:75 · _evContShiftTags:79 · _evContTarget:95 · _evContPlace:102 · _evContVisibleMonths:110 · _evContTitle:120 · _evContRestore:130 · _evContRelease:137 · done:141 · _bindEvContinuous:154 · stopSide:158 · watchSide:159 · wrapFor:168 · end:205
 
 ### js/events-cal.js  _(427 líneas)_
 **Estado global:** DN7:38

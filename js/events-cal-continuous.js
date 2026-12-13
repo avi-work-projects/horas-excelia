@@ -1,5 +1,6 @@
 /* v633 — Calendario 1 mes continuo.
-   Arrastrar en vertical con un dedo desplaza las semanas y deja ver las del mes anterior
+   Se inicia subiendo un poco el dedo y bajándolo (v638: un arrastre que empieza hacia abajo
+   queda para el refresco del navegador). Luego, arrastrar en vertical desplaza las semanas y deja ver las del mes anterior
    (hacia abajo) o siguiente (hacia arriba). Al soltar, si el mes vecino ocupa más de la mitad
    del calendario, la vista pasa a ese mes; si no, vuelve al de partida. Mientras se ven dos
    meses, el título los nombra a los dos («Agosto – Septiembre») y una línea en escalón con la
@@ -153,7 +154,7 @@ function _evContRelease(st){
 function _bindEvContinuous(ov){
   if(!ov||ov._evContAdded)return;
   ov._evContAdded=true;
-  var sx=0,sy=0,mode=null,st=null,body=null,side=0,sideTimer=null;
+  var sx=0,sy=0,low=0,mode=null,st=null,body=null,side=0,sideTimer=null;
   function stopSide(){clearTimeout(sideTimer);clearInterval(sideTimer);sideTimer=null;side=0;}
   function watchSide(x){
     var zone=x>=window.innerWidth-EV_CONT_SIDE?1:x<=EV_CONT_SIDE?-1:0;
@@ -179,14 +180,22 @@ function _bindEvContinuous(ov){
     if(mode==='skip')return;
     if(e.touches.length!==1){if(st){_evContPlace(st,0);_evContRestore(st);st=null;}mode='skip';return;}
     var dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;
+    /* v638: el gesto empieza subiendo un poco el dedo y luego bajándolo. Cualquier arrastre que
+       empiece hacia abajo queda libre para el refresco del navegador. Mientras el dedo sube no se
+       intercepta nada (sin preventDefault). */
     if(!mode){
       if(Math.abs(dx)<EV_CONT_AXIS&&Math.abs(dy)<EV_CONT_AXIS)return;
-      if(Math.abs(dx)>=Math.abs(dy)){mode='skip';return;}
-      /* El scroll propio de la vista manda mientras quede recorrido en esa dirección. */
-      if(body&&((dy>0&&body.scrollTop>0)||(dy<0&&body.scrollTop+body.clientHeight<body.scrollHeight-1))){mode='skip';return;}
-      var wrap=wrapFor(e.target);
-      if(!wrap){mode='skip';return;}
-      mode='drag';st=_evContBuild(wrap);sy=e.touches[0].clientY;dy=0;
+      if(Math.abs(dx)>=Math.abs(dy)||dy>0){mode='skip';return;}
+      /* Si la vista tiene scroll por debajo, subir el dedo es scroll, no el inicio del gesto. */
+      if(body&&body.scrollTop+body.clientHeight<body.scrollHeight-1){mode='skip';return;}
+      if(!wrapFor(e.target)){mode='skip';return;}
+      mode='prime';low=dy;
+    }
+    if(mode==='prime'){
+      low=Math.min(low,dy);
+      if(Math.abs(dx)>Math.max(2*EV_CONT_AXIS,-low)){mode='skip';return;}
+      if(dy-low<EV_CONT_AXIS)return;
+      mode='drag';st=_evContBuild(wrapFor(e.target)||ov.querySelector('#eventsOverlay .sy-body .ev-month-wrap'));sy=e.touches[0].clientY;dy=0;
     }
     if(mode!=='drag')return;
     if(e.cancelable)e.preventDefault();
