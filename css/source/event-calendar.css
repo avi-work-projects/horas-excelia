@@ -453,16 +453,28 @@
 /* v633: calendario 1 mes continuo. La vista recorta las semanas a la altura del mes de partida;
    la tira se mueve con el dedo por debajo de la cabecera de días. */
 .ev-month-view{position:relative;overflow-x:visible;overflow-y:clip}
-.ev-month-strip{will-change:transform}
+.ev-month-strip{position:relative;will-change:transform}
 .sy-year-2line.ev-title-two{font-size:.74em;white-space:nowrap;min-width:0}
-/* v634: frontera entre meses en la tira (línea en escalón + etiqueta del día 1). */
-.ev-month-continuous{--month-edge:#526477;--month-edge-ink:#fff;--month-edge-o:0}
+/* v642: la pulsación larga sobre un día inicia el gesto; sin selección de texto ni menú del navegador. */
+.ev-month-wrap .ev-week-outer{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* v634/v642: frontera entre meses (línea en escalón + etiqueta del día 1) en una capa propia;
+   su opacidad sigue al desplazamiento sin recalcular las casillas. */
+.ev-month-continuous{--month-edge:#526477;--month-edge-ink:#fff}
 [data-theme="dark"] .ev-month-continuous,:root:not([data-theme]) .ev-month-continuous{--month-edge:#a9b7c8;--month-edge-ink:#16191f}
-.ev-month-continuous .ev-cell:is(.ev-month-edge-top,.ev-month-edge-left,.ev-month-tag-host){position:relative;overflow:visible}
-.ev-month-continuous .ev-month-edge-top::before{content:'';position:absolute;left:-2px;right:-2px;top:-3px;height:3px;border-radius:2px;background:var(--month-edge);z-index:4;pointer-events:none;opacity:var(--month-edge-o)}
-.ev-month-continuous .ev-month-edge-left::after{content:'';position:absolute;top:-3px;bottom:-2px;left:-3px;width:3px;border-radius:2px;background:var(--month-edge);z-index:4;pointer-events:none;opacity:var(--month-edge-o)}
-.ev-month-tag{position:absolute;top:-10px;left:2px;z-index:6;padding:1px 7px;border-radius:9px;background:var(--month-edge);color:var(--month-edge-ink);font-size:.58rem;font-weight:700;line-height:1.45;white-space:nowrap;pointer-events:none;opacity:var(--month-edge-o)}
-/* v635: al soltar, la frontera se desvanece mientras la tira encaja. */
-.ev-month-settling .ev-month-edge-top::before,.ev-month-settling .ev-month-edge-left::after,.ev-month-settling .ev-month-tag{transition:opacity .18s ease-out}
-/* v636: en las dos últimas columnas la etiqueta se alinea a la derecha para no salirse. */
-.ev-month-tag.ev-month-tag-end{left:auto;right:2px}
+.ev-month-edges{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0}
+.ev-month-edges.ev-month-edges-out{transition:opacity .18s ease-out}
+.ev-month-edge-h,.ev-month-edge-v{position:absolute;border-radius:2px;background:var(--month-edge)}
+.ev-month-edge-h{height:3px}
+.ev-month-edge-v{width:3px}
+.ev-month-tag{position:absolute;padding:1px 7px;border-radius:9px;background:var(--month-edge);color:var(--month-edge-ink);font-size:.58rem;font-weight:700;line-height:1.45;white-space:nowrap}
+/* v642: los días que salían en gris pasan a su color con un fundido al empezar, y vuelven al gris
+   con otro fundido al encajar en el mes nuevo (antes cambiaban de golpe). */
+.ev-cont-unout{animation:ev-cont-unout .2s ease-out}
+.ev-cont-unout>:is(.ev-num,.ev-otros-corner,.ev-day-left){animation:ev-cont-unout-kids .2s ease-out}
+.ev-month-arrive .ev-cell.out-m{animation:ev-cont-out .25s ease-out}
+.ev-month-arrive .ev-cell.out-m>:is(.ev-num,.ev-otros-corner,.ev-day-left){animation:ev-cont-out-kids .25s ease-out}
+@keyframes ev-cont-unout{from{background:var(--surface3)}}
+@keyframes ev-cont-unout-kids{from{opacity:.35}}
+@keyframes ev-cont-out{from{background:var(--surface)}}
+@keyframes ev-cont-out-kids{from{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ev-cont-unout,.ev-cont-unout>*,.ev-month-arrive .ev-cell.out-m,.ev-month-arrive .ev-cell.out-m>*{animation:none}}

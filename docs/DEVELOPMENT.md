@@ -146,6 +146,19 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   que empieza hacia abajo no se intercepta nunca (sin preventDefault), para que funcione el refresco
   del navegador. No se inicia si la vista tiene scroll por debajo. La prueba usa 400 × 1000 para que el mes quepa. Con un mes que no cabe en
   pantalla, tras la fase sin interceptar el navegador puede seguir desplazando la vista a la vez.
+- v642 (petición de Ángel): el gesto empieza con una pulsación larga (450 ms, con vibración) sobre
+  cualquier punto de las semanas; moverse antes deja el gesto al navegador (scroll, refresco y
+  deslizamiento horizontal). Tras la pulsación, un primer movimiento horizontal también se cede al
+  cambio de mes por deslizamiento. Pulsar sin mover no abre el día (clic silenciado solo si la
+  pulsación llegó a activarse) y las semanas no permiten seleccionar texto ni el menú del navegador.
+- v642, fluidez (medida con grabación fotograma a fotograma): el arrastre se actualizaba cada ~100 ms
+  porque la opacidad de la frontera era una variable heredada por todas las casillas y se releían
+  posiciones en cada movimiento. Ahora: medidas una vez al empezar, movimiento en requestAnimationFrame
+  con translate3d, frontera y etiqueta en una capa propia (`.ev-month-edges`) con su opacidad, título
+  solo al cambiar. La tira se coloca en el mismo instante en que se crea (antes se veía el mes anterior
+  un fotograma). Los días que estaban en gris pasan a su color con un fundido al empezar y vuelven al gris
+  con otro al encajar (`.ev-cont-unout`, `.ev-month-arrive`). Si al encajar solo se ve el mes nuevo, el
+  título ya lo nombra.
 
 ## Acento de sección (v630)
 
