@@ -127,6 +127,9 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   a un formulario existente, sin cambio sustancial del menú.
 - v627: las tres casillas usan el naranja del selector en el formulario y en
   «Elige tu Plan». El corazón y la tarta conservan su propio color.
+- v629: Próximos, Recordatorios, Agenda, Todos, la ficha y su panel
+  de alarma usan el mismo marcador del plan. En los calendarios de 1 mes, 4 meses y Anual,
+  los planes en duda parpadean suavemente si está permitido el movimiento.
 
 ## Planes románticos y Sorpresa (v558)
 

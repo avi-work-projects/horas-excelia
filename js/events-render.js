@@ -30,6 +30,7 @@ function renderEvListItem(ev){
     :escHtml(ev.title);
   var h='<div class="ev-list-item" data-id="'+ev.id+'">';
   h+='<div class="ev-list-color" style="background:'+getEvDisplayColor(ev)+'"></div>';
+  if(evPlanBadge(ev))h+=evUpcomingMarkHtml(ev);
   h+='<div class="ev-list-body">';
   h+='<div class="ev-list-title">'+_listTitle+'</div>';
   if(ev.note)h+='<div class="ev-list-note">'+escHtml(ev.note)+'</div>';
@@ -453,6 +454,7 @@ function renderEvWeek(){
         var _t=_isVip?escHtml(ev.title.replace(/^\u2b50\s*/,'').replace(/^Cumple\s+/,'')):escHtml(ev.title);
         var _ic=_isVip?'\u2b50 ':'';
         h+='<div class="ev-wk-chip'+(ev._rutSkip?' rut-cancelled':'')+'" data-id="'+ev.id+'" data-ds="'+ds+'" style="border-left:3px solid '+_dc+';background:'+hexA(_dc,0.95)+';--chip-ink:'+inkOn(_dc)+'">';
+        if(evPlanBadge(ev))h+=evUpcomingMarkHtml(ev);
         h+='<span class="ev-wk-chip-title">'+(ev._rutSkip?'<span class="rut-skipped-title">'+_ic+_t+'</span> <span class="rut-skipped-label">(cancelada)</span>':_ic+_t)+rutRecoveryHtml(ev)+'</span>';
         /* Hora del evento puntual, si la tiene */
         var _wt=(!ev._rut&&getEvType(ev)!=='Ensayos boda')?evTimeLabel(ev):'';

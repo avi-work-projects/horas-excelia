@@ -233,6 +233,7 @@
 .ev-list-item:last-child{border-bottom:none}
 .ev-list-item:active{opacity:.7}
 .ev-list-color{width:4px;border-radius:2px;align-self:stretch;flex-shrink:0;min-height:20px}
+.ev-list-item>.ev-marker-up{align-self:center}
 .ev-list-body{flex:1;min-width:0}
 .ev-list-title{font-size:.85rem;color:var(--text);font-weight:500}
 .ev-list-note{font-size:.73rem;color:var(--text-muted);margin-top:2px;line-height:1.4}
@@ -499,6 +500,7 @@
 #bodaAsgSheet .boda-asg-day{min-height:0;aspect-ratio:auto}
 
 .ev-alarm-pre-btn:disabled{opacity:.45;cursor:default}
+#evAlarmOv .bd-alarm-name>.ev-marker-up{margin-inline-end:6px;vertical-align:-.2em}
 /* Alarma evento: campanas dibujadas (bellIconHtml) en título, estado, hora y Crear alarma. */
 #evAlarmOv .bell-icon{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;margin-right:.35em}
 #evAlarmOv .bd-alarm-marker-bell .bell-icon{width:20px;height:20px;margin:0;color:var(--text-muted)}

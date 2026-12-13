@@ -105,3 +105,62 @@ test('Plan en duda: casilla independiente, «?» en los símbolos y se guarda',a
   expect(await page.evaluate(id=>EVENTS.find(e=>e.id===id),ev.id)).toMatchObject({birthday:true});
   expect(await page.evaluate(id=>EVENTS.find(e=>e.id===id).doubt,ev.id)).toBeUndefined();
 });
+
+test('Los distintivos del plan se comparten y Duda parpadea solo en calendarios',async({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.evaluate(()=>{
+    const date={kind:'puntual',start:'2026-11-26',end:'2026-11-26'};
+    EVENTS=[
+      {...date,id:'marked-romantic',type:'Cena',title:'Cena romántica en duda',doubt:true,romantic:true},
+      {...date,id:'marked-birthday',type:'Cine',title:'Cine de cumpleaños en duda',doubt:true,birthday:true},
+      {...date,id:'plain-plan',type:'Comida',title:'Comida confirmada'}
+    ];
+    EV_VIEW='cal';
+    openEventsAt();
+  });
+
+  async function checkBadges(rows){
+    await expect(rows('marked-romantic').locator('.ev-romantic-badge')).toBeVisible();
+    await expect(rows('marked-romantic').locator('.ev-doubt-badge')).toBeVisible();
+    await expect(rows('marked-birthday').locator('.ev-birthday-badge')).toBeVisible();
+    await expect(rows('marked-birthday').locator('.ev-doubt-badge')).toBeVisible();
+    await expect(rows('plain-plan').locator('.ev-doubt-badge')).toHaveCount(0);
+  }
+
+  const marker=(id)=>page.locator('.ev-annual-marker[data-id="'+id+'"][data-ds="2026-11-26"]').first();
+  for(const tab of ['#evViewCal','#evViewQuad','#evViewAnnual']){
+    await page.locator(tab).click();
+    await checkBadges(marker);
+    await expect(marker('marked-romantic').locator('svg')).toHaveCSS('animation-name','ev-plan-doubt-pulse');
+    await expect(marker('marked-birthday').locator('svg')).toHaveCSS('animation-name','ev-plan-doubt-pulse');
+    await expect(marker('plain-plan').locator('svg')).toHaveCSS('animation-name','none');
+  }
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(marker('marked-romantic').locator('svg')).toHaveCSS('animation-name','none');
+  await expect(marker('marked-romantic').locator('.ev-doubt-badge')).toBeVisible();
+  await page.emulateMedia({reducedMotion:'no-preference'});
+
+  await page.locator('#evViewUpcoming').click();
+  const upcoming=(id)=>page.locator('.ev-upcoming-item[data-id="'+id+'"]');
+  await checkBadges(upcoming);
+  await expect(upcoming('marked-romantic').locator('.ev-plan-doubt svg')).toHaveCSS('animation-name','none');
+  await upcoming('marked-romantic').click();
+  await expect(page.locator('#evAlarmOv .ev-romantic-badge')).toBeVisible();
+  await expect(page.locator('#evAlarmOv .ev-doubt-badge')).toBeVisible();
+  await page.locator('#evAlarmClose').click();
+
+  await page.locator('#evSubAgenda').click();
+  await checkBadges(id=>page.locator('.ev-wk-chip[data-id="'+id+'"]'));
+  await page.locator('#evSubTodos').click();
+  const listed=(id)=>page.locator('.ev-list-item[data-id="'+id+'"]');
+  await checkBadges(listed);
+  await listed('marked-romantic').click();
+  await expect(page.locator('#evDMarker .ev-romantic-badge')).toBeVisible();
+  await expect(page.locator('#evDMarker .ev-doubt-badge')).toBeVisible();
+  await page.locator('#evDClose').click();
+
+  await page.evaluate(()=>{closeEvents();openHomePopup(true);});
+  const reminder=(id)=>page.locator('[data-reminder-id="'+id+'"]');
+  await checkBadges(reminder);
+  await expect(reminder('marked-romantic').locator('.ev-plan-doubt svg')).toHaveCSS('animation-name','none');
+});

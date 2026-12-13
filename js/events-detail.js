@@ -444,7 +444,7 @@ function renderEvAlarmPanel(ev,firstDate){
   var _conFicha=(getEvType(ev)==='Ensayos boda'||!!ev._rut);
   h+='<div class="bd-alarm-top'+(_conFicha?' con-ficha':'')+'">';
   h+='<div class="bd-alarm-info" style="border-color:'+_ac+'44;background:'+_ac+'11">';
-  h+='<div class="bd-alarm-name" style="color:'+_ac+'">'+escHtml(ev.title)+'</div>';
+  h+='<div class="bd-alarm-name" style="color:'+_ac+'">'+(evPlanBadge(ev)?evUpcomingMarkHtml(ev):'')+escHtml(ev.title)+'</div>';
   h+='<div class="bd-alarm-date">'+fd2(firstDate)+' \u00b7 '+diffLbl+'</div>';
   h+='<div class="ev-alarm-note">'+note+'</div></div>';
   if(_conFicha)

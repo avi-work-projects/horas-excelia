@@ -1344,6 +1344,7 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 /* Chip puntual: opaco con sombra para destacar sobre el viaje translúcido */
 .ev-wk-chip{display:flex;align-items:center;padding:3px 8px;border-radius:4px;cursor:pointer;transition:opacity .1s;min-height:20px;gap:0;pointer-events:auto;box-shadow:0 1px 2px rgba(0,0,0,.25)}
 .ev-wk-chip:active{opacity:.6}
+.ev-wk-chip>.ev-marker-up{margin-right:5px}
 .ev-wk-chip-title{font-size:.73rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:var(--chip-ink,#fff);flex:1;min-width:0}
 /* Event color type picker */
 .ev-type-picker{display:flex;flex-direction:column;gap:5px}
@@ -1443,6 +1444,10 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .ev-annual-marker svg{display:block;width:100%;height:100%;overflow:visible}
 .ev-management-mark{border-radius:4px;background:color-mix(in srgb,#34d399 24%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,#34d399 55%,var(--surface))}
 .ev-annual-marker.past-marker{opacity:.5}
+@media (prefers-reduced-motion:no-preference){
+  :is(.ev-otros-corner,.ev-annual-xs)>.ev-plan-doubt>svg{animation:ev-plan-doubt-pulse 2.4s ease-in-out infinite}
+}
+@keyframes ev-plan-doubt-pulse{0%,100%{filter:contrast(1)}50%{filter:contrast(.5)}}
 
 /* === Selector de formas en el formulario de evento (Otros) === */
 .ev-otros-extras{padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);margin-top:8px}
@@ -2055,6 +2060,7 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .ev-list-item:last-child{border-bottom:none}
 .ev-list-item:active{opacity:.7}
 .ev-list-color{width:4px;border-radius:2px;align-self:stretch;flex-shrink:0;min-height:20px}
+.ev-list-item>.ev-marker-up{align-self:center}
 .ev-list-body{flex:1;min-width:0}
 .ev-list-title{font-size:.85rem;color:var(--text);font-weight:500}
 .ev-list-note{font-size:.73rem;color:var(--text-muted);margin-top:2px;line-height:1.4}
@@ -2321,6 +2327,7 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 #bodaAsgSheet .boda-asg-day{min-height:0;aspect-ratio:auto}
 
 .ev-alarm-pre-btn:disabled{opacity:.45;cursor:default}
+#evAlarmOv .bd-alarm-name>.ev-marker-up{margin-inline-end:6px;vertical-align:-.2em}
 /* Alarma evento: campanas dibujadas (bellIconHtml) en título, estado, hora y Crear alarma. */
 #evAlarmOv .bell-icon{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;margin-right:.35em}
 #evAlarmOv .bd-alarm-marker-bell .bell-icon{width:20px;height:20px;margin:0;color:var(--text-muted)}
