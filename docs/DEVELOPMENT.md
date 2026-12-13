@@ -199,7 +199,7 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
 - v629: Próximos, Recordatorios, Agenda, Todos, la ficha y su panel
   de alarma usan el mismo marcador del plan. En los calendarios de 1 mes, 4 meses y Anual,
   los planes en duda parpadean si está permitido el movimiento.
-- v638: el parpadeo deja el símbolo casi invisible brevemente. Las casillas
+- v639: el parpadeo deja el símbolo casi invisible brevemente. Las casillas
   engrosan el borde de su tarjeta solo al marcarse y el foco de teclado queda
   en la casilla. La tarta del distintivo usa el mismo dibujo y color que la
   casilla y el tipo «Cumpleaños».

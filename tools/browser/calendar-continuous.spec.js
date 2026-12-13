@@ -14,8 +14,10 @@ async function touch(cdp,type,y){await cdp.send('Input.dispatchTouchEvent',{type
    (otras fuentes, pantallas cortas) el mes puede tener scroll. Se lleva a su tope en la
    dirección del gesto, como haría el usuario, y el dedo parte de la zona visible del mes. */
 async function dragBy(page,cdp,delta){
-  const from=await page.evaluate(up=>{
+  const from=await page.evaluate(async up=>{
     const b=document.querySelector('#eventsOverlay .sy-body');b.scrollTop=up?b.scrollHeight:0;
+    /* Esperar a que el scroll programático llegue al compositor antes del toque CDP. */
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
     const r=b.getBoundingClientRect(),w=b.querySelector('.ev-month-wrap').getBoundingClientRect(),h=b.querySelector('.ev-week-hdr').getBoundingClientRect();
     const top=Math.max(r.top,w.top,h.bottom),bottom=Math.min(r.bottom,w.bottom);
     return up?bottom-25:top+25;
