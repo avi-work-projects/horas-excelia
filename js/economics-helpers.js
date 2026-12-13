@@ -27,7 +27,7 @@ function _hipDate(id,label,val){
 }
 function _hipText(id,label,val,ph){
   return '<div class="hip-cf hip-cf-wide"><label class="hip-cf-lbl">'+label+'</label>'
-    +'<input class="fiscal-despacho-input" id="desp-'+id+'" type="text" value="'+escHtml(val||'')+'" placeholder="'+(ph||'')+'" style="text-align:left"></div>';
+    +'<input class="fiscal-despacho-input fiscal-text-input" id="desp-'+id+'" type="text" value="'+escHtml(val||'')+'" placeholder="'+(ph||'')+'" style="text-align:left"></div>';
 }
 function _hipVinc(id,label,data){
   if(!data)data={enabled:false,costeAnual:0,reduccion:0};

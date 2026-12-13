@@ -1,12 +1,17 @@
 /* Cajas de formulario (v597): una base común. Para escribir, solo el texto; para
    elegir (.pick-field), símbolo + valor + chevrón. El tono es el de cada ventana. */
 :root{--form-tone:var(--accent);--form-tone-ink:#fff}
-:is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"]{--form-tone:#eceff5;--form-tone-ink:#1f2937}
-:is([data-theme="light"],[data-theme="grey"]) :is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"]{--form-tone:#1f2937;--form-tone-ink:#fff}
-.bd-form-overlay{--form-tone:var(--birthday-tone)}
-.ev-detail-overlay[id^="boda"]{--form-tone:var(--wm-wine)}
+/* Acento de sección (v630): cada ventana declara solo --section-accent y su tinta.
+   El botón principal (.io-primaria, .ev-btn.primary), las cajas y las casillas lo
+   heredan; --form-tone e --io-primary son alias derivados aquí, no se redefinen. */
+:is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"]{--section-accent:#eceff5;--section-accent-ink:#1f2937}
+:is([data-theme="light"],[data-theme="grey"]) :is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"]{--section-accent:#1f2937;--section-accent-ink:#fff}
+.bd-form-overlay{--section-accent:var(--birthday-tone);--section-accent-ink:#2b0d18}
+:is([data-theme="light"],[data-theme="grey"]) .bd-form-overlay{--section-accent-ink:#fff}
+.ev-detail-overlay[id^="boda"]{--section-accent:var(--wm-wine);--section-accent-ink:#fff}
 /* v599: formulario de evento abierto desde Calendario 1 mes, en su verde. */
-#evFormOv.ev-form-cal{--form-tone:#65a367;--accent:#65a367;--accent-bright:#65a367;--accent-glow:color-mix(in srgb,#65a367 12%,transparent)}
+#evFormOv.ev-form-cal{--section-accent:#65a367;--section-accent-ink:#fff;--accent:#65a367;--accent-bright:#65a367;--accent-glow:color-mix(in srgb,#65a367 12%,transparent)}
+:is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"],.bd-form-overlay,.ev-detail-overlay[id^="boda"],#evFormOv.ev-form-cal,.tasks-overlay,.study-workspace{--form-tone:var(--section-accent);--form-tone-ink:var(--section-accent-ink);--io-primary:var(--section-accent);--io-primary-ink:var(--section-accent-ink)}
 :is(.ev-form-overlay,.ev-detail-overlay,.bd-form-overlay){--form-line:color-mix(in srgb,var(--form-tone) 26%,var(--border));--form-soft:color-mix(in srgb,var(--form-tone) 8%,var(--surface))}
 
 :is(.ev-form-overlay,.ev-detail-overlay,.bd-form-overlay) :is(.ev-input,.ev-textarea){background-color:var(--surface);border:1px solid var(--form-line);color:var(--text);font-weight:600}
@@ -35,5 +40,5 @@
 :is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"]{--accent:var(--form-tone);--accent-bright:var(--form-tone);--accent-glow:color-mix(in srgb,var(--form-tone) 10%,transparent)}
 /* v603: Confirmar (elegir día) también en el tono de Rutinas. */
 :is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"] .ev-btn.rut-recovery-confirm{background:var(--form-tone);border-color:var(--form-tone);color:var(--form-tone-ink)}
-:is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"] .ev-btn.primary{background:var(--form-tone);border-color:var(--form-tone);color:var(--form-tone-ink)}
+
 :is(.ev-form-overlay,.ev-detail-overlay)[id^="rut"] .ev-btn:is([data-rmode],[data-rperiod]):not(.primary){background:var(--surface);border:1px solid var(--form-line);color:var(--text-muted)}

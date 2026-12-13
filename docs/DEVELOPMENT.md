@@ -108,6 +108,30 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   de Copas e importación; se renuevan solo las tres referencias del selector.
   Las capturas de formulario y calendarios se conservan como representativas.
 
+## Acento de sección (v630)
+
+- Revisión del atlas con Ángel (13/12/2026). Cada ventana declara una sola variable,
+  `--section-accent`, y su tinta `--section-accent-ink`. El botón principal
+  (`.io-primaria`, `.ev-btn.primary`), las cajas y casillas (`--form-tone`) y el
+  botón «Calcular comparativa» la heredan. `--form-tone` e `--io-primary` son alias
+  derivados en `form-fields.css`; no se redefinen por pantalla. Sin acento propio,
+  los consumidores vuelven a `--accent`.
+- Raíces actuales: ventanas de Rutinas (negro), formularios de Cumpleaños (rosa, tinta
+  oscura en tema oscuro), fichas de Bodas (granate), formulario del calendario
+  (verde), Mis tareas (morado) y Herramientas de comparación (ocre). Bodas conserva
+  además su `--io-primary` de `wedding-moves.css`.
+- Herramientas: `--study-tone` se redefine por herramienta en `finance-views.css`;
+  el acento de la ventana se toma de `--study-accent`, fijado en la raíz. Los accesos
+  de Trabajo usan el ocre y los de Hogar un ocre más tostado (`--study-tone-home`).
+- Textos: Cumpleaños dice siempre «categoría» (no «etiqueta») en botones, títulos y
+  avisos; «1 clase» en singular al cancelar o eliminar rutinas.
+- La comercializadora y el banco (`_hipText`) usan la letra de la app; la monoespaciada
+  queda para cifras. El histórico de Rutinas ya no marca la semana actual con una
+  barra lateral.
+- Rechazadas en la misma revisión (no volver a proponer): botones neutros en las
+  tarjetas de Rutinas; título, flechas y colores de sección de Fiscal; mayúscula en
+  los nombres de Recordatorios; «✓ En uso» en verde; meses en minúscula.
+
 ## Planes en duda (v624)
 
 - «Duda» es la tercera casilla de los distintivos de plan, a la derecha de

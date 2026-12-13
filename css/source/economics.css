@@ -335,7 +335,7 @@
 .econ-opt-btn{flex:1;padding:7px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text-muted);font-size:.75rem;font-weight:500;cursor:pointer;transition:all .15s;-webkit-user-select:none;user-select:none;text-align:center;white-space:nowrap;min-width:60px}
 .econ-opt-btn.active{border-color:var(--accent);background:var(--accent-glow);color:var(--accent-bright);font-weight:600}
 .econ-opt-row.multiline .econ-opt-btn{white-space:normal;line-height:1.25;min-height:38px;display:flex;align-items:center;justify-content:center;flex-basis:0}
-.econ-calc-btn{width:100%;padding:10px 14px;background:var(--accent);border:none;border-radius:var(--radius-sm);color:#fff;font-size:.88rem;font-weight:700;cursor:pointer;transition:opacity .15s;margin-top:8px;letter-spacing:.02em}
+.econ-calc-btn{width:100%;padding:10px 14px;background:var(--section-accent,var(--accent));border:none;border-radius:var(--radius-sm);color:var(--section-accent-ink,#fff);font-size:.88rem;font-weight:700;cursor:pointer;transition:opacity .15s;margin-top:8px;letter-spacing:.02em}
 .econ-calc-btn:active{opacity:.75}
 /* Cascade ingresos/gastos */
 .econ-cascade{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;margin-top:4px}
@@ -562,6 +562,7 @@
 .fiscal-despacho-label{font-size:.78rem;color:var(--text-muted)}
 .fiscal-despacho-input-row{display:flex;align-items:center;gap:6px}
 .fiscal-despacho-input{font-family:var(--mono);font-size:.84rem;flex:1;padding:5px 8px;border-radius:6px;border:1px solid var(--border);background:var(--surface2);color:var(--text);outline:none}
+.fiscal-text-input{font-family:var(--font)}
 .fiscal-despacho-input:focus{border-color:var(--accent)}
 .fiscal-despacho-unit{font-size:.78rem;color:var(--text-dim);flex-shrink:0}
 .fiscal-despacho-derived{font-size:.78rem;color:var(--accent-bright);padding:4px 8px;background:var(--accent-glow);border-radius:6px}

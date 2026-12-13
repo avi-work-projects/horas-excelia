@@ -42,7 +42,7 @@ function openRutBulkConfirm(r,keys,action){
     h+='<p class="sy-note">Última clase: '+_rutFmt(session.ds)+' · '+session.time+'. La pausa empieza al día siguiente. Las sesiones anteriores se conservan.</p><label class="energy-field">Fecha de vuelta<input id="rutPauseReturn" type="date" min="'+rutOffsetDate(session.ds,2)+'"></label><p id="rutPausePreview" class="sy-note"></p>';
 
   }else{
-    h+='<p class="sy-note">Vas a '+(deleting?'eliminar':'cancelar')+' '+keys.length+' clases de '+escHtml(r.name)+'.'+(deleting?' Desaparecerán del histórico y del calendario.':' Seguirán en el histórico y podrás recuperarlas.')+'</p>';
+    h+='<p class="sy-note">Vas a '+(deleting?'eliminar':'cancelar')+' '+keys.length+(keys.length===1?' clase de ':' clases de ')+escHtml(r.name)+'.'+(deleting?' Desaparecerán del histórico y del calendario.':' Seguirán en el histórico y podrás recuperarlas.')+'</p>';
     if(deleting&&(r.extraSessions||[]).some(function(s){return keys.indexOf(s.recoveryOf)>=0&&keys.indexOf(s.id)<0;}))h+='<p class="sy-note warn">Las recuperaciones vinculadas que no hayas seleccionado se conservarán como clases extra.</p>';
   }
   h+='<div class="ev-form-actions"><button class="ev-btn" id="rutBulkBack">Volver</button><button class="ev-btn '+(deleting?'danger':'primary')+'" id="rutBulkConfirm">'+(pause?'Guardar pausa':'Confirmar')+'</button></div></div></div>';

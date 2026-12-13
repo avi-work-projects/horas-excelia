@@ -50,7 +50,8 @@
 .vip-no-icon{position:relative;display:inline-flex;align-items:center;justify-content:center}
 .vip-no-icon::after{content:'';position:absolute;inset:15%;background:linear-gradient(to top right,transparent 44%,#ef4444 46%,#ef4444 54%,transparent 56%);pointer-events:none}
 .bday-vip-edit-btn{flex-shrink:0;font-size:.7rem;padding:5px 10px;border-radius:12px;border:1px solid #fb923c;background:rgba(251,146,60,.1);color:#fb923c;cursor:pointer;transition:all .15s}
-.bday-vip-edit-btn.active{border-color:#fb923c;background:rgba(251,146,60,.3);color:#fff}
+.bday-vip-edit-btn.active{border-color:var(--birthday-tone);background:var(--birthday-tone);color:#2b0d18}
+:is([data-theme="light"],[data-theme="grey"]) .bday-vip-edit-btn.active{color:#fff}
 /* Botón Cancelar fijo al fondo de pantalla en modo edición VIP */
 .bday-cancel-edit-btn{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--surface);color:#ef4444;border:3px solid #ef4444;padding:8px 28px;border-radius:20px;font-size:.82rem;font-weight:600;cursor:pointer;z-index:200;white-space:nowrap;transition:background .15s}
 .bday-cancel-edit-btn:active{background:var(--surface2)}

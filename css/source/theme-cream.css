@@ -13,7 +13,7 @@
 --falta:#f8eedb;--falta-border:#dbc49c;
 --festivo:#ac514e;--vacaciones:#906b30;--puente:var(--birthday-tone);--ausencia:#73536f;--normal:#536f8a;
 --c-orange:#aa5d43;--c-red:#ac514e;--c-green:#466f62;--c-blue:#536f8a;--c-purple:#73536f;--c-yellow:#906b30;
---home-tone:#aa5d43;--birthday-tone:#a3536e;--study-tone:#906b30;
+--home-tone:#aa5d43;--birthday-tone:#a3536e;--study-tone:#906b30;--study-tone-home:#7a5636;
 --household-tone:#536f8a;--calendar-tone:#466f62;--alarm-tone:#906b30;--alarm-accent:var(--alarm-tone);--alarm-ink:#7a5a24;--alarm-on-accent:#fff;
 --upcoming-tone:#536f8a;--upcoming-text:#456078;--wm-wine:#856148;
 --econ-contribution-tone:var(--c-purple);
@@ -32,8 +32,8 @@
 [data-theme="grey"] #eventsOverlay .ev-hdr-sub .ev-btn-bodas{--tab-tone:var(--wm-wine)}
 [data-theme="grey"] #eventsOverlay .ev-hdr-sub .ev-btn-rutinas{--tab-tone:var(--text-muted)}
 [data-theme="grey"] #eventsOverlay .ev-hdr-sub .ev-view-toggle.ev-btn-split{background:linear-gradient(to bottom,color-mix(in srgb,var(--vacaciones) var(--tab-alpha),var(--surface)) 50%,color-mix(in srgb,var(--birthday-tone) var(--tab-alpha),var(--surface)) 50%)!important}
-[data-theme="grey"] .est-nav .est-btn{--tab-tone:var(--c-blue)}
-[data-theme="grey"] .est-nav .est-btn.est-casa{--tab-tone:var(--household-tone)}
+[data-theme="grey"] .est-nav .est-btn{--tab-tone:var(--study-tone)}
+[data-theme="grey"] .est-nav .est-btn.est-casa{--tab-tone:var(--study-tone-home)}
 [data-theme="grey"] .boda-sticky-hd{--wm-tab:var(--wm-wine)}
 [data-theme="grey"] .wm-logo-title{color:var(--wm-wine)}
 [data-theme="grey"] #fiscalOverlay{--accent:var(--c-purple);--accent-bright:var(--c-purple);--accent-glow:color-mix(in srgb,var(--c-purple) 10%,var(--surface))}

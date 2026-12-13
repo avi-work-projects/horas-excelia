@@ -27,7 +27,7 @@ function renderBdayGroupTools(){
   return '<div class="bday-group-tools">'+search+'<details><summary aria-label="Filtrar por categoría">Categorías <span id="bdGroupSummary">'+bdayGroupFilterLabel()+'</span></summary><div class="bday-filter-options"><p>Elige una o varias categorías. Se incluyen las personas de cualquiera de ellas.</p><div class="bday-group-chips">'+options+'</div></div></details><div class="bday-filter-status"><span id="bdGroupResults" role="status" aria-live="polite"></span><button class="ev-btn" id="bdClearGroups"'+(!BDAY_GROUP_FILTER.length?' disabled':'')+'>Limpiar categorías</button></div><div id="bdGroupActive" class="bday-group-chips"></div><p id="bdGroupEmpty" hidden>No hay personas que coincidan. Cambia las categorías o la búsqueda.</p></div>';
 }
 function bdayGroupFilterLabel(){return BDAY_GROUP_FILTER.length?'('+BDAY_GROUP_FILTER.length+')':'';}
-function renderBdayGroupPickerFields(b){return '<fieldset class="bday-group-fields"><legend>Categorías de esta persona</legend><div class="bday-group-chips">'+bdayGroupChips(bdayGroups({categories:bdayGroupCatalog().concat(bdayGroups(b))}),bdayGroups(b),'data-bd-category')+'</div><label>Nueva categoría<input class="ev-input" id="bdFNewCategory" maxlength="60" placeholder="Escribe una etiqueta nueva"></label></fieldset>';}
+function renderBdayGroupPickerFields(b){return '<fieldset class="bday-group-fields"><legend>Categorías de esta persona</legend><div class="bday-group-chips">'+bdayGroupChips(bdayGroups({categories:bdayGroupCatalog().concat(bdayGroups(b))}),bdayGroups(b),'data-bd-category')+'</div><label>Nueva categoría<input class="ev-input" id="bdFNewCategory" maxlength="60" placeholder="Escribe una categoría nueva"></label></fieldset>';}
 function renderBdayGroupFields(b){return '<section class="bday-detail-groups"><div class="bday-category-heading"><h3>Categorías</h3><button type="button" class="action-edit boda-mini-btn boda-cl-edit bday-category-button" id="bdCategories" aria-label="Editar categorías" data-groups="'+escHtml(JSON.stringify(bdayGroups(b)))+'">'+editPencilHtml()+'</button></div><div class="bday-person-groups" id="bdPersonGroups">'+(bdayGroups(b).length?bdayGroupTags(bdayGroups(b)):'<span class="bday-no-category">Sin categoría</span>')+'</div></section>';}
 function renderBdayPersonGroups(b){return renderBdayGroupFields(b);}
 function bindBdayCategoryButton(root,onSave){
@@ -70,7 +70,7 @@ function bdaySaveGroupDraft(draft){
 function cancelBdayGroupEdit(){BDAY_EDIT_GROUP='';BDAY_GROUP_PENDING=null;}
 function openBdayGroupEdit(){
   function close(){cerrarPanel('bdGroupEditWrap','bdGroupEditOv');}
-  var html='<div class="bd-form-overlay" id="bdGroupEditOv"><div class="bd-form-sheet bd-category-sheet"><header class="bd-panel-header"><button class="sy-back" id="bdGroupEditClose" aria-label="Volver">←</button><h2>Editar etiquetas</h2></header><div class="bd-panel-body"><p>Elige la etiqueta que quieres asignar o quitar.</p><div class="bday-group-chips">'+bdayGroupChips(bdayGroupCatalog(),[],'data-bd-edit-group')+'</div></div></div></div>';
+  var html='<div class="bd-form-overlay" id="bdGroupEditOv"><div class="bd-form-sheet bd-category-sheet"><header class="bd-panel-header"><button class="sy-back" id="bdGroupEditClose" aria-label="Volver">←</button><h2>Editar categorías</h2></header><div class="bd-panel-body"><p>Elige la categoría que quieres asignar o quitar.</p><div class="bday-group-chips">'+bdayGroupChips(bdayGroupCatalog(),[],'data-bd-edit-group')+'</div></div></div></div>';
   var wrap=abrirPanel('bdGroupEditWrap',html,{contenedor:bdayPanelHost(),overlay:'bdGroupEditOv',alCerrar:close});
   wrap.querySelector('#bdGroupEditClose').onclick=close;
   wrap.querySelectorAll('[data-bd-edit-group]').forEach(function(button){button.onclick=function(){
@@ -82,7 +82,7 @@ function bindBdayGroupEdit(){
   var button=document.getElementById('bdEditGroups');
   if(button)button.onclick=function(){
     if(!BDAY_EDIT_GROUP){openBdayGroupEdit();return;}
-    try{bdaySaveGroupDraft(BDAY_GROUP_PENDING);}catch(e){showToast('No se pudieron guardar las etiquetas','error');return;}
+    try{bdaySaveGroupDraft(BDAY_GROUP_PENDING);}catch(e){showToast('No se pudieron guardar las categorías','error');return;}
     cancelBdayGroupEdit();refreshBday();
   };
 }

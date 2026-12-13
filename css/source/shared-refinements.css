@@ -203,7 +203,6 @@ button.action-edit.action-edit-text:active{background:#f97316!important}
 .rut-history-month{overflow:clip}
 .rut-history-month-counts{font-size:.68rem;color:var(--text-muted);padding:10px 12px;margin:0}
 .rut-history-schedule{font-size:.68rem;font-weight:600;color:var(--text-muted);padding:10px 12px 6px}
-.rut-history-session.current-week{box-shadow:inset 3px 0 var(--accent)}
 .rut-history-body>.sy-note{margin:0 0 18px}
 .rut-history-body{overflow-y:auto;min-height:0;padding:0 2px 12px}
 .rut-history-actions{display:flex;flex-direction:column;gap:10px;flex-shrink:0;margin-bottom:18px}
@@ -331,8 +330,8 @@ input[type="checkbox"]:not(:checked){border-color:var(--chk,currentColor)}
 /* Economia, Fiscal y Escenarios: tono constante, seleccion por fondo. */
 .econ-tab-btn,.fiscal-tab-btn,.est-nav .est-btn{font-weight:600;--tab-tone:var(--accent);color:var(--tab-tone)!important;border-color:var(--tab-tone)!important;background:color-mix(in srgb,var(--tab-tone) 8%,var(--surface))!important}
 .fiscal-tab-btn{--tab-tone:var(--c-purple)}
-.est-nav .est-btn{--tab-tone:#60a5fa;flex:1}
-.est-nav .est-btn.est-casa{--tab-tone:#14b8a6}
+.est-nav .est-btn{--tab-tone:var(--study-tone);flex:1}
+.est-nav .est-btn.est-casa{--tab-tone:var(--study-tone-home)}
 .econ-tab-btn.active,.fiscal-tab-btn.active,.est-nav .est-btn.active{background:color-mix(in srgb,var(--tab-tone) 23%,var(--surface))!important}
 #econOverlay .econ-sub-tab,#estudioOverlay .econ-sub-tab{color:var(--accent)!important;border-color:var(--accent)!important;font-weight:600}
 #fiscalOverlay .econ-sub-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:stretch}
@@ -343,8 +342,12 @@ input[type="checkbox"]:not(:checked){border-color:var(--chk,currentColor)}
 .nav-pro-icon{width:34px;height:34px;display:block;box-sizing:border-box;padding:1px;color:var(--c-blue)}
 .nav-pro-econ{color:var(--c-blue)}.nav-pro-home{color:var(--home-tone)}.nav-pro-estudio{color:var(--study-tone)}.nav-pro-events{color:#65a367}.nav-pro-bday{color:var(--birthday-tone)}.nav-pro-alarm{color:#e5b600;width:31px;height:31px}
 
-:root{--birthday-tone:#f08bb2;--study-tone:#e4ac72}
-[data-theme="light"]{--birthday-tone:#b43868;--study-tone:#a56625}
+/* --study-tone se redefine por herramienta en finance-views.css; el acento de la ventana se fija en la raíz. */
+:root{--study-accent:var(--study-tone)}
+.study-workspace{--section-accent:var(--study-accent);--section-accent-ink:#2a1a08}
+:root{--birthday-tone:#f08bb2;--study-tone:#e4ac72;--study-tone-home:#d29a6a}
+[data-theme="light"]{--birthday-tone:#b43868;--study-tone:#a56625;--study-tone-home:#8a5a32}
+:is([data-theme="light"],[data-theme="grey"]) .study-workspace{--section-accent-ink:#fff}
 /* Los SVG comparten caja; Home solo es mas grande con los iconos originales. */
 .data-actions:has(.nav-pro-icon){align-items:center}
 .data-btn:has(.nav-pro-icon),.nav-bar-btn:has(.nav-pro-icon),#homeBtn:has(.nav-pro-icon),.nav-bar-btn[data-nav="home"]:has(.nav-pro-icon){width:44px!important;height:44px!important;flex-shrink:0;border-radius:8px!important}

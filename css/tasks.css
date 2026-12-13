@@ -37,8 +37,8 @@ body:has(.app-panel>.open,#bottomSheet.active,#fiscalOverlay.open,#alarmPanel.op
 .tasks-tabs span{font-size:.6rem;opacity:.75;margin-left:2px}
 .tasks-add{display:flex;gap:8px;padding:0 20px 16px}
 .tasks-add .ev-input{min-width:0;flex:1;font-size:.8rem}
-.tasks-add button{flex:none;width:42px;padding:0;font-size:1.35rem;background:var(--tasks-accent);border-color:var(--tasks-accent);color:var(--surface)}
-[data-theme=light] .tasks-add button{color:#fff}
+.tasks-overlay{--section-accent:var(--tasks-accent);--section-accent-ink:var(--surface)}[data-theme=light] .tasks-overlay{--section-accent-ink:#fff}
+.tasks-add button{flex:none;width:42px;padding:0;font-size:1.35rem}
 .tasks-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 20px 12px;scrollbar-gutter:stable}
 .task-row{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;padding:6px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:13px;cursor:pointer}
 .task-row input[type=checkbox]{flex-shrink:0;--chk:var(--tasks-accent)}

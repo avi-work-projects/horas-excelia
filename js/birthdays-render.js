@@ -218,14 +218,14 @@ function renderBdayContent(){
   if(BDAY_VIEW==='list'){
     h+='<div class="bday-vip-ctrl-bar">';
     h+='<div class="bday-vip-filter-chips">';
-    h+='<button class="bday-vip-chip" id="bdShowGroups" aria-pressed="'+BDAY_SHOW_GROUPS+'" aria-label="Mostrar etiquetas de categorías"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h8l10 10-7 7L3 10Z"/><circle cx="7.5" cy="8" r="1"/></svg><span>Etiquetas</span></button>';
+    h+='<button class="bday-vip-chip" id="bdShowGroups" aria-pressed="'+BDAY_SHOW_GROUPS+'" aria-label="Mostrar categorías"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h8l10 10-7 7L3 10Z"/><circle cx="7.5" cy="8" r="1"/></svg><span>Categorías</span></button>';
     h+='<button class="bday-vip-chip chip-vip'+(BDAY_FILTER_VIP==='vip'?' active':'')+'" id="bdVipOnly"><img src="./VIP.png" style="width:20px;height:auto;vertical-align:middle" alt="VIP"></button>';
     h+='<button class="bday-vip-chip chip-novip'+(BDAY_FILTER_VIP==='novip'?' active':'')+'" id="bdVipNone"><span class="vip-no-icon"><img src="./VIP.png" style="width:20px;height:auto;display:block" alt="no VIP"></span></button>';
     h+='</div>';
     h+='<button class="bday-vip-edit-btn'+(BDAY_EDIT_VIP?' active':'')+'" id="bdEditVip"'+(BDAY_EDIT_GROUP?' disabled':'')+'>'+(BDAY_EDIT_VIP?'\u2713 Listo':'Editar VIPs')+'</button>';
-    h+='<button class="bday-vip-edit-btn'+(BDAY_EDIT_GROUP?' active':'')+'" id="bdEditGroups"'+(BDAY_EDIT_VIP?' disabled':'')+'>'+(BDAY_EDIT_GROUP?'✓ Listo':'Editar etiquetas')+'</button>';
+    h+='<button class="bday-vip-edit-btn'+(BDAY_EDIT_GROUP?' active':'')+'" id="bdEditGroups"'+(BDAY_EDIT_VIP?' disabled':'')+'>'+(BDAY_EDIT_GROUP?'✓ Listo':'Editar categorías')+'</button>';
     h+='</div>';
-    if(BDAY_EDIT_GROUP)h+='<p class="bday-edit-group-hint">'+escHtml(BDAY_EDIT_GROUP)+' · Pulsa cada persona para asignar o quitar la etiqueta.</p>';
+    if(BDAY_EDIT_GROUP)h+='<p class="bday-edit-group-hint">'+escHtml(BDAY_EDIT_GROUP)+' · Pulsa cada persona para asignar o quitar la categoría.</p>';
   }
   if(BDAY_VIEW==='list')h+=renderBdayGroupTools();
 
