@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v646 — Puentes, Plan Cultural, Estudio y mayúsculas';
+var APP_VERSION = 'v647 — Símbolos de Plan Cultural y Boda';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

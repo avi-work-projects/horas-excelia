@@ -172,11 +172,25 @@ function evPlanShapeInner(shape){
     'plan-padel':'<g transform="rotate(-28)"><path d="M-1.5,2 H1.5 V9 H-1.5 Z" fill="#e5b275"'+outline+'/><ellipse cy="-3" rx="5.8" ry="6.5" fill="currentColor"'+outline+'/><g fill="#263328"><circle cx="-2" cy="-5" r=".7"/><circle cx="2" cy="-5" r=".7"/><circle cx="-2" cy="-1" r=".7"/><circle cx="2" cy="-1" r=".7"/><circle cy="-3" r=".7"/></g></g><circle cx="6.5" cy="5.5" r="3" fill="#ffe066"'+outline+'/><path d="M5,3 Q8,5 7,8" fill="none" stroke="#fff" stroke-width="1"/>',
     'plan-dance':'<circle cx="-4" cy="-7" r="2.1" fill="#f2c49f"'+outline+'/><circle cx="4" cy="-6" r="2.1" fill="#f2c49f"'+outline+'/><path d="M-6,-4 H-2 L0,2 H-6 Z" fill="#325ab3"'+outline+'/><path d="M2,-3 H6 L9,5 H0 Z" fill="currentColor"'+outline+'/><path d="M-5,2 L-7,9 M-2,2 L0,8 M2,5 L1,9 M6,5 L8,8 M-6,-3 L-9,-6 M-2,-3 L2,-2 M6,-2 L9,-5" fill="none"'+outline+' stroke-linecap="round"/>',
     race:'<path d="M-6,9 V-9" fill="none"'+outline+'/><path d="M-6,-8 Q0,-11 8,-7 V3 Q0,-1 -6,2 Z" fill="#fff"'+outline+'/><path d="M-6,-8 H-2 V-4 H-6 M2,-9 L6,-8 V-4 H2 M-2,-4 H2 V0 H-2 M6,-4 H8 V1 H6" fill="#222"/>',
-    /* v646: opciones de Plan cultural. Monólogo es un micrófono de pie; Teatro, un escenario con telón. */
-    'culture-standup':'<path d="M0,-1 V8 M-4.5,9.5 H4.5 M0,8 L-3.5,9.5 M0,8 L3.5,9.5" fill="none"'+outline+' stroke-linecap="round"/><rect x="-2.6" y="-10" width="5.2" height="8" rx="2.6" fill="currentColor"'+outline+'/><path d="M-2.4,-6.5 H2.4" stroke="#000" stroke-width="1"/>',
-    'culture-theatre':'<path d="M-10,-9 H10 V-6 H-10 Z" fill="#b23a48"'+outline+'/><path d="M-9,-6 Q-8,2 -9,9 H-4 Q-6,1 -3,-6 Z M9,-6 Q8,2 9,9 H4 Q6,1 3,-6 Z" fill="currentColor"'+outline+'/><path d="M-5,9 H5" stroke="#000" '+evSymbolStroke(EV_SHAPE_BW)+' stroke-linecap="round"/><circle cy="3" r="2.4" fill="#f6c453"'+outline+'/>',
-    'culture-escape':'<path d="M-8,9 V-8 Q-8,-10 -6,-10 H3 Q5,-10 5,-8 V9 Z" fill="currentColor"'+outline+'/><circle cx="2" cy="1" r="1.2" fill="#000"/><circle cx="5.2" cy="4" r="3" fill="#f6c453"'+outline+'/><path d="M7.3,6.1 L9.6,8.4 M8.6,7.4 L7.6,8.4" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round"/>',
-    'culture-other':'<path d="M-9,-6 H9 V-2 A2,2 0 0 0 9,2 V6 H-9 V2 A2,2 0 0 0 -9,-2 Z" fill="currentColor"'+outline+'/><path d="M-4,-5 V5" stroke="#000" stroke-width="1" stroke-dasharray="1.4 1.4"/><path d="M3,-3.6 L4.1,-1.3 L6.6,-1 L4.8,.7 L5.2,3.2 L3,2 L.8,3.2 L1.2,.7 L-.6,-1 L1.9,-1.3 Z" fill="#f6c453" stroke="#000" stroke-width=".9" stroke-linejoin="round"/>',
+    'culture-standup':'<path d="M-1,2 V7 M-5,8 H3" fill="none"'+outline+' stroke-linecap="round"/>'
+      +'<g transform="rotate(40)"><path d="M-2.1,-3 H2.1 L1.6,4 Q0,6 -1.6,4 Z" fill="currentColor"'+outline+'/>'
+      +'<rect x="-3.1" y="-8" width="6.2" height="6" rx="2.8" fill="#dce4ef"'+outline+'/><path d="M-1.6,-5.2 H1.6" stroke="#626d82" stroke-width="1.2" stroke-linecap="round"/></g>',
+    'culture-theatre':'<path d="M-8,6.8 V-.1 A8,8 0 0 1 8,-.1 V6.8 Z" fill="currentColor"'+outline+'/>'
+      +'<path d="M-5.5,6.6 V.2 A5.5,5.5 0 0 1 5.5,.2 V6.6 Z" fill="#fff" stroke="#000" '+evSymbolStroke(1.05)+'/>'
+      +'<path d="M-5.2,.3 Q-5.2,-2 -3.7,-3.5 Q-2,-1.4 0,-1.5 Q2,-1.4 3.7,-3.5 Q5.2,-2 5.2,.3 V6.6 H3.3 Q3.7,3.5 3,1.3 Q1.5,1.3 0,.3 Q-1.5,1.3 -3,1.3 Q-3.7,3.5 -3.3,6.6 H-5.2 Z" fill="#d9bce6" stroke="#552c68" stroke-width=".85" stroke-linejoin="round"/>'
+      +'<rect x="-8.5" y="6.5" width="17" height="1.7" rx=".7" fill="#fff" stroke="#000" '+evSymbolStroke(1.35)+'/>',
+    'culture-escape':'<path d="M-8,8 V-7 Q-8,-8 -7,-8 H3 Q4,-8 4,-7 V8 Z" fill="#b8dce8"'+outline+'/>'
+      +'<path d="M-7,-7 L0,-5.5 V6.5 L-7,8 Z" fill="currentColor"'+outline+'/><circle cx="-2.6" cy="1" r=".8" fill="#fff1d5"/>'
+      +'<path transform="translate(-.6 0)" d="M3.3,1.9 A3,3 0 1 1 6.4,4.6 L4.6,6.4 H3.3 V7.7 H.8 V5.6 Z M5.4,.9 A.85,.85 0 1 0 7.1,.9 A.85,.85 0 1 0 5.4,.9 Z" fill="#f5cb6b" fill-rule="evenodd"'+outline+'/>',
+    'culture-other':'<g transform="rotate(-14)"><path d="M-7.8,-5 H7.8 V-1.7 A1.7,1.7 0 0 0 7.8,1.7 V5 H-7.8 V1.7 A1.7,1.7 0 0 0 -7.8,-1.7 Z" fill="currentColor"'+outline+'/>'
+      +'<path d="M-3.5,-4 V4" stroke="#fff0c8" stroke-width="1.25" stroke-dasharray="1.5 1.2"/>'
+      +'<path d="M2.1,-2.8 L3,-.9 L5.1,-.6 L3.6,.8 L4,2.9 L2.1,1.9 L.2,2.9 L.6,.8 L-.9,-.6 L1.2,-.9 Z" fill="#ffe091" stroke="#000" '+evSymbolStroke(1.05)+' stroke-linejoin="round"/></g>',
+    rings:'<g transform="rotate(-28 -3.4 .3)"><ellipse cx="-3.4" cy=".3" rx="3.8" ry="5" fill="none" stroke="#000" '+evSymbolStroke(5.1,'outline',3)+'/>'
+      +'<ellipse cx="-3.4" cy=".3" rx="3.8" ry="5" fill="none" stroke="currentColor" stroke-width="3"/></g>'
+      +'<g transform="rotate(26 3 2.4)"><ellipse cx="3" cy="2.4" rx="3.8" ry="4.6" fill="none" stroke="#000" '+evSymbolStroke(5.1,'outline',3)+'/>'
+      +'<ellipse cx="3" cy="2.4" rx="3.8" ry="4.6" fill="none" stroke="#ffde86" stroke-width="3"/></g>'
+      +'<path d="M1.5,-4.8 L3,-7.2 H6.7 L8.2,-4.8 L4.9,-1.3 Z" fill="#c9e8f4" stroke="#000" '+evSymbolStroke(1.5)+' stroke-linejoin="round"/>'
+      +'<path d="M2.2,-4.8 H7.5 L4.9,-2.1 Z" fill="#80bfd8"/>',
     culture:'<path d="M-9,-6 Q-5,-3 0,-6 L-1,3 Q-6,9 -9,2 Z" fill="currentColor"'+outline+'/><path d="M0,-8 Q5,-5 9,-8 L8,1 Q4,7 0,0 Z" fill="#fff1d5"'+outline+'/><path d="M-7,-2 H-5 M-3,-2 H-1 M-7,2 Q-4,5 -2,2 M2,-4 H4 M6,-4 H8 M2,1 Q5,-2 7,1" fill="none" stroke="#000" stroke-width="1.3"/>',
     running:'<circle cx="3" cy="-7" r="2.3" fill="#f4cba6"'+outline+'/><path d="M-1,-3 L3,-2 L1,3 L-3,1 Z" fill="currentColor"'+outline+'/><path d="M-1,-3 L-5,-3 L-7,0 M3,-2 L5,1 H9 M1,3 L5,5 L3,9 M-3,1 L-5,6 H-9" fill="none"'+outline+' stroke-linecap="round"/>',
     snack:'<path d="M-2,-4 H6 V2 Q6,6 2,6 Q-2,6 -2,2 Z" fill="currentColor"'+outline+'/><path d="M6,-3 H8 Q11,1 6,2 M-3,8 H9" fill="none"'+outline+' stroke-linecap="round"/><path d="M0,-9 Q-2,-7 0,-6 M4,-9 Q2,-7 4,-6" fill="none" stroke="#000" stroke-width="1"/><path d="M-9,1 L-4,-1 L-3,6 H-9 Z" fill="#f5d08a"'+outline+'/><path d="M-8,3 H-5" stroke="#8b5e34" stroke-width="1.3"/>',
@@ -275,8 +289,6 @@ function evShapeSvg(shape,romantic){
     inner='<path d="M4,-2 H6 Q9,-2 9,1.5 Q9,5 6,5 H4" fill="none" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/><path d="M-7,-4 H5 V8 H-7 Z" fill="currentColor" stroke="#000" '+evSymbolStroke(bw)+' stroke-linejoin="round"/><path d="M-7,-3 C-11,-5 -7,-9 -4,-7 C-3,-10 2,-10 3,-7 C7,-8 8,-3 4,-3 Z" fill="#fff" stroke="#000" '+evSymbolStroke(bw)+'/><path d="M-3,0 V5 M1,0 V5" stroke="#000" stroke-width="1" opacity=".4"/>';
   } else if(shape==='mountain'){
     inner='<path d="M-9,8 L-1,-8 L9,8 Z" fill="currentColor" stroke="#000" '+evSymbolStroke(bw)+' stroke-linejoin="round"/><path d="M-4,-2 L-1,-8 L3,-2 L0,-3 L-2,-1 Z" fill="#fff" stroke="#000" stroke-width="1" stroke-linejoin="round"/>';
-  } else if(shape==='rings'){
-    inner='<g transform="scale(.84)"><g transform="rotate(-24 -3 3)"><ellipse cx="-3" cy="3" rx="5" ry="6" fill="none" stroke="#000" '+evSymbolStroke(4.7,'outline',2.7)+'/><ellipse cx="-3" cy="3" rx="5" ry="6" fill="none" stroke="currentColor" stroke-width="2.7"/><path d="M-6,-2 Q-3,-5 0,-2" fill="none" stroke="#fff0a5" stroke-width="1"/></g><g transform="rotate(24 3 2)"><ellipse cx="3" cy="2" rx="5" ry="6" fill="none" stroke="#000" '+evSymbolStroke(4.7,'outline',2.7)+'/><ellipse cx="3" cy="2" rx="5" ry="6" fill="none" stroke="#f0c963" stroke-width="2.7"/></g><path d="M0,-8 L3,-10 L6,-8 L3,-4 Z" fill="#c8ecf5" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/><path d="M0,-8 H6 M3,-10 V-4 M-8,-9 V-5 M-10,-7 H-6" fill="none" stroke="#000" stroke-width="1" stroke-linecap="round"/></g>';
   } else if(shape==='x-thick'||shape==='x-thin'){
     var swIn=5;
     var swOut=swIn+bw*2;
