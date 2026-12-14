@@ -132,12 +132,17 @@ function isEvAlarmSet(evId){
   var rk=evAlarmRepeatKey(evId);
   return !!EV_ALARMS_SET[evId]||!!(rk&&EV_ALARMS_SET[rk]);
 }
-function setEvAlarmState(evId,bool){
+/* v651: el valor guardado puede ser true o {note:'30 min antes'}; ambos cuentan como activada. */
+function evAlarmNote(evId){
+  var rk=evAlarmRepeatKey(evId),v=EV_ALARMS_SET[evId]||(rk&&EV_ALARMS_SET[rk]);
+  return v&&typeof v==='object'&&v.note?String(v.note):'';
+}
+function setEvAlarmState(evId,bool,note){
   if(evId.indexOf('ev-bday-vip-')===0&&typeof setBdayAlarmState==='function'){
     var b=_findBdayByEvId(evId);if(b){setBdayAlarmState(b,bool);return;}
   }
   var rk=evAlarmRepeatKey(evId);
-  if(bool)EV_ALARMS_SET[rk||evId]=true;else{delete EV_ALARMS_SET[evId];if(rk)delete EV_ALARMS_SET[rk];}
+  if(bool)EV_ALARMS_SET[rk||evId]=note?{note:String(note)}:true;else{delete EV_ALARMS_SET[evId];if(rk)delete EV_ALARMS_SET[rk];}
   saveEvAlarms();
 }
 

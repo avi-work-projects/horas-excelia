@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v650 — Alarmas unificadas y Dentro de con ruedas independientes';
+var APP_VERSION = 'v651 — Campanas de alarma unificadas';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

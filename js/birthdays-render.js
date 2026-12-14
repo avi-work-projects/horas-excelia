@@ -29,7 +29,7 @@ function renderBdayUpcoming(){
       var isVip=!!x.b.vip;
       var alarmSet=isBdayAlarmSet(x.b);
       var vipCls=isVip?' bday-vip-item':'';
-      var bellHtml=isPastDay?'':'<span class="ev-upcoming-bell'+(alarmSet?' set':'')+'">&#128276;</span>';
+      var bellHtml=isPastDay?'':'<span class="ev-upcoming-bell'+(alarmSet?' set':'')+'" aria-hidden="true">'+bellIconHtml(alarmSet?'on':'off')+'</span>';
       var bidxUp=BDAYS.indexOf(x.b);
       var iconHtml=isVip
         ?'<img src="./VIP.png" class="bday-upcoming-vip-img" alt="VIP">'

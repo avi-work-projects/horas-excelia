@@ -245,8 +245,8 @@
 ### js/events-carousel.js  _(60 líneas)_
 **Funciones:** bindEvCarouselDrag:2 · preview:6 · position:15 · clear:20 · finish:24
 
-### js/events-detail.js  _(639 líneas)_
-**Funciones:** openEvDeleteSheet:7 · closeEvDeleteSheet:37 · evDetailTitleColor:40 · renderEvDetailAlarm:49 · evDetailDateText:55 · evDetailDayText:56 · renderEvTripCard:58 · renderEvDetail:71 (!153) · fd2:75 · _row:133 · _fila:173 · evDayCarItems:224 · evCarGo:237 · _evCarShow:245 · openEvDayCarousel:253 · closeEvDayCarousel:261 · openEvDetail:268 (!155) · repaintRoutine:302 · repintar:319 · closeEvDetail:423 · renderEvAlarmPanel:426 · fd2:428 · fdLong:434 · openEvAlarm:495 · closeEvAlarm:506 · openBdayAlarmFromEvents:515 · bindEvAlarmEvents:520 (!119) · _syncPre:544 · fmtD:570
+### js/events-detail.js  _(641 líneas)_
+**Funciones:** openEvDeleteSheet:7 · closeEvDeleteSheet:37 · evDetailTitleColor:40 · renderEvDetailAlarm:49 · evDetailDateText:55 · evDetailDayText:56 · renderEvTripCard:58 · renderEvDetail:71 (!153) · fd2:75 · _row:133 · _fila:173 · evDayCarItems:224 · evCarGo:237 · _evCarShow:245 · openEvDayCarousel:253 · closeEvDayCarousel:261 · openEvDetail:268 (!155) · repaintRoutine:302 · repintar:319 · closeEvDetail:423 · renderEvAlarmPanel:426 · fd2:428 · fdLong:434 · openEvAlarm:495 · closeEvAlarm:506 · openBdayAlarmFromEvents:515 · bindEvAlarmEvents:520 (!121) · _syncPre:544 · fmtD:570
 
 ### js/events-form-controls.js  _(175 líneas)_
 **Funciones:** _evFormEl:2 · _evFormAll:3 · _evFormKind:4 · _evFormColor:5 · _evFormSuggestTitle:9 · _evFormTypeUI:14 · apply:20 · _evFormExtrasAnimate:31 · done:35 · _evFormClearType:48 · _bindEvFormTypes:53 · _bindEvFormCategories:75 · _evFormShapePreviews:94 · _bindEvFormAppearance:97 · _evFormTravelUI:114 · _bindEvFormDetails:120 · _evFormStaysOnCategory:138 · _evFormPickerGroup:142 · _evFormCategoryLabel:145 · _evFormPaintSummary:149 · _evFormStep:158 · _evFormAfterType:164 · _bindEvFormSteps:168
@@ -283,10 +283,10 @@
 
 **Funciones:** evPickerHas:8 · evPickerMoreIcon:9 · evQuickSelection:10 · renderEvQuickPlans:13 · evFormBadge:21 · renderEvPlanFlags:22 · flag:25 · paintEvRomanticSymbols:34 · bindEvPlanFlags:42 · sync:44 · bindEvRomanticField:52 · updateEvQuickPlan:57 · evFormRenderTypes:62 · renderEvPlanOptions:69 · closeEvPlanPicker:76 · evPlanPickerKey:82 · openEvPlanPicker:85 · renderEvCultureFields:123 · bindEvCultureFields:127 · renderEvCulturePick:140 · evCulturePickSync:145 · bindEvCulturePick:151 · evCultureChipSync:167
 
-### js/events-render.js  _(655 líneas)_
-**Estado global:** EV_LIST_TYPES:224
+### js/events-render.js  _(656 líneas)_
+**Estado global:** EV_LIST_TYPES:225
 
-**Funciones:** renderEvListItem:11 · fd2:15 · evUpcomingCompare:45 · renderEvUpcoming:48 (!177) · fd2:55 · renderEvItem:56 · renderEvPanel:107 · occurrenceKey:134 · evListInYear:225 · renderEvByTypes:240 · coincide:260 · renderEvMonthsView:305 · _evWeekLanes:316 · assign:319 · evWeekTravelRow:334 · renderEvWeek:354 (!133) · hexA:358 · renderEvYearHeader:487 · renderEvContent:497 (!158)
+**Funciones:** renderEvListItem:11 · fd2:15 · evUpcomingCompare:45 · renderEvUpcoming:48 (!178) · fd2:55 · renderEvItem:56 · renderEvPanel:108 · occurrenceKey:135 · evListInYear:226 · renderEvByTypes:241 · coincide:261 · renderEvMonthsView:306 · _evWeekLanes:317 · assign:320 · evWeekTravelRow:335 · renderEvWeek:355 (!133) · hexA:359 · renderEvYearHeader:488 · renderEvContent:498 (!158)
 
 ### js/events-routines.js  _(63 líneas)_
 **Funciones:** evActiveRoutines:2 · evRoutineChoice:6 · renderEvRoutineChoices:9 · bindEvRoutineChoices:13 · choose:14 · close:21 · rutPlanFixedSession:27 · openEvRoutineSession:46 · week:49
@@ -301,10 +301,10 @@
 
 **Funciones:** evTaxTitle:3 · renderEvTaxFields:4 · evFormTaxCode:8 · bindEvTaxFields:9 · change:11 · close:18
 
-### js/events.js  _(1007 líneas)_
-**Estado global:** EV_STORAGE_KEY:5 · EV_YEAR:6 · EV_MONTH:7 · EV_LIST_YEAR:8 · EV_LIST_LAST_YEAR:9 · EV_VIEW_STATE:13 · EV_SCROLL_RESET:18 · EV_VIEW:19 · EV_EDIT:20 · EV_EDIT_DS:21 · EV_FORM_CONTAINER:22 · EV_EDIT_MODE:23 · EV_BRIGHT_PAST:24 · EV_ANNUAL_VIEW:25 · EV_ANNUAL_FILTER_HIDDEN:26 · EV_FILTER_GROUPS:35 · EV_FILTER_SHORT:41 · EV_FILTER_COLOR:43 · EV_FILTER_SEP_AFTER:46 · EV_FILTER_CYCLE:47 · EV_PREV_VIEW:65 · EV_QUAD_YEAR:66 · EV_QUAD_MONTH:67 · EV_TO_SUBTAB:68 · EV_TYPES_FILTER:69 · EV_TYPES_PAST:70 · EV_LIST_SORT:71 · EV_LIST_SEARCH:72 · EV_COLORS:73 · EVENTS:74 · EV_ALARM_SK:103 · EV_ALARMS_SET:104 · EV_NO_RUT:208 · EV_MAX_BAR_DIA:264 · EV_MARK_ORDER:372 · EV_MAX_PUNT_DIA:414 · EV_MAX_RUT_DIA:415 · EV_CAL_CORNER_STACK:418 · EV_MAX_VIP_DIA:420 · EV_CAL_VIP_MAX:421 · EV_UP_SHOW_RUT:423 · EV_UP_SHOW_BODA:424 · EV_BAR_Z:476 · EV_COMPARTE_DIA:480 · EV_UNDER_SHIFT:592 · EV_BAR_RANK:660 · EV_HALO_SEQ:661 · EV_HALO_PAD:662 · EV_MNS:853 · EV_CAR:896 · EV_TRANSPORTES:916 · EV_DATE_INDEX:993
+### js/events.js  _(1012 líneas)_
+**Estado global:** EV_STORAGE_KEY:5 · EV_YEAR:6 · EV_MONTH:7 · EV_LIST_YEAR:8 · EV_LIST_LAST_YEAR:9 · EV_VIEW_STATE:13 · EV_SCROLL_RESET:18 · EV_VIEW:19 · EV_EDIT:20 · EV_EDIT_DS:21 · EV_FORM_CONTAINER:22 · EV_EDIT_MODE:23 · EV_BRIGHT_PAST:24 · EV_ANNUAL_VIEW:25 · EV_ANNUAL_FILTER_HIDDEN:26 · EV_FILTER_GROUPS:35 · EV_FILTER_SHORT:41 · EV_FILTER_COLOR:43 · EV_FILTER_SEP_AFTER:46 · EV_FILTER_CYCLE:47 · EV_PREV_VIEW:65 · EV_QUAD_YEAR:66 · EV_QUAD_MONTH:67 · EV_TO_SUBTAB:68 · EV_TYPES_FILTER:69 · EV_TYPES_PAST:70 · EV_LIST_SORT:71 · EV_LIST_SEARCH:72 · EV_COLORS:73 · EVENTS:74 · EV_ALARM_SK:103 · EV_ALARMS_SET:104 · EV_NO_RUT:213 · EV_MAX_BAR_DIA:269 · EV_MARK_ORDER:377 · EV_MAX_PUNT_DIA:419 · EV_MAX_RUT_DIA:420 · EV_CAL_CORNER_STACK:423 · EV_MAX_VIP_DIA:425 · EV_CAL_VIP_MAX:426 · EV_UP_SHOW_RUT:428 · EV_UP_SHOW_BODA:429 · EV_BAR_Z:481 · EV_COMPARTE_DIA:485 · EV_UNDER_SHIFT:597 · EV_BAR_RANK:665 · EV_HALO_SEQ:666 · EV_HALO_PAD:667 · EV_MNS:858 · EV_CAR:901 · EV_TRANSPORTES:921 · EV_DATE_INDEX:998
 
-**Funciones:** evCycleFilters:48 · evFilterGroup:54 · saveEvents:98 · loadEvAlarms:105 · saveEvAlarms:106 · _findBdayByEvId:107 · evAlarmRepeatKey:122 · isEvAlarmSet:128 · setEvAlarmState:135 · evDk:144 · _evClampDate:153 · eventOccursOn:157 · getEventsOn:201 · evSignature:216 · evMergeIncoming:226 · evMergeMsg:251 · _fmtDayEs:263 · evBarLimitExceeded:265 · evDayLimitExceeded:275 · rutDayCount:311 · hasUpcomingEvent:318 · updateEventsBtn:327 · evDefaultShape:341 · evMarkerHtml:350 · evMorePlusHtml:366 · evMarkPriority:373 · evBodaMinutes:381 · evSortMarks:392 · ev0:393 · evAnnualXsHtml:425 · vipStarSvgHtml:435 · vipIconHtml:444 · evIsoDate:450 · _isVipBdayTooFar:451 · evUpcomingMarkHtml:458 · _evRowOcc:477 · evComparteDia:481 · _evSoloSeRozan:486 · _evTrozosSeRozan:497 · _evAssignRow:505 · evBarTravelTimes:519 · _evMarcarMitades:524 · _evMitadesStyle:544 · evBarZ:551 · evItemZ:554 · _evBarSegments:558 · _evBarBand:584 · _evItemExtent:593 · _evBarSegmentStyle:597 · _evBarExtent:602 · _evRoundedOutline:613 · near:622 · _evBarMutedColor:642 · _evBarPast:647 · _evBarEvDays:669 · _evBarHaloSame:670 · _evBarHaloRects:675 · _evBarHaloHtml:703 · _evBarNextToSame:715 · _evBarOverThicker:716 · _evSteppedBar:724 · wholeX:739 · position:765 · _evMonthBarTitle:796 · width:806 · _evMonthBarTitleRepeats:826 · _evAnnualCtx:856 · visible:857 · _evLoadPuentes:875 · _evScheduleRemove:903 · _evCancelRemove:904 · evTransportIconHtml:923 · evStartTime:927 · evCompareTime:933 · evEndTime:934 · evTimeLabel:941 · evTramos:948 · evTramoTexto:959 · evMinutosDe:967 · _positionEvBright:977 · withEventDateIndex:994
+**Funciones:** evCycleFilters:48 · evFilterGroup:54 · saveEvents:98 · loadEvAlarms:105 · saveEvAlarms:106 · _findBdayByEvId:107 · evAlarmRepeatKey:122 · isEvAlarmSet:128 · evAlarmNote:136 · setEvAlarmState:140 · evDk:149 · _evClampDate:158 · eventOccursOn:162 · getEventsOn:206 · evSignature:221 · evMergeIncoming:231 · evMergeMsg:256 · _fmtDayEs:268 · evBarLimitExceeded:270 · evDayLimitExceeded:280 · rutDayCount:316 · hasUpcomingEvent:323 · updateEventsBtn:332 · evDefaultShape:346 · evMarkerHtml:355 · evMorePlusHtml:371 · evMarkPriority:378 · evBodaMinutes:386 · evSortMarks:397 · ev0:398 · evAnnualXsHtml:430 · vipStarSvgHtml:440 · vipIconHtml:449 · evIsoDate:455 · _isVipBdayTooFar:456 · evUpcomingMarkHtml:463 · _evRowOcc:482 · evComparteDia:486 · _evSoloSeRozan:491 · _evTrozosSeRozan:502 · _evAssignRow:510 · evBarTravelTimes:524 · _evMarcarMitades:529 · _evMitadesStyle:549 · evBarZ:556 · evItemZ:559 · _evBarSegments:563 · _evBarBand:589 · _evItemExtent:598 · _evBarSegmentStyle:602 · _evBarExtent:607 · _evRoundedOutline:618 · near:627 · _evBarMutedColor:647 · _evBarPast:652 · _evBarEvDays:674 · _evBarHaloSame:675 · _evBarHaloRects:680 · _evBarHaloHtml:708 · _evBarNextToSame:720 · _evBarOverThicker:721 · _evSteppedBar:729 · wholeX:744 · position:770 · _evMonthBarTitle:801 · width:811 · _evMonthBarTitleRepeats:831 · _evAnnualCtx:861 · visible:862 · _evLoadPuentes:880 · _evScheduleRemove:908 · _evCancelRemove:909 · evTransportIconHtml:928 · evStartTime:932 · evCompareTime:938 · evEndTime:939 · evTimeLabel:946 · evTramos:953 · evTramoTexto:964 · evMinutosDe:972 · _positionEvBright:982 · withEventDateIndex:999
 
 ### js/export-files.js  _(91 líneas)_
 **Estado global:** EXPORT_DIRECTORY:3 · EXPORT_DIRECTORY_LABEL:4 · EXPORT_DIRECTORY_READY:5 · EXPORT_NAME_LAST:6
@@ -757,7 +757,7 @@
 **Rangos por prefijo de clase:**
 .color-row:140-144 · .dp-actions:266-267 · .dp-counter:253-254 · .dp-day:261-265 · .dp-days:260-260 · .dp-grid:255-255 · .dp-handle:248-248 · .dp-hdr:249-249 · .dp-mhdr:258-259 · .dp-mname:257-257 · .dp-month:256-256 · .dp-overlay:243-247 · .dp-sheet:245-246 · .dp-title:250-250 · .dp-yearnav:251-252 · .ev-ann:297-343 · .ev-annual:28-366 · .ev-bar:456-457 · .ev-barsize:216-225 · .ev-category:117-136 · .ev-chip:352-352 · .ev-color:130-160 · .ev-cont:491-492 · .ev-culture:400-408 · .ev-dates:238-240 · .ev-detail:162-375 · .ev-edit:288-294 · .ev-filter:346-367 · .ev-hora:32-32 · .ev-io:295-295 · .ev-management:206-424 · .ev-monitoring:465-470 · .ev-month:474-494 · .ev-otros:214-214 · .ev-picker:422-422 · .ev-plan:371-428 · .ev-quad:285-285 · .ev-quick:430-444 · .ev-romantic:384-389 · .ev-sep:65-65 · .ev-shape:226-233 · .ev-tax:437-449 · .ev-title:460-460 · .ev-transport:49-49 · .ev-type:109-448 · .ev-up:17-30 · .ev-upcoming:15-64 · .ev-vd:341-341 · .ev-viaje:34-48 · .ev-wk:52-107 · .monitoring-week:471-471 · .sy-body:70-326 · .sy-pe:7-11 · .sy-puente:2-13 · .sy-year:476-476
 
-### css/source/navigation-alarms.css  _(151 líneas)_
+### css/source/navigation-alarms.css  _(160 líneas)_
 
 **Secciones:**
 
@@ -777,12 +777,12 @@
 - Feat 4: Nav-bar emoji alignment:103
 - Birthday detail / form overlays:113
 - v650: alarma de eventos con la misma hoja que la de cumpleaños, en el verde del calendario.:123
-- v650: lápiz naranja (sin texto) a la derecha de la ficha; Crear Alarma a todo el ancho.:139
-- El interruptor encendido en el color de la hoja (dentro de Calendario lo pisaba la regla general de casillas).:145
-- v650: configurada = campana rellena de amarillo vivo con borde negro suave (Ángel, 14/12/2026).:148
+- v650: lápiz naranja (sin texto) a la derecha de la ficha; Crear Alarma a todo el ancho.:138
+- El interruptor encendido en el color de la hoja (dentro de Calendario lo pisaba la regla general de casillas).:144
+- Sin configurar en listas: campana tachada tenue.:151
 
 **Rangos por prefijo de clase:**
-.bd-alarm:26-95 · .bd-detail:114-121 · .bda-body:66-66 · .bda-card:67-71 · .bda-edit:142-143 · .bda-foot:85-133 · .bda-head:64-130 · .bda-ic:77-77 · .bda-info:125-141 · .bda-lbl:74-132 · .bda-lbl2:78-79 · .bda-row:72-73 · .bda-seg:82-84 · .bda-vip:76-76 · .bday-hdr:6-6 · .bday-upcoming:24-24 · .bday-vip:23-23 · .ev-alarm:49-55 · .ev-hdr:7-7 · .ev-upcoming:29-32 · .macro-section:98-99 · .macro-url:100-102 · .nav-bar:3-112 · .overlay-nav:2-4 · .pick-field:61-61 · .sy-puente:14-21 · .sy-tab:9-12
+.bd-alarm:26-95 · .bd-detail:114-121 · .bda-body:66-66 · .bda-card:67-71 · .bda-edit:141-142 · .bda-foot:85-132 · .bda-head:64-130 · .bda-ic:77-77 · .bda-info:125-140 · .bda-lbl:74-131 · .bda-lbl2:78-79 · .bda-row:72-73 · .bda-seg:82-84 · .bda-vip:76-76 · .bday-hdr:6-6 · .bday-upcoming:24-24 · .bday-vip:23-23 · .ev-alarm:49-55 · .ev-detail:155-156 · .ev-hdr:7-7 · .ev-upcoming:29-158 · .macro-section:98-99 · .macro-url:100-102 · .nav-bar:3-112 · .overlay-nav:2-4 · .pick-field:61-61 · .sy-puente:14-21 · .sy-tab:9-12
 
 ### css/source/event-panels.css  _(518 líneas)_
 

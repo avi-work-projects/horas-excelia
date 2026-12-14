@@ -511,7 +511,7 @@
 #evAlarmOv .bell-icon{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;margin-right:.35em}
 #evAlarmOv .bd-alarm-marker-bell .bell-icon{width:20px;height:20px;margin:0;color:var(--text-muted)}
 /* Estado: sin configurar, gris y tachada; configurada, rellena en amarillo con una transición suave. */
-#evAlarmOv .bd-alarm-marker-bell .bell-on{color:var(--c-yellow);animation:ev-bell-on .45s ease-out}
+#evAlarmOv .bd-alarm-marker-bell .bell-on{animation:ev-bell-on .45s ease-out}
 @keyframes ev-bell-on{from{color:var(--text-muted);transform:scale(.85)}to{color:var(--c-yellow);transform:none}}
 @media(prefers-reduced-motion:reduce){#evAlarmOv .bd-alarm-marker-bell .bell-on{animation:none}}
 #evAlarmOv .bd-alarm-title{display:flex;align-items:center;justify-content:center}

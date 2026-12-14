@@ -48,8 +48,8 @@ function evDetailTitleColor(ev){
 }
 function renderEvDetailAlarm(ev,ds){
   if(!evDetailAlarmDate(ev,ds))return '';
-  return '<button class="ev-detail-alarm" id="evDAlarm" aria-label="Configurar alarma"><span class="ev-detail-alarm-icon" aria-hidden="true">🔔</span>'
-    +'<span class="ev-detail-alarm-copy"><strong>Alarma</strong><small>'+(isEvAlarmSet(ev.id)?'Marcada como configurada':'Sin configurar')+'</small></span>'
+  return '<button class="ev-detail-alarm" id="evDAlarm" aria-label="Configurar alarma"><span class="ev-detail-alarm-icon" aria-hidden="true">'+bellIconHtml(isEvAlarmSet(ev.id)?'on':'off')+'</span>'
+    +'<span class="ev-detail-alarm-copy"><strong>Alarma</strong><small>'+(isEvAlarmSet(ev.id)?'Activada'+(evAlarmNote(ev.id)?' · '+escHtml(evAlarmNote(ev.id)):''):'Sin configurar')+'</small></span>'
     +'<span class="ev-detail-alarm-action">Configurar</span></button>';
 }
 function evDetailDateText(ds){var d=new Date(ds+'T00:00:00');return d.getDate()+' '+MN_SHORT[d.getMonth()].toLowerCase()+' '+d.getFullYear();}
@@ -200,8 +200,8 @@ function renderEvDetail(ev,fromSummary,car,occurrenceDs){
   /* Misma fila de alarma que el resto de eventos (antes, un botón azul que se
      estiraba hasta llenar la ficha del día). */
   var _bdAl=isBirthday&&_findBdayByEvId(ev.id);
-  if(_bdAl&&bdayCanSetAlarm(_bdAl))h+='<button class="ev-detail-alarm" id="evDBdayAlarm" aria-label="Configurar alarma de cumpleaños"><span class="ev-detail-alarm-icon" aria-hidden="true">🔔</span>'
-    +'<span class="ev-detail-alarm-copy"><strong>Alarma de cumpleaños</strong><small>'+(isBdayAlarmSet(_bdAl)?'Alarma creada':'Sin alarma')+'</small></span>'
+  if(_bdAl&&bdayCanSetAlarm(_bdAl))h+='<button class="ev-detail-alarm" id="evDBdayAlarm" aria-label="Configurar alarma de cumpleaños"><span class="ev-detail-alarm-icon" aria-hidden="true">'+bellIconHtml(isBdayAlarmSet(_bdAl)?'on':'off')+'</span>'
+    +'<span class="ev-detail-alarm-copy"><strong>Alarma de cumpleaños</strong><small>'+(isBdayAlarmSet(_bdAl)?'Activada':'Sin configurar')+'</small></span>'
     +'<span class="ev-detail-alarm-action">Configurar</span></button>';
   if(car)h+='</div></div>';
   h+='<div class="ev-detail-actions">';
@@ -434,7 +434,7 @@ function renderEvAlarmPanel(ev,firstDate){
   var fdLong=function(d){return d.getDate()+' de '+MN[d.getMonth()].toLowerCase();};
   var h='<div class="ev-alarm-overlay" id="evAlarmOv"><div class="bd-alarm-sheet bda-sheet">';
   h+='<div class="bd-alarm-handle"></div>';
-  h+='<header class="bd-panel-header panel-header-centered bda-head"><button class="sy-back" id="evAlarmClose" aria-label="Volver">&#8592;</button><h2>'+bellIconHtml('plain')+'Alarma de Evento</h2><span></span></header>';
+  h+='<header class="bd-panel-header panel-header-centered bda-head"><button class="sy-back" id="evAlarmClose" aria-label="Volver">&#8592;</button><h2>'+bellIconHtml('on')+'Alarma de Evento</h2><span></span></header>';
   h+='<div class="bda-body">';
   var note=ev.note&&ev.note.trim()?escHtml(ev.note):'<span style="opacity:.45;font-style:italic">Sin descripci\u00f3n</span>';
   var _ac=getEvDisplayColor(ev);
@@ -624,7 +624,9 @@ function bindEvAlarmEvents(ev,firstDate){
       return requestMacroAlarm(url).then(function(){addAlarm({type:'event',label:msg,hour:a.h,minute:a.m,days:_dow?[_dow]:null,targetDate:fmtD(_f)});});
     });
     Promise.all(requests).then(function(){
-      setEvAlarmState(ev.id,true);
+      /* v651: se guarda la antelación para mostrar «Activada · 30 min antes». */
+      var _note=alarmas.length>1?alarmas.length+' alarmas':(alarmas[0].suf?alarmas[0].suf.replace(/^ \(|\)$/g,''):'a las '+String(alarmas[0].h).padStart(2,'0')+':'+String(alarmas[0].m).padStart(2,'0'));
+      setEvAlarmState(ev.id,true,_note);
       showToast('Solicitud'+(alarmas.length>1?'es':'')+' enviada'+(alarmas.length>1?'s':'')+' a MacroDroid. Comprueba el reloj.','success');
       if(createBtn.isConnected){closeEvAlarm();setTimeout(refreshEvents,320);}
     }).catch(function(){showToast('Entrega sin confirmar. Comprueba el reloj antes de repetir.','error');})

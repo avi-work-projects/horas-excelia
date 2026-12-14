@@ -1903,7 +1903,6 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .bda-head h2{display:flex;align-items:center;justify-content:center;gap:6px}
 .bda-head h2 .bell-icon{width:18px;height:18px;flex:none}
 .bda-lbl .bd-alarm-marker-bell .bell-icon{width:20px;height:20px;display:block;color:var(--text-muted)}
-.bda-lbl .bd-alarm-marker-bell .bell-on{color:var(--c-yellow)}
 .bda-foot .ev-btn .bell-icon{width:18px;height:18px;flex:none}
 #evAlarmOv .ev-alarm-pre{display:flex;flex-direction:column;gap:6px}
 #evAlarmOv .ev-alarm-pre-t{font:500 .74rem var(--font);color:var(--text-muted)}
@@ -1919,9 +1918,19 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 /* El interruptor encendido en el color de la hoja (dentro de Calendario lo pisaba la regla general de casillas). */
 #evAlarmOv input[type="checkbox"].boda-switch:checked{background:var(--bt)!important}
 #bdAlarmOv .bda-foot .bda-create,#evAlarmOv .bda-foot .bda-create{flex:1}
-/* v650: configurada = campana rellena de amarillo vivo con borde negro suave (Ángel, 14/12/2026). */
-:is(#bdAlarmOv,#evAlarmOv) .bda-lbl .bd-alarm-marker-bell .bell-on{color:#2b2b2b;stroke-width:1.5}
-:is(#bdAlarmOv,#evAlarmOv) .bda-lbl .bd-alarm-marker-bell .bell-on path:first-child{fill:#ffd21f;fill-opacity:1}
+/* v651: alarma configurada = campana rellena de amarillo vivo con borde negro suave, en TODA la app
+   (hojas de alarma, fichas, Próximos, cumpleaños, Recordatorios y título del panel de alarma). */
+svg.bell-icon.bell-on{color:#2b2b2b!important;stroke-width:1.5;opacity:1}
+svg.bell-icon.bell-on path:first-child{fill:#ffd21f;fill-opacity:1}
+/* Sin configurar en listas: campana tachada tenue. */
+.ev-upcoming-bell{display:inline-grid;place-items:center}
+.ev-upcoming-bell svg{width:1.45em;height:1.45em;display:block}
+.ev-upcoming-bell:not(.set) svg{color:var(--text-dim);opacity:.55}
+.ev-detail-alarm-icon svg{width:24px;height:24px;display:block}
+.ev-detail-alarm-icon .bell-off{color:var(--text-muted)}
+
+.ev-upcoming-bell{opacity:1}
+#evAlarmOv .bda-head h2 .bell-icon{width:18px;height:18px;margin:0;vertical-align:0}
 
 /* Fuente: css/source/event-panels.css */
 /* ── EVENTS ── */
@@ -2437,7 +2446,7 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 #evAlarmOv .bell-icon{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;margin-right:.35em}
 #evAlarmOv .bd-alarm-marker-bell .bell-icon{width:20px;height:20px;margin:0;color:var(--text-muted)}
 /* Estado: sin configurar, gris y tachada; configurada, rellena en amarillo con una transición suave. */
-#evAlarmOv .bd-alarm-marker-bell .bell-on{color:var(--c-yellow);animation:ev-bell-on .45s ease-out}
+#evAlarmOv .bd-alarm-marker-bell .bell-on{animation:ev-bell-on .45s ease-out}
 @keyframes ev-bell-on{from{color:var(--text-muted);transform:scale(.85)}to{color:var(--c-yellow);transform:none}}
 @media(prefers-reduced-motion:reduce){#evAlarmOv .bd-alarm-marker-bell .bell-on{animation:none}}
 #evAlarmOv .bd-alarm-title{display:flex;align-items:center;justify-content:center}

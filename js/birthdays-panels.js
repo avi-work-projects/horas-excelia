@@ -18,7 +18,7 @@ function renderBdayDetail(b){
   h+=renderBdayPersonGroups(b);
   if(hasAlarm){
     var alarmOn=isBdayAlarmSet(b);
-    h+='<section class="bday-detail-alarm" aria-label="Alarma"><div class="bday-alarm-row'+(alarmOn?' on':'')+'"><span class="ev-upcoming-bell'+(alarmOn?' set':'')+'" aria-hidden="true">&#128276;</span><span class="bday-detail-alarm-copy"><strong>Alarma</strong> · '+(alarmOn?'Configurada':'Sin configurar')+'</span><button class="ev-btn" id="bdDAlarm">Configurar</button></div></section>';
+    h+='<section class="bday-detail-alarm" aria-label="Alarma"><div class="bday-alarm-row'+(alarmOn?' on':'')+'"><span class="ev-upcoming-bell'+(alarmOn?' set':'')+'" aria-hidden="true">'+bellIconHtml(alarmOn?'on':'off')+'</span><span class="bday-detail-alarm-copy"><strong>Alarma</strong> · '+(alarmOn?'Configurada':'Sin configurar')+'</span><button class="ev-btn" id="bdDAlarm">Configurar</button></div></section>';
   }
   h+='</div>';
   h+='<footer class="bd-panel-footer ev-detail-actions"><button class="action-edit action-edit-text ev-btn ev-edit-orange" id="bdDEdit">'+editPencilHtml()+' Editar</button><button class="ev-btn danger" id="bdDDel">Eliminar</button></footer>';
@@ -46,7 +46,7 @@ function renderBdayAlarmPanel(b){
   var hasCount=!isToday&&b.vip;
   var h='<div class="bd-alarm-overlay" id="bdAlarmOv"><div class="bd-alarm-sheet bda-sheet">';
   h+='<div class="bd-alarm-handle"></div>';
-  h+='<header class="bd-panel-header panel-header-centered bda-head"><button class="sy-back" id="bdAlarmClose" aria-label="Volver">&#8592;</button><h2>'+bellIconHtml('plain')+'Alarma de Cumpleaños</h2><span></span></header>';
+  h+='<header class="bd-panel-header panel-header-centered bda-head"><button class="sy-back" id="bdAlarmClose" aria-label="Volver">&#8592;</button><h2>'+bellIconHtml('on')+'Alarma de Cumpleaños</h2><span></span></header>';
   h+='<div class="bda-body">';
   /* v650: ficha de arriba como la de la alarma de eventos (una tarjeta tintada con nombre y fecha). */
   h+='<div class="bd-alarm-info bda-info"><div class="bda-info-txt"><div class="bd-alarm-name">'+(b.vip?'<img src="./VIP.png" class="bday-vip-img" alt="VIP">':'')+bdName(b.name)+'</div>';

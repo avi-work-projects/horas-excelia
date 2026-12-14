@@ -94,7 +94,8 @@ function renderEvUpcoming(){
     }
     s+='</div>';
     s+='<div class="ev-upcoming-right">';
-    if(_isVip||evAlarmOptions(ev,evIsoDate(item.firstDate)).length)s+='<span class="ev-upcoming-bell'+(_bellSet?' set':'')+'">&#128276;</span>';
+    /* v651: la campana sale siempre; tachada y gris mientras no haya alarma activada. */
+    s+='<span class="ev-upcoming-bell'+(_bellSet?' set':'')+'" aria-hidden="true">'+bellIconHtml(_bellSet?'on':'off')+'</span>';
     s+='<div class="'+lblCls+'">'+lbl+'</div>';
     s+='</div>';
     s+='</div>';

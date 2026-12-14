@@ -160,6 +160,14 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   con otro al encajar (`.ev-cont-unout`, `.ev-month-arrive`). Si al encajar solo se ve el mes nuevo, el
   título ya lo nombra.
 
+## Revisión del 14/12/2026, sexta parte (v651)
+
+- Campana única: `bellIconHtml` en todos los sitios (fichas del día, Próximos, cumpleaños, Recordatorios,
+  títulos de las hojas y del panel de alarma). Configurada = relleno amarillo #ffd21f y borde negro suave
+  (`svg.bell-icon.bell-on`); sin configurar = tachada en gris. En Próximos sale siempre, más grande.
+- Alarma de evento: se guarda la antelación (`{note:'30 min antes'}` en lugar de `true`, compatible) y la
+  ficha dice «Activada · 30 min antes».
+
 ## Revisión del 14/12/2026, quinta parte (v650)
 
 - Alarma de cumpleaños y alarma de evento comparten hoja (clases `bda-*` en `navigation-alarms.css`, tono

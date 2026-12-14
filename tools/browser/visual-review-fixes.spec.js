@@ -14,7 +14,7 @@ test('alarma iniciada: sin acceso; panel abierto: no envía ni guarda al vencer'
   EVENTS=[{id:'clock-test',kind:'puntual',type:'Otros',title:'Cita',start:'2026-08-21',end:'2026-08-21',time:'10:01',color:'#537b78'}];
   openEvDetail(EVENTS[0],null,null,'2026-08-21');
  });
- await expect(page.locator('#evDAlarm')).toContainText('Alarma');await expect(page.locator('#evDAlarm')).toContainText('🔔');
+ await expect(page.locator('#evDAlarm')).toContainText('Alarma');await expect(page.locator('#evDAlarm .bell-icon')).toBeVisible();
  await page.locator('#evDAlarm').click();await expect(page.locator('#evAlarmOv')).toBeVisible();
  await page.clock.setFixedTime(new Date('2026-08-21T10:02:00'));
  await page.locator('#evAlarmCreate').click();await expect(page.locator('.toast')).toContainText('ya ha empezado');
