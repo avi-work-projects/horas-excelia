@@ -54,13 +54,13 @@
 .ev-alarm-info:active{filter:brightness(1.2)}
 .ev-alarm-note{font-size:.75rem;color:var(--text-muted);margin-top:6px;line-height:1.4}
 .bd-alarm-name{font-size:1rem;font-weight:700;margin-bottom:3px}
-.bd-alarm-date{font-size:.75rem;color:var(--text-muted);font-family:var(--mono)}
+.bd-alarm-date{font:500 .78rem var(--font);color:var(--text-muted)}
 .bd-alarm-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--radius-sm);background:var(--surface2);border:1px solid var(--border);margin-bottom:8px}
 .bd-alarm-row-lbl{font-size:.72rem;color:var(--text-muted);flex:1}
 /* v598: hora de cada alarma como campo de elegir (.pick-field), ancho justo para «23:57». */
 .pick-field.bd-alarm-time{width:124px;flex:none}
 /* Alarma de cumpleaños (v599): fichas blancas en el tono de cumpleaños, como Editar clase/pareja. */
-#bdAlarmOv{--bt:var(--birthday-tone);--form-tone:var(--bt);--form-line:color-mix(in srgb,var(--bt) 28%,var(--border));--form-soft:color-mix(in srgb,var(--bt) 9%,var(--surface))}
+#bdAlarmOv,#evAlarmOv{--bt:var(--birthday-tone);--form-tone:var(--bt);--form-line:color-mix(in srgb,var(--bt) 28%,var(--border));--form-soft:color-mix(in srgb,var(--bt) 9%,var(--surface))}
 .bda-head{margin-bottom:12px}
 .bda-head h2{margin:0;font-size:.95rem}
 .bda-body{display:flex;flex-direction:column;gap:12px}
@@ -78,14 +78,15 @@
 .bda-lbl2{display:flex;flex-direction:column;gap:2px;font:600 .86rem var(--font);color:var(--text)}
 .bda-lbl2 small{font:500 .72rem var(--font);color:var(--text-muted)}
 /* Más específico que «#eventsOverlay input[type=checkbox]{color:inherit}», que pinta lo marcado con currentColor. */
-#bdAlarmOv.bd-alarm-overlay input.boda-switch{--switch-on:var(--bt);color:var(--bt)}
+#bdAlarmOv.bd-alarm-overlay input.boda-switch,#evAlarmOv input.boda-switch{--switch-on:var(--bt);color:var(--bt)}
 .bda-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .bda-seg .bd-alarm-count-btn{min-height:40px;border:1px solid var(--form-line);border-radius:10px;background:var(--surface);color:var(--text-muted);font:600 .84rem var(--font);cursor:pointer}
 .bda-seg .bd-alarm-count-btn.active{background:var(--form-soft);border-color:var(--bt);color:var(--bt);box-shadow:inset 0 0 0 .5px var(--bt)}
 .bda-foot{display:flex;gap:8px;margin-top:16px}
 .bda-foot .ev-btn{flex:1;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-#bdAlarmOv .bda-foot .bda-create{flex:1.4;background:var(--bt);color:#fff}
+#bdAlarmOv .bda-foot .bda-create,#evAlarmOv .bda-foot .bda-create{flex:1.4;background:var(--bt);color:#fff;border-color:var(--bt)}
 [data-theme="dark"] #bdAlarmOv .bda-foot .bda-create{color:#2a1420}
+[data-theme="dark"] #evAlarmOv .bda-foot .bda-create{color:#10200f}
 .bd-alarm-set-badge{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:var(--radius-sm);background:rgba(90,224,136,.1);border:1px solid rgba(90,224,136,.3);color:var(--sent-text);font-size:.8rem;font-weight:600;margin-bottom:8px}
 .bd-alarm-unmark-btn{background:var(--sent);border:1px solid var(--sent-border);border-radius:8px;padding:5px 12px;font-size:.72rem;color:var(--sent-text);cursor:pointer;margin-left:auto;flex-shrink:0;font-weight:600}
 /* ── 3-ZONE ALARM MARKER ── */
@@ -118,3 +119,32 @@
 .bd-detail-name{font-size:1.15rem;font-weight:700;margin-bottom:4px}
 .bd-detail-date{font-family:var(--mono);font-size:.82rem;color:var(--text-muted);margin-bottom:6px}
 .bd-detail-lbl{font-size:.9rem;font-weight:600;padding:6px 14px;border-radius:16px;display:inline-block;margin-top:4px}
+
+/* v650: alarma de eventos con la misma hoja que la de cumpleaños, en el verde del calendario. */
+#evAlarmOv{--bt:#65a367}
+.bda-info{margin:0}
+#bdAlarmOv .bda-info{border-color:var(--form-line);background:var(--form-soft)}
+#bdAlarmOv .bda-info .bd-alarm-name{display:flex;align-items:center;gap:8px;color:var(--bt)}
+#bdAlarmOv .bda-info .bday-vip-img{height:22px}
+.bda-head h2{display:flex;align-items:center;justify-content:center;gap:6px}
+.bda-head h2 .bell-icon{width:18px;height:18px;flex:none}
+.bda-lbl .bd-alarm-marker-bell .bell-icon{width:20px;height:20px;display:block;color:var(--text-muted)}
+.bda-lbl .bd-alarm-marker-bell .bell-on{color:var(--c-yellow)}
+.bda-foot .ev-btn .bell-icon{width:18px;height:18px;flex:none}
+#evAlarmOv .ev-alarm-pre{display:flex;flex-direction:column;gap:6px}
+#evAlarmOv .ev-alarm-pre-t{font:500 .74rem var(--font);color:var(--text-muted)}
+#evAlarmOv .ev-alarm-pre-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;border:1px solid var(--form-line);border-radius:10px;background:var(--surface);color:var(--text-muted);font:600 .84rem var(--font);cursor:pointer}
+#evAlarmOv .ev-alarm-pre-btn span{font:500 .72rem var(--font);opacity:.85}
+#evAlarmOv .ev-alarm-pre-btn.on{background:var(--form-soft);border-color:var(--bt);color:var(--bt);box-shadow:inset 0 0 0 .5px var(--bt)}
+/* v650: lápiz naranja (sin texto) a la derecha de la ficha; Crear Alarma a todo el ancho. */
+.bda-info{display:flex;align-items:center;gap:10px}
+.bda-info-txt{flex:1;min-width:0}
+.bda-edit{display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border:1px solid;border-radius:10px;cursor:pointer}
+.bda-edit .edit-pencil{width:18px;height:18px}
+#bdAlarmOv .bda-edit,#evAlarmOv .bda-edit{background:var(--surface)!important}
+/* El interruptor encendido en el color de la hoja (dentro de Calendario lo pisaba la regla general de casillas). */
+#evAlarmOv input[type="checkbox"].boda-switch:checked{background:var(--bt)!important}
+#bdAlarmOv .bda-foot .bda-create,#evAlarmOv .bda-foot .bda-create{flex:1}
+/* v650: configurada = campana rellena de amarillo vivo con borde negro suave (Ángel, 14/12/2026). */
+:is(#bdAlarmOv,#evAlarmOv) .bda-lbl .bd-alarm-marker-bell .bell-on{color:#2b2b2b;stroke-width:1.5}
+:is(#bdAlarmOv,#evAlarmOv) .bda-lbl .bd-alarm-marker-bell .bell-on path:first-child{fill:#ffd21f;fill-opacity:1}

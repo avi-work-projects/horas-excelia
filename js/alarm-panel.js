@@ -43,8 +43,8 @@ function initAlarmPanel(prepare){
 }
 
 /* «Dentro de…» (v621): el panel cambia a dos ruedas de duración, 0–24 h y
-   0–59 min, que dan la vuelta sin fin. Al cruzar de 59 a 00 los minutos suman
-   o restan una hora, como en las ruedas de la hora. Empieza en 0 h 30 min. */
+   0–59 min, que dan la vuelta sin fin, cada una por su cuenta (v650: los minutos ya
+   no suman ni restan horas al cruzar de 59 a 00). Empieza en 0 h 30 min. */
 var ALARM_IN_CYCLES=5,ALARM_IN_MAX=24*60;
 function alarmLoopDrum(drum,count,value,onWrap){
   var html='<div style="height:44px"></div>';
@@ -117,7 +117,8 @@ function openAlarmIn(){
   panel.classList.add('alarm-in-mode');view.hidden=false;panel.scrollTop=0;
   var hour=document.getElementById('drumInHour'),min=document.getElementById('drumInMin');
   alarmLoopDrum(hour,25,0,null);
-  alarmLoopDrum(min,60,30,function(turns){alarmLoopMove(hour,alarmLoopIndex(hour)+turns);});
+  /* v650: horas y minutos giran cada uno por su cuenta; pasar de 59 a 00 no cambia la hora (Ángel, 14/12/2026). */
+  alarmLoopDrum(min,60,30,null);
   positionAlarmPanel();min.focus({preventScroll:true});
 }
 function closeAlarmIn(){

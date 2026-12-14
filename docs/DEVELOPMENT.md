@@ -160,6 +160,15 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   con otro al encajar (`.ev-cont-unout`, `.ev-month-arrive`). Si al encajar solo se ve el mes nuevo, el
   título ya lo nombra.
 
+## Revisión del 14/12/2026, quinta parte (v650)
+
+- Alarma de cumpleaños y alarma de evento comparten hoja (clases `bda-*` en `navigation-alarms.css`, tono
+  `--bt`: rosa de cumpleaños, verde #65a367 en eventos): título con campana de línea, ficha tintada arriba
+  con nombre y «26 de agosto · en 5 días» y el lápiz naranja sin texto (fondo blanco) a su derecha, cajas
+  con filas, conmutador de dos partes y Crear Alarma a todo el ancho en el pie.
+- Marcada como configurada: campana rellena de amarillo (#ffd21f) con borde negro suave.
+- Dentro de: las ruedas de horas y minutos giran por separado; 59 → 00 ya no cambia la hora.
+
 ## Revisión del 14/12/2026, cuarta parte (v649)
 
 - Selector TEMPORAL del color de Economía al final del menú ⋯ (`js/econ-tone.js`, clave local

@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v649 — Prueba de color de Economía, Gas y Electricidad';
+var APP_VERSION = 'v650 — Alarmas unificadas y Dentro de con ruedas independientes';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

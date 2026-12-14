@@ -6,10 +6,10 @@
 
 ## JavaScript
 
-### js/alarm-panel.js  _(128 líneas)_
+### js/alarm-panel.js  _(129 líneas)_
 **Estado global:** ALARM_PANEL_ANCHOR:3 · ALARM_PANEL_BACK:4 · ALARM_PANEL_PREPARE:5 · ALARM_IN_CYCLES:48
 
-**Funciones:** closeAlarmPanel:7 · positionAlarmPanel:18 · toggleAlarmPanel:21 · initAlarmPanel:32 · alarmLoopDrum:49 · alarmLoopIndex:76 · alarmLoopValue:77 · alarmLoopMark:78 · alarmLoopMove:83 · alarmLoopRecenter:86 · alarmInMinutes:94 · alarmInTarget:100 · alarmInRefresh:105 · openAlarmIn:114 · closeAlarmIn:123
+**Funciones:** closeAlarmPanel:7 · positionAlarmPanel:18 · toggleAlarmPanel:21 · initAlarmPanel:32 · alarmLoopDrum:49 · alarmLoopIndex:76 · alarmLoopValue:77 · alarmLoopMark:78 · alarmLoopMove:83 · alarmLoopRecenter:86 · alarmInMinutes:94 · alarmInTarget:100 · alarmInRefresh:105 · openAlarmIn:114 · closeAlarmIn:124
 
 ### js/alarms.js  _(61 líneas)_
 **Estado global:** ALARMS_SK:8 · ALARM_REQUESTS:9 · ALARMS:10
@@ -24,8 +24,8 @@
 
 **Funciones:** bdayNormalizeGroup:7 · bdayGroups:14 · bdayGroupCatalog:15 · bdayGroupHue:17 · bdayGroupTags:18 · bdayGroupMatch:19 · bdayGroupChips:20 · renderBdayGroupTools:21 · bdayGroupFilterLabel:29 · renderBdayGroupPickerFields:30 · renderBdayGroupFields:31 · renderBdayPersonGroups:32 · bindBdayCategoryButton:33 · openBdayCategoryPicker:37 · close:38 · bdayReadGroupFields:45 · updateBdayGroupStatus:46 · bindBdayGroupTools:57 · bdaySaveGroupDraft:64 · cancelBdayGroupEdit:70 · openBdayGroupEdit:71 · close:72 · bindBdayGroupEdit:81 · toggleBdayGroupPerson:89
 
-### js/birthdays-panels.js  _(323 líneas)_
-**Funciones:** bdaySwitchPanel:1 · renderBdayNameVip:6 · updateBdayNameVip:7 · renderBdayVipToggle:8 · renderBdayDetail:9 · renderBdayAlarmPanel:30 · fmtDate:41 · dayLbl:45 · bdAlarmTimeField:79 · bdAlarmTimeRead:82 · openBdayAlarm:86 · back:91 · _bdRefreshBoth:95 · closeBdayAlarm:100 · bindBdayAlarmEvents:102 (!109) · fmtD:192 · rememberDay:195 · onOk:196 · onErr:197 · renderBdayForm:211 · openBdayDetail:238 · savePerson:242 · closeBdayDetail:258 · openBdayForm:261 · back:262 · closeBdayForm:271 · deleteBdayPerson:275 · persist:278 · bindBdayDateFields:281 · update:283 · openBdayDatePicker:295 · close:296 · index:312 · mark:313 · select:314
+### js/birthdays-panels.js  _(326 líneas)_
+**Funciones:** bdaySwitchPanel:1 · renderBdayNameVip:6 · updateBdayNameVip:7 · renderBdayVipToggle:8 · renderBdayDetail:9 · renderBdayAlarmPanel:30 · fmtDate:41 · dayLbl:45 · bdAlarmTimeField:82 · bdAlarmTimeRead:85 · openBdayAlarm:89 · back:94 · _bdRefreshBoth:98 · closeBdayAlarm:103 · bindBdayAlarmEvents:105 (!109) · fmtD:195 · rememberDay:198 · onOk:199 · onErr:200 · renderBdayForm:214 · openBdayDetail:241 · savePerson:245 · closeBdayDetail:261 · openBdayForm:264 · back:265 · closeBdayForm:274 · deleteBdayPerson:278 · persist:281 · bindBdayDateFields:284 · update:286 · openBdayDatePicker:298 · close:299 · index:315 · mark:316 · select:317
 
 ### js/birthdays-render.js  _(248 líneas)_
 **Estado global:** DN7:95
@@ -246,7 +246,7 @@
 **Funciones:** bindEvCarouselDrag:2 · preview:6 · position:15 · clear:20 · finish:24
 
 ### js/events-detail.js  _(639 líneas)_
-**Funciones:** openEvDeleteSheet:7 · closeEvDeleteSheet:37 · evDetailTitleColor:40 · renderEvDetailAlarm:49 · evDetailDateText:55 · evDetailDayText:56 · renderEvTripCard:58 · renderEvDetail:71 (!153) · fd2:75 · _row:133 · _fila:173 · evDayCarItems:224 · evCarGo:237 · _evCarShow:245 · openEvDayCarousel:253 · closeEvDayCarousel:261 · openEvDetail:268 (!155) · repaintRoutine:302 · repintar:319 · closeEvDetail:423 · renderEvAlarmPanel:426 · fd2:428 · openEvAlarm:495 · closeEvAlarm:506 · openBdayAlarmFromEvents:515 · bindEvAlarmEvents:520 (!119) · _syncPre:544 · fmtD:570
+**Funciones:** openEvDeleteSheet:7 · closeEvDeleteSheet:37 · evDetailTitleColor:40 · renderEvDetailAlarm:49 · evDetailDateText:55 · evDetailDayText:56 · renderEvTripCard:58 · renderEvDetail:71 (!153) · fd2:75 · _row:133 · _fila:173 · evDayCarItems:224 · evCarGo:237 · _evCarShow:245 · openEvDayCarousel:253 · closeEvDayCarousel:261 · openEvDetail:268 (!155) · repaintRoutine:302 · repintar:319 · closeEvDetail:423 · renderEvAlarmPanel:426 · fd2:428 · fdLong:434 · openEvAlarm:495 · closeEvAlarm:506 · openBdayAlarmFromEvents:515 · bindEvAlarmEvents:520 (!119) · _syncPre:544 · fmtD:570
 
 ### js/events-form-controls.js  _(175 líneas)_
 **Funciones:** _evFormEl:2 · _evFormAll:3 · _evFormKind:4 · _evFormColor:5 · _evFormSuggestTitle:9 · _evFormTypeUI:14 · apply:20 · _evFormExtrasAnimate:31 · done:35 · _evFormClearType:48 · _bindEvFormTypes:53 · _bindEvFormCategories:75 · _evFormShapePreviews:94 · _bindEvFormAppearance:97 · _evFormTravelUI:114 · _bindEvFormDetails:120 · _evFormStaysOnCategory:138 · _evFormPickerGroup:142 · _evFormCategoryLabel:145 · _evFormPaintSummary:149 · _evFormStep:158 · _evFormAfterType:164 · _bindEvFormSteps:168
@@ -757,7 +757,7 @@
 **Rangos por prefijo de clase:**
 .color-row:140-144 · .dp-actions:266-267 · .dp-counter:253-254 · .dp-day:261-265 · .dp-days:260-260 · .dp-grid:255-255 · .dp-handle:248-248 · .dp-hdr:249-249 · .dp-mhdr:258-259 · .dp-mname:257-257 · .dp-month:256-256 · .dp-overlay:243-247 · .dp-sheet:245-246 · .dp-title:250-250 · .dp-yearnav:251-252 · .ev-ann:297-343 · .ev-annual:28-366 · .ev-bar:456-457 · .ev-barsize:216-225 · .ev-category:117-136 · .ev-chip:352-352 · .ev-color:130-160 · .ev-cont:491-492 · .ev-culture:400-408 · .ev-dates:238-240 · .ev-detail:162-375 · .ev-edit:288-294 · .ev-filter:346-367 · .ev-hora:32-32 · .ev-io:295-295 · .ev-management:206-424 · .ev-monitoring:465-470 · .ev-month:474-494 · .ev-otros:214-214 · .ev-picker:422-422 · .ev-plan:371-428 · .ev-quad:285-285 · .ev-quick:430-444 · .ev-romantic:384-389 · .ev-sep:65-65 · .ev-shape:226-233 · .ev-tax:437-449 · .ev-title:460-460 · .ev-transport:49-49 · .ev-type:109-448 · .ev-up:17-30 · .ev-upcoming:15-64 · .ev-vd:341-341 · .ev-viaje:34-48 · .ev-wk:52-107 · .monitoring-week:471-471 · .sy-body:70-326 · .sy-pe:7-11 · .sy-puente:2-13 · .sy-year:476-476
 
-### css/source/navigation-alarms.css  _(121 líneas)_
+### css/source/navigation-alarms.css  _(151 líneas)_
 
 **Secciones:**
 
@@ -771,14 +771,18 @@
 - v598: hora de cada alarma como campo de elegir (.pick-field), ancho justo para «23:57».:60
 - Alarma de cumpleaños (v599): fichas blancas en el tono de cumpleaños, como Editar clase/pareja.:62
 - Más específico que «#eventsOverlay input[type=checkbox]{color:inherit}», que pinta lo marcado con currentColor.:80
-- 3-ZONE ALARM MARKER:91
-- ALARM MANAGEMENT OVERLAY:95
-- MACRO URL EN MENÚ:96
-- Feat 4: Nav-bar emoji alignment:102
-- Birthday detail / form overlays:112
+- 3-ZONE ALARM MARKER:92
+- ALARM MANAGEMENT OVERLAY:96
+- MACRO URL EN MENÚ:97
+- Feat 4: Nav-bar emoji alignment:103
+- Birthday detail / form overlays:113
+- v650: alarma de eventos con la misma hoja que la de cumpleaños, en el verde del calendario.:123
+- v650: lápiz naranja (sin texto) a la derecha de la ficha; Crear Alarma a todo el ancho.:139
+- El interruptor encendido en el color de la hoja (dentro de Calendario lo pisaba la regla general de casillas).:145
+- v650: configurada = campana rellena de amarillo vivo con borde negro suave (Ángel, 14/12/2026).:148
 
 **Rangos por prefijo de clase:**
-.bd-alarm:26-94 · .bd-detail:113-120 · .bda-body:66-66 · .bda-card:67-71 · .bda-foot:85-86 · .bda-head:64-65 · .bda-ic:77-77 · .bda-lbl:74-75 · .bda-lbl2:78-79 · .bda-row:72-73 · .bda-seg:82-84 · .bda-vip:76-76 · .bday-hdr:6-6 · .bday-upcoming:24-24 · .bday-vip:23-23 · .ev-alarm:49-55 · .ev-hdr:7-7 · .ev-upcoming:29-32 · .macro-section:97-98 · .macro-url:99-101 · .nav-bar:3-111 · .overlay-nav:2-4 · .pick-field:61-61 · .sy-puente:14-21 · .sy-tab:9-12
+.bd-alarm:26-95 · .bd-detail:114-121 · .bda-body:66-66 · .bda-card:67-71 · .bda-edit:142-143 · .bda-foot:85-133 · .bda-head:64-130 · .bda-ic:77-77 · .bda-info:125-141 · .bda-lbl:74-132 · .bda-lbl2:78-79 · .bda-row:72-73 · .bda-seg:82-84 · .bda-vip:76-76 · .bday-hdr:6-6 · .bday-upcoming:24-24 · .bday-vip:23-23 · .ev-alarm:49-55 · .ev-hdr:7-7 · .ev-upcoming:29-32 · .macro-section:98-99 · .macro-url:100-102 · .nav-bar:3-112 · .overlay-nav:2-4 · .pick-field:61-61 · .sy-puente:14-21 · .sy-tab:9-12
 
 ### css/source/event-panels.css  _(518 líneas)_
 

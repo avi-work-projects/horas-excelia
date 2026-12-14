@@ -1,57 +1,71 @@
 <div class="ev-alarm-overlay" id="evAlarmOv">
-<div class="bd-alarm-sheet">
+<div class="bd-alarm-sheet bda-sheet">
 <div class="bd-alarm-handle">
 </div>
-<div class="bd-alarm-hdr">
-<button class="sy-back" id="evAlarmClose">&#8592;</button>
-<div class="bd-alarm-title">
+<header class="bd-panel-header panel-header-centered bda-head">
+<button class="sy-back" id="evAlarmClose" aria-label="Volver">&#8592;</button>
+<h2>
 <svg class="bell-icon bell-plain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5z"/>
 <path d="M10 20h4M12 2v2"/>
-</svg>Alarma evento</div>
-<div style="width:36px">
-</div>
-</div>
+</svg>Alarma de Evento</h2>
+<span>
+</span>
+</header>
+<div class="bda-body">
 <div class="bd-alarm-top con-ficha">
-<div class="bd-alarm-info" style="border-color:#0ca67844;background:#0ca67811">
+<div class="bd-alarm-info bda-info" style="border-color:#0ca67844;background:#0ca67811">
+<div class="bda-info-txt">
 <div class="bd-alarm-name" style="color:#0ca678">Ensayo completo</div>
-<div class="bd-alarm-date">24/08 · en 3 días</div>
+<div class="bd-alarm-date">24 de agosto · en 3 días</div>
 <div class="ev-alarm-note">
 <span style="opacity:.45;font-style:italic">Sin descripción</span>
 </div>
+</div>
+<button type="button" class="action-edit bda-edit" id="evAlarmEdit" aria-label="Editar evento" title="Editar">
+<svg class="edit-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m16 3 5 5L8 21H3v-5L16 3Zm-2 2 5 5"/>
+</svg>
+</button>
 </div>
 <button class="ev-alarm-info" id="evAlarmInfo" style="--event-tone:#0ca678">
 <span class="ev-alarm-info-t">Ver<br>ficha</span>
 <span class="ev-alarm-info-f">&#8250;</span>
 </button>
 </div>
-<label class="bd-alarm-marker-row" for="evAlarmMark">
-<span class="bd-alarm-marker-text">Marcar como Configurada</span>
+<section class="bda-ficha">
+<label class="bda-row" for="evAlarmMark">
+<span class="bda-lbl">
 <span class="bd-alarm-marker-bell">
 <svg class="bell-icon bell-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5z"/>
 <path d="M10 20h4M12 2v2"/>
 <path d="M4 3.5 20 20.5"/>
 </svg>
-</span>
+</span> Marcar como Configurada</span>
 <input type="checkbox" role="switch" class="boda-switch" id="evAlarmMark">
 </label>
+</section>
 <div class="ev-alarm-pre">
 <div class="ev-alarm-pre-t">Empieza · 18:00 — avisarme:</div>
-<div class="ev-alarm-pre-row">
-<button class="ev-alarm-pre-btn on" data-pre="60" data-hh="17" data-mm="0" data-ds="2026-08-24" data-event-ds="2026-08-24" data-part="" data-time="18:00" data-suf="1 h antes">1 hora antes<span>17:00</span>
+<div class="ev-alarm-pre-row bda-seg">
+<button class="ev-alarm-pre-btn on" data-pre="60" data-hh="17" data-mm="0" data-ds="2026-08-24" data-event-ds="2026-08-24" data-part="" data-time="18:00" data-suf="1 h antes">1 Hora Antes<span>17:00</span>
 </button>
-<button class="ev-alarm-pre-btn" data-pre="30" data-hh="17" data-mm="30" data-ds="2026-08-24" data-event-ds="2026-08-24" data-part="" data-time="18:00" data-suf="30 min antes">30 min antes<span>17:30</span>
+<button class="ev-alarm-pre-btn" data-pre="30" data-hh="17" data-mm="30" data-ds="2026-08-24" data-event-ds="2026-08-24" data-part="" data-time="18:00" data-suf="30 min antes">30 Min Antes<span>17:30</span>
 </button>
 </div>
 </div>
-<div class="bd-alarm-row" style="margin:16px 0">
-<span class="bd-alarm-row-lbl">
-<svg class="bell-icon bell-plain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5z"/>
-<path d="M10 20h4M12 2v2"/>
-</svg>Hora de la alarma<br>
-<span style="font-size:.65rem;opacity:.7">Día del evento: 24/08</span>
+<section class="bda-ficha">
+<div class="bda-row ev-alarm-time">
+<span class="bda-lbl">
+<svg class="line-icon line-icon-calendar bda-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="3" y="5" width="18" height="16" rx="3"/>
+<path d="M7 3v4m10-4v4M3 10h18"/>
+</svg>
+<span class="bda-lbl2">
+<span>Hora de la alarma</span>
+<small>lunes 24/08</small>
+</span>
 </span>
 <label class="pick-field bd-alarm-time">
 <svg class="line-icon line-icon-clock pick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -63,16 +77,14 @@
 </span>
 </label>
 </div>
-<div class="ev-form-actions">
-<button class="ev-btn primary ev-alarm-create" id="evAlarmCreate">
+</section>
+</div>
+<footer class="bda-foot">
+<button class="ev-btn primary bda-create" id="evAlarmCreate">
 <svg class="bell-icon bell-plain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5z"/>
 <path d="M10 20h4M12 2v2"/>
 </svg>Crear Alarma</button>
-<button class="action-edit action-edit-text ev-btn ev-edit-orange" id="evAlarmEdit">
-<svg class="edit-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="m16 3 5 5L8 21H3v-5L16 3Zm-2 2 5 5"/>
-</svg> Editar Evento</button>
-</div>
+</footer>
 </div>
 </div>

@@ -429,10 +429,13 @@ function renderEvAlarmPanel(ev,firstDate){
   var today=new Date();today.setHours(0,0,0,0);
   var diff=Math.round((firstDate-today)/86400000);
   var diffLbl=diff===0?'\u00a1Hoy!':diff===1?'Ma\u00f1ana':diff>0?'en '+diff+' d\u00edas':'En curso';
-  var h='<div class="ev-alarm-overlay" id="evAlarmOv"><div class="bd-alarm-sheet">';
+  /* v650: misma hoja que la alarma de cumpleaños (cabecera, cajas con filas, conmutador y pie con
+     Editar a la izquierda y Crear, más ancho, a la derecha), en el verde del calendario. */
+  var fdLong=function(d){return d.getDate()+' de '+MN[d.getMonth()].toLowerCase();};
+  var h='<div class="ev-alarm-overlay" id="evAlarmOv"><div class="bd-alarm-sheet bda-sheet">';
   h+='<div class="bd-alarm-handle"></div>';
-  h+='<div class="bd-alarm-hdr"><button class="sy-back" id="evAlarmClose">&#8592;</button>';
-  h+='<div class="bd-alarm-title">'+bellIconHtml('plain')+'Alarma evento</div><div style="width:36px"></div></div>';
+  h+='<header class="bd-panel-header panel-header-centered bda-head"><button class="sy-back" id="evAlarmClose" aria-label="Volver">&#8592;</button><h2>'+bellIconHtml('plain')+'Alarma de Evento</h2><span></span></header>';
+  h+='<div class="bda-body">';
   var note=ev.note&&ev.note.trim()?escHtml(ev.note):'<span style="opacity:.45;font-style:italic">Sin descripci\u00f3n</span>';
   var _ac=getEvDisplayColor(ev);
   /* El atajo a la ficha va PEGADO a la tarjeta del evento y con su mismo
@@ -443,21 +446,19 @@ function renderEvAlarmPanel(ev,firstDate){
      Ensayos y rutinas conservan aquí el acceso a su ficha. */
   var _conFicha=(getEvType(ev)==='Ensayos boda'||!!ev._rut);
   h+='<div class="bd-alarm-top'+(_conFicha?' con-ficha':'')+'">';
-  h+='<div class="bd-alarm-info" style="border-color:'+_ac+'44;background:'+_ac+'11">';
+  h+='<div class="bd-alarm-info bda-info" style="border-color:'+_ac+'44;background:'+_ac+'11"><div class="bda-info-txt">';
   h+='<div class="bd-alarm-name" style="color:'+_ac+'">'+(evPlanBadge(ev)?evUpcomingMarkHtml(ev):'')+escHtml(ev.title)+'</div>';
-  h+='<div class="bd-alarm-date">'+fd2(firstDate)+' \u00b7 '+diffLbl+'</div>';
+  h+='<div class="bd-alarm-date">'+fdLong(firstDate)+' \u00b7 '+diffLbl+'</div>';
   h+='<div class="ev-alarm-note">'+note+'</div></div>';
+  h+='<button type="button" class="action-edit bda-edit" id="evAlarmEdit" aria-label="'+(ev._rut?'Editar rutina':'Editar evento')+'" title="Editar">'+editPencilHtml()+'</button></div>';
   if(_conFicha)
     h+='<button class="ev-alarm-info" id="evAlarmInfo" style="--event-tone:'+_ac+'">'
       +'<span class="ev-alarm-info-t">Ver<br>ficha</span>'
       +'<span class="ev-alarm-info-f">&#8250;</span></button>';
   h+='</div>';
   // Permanent 3-zone alarm marker
-  h+='<label class="bd-alarm-marker-row" for="evAlarmMark">';
-  h+='<span class="bd-alarm-marker-text">Marcar como Configurada</span>';
-  h+='<span class="bd-alarm-marker-bell">'+bellIconHtml(isSet?'on':'off')+'</span>';
-  h+='<input type="checkbox" role="switch" class="boda-switch" id="evAlarmMark"'+(isSet?' checked':'')+'>';
-  h+='</label>';
+  h+='<section class="bda-ficha"><label class="bda-row" for="evAlarmMark"><span class="bda-lbl"><span class="bd-alarm-marker-bell">'+bellIconHtml(isSet?'on':'off')+'</span> Marcar como Configurada</span>';
+  h+='<input type="checkbox" role="switch" class="boda-switch" id="evAlarmMark"'+(isSet?' checked':'')+'></label></section>';
   /* Atajos "1 h antes" / "30 min antes". Sirven para cualquier evento con
      hora: clases de boda, puntuales con hora de inicio y, en los eventos
      grandes, para CADA trayecto (ida y vuelta) por separado. Se pueden marcar
@@ -466,8 +467,8 @@ function renderEvAlarmPanel(ev,firstDate){
   var _evT=typeof nextAlarmTime==='function'?nextAlarmTime(firstDate,15,2):{h:15,m:2};
   targets.filter(function(t){return t.time;}).forEach(function(target){
     h+='<div class="ev-alarm-pre"><div class="ev-alarm-pre-t">'
-      +(target.part?((target.part==='ida'?'Ida':'Vuelta')+' · '+evDetailDateText(target.ds)):'Empieza')+' · '+target.time+' — avisarme:</div><div class="ev-alarm-pre-row">';
-    [[60,'1 hora antes'],[30,'30 min antes']].forEach(function(o){
+      +(target.part?((target.part==='ida'?'Ida':'Vuelta')+' · '+evDetailDateText(target.ds)):'Empieza')+' · '+target.time+' — avisarme:</div><div class="ev-alarm-pre-row bda-seg">';
+    [[60,'1 Hora Antes'],[30,'30 Min Antes']].forEach(function(o){
       var when=evAlarmNotice(target,o[0]),allowed=evAlarmCreationAllowed(ev,target,when);
       var active=allowed&&!chosen;if(active){chosen=true;_evT={h:when.getHours(),m:when.getMinutes()};}
       var label=String(when.getHours()).padStart(2,'0')+':'+String(when.getMinutes()).padStart(2,'0');
@@ -479,16 +480,15 @@ function renderEvAlarmPanel(ev,firstDate){
     });
     h+='</div></div>';
   });
-  h+='<div class="bd-alarm-row" style="margin:16px 0">';
+  h+='<section class="bda-ficha"><div class="bda-row ev-alarm-time">';
   var _monLeft=typeof isMonitoring==='function'&&isMonitoring(ev)?monitoringDays(ev).filter(function(day){return day>=evIsoDate(firstDate);}).length:0;
-  h+='<span class="bd-alarm-row-lbl">'+bellIconHtml('plain')+'Hora de la alarma<br><span style="font-size:.65rem;opacity:.7">'+(_monLeft>1?'Cada día del turno desde el '+fd2(firstDate):'Día del evento: '+fd2(firstDate))+'</span></span>';
+  h+='<span class="bda-lbl">'+lineIconHtml('calendar','bda-ic')+'<span class="bda-lbl2"><span>Hora de la alarma</span><small>'+(_monLeft>1?'Cada día del turno desde el '+fd2(firstDate):firstDate.toLocaleDateString('es-ES',{weekday:'long'})+' '+fd2(firstDate))+'</small></span></span>';
   /* v603: la hora se elige con el mismo campo y ruedas que el resto de la app. */
   h+=bdAlarmTimeField('evAlarmT',_evT);
-  h+='</div>';
-  h+='<div class="ev-form-actions">';
-  h+='<button class="ev-btn primary ev-alarm-create" id="evAlarmCreate">'+bellIconHtml('plain')+(_monLeft>1?'Crear '+_monLeft+' Alarmas':'Crear Alarma')+'</button>';
-  h+='<button class="action-edit action-edit-text ev-btn ev-edit-orange" id="evAlarmEdit">'+editPencilHtml()+' '+(ev._rut?'Editar Rutina':'Editar Evento')+'</button>';
-  h+='</div></div></div>';
+  h+='</div></section></div>';
+  h+='<footer class="bda-foot">';
+  h+='<button class="ev-btn primary bda-create" id="evAlarmCreate">'+bellIconHtml('plain')+(_monLeft>1?'Crear '+_monLeft+' Alarmas':'Crear Alarma')+'</button></footer>';
+  h+='</div></div>';
   return h;
 }
 
@@ -544,7 +544,7 @@ function bindEvAlarmEvents(ev,firstDate){
   function _syncPre(){
     var on=_preBtns.filter(function(b){return b.classList.contains('on');});
     var tI=document.getElementById('evAlarmT');
-    var row=document.querySelector('#evAlarmOv .bd-alarm-row');
+    var row=document.querySelector('#evAlarmOv .ev-alarm-time');
     if(on.length===1&&tI)tI.value=String(on[0].dataset.hh).padStart(2,'0')+':'+String(on[0].dataset.mm).padStart(2,'0');
     if(row)row.style.opacity=(on.length>1)?'.45':'1';
     if(tI)tI.disabled=(on.length>1);

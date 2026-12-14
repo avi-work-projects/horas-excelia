@@ -17,20 +17,20 @@ test('Dentro de abre en 0 h 30 min, da la vuelta en ambas ruedas y los minutos a
  await expect(value(page,'drumInHour')).toHaveText('00');await expect(value(page,'drumInMin')).toHaveText('30');
  await expect(page.locator('#alarmInResult')).toHaveText('Sonará a las 15:50');
  await page.screenshot({path:info.outputPath('dentro-de.png')});
- // Minutos hacia abajo más allá de 59: vuelven a 00 y suman una hora.
+ // v650: minutos más allá de 59 vuelven a 00 SIN cambiar la hora (cada rueda va por su cuenta).
  await press(page,'drumInMin','ArrowDown',31);
- await expect(value(page,'drumInMin')).toHaveText('01');await expect(value(page,'drumInHour')).toHaveText('01');
- await expect(page.locator('#alarmInResult')).toHaveText('Sonará a las 16:21');
+ await expect(value(page,'drumInMin')).toHaveText('01');await expect(value(page,'drumInHour')).toHaveText('00');
+ await expect(page.locator('#alarmInResult')).toHaveText('Sonará a las 15:21');
  // Horas: de 00 hacia arriba pasa a 24 y el máximo es 24 h justas.
- await press(page,'drumInHour','ArrowUp',2);
+ await press(page,'drumInHour','ArrowUp',1);
  await expect(value(page,'drumInHour')).toHaveText('24');
  await expect(page.locator('#alarmInResult')).toHaveText('Máximo 24 h');await expect(page.locator('#alarmInCreate')).toBeDisabled();
  await press(page,'drumInMin','ArrowUp',1);
  await expect(value(page,'drumInMin')).toHaveText('00');await expect(value(page,'drumInHour')).toHaveText('24');
  await expect(page.locator('#alarmInResult')).toHaveText('Sonará a las 15:20 de mañana');await expect(page.locator('#alarmInCreate')).toBeEnabled();
- // Minutos hacia arriba por debajo de 00: pasan a 59 y restan una hora.
+ // Por debajo de 00 los minutos pasan a 59 y la hora tampoco cambia.
  await press(page,'drumInMin','ArrowUp',1);
- await expect(value(page,'drumInMin')).toHaveText('59');await expect(value(page,'drumInHour')).toHaveText('23');
+ await expect(value(page,'drumInMin')).toHaveText('59');await expect(value(page,'drumInHour')).toHaveText('24');
  // Atrás vuelve al formulario normal; al reabrir Dentro de, empieza otra vez en 0 h 30 min.
  await page.locator('#alarmInBack').click();
  await expect(page.locator('#alarmInView')).toBeHidden();await expect(page.locator('#alarmCreateBtn')).toBeVisible();
