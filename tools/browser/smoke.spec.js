@@ -96,11 +96,11 @@ test('estudio energético: cinco pestañas, IVA, año y consulta sin edición',a
  await expect(page.locator('#energyAnalysisWrap')).toHaveCount(0);
  await page.locator('[data-hipsub="gas"]').click();
  await page.locator('#householdOverlay .energy-analysis-open').click();
- await expect(page.locator('#energyAnalysisOverlay .energy-kind-opt.active')).toHaveText('Estudio de Gas');
+ await expect(page.locator('#energyAnalysisOverlay .energy-kind-opt.active')).toHaveText('Gas');
  await page.locator('#energyAnalysisOverlay [data-energy-kind="luz"]').click();
  await expect(page.locator('#energyAnalysisOverlay .energy-kind-opt.active')).toHaveText('Electricidad');
  await page.locator('#energyAnalysisOverlay [data-energy-kind="gas"]').click();
- await expect(page.locator('#energyAnalysisOverlay .energy-kind-opt.active')).toHaveText('Estudio de Gas');
+ await expect(page.locator('#energyAnalysisOverlay .energy-kind-opt.active')).toHaveText('Gas');
  await expect(page.locator('#energyAnalysisOverlay .overlay-nav-bar [data-nav]')).toHaveCount(7);
  await page.locator('#energyAnalysisOverlay [data-nav="home"]').click();
  await expect(page.locator('#energyAnalysisWrap')).toHaveCount(0);

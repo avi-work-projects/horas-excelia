@@ -4,7 +4,7 @@
    → Cambiar CACHE_VER en cada deploy para forzar actualización
    ============================================================ */
 
-var CACHE_VER = 'v648';
+var CACHE_VER = 'v649';
 var CACHE_NAME = 'horas-excelia-' + CACHE_VER;
 
 /* Generado desde app-assets.json: npm run assets */
@@ -55,6 +55,7 @@ var ASSETS = [
   "./js/economics-helpers.js",
   "./js/economics.js",
   "./js/money-align.js",
+  "./js/econ-tone.js",
   "./js/economics-analisis.js",
   "./js/economics-estudio.js",
   "./js/economics-comp.js",

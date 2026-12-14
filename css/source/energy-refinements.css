@@ -31,9 +31,9 @@
 .energy-kind-opt+.energy-kind-opt{border-left:1px solid var(--hogar-accent)}
 .energy-kind-opt.active{background:color-mix(in srgb,var(--hogar-accent) 18%,var(--surface));-webkit-text-stroke:.35px currentColor}
 .energy-kind-opt .line-icon{width:13px;height:13px;flex-shrink:0}
-/* Llama en rojo anaranjado y rayo en amarillo, también cuando la opción no está elegida. */
-.energy-kind-opt[data-energy-kind="gas"] .line-icon{color:#e2572f}
-.energy-kind-opt[data-energy-kind="luz"] .line-icon{color:#e0a400}
+/* v649: la llama (gas) y el rayo (electricidad) llevan siempre su color, en cualquier pantalla. */
+.line-icon.line-icon-flame{color:#e2572f!important}
+.line-icon.line-icon-bolt{color:#e0a400!important}
 /* El Estudio es parte de Gastos del Hogar: su acento (teal) también en Importar. */
 .energy-window{--hogar-accent:#53c6b8}
 [data-theme=light] .energy-window{--hogar-accent:#237d73}

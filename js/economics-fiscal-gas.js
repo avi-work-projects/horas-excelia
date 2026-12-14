@@ -21,8 +21,8 @@ function _renderGasDetalle(editable){
   h+='<div class="fiscal-section-title">'+lineIconHtml('flame','hogar-icon')+'Tarifa activa</div>';
   if(editable){h+='<div style="display:flex;gap:6px">';
   h+='<button class="fiscal-onoff'+(g.activo==='consumo'?' on':'')+'" id="gasActivoConsumo" aria-pressed="'+(g.activo==='consumo')+'">Por Consumo</button>';
-  h+='<button class="fiscal-onoff'+(g.activo==='fijo'?' on':'')+'" id="gasActivoFijo" aria-pressed="'+(g.activo==='fijo')+'">Fijo mensual</button>';
-  h+='</div>';}else h+=_hipRO('Modalidad',g.activo==='fijo'?'Fijo mensual':'Por Consumo');h+='</div>';
+  h+='<button class="fiscal-onoff'+(g.activo==='fijo'?' on':'')+'" id="gasActivoFijo" aria-pressed="'+(g.activo==='fijo')+'">Fijo Mensual</button>';
+  h+='</div>';}else h+=_hipRO('Modalidad',g.activo==='fijo'?'Fijo Mensual':'Por Consumo');h+='</div>';
   /* Scenario 1: Consumo */
   var sc=g.consumo;
   h+='<div class="fiscal-section household-gas-option'+(g.activo==='consumo'?' is-current':'')+'">';

@@ -406,6 +406,7 @@ const REGLAS = [
       'excelia-theme-v1':          'theme',
       'excelia-action-style-v1':   'actionStyle',
       'excelia-week-doubts-v1':    'weekDoubts',
+      'excelia-econ-tone-v1':false,                 // v649: color de Economía en prueba (temporal, preferencia local)
       'excelia-popup-auto-v1':false,                // última apertura automática de Recordatorios (estado de pantalla)
       /* A proposito FUERA del backup: */
       'excelia-macro-alarm-url':   false,   /* clave antigua, solo se lee como respaldo */

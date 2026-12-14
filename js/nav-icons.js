@@ -42,7 +42,7 @@ var LINE_ICON_PATHS={
  hourglass:'<path d="M6 3h12M6 21h12M7.5 3c0 5.5 4.5 6 4.5 9s-4.5 3.5-4.5 9M16.5 3c0 5.5-4.5 6-4.5 9s4.5 3.5 4.5 9"/>',
  cake:'<path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16c1.2 1 2.5 1 3.5 0s2.3-1 3.5 0 2.3 1 3.5 0 2.3-1 3.5 0M12 12V8M12 5.5c-.8-.8-.8-1.8 0-3 .8 1.2.8 2.2 0 3z"/>'
 };
-function lineIconHtml(key,cls){return '<svg class="line-icon'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+LINE_ICON_PATHS[key]+'</svg>';}
+function lineIconHtml(key,cls){return '<svg class="line-icon line-icon-'+key+(cls?' '+cls:'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+LINE_ICON_PATHS[key]+'</svg>';}
 function bellIconHtml(state){
  return '<svg class="bell-icon bell-'+state+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5z"'+(state==='on'?' fill="currentColor" fill-opacity=".22"':'')+'/><path d="M10 20h4M12 2v2"/>'+(state==='off'?'<path d="M4 3.5 20 20.5"/>':'')+'</svg>';
 }

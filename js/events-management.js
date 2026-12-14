@@ -8,10 +8,10 @@ function evManagementShapeInner(shape){
     'tax-form':evTaxBuildingSvg()+'<g transform="translate(-1 5)"><path d="M-4,-9 H3 L6,-6 V-1 H-4 Z" fill="#f6f8ff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/><path d="M3,-9 V-6 H6 M-2,-5 H2 M-2,-3 H2" fill="none" stroke="currentColor" stroke-width="1.2"/></g>',
     payment:'<g transform="translate(0 -2) scale(1.15)">'+evPaymentCoinsSvg()+'</g>',
     appointment:'<rect x="-8" y="-7" width="16" height="15" rx="2" fill="currentColor"'+edge+'/><path d="M-4,-9 V-5 M4,-9 V-5 M-7,-2 H7" stroke="#000" stroke-width="1.6" stroke-linecap="round"/><circle cx="3" cy="4" r="4.8" fill="#fff8e9" stroke="#000" stroke-width="1.3"/><path d="M3,1 V4 L5,5" fill="none" stroke="#000" stroke-width="1.2" stroke-linecap="round"/>',
-    'gas-home':evUtilityHomeSvg(edge).replace('currentColor','#65ad83')+'<path d="M1,-4 C0,0 -4,1 -3,4 C-2,8 4,8 4,3 C4,1 2,0 1,-4 Z" fill="#fff5d3" stroke="#000" stroke-width="1.1"/><path d="M1,2 C-2,5 1,7 2,5 Z" fill="#ef8c3e"/>',
-    'electric-home':evUtilityHomeSvg(edge).replace('currentColor','#65ad83')+'<path d="M1,-4 L-3,2 H0 L-1,6 L4,0 H1 Z" fill="#fff7d3" stroke="#000" stroke-width="1"/>',
+    'gas-home':evUtilityHomeSvg(edge).replace('currentColor','#65ad83')+'<path d="M1,-4 C0,0 -4,1 -3,4 C-2,8 4,8 4,3 C4,1 2,0 1,-4 Z" fill="#e2572f" stroke="#000" stroke-width="1.1"/><path d="M1,2 C-2,5 1,7 2,5 Z" fill="#ffd27a"/>',
+    'electric-home':evUtilityHomeSvg(edge).replace('currentColor','#65ad83')+'<path d="M1,-4 L-3,2 H0 L-1,6 L4,0 H1 Z" fill="#e0a400" stroke="#000" stroke-width="1"/>',
     insurance:'<path d="M0,-9 L8,-6 V0 Q8,6 0,9 Q-8,6 -8,0 V-6 Z" fill="currentColor"'+edge+'/><path d="M-4,0 L-1,3 L4,-3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
-    utilities:'<path d="M-8,-1 L0,-8 L8,-1 V8 H-8 Z" fill="currentColor"'+edge+'/><path d="M1,-4 L-3,2 H0 L-1,6 L4,0 H1 Z" fill="#fff7d3" stroke="#000" stroke-width="1"/>',
+    utilities:'<path d="M-8,-1 L0,-8 L8,-1 V8 H-8 Z" fill="currentColor"'+edge+'/><path d="M1,-4 L-3,2 H0 L-1,6 L4,0 H1 Z" fill="#e0a400" stroke="#000" stroke-width="1"/>',
     invoice:'<path d="M-7,-9 H3 L7,-5 V9 H-7 Z" fill="#f6faf8"'+edge+'/><path d="M3,-9 V-5 H7 M-4,-3 H1 M-4,0 H0" fill="none" stroke="#000" stroke-width="1.2"/><path d="M-3,5 H8 M4,1 L8,5 L4,9" fill="none" stroke="var(--home-tone)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
   };return shapes[shape]||null;
 }

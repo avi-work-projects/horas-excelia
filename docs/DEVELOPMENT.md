@@ -160,6 +160,15 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   con otro al encajar (`.ev-cont-unout`, `.ev-month-arrive`). Si al encajar solo se ve el mes nuevo, el
   título ya lo nombra.
 
+## Revisión del 14/12/2026, cuarta parte (v649)
+
+- Selector TEMPORAL del color de Economía al final del menú ⋯ (`js/econ-tone.js`, clave local
+  `excelia-econ-tone-v1`, fuera del backup): oliva, pizarra o ciruela vía `html[data-econ-tone]`.
+  Al decidir Ángel, fijar el color en `--econ-tone` y retirar archivo, botón y clave.
+- Estudio: el conmutador dice «Gas | Electricidad».
+- La llama (gas) y el rayo (electricidad) llevan siempre su color (#e2572f, #e0a400): `lineIconHtml` añade
+  `line-icon-<clave>` y `energy-refinements.css` lo fija; los símbolos de Contratar gas/electricidad igual.
+
 ## Revisión del 14/12/2026, tercera parte (v648)
 
 - Economía en pizarra (`--econ-tone`: #4a5d78 en claro y gris, #a3b5cf en oscuro), elegido frente a oliva y

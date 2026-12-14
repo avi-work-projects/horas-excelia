@@ -87,6 +87,11 @@
 
 **Funciones:** fail:5 · validIsoDate:21 · validateImport:25 (!106) · visit:27 · hour:88 · days:89 · schedule:90 · validBirthday:131 · prepareImportRelations:132 · loadMailConfig:140 · saveMailConfig:143 · birthdayValidation:146 · rutLimitExceeded:151 · legacy:182
 
+### js/econ-tone.js  _(27 líneas)_
+**Estado global:** ECON_TONE_KEY:4 · ECON_TONES:5
+
+**Funciones:** econToneCurrent:6 · applyEconTone:10 · renderEconToneSetting:14
+
 ### js/economics-analisis.js  _(796 líneas)_
 **Estado global:** ANALISIS_SUB:6 · ANALISIS_SORT:7 · ANALISIS_FILTER_TEXT:8 · ANALISIS_FILTER_CAT:9 · ANALISIS_CAT_MODE:10 · ANALISIS_DET_MODE:11 · ANALISIS_RES_MODE:12 · ANALISIS_SEG_NORMAL:15
 
@@ -617,66 +622,67 @@
 **Rangos por prefijo de clase:**
 .bday-today:35-35 · .ev-agenda:28-28 · .ev-calendar:32-32 · .fiscal-year:20-21 · .nav-btn:12-13 · .sy-back:4-8 · .sy-nav:9-17 · .today-btn:24-25
 
-### css/source/economics.css  _(689 líneas)_
+### css/source/economics.css  _(703 líneas)_
 
 **Secciones:**
 
-- ECONOMICS:6
-- Quarterly aligned grid — única cuadrícula 4 col × 4 fila:11
-- Summary sublabel (hours breakdown):28
-- Ingresado box (formerly cobrado) — neutral:37
-- ECONOMICS v2: tabs + nuevas secciones:71
-- Estudio Cambio — grouped nav:89
-- Estudio — tariff comparison cards:101
-- Análisis hipoteca — secciones organizadas:122
-- Mis gastos — budget table:139
-- Year selector for per-year fiscal tabs:152
-- §1.1 Tarifa dual:163
-- §1.3 Stats por hora/día:175
-- §1.4 Toggles:182
-- §1.5 Declaración IRPF:187
-- Tab 2: Comparador:200
-- Comparar escenarios: tarjeta compacta por escenario:202
-- Resultados: neto por escenario, desglose sin columnas de diferencias y gráfico con colores del tema.:218
-- Calcular Tarifa (sim):245
-- Análisis Ec. Personal:263
-- Bloques de la Subrogación:265
-- Fiscal config modal — purple theme override:308
-- Fiscal config modal:310
-- ECONOMICS v3: opt-buttons, cascade, gastos:339
-- Cascade ingresos/gastos:346
-- Media mensual: cards:356
-- Tab 4: Análisis:366
-- IRPF Breakdown visual:380
-- Card "A pagar / Devolución" más ancha cuando lleva sub-líneas integradas:407
-- Sub-línea de deducciones integrada (antes era una tarjeta verde suelta):409
-- Desglose item-por-item del Ahorro por desgravaciones (ordenado desc):433
-- Anotación inline en Cálculo de base mostrando el ahorro real en IRPF que produce cada reducción:442
-- Resumen fiscal al final de Ingresos y Gastos:444
-- Donut chart:451
-- Breakdown del sector seleccionado (IRPF/IVA dentro de Impuestos, etc.):461
-- Fiscal config: gastos items:468
-- Fiscal: tab bar:480
-- Fiscal: sticky save:485
-- Fiscal: section title income/expense colors:487
-- Fiscal: desgravaciones:497
-- Fiscal: compras profesionales:524
-- Desgravaciones: notas + tabla despacho info:532
-- Nota IVA compras:552
-- IVA por item en compras:554
-- Fiscal: despacho en casa:561
-- Hipoteca — resumen visual:585
-- Hipoteca — compact 2-col grid:608
-- Hipoteca — compact vinculaciones:616
-- Una vinculación apagada no es un error: OFF en gris, no en rojo.:627
-- Hipoteca — read-only fields:629
-- Hipoteca — edit/detail buttons:638
-- Hipoteca — period summary card:644
-- Multi-rate period cards:657
-- Distribución de ingresos:673
+- v649: prueba temporal de oliva y ciruela (selector al final del menú ⋯, econ-tone.js).:5
+- ECONOMICS:20
+- Quarterly aligned grid — única cuadrícula 4 col × 4 fila:25
+- Summary sublabel (hours breakdown):42
+- Ingresado box (formerly cobrado) — neutral:51
+- ECONOMICS v2: tabs + nuevas secciones:85
+- Estudio Cambio — grouped nav:103
+- Estudio — tariff comparison cards:115
+- Análisis hipoteca — secciones organizadas:136
+- Mis gastos — budget table:153
+- Year selector for per-year fiscal tabs:166
+- §1.1 Tarifa dual:177
+- §1.3 Stats por hora/día:189
+- §1.4 Toggles:196
+- §1.5 Declaración IRPF:201
+- Tab 2: Comparador:214
+- Comparar escenarios: tarjeta compacta por escenario:216
+- Resultados: neto por escenario, desglose sin columnas de diferencias y gráfico con colores del tema.:232
+- Calcular Tarifa (sim):259
+- Análisis Ec. Personal:277
+- Bloques de la Subrogación:279
+- Fiscal config modal — purple theme override:322
+- Fiscal config modal:324
+- ECONOMICS v3: opt-buttons, cascade, gastos:353
+- Cascade ingresos/gastos:360
+- Media mensual: cards:370
+- Tab 4: Análisis:380
+- IRPF Breakdown visual:394
+- Card "A pagar / Devolución" más ancha cuando lleva sub-líneas integradas:421
+- Sub-línea de deducciones integrada (antes era una tarjeta verde suelta):423
+- Desglose item-por-item del Ahorro por desgravaciones (ordenado desc):447
+- Anotación inline en Cálculo de base mostrando el ahorro real en IRPF que produce cada reducción:456
+- Resumen fiscal al final de Ingresos y Gastos:458
+- Donut chart:465
+- Breakdown del sector seleccionado (IRPF/IVA dentro de Impuestos, etc.):475
+- Fiscal config: gastos items:482
+- Fiscal: tab bar:494
+- Fiscal: sticky save:499
+- Fiscal: section title income/expense colors:501
+- Fiscal: desgravaciones:511
+- Fiscal: compras profesionales:538
+- Desgravaciones: notas + tabla despacho info:546
+- Nota IVA compras:566
+- IVA por item en compras:568
+- Fiscal: despacho en casa:575
+- Hipoteca — resumen visual:599
+- Hipoteca — compact 2-col grid:622
+- Hipoteca — compact vinculaciones:630
+- Una vinculación apagada no es un error: OFF en gris, no en rojo.:641
+- Hipoteca — read-only fields:643
+- Hipoteca — edit/detail buttons:652
+- Hipoteca — period summary card:658
+- Multi-rate period cards:671
+- Distribución de ingresos:687
 
 **Rangos por prefijo de clase:**
-.ah-cuota:126-128 · .ah-donut:136-138 · .ah-section:123-125 · .ah-total:133-135 · .ah-vs:129-132 · .analisis-card:275-277 · .analisis-cards:264-264 · .analisis-hbar:278-283 · .analisis-input:293-296 · .analisis-ins:302-307 · .analisis-insurance:301-301 · .analisis-mortgage:284-300 · .econ-add:239-240 · .econ-ahorro:434-441 · .econ-annual:30-30 · .econ-avg:31-361 · .econ-bracket:193-199 · .econ-calc:344-345 · .econ-casc:348-355 · .econ-cascade:347-347 · .econ-chart:241-242 · .econ-comp:201-235 · .econ-decl:188-365 · .econ-distrib:674-688 · .econ-donut:452-467 · .econ-equiv:669-672 · .econ-fiscal:445-450 · .econ-formula:50-53 · .econ-gastos:367-379 · .econ-gear:158-159 · .econ-hdr:72-162 · .econ-ingresado:38-38 · .econ-irpf:381-443 · .econ-legend:243-244 · .econ-line:236-238 · .econ-month:55-68 · .econ-mr:666-667 · .econ-multi:658-668 · .econ-opt:340-343 · .econ-qcard:20-27 · .econ-qcell:16-19 · .econ-qm:25-25 · .econ-qmonth:23-24 · .econ-quarter:12-15 · .econ-rate:164-172 · .econ-row:39-49 · .econ-sc:204-217 · .econ-scenario:203-203 · .econ-section:69-69 · .econ-sim:246-256 · .econ-stats:176-181 · .econ-sub:75-88 · .econ-tab:73-74 · .econ-toggle:183-186 · .econ-val:54-54 · .est-btn:97-100 · .est-card:106-108 · .est-detail:103-103 · .est-field:115-121 · .est-fields:114-114 · .est-group:95-98 · .est-modo:109-109 · .est-nav:94-94 · .est-section:102-102 · .est-tariff:104-113 · .ev-sub:81-83 · .excl-item:174-174 · .excl-row:173-173 · .fiscal-add:333-496 · .fiscal-body:311-315 · .fiscal-bracket:324-332 · .fiscal-compras:525-560 · .fiscal-copy:155-157 · .fiscal-custom:321-321 · .fiscal-ded:535-549 · .fiscal-desgrav:498-550 · .fiscal-despacho:562-584 · .fiscal-error:337-337 · .fiscal-gasto:469-531 · .fiscal-gastos:551-551 · .fiscal-hdr:481-481 · .fiscal-highlight:522-522 · .fiscal-onoff:564-565 · .fiscal-pct:322-331 · .fiscal-period:477-478 · .fiscal-radio:316-320 · .fiscal-save:335-336 · .fiscal-section:312-489 · .fiscal-sticky:486-486 · .fiscal-subsection:490-491 · .fiscal-tab:482-484 · .fiscal-text:571-571 · .fiscal-viaje:492-493 · .fiscal-vinc:576-577 · .fiscal-year:153-154 · .hip-add:656-656 · .hip-auto:605-605 · .hip-bar:591-598 · .hip-cancel:643-643 · .hip-cf:610-615 · .hip-edit:639-641 · .hip-g2:609-609 · .hip-grid:603-603 · .hip-period:645-654 · .hip-resumen:586-590 · .hip-ro:630-637 · .hip-save:642-642 · .hip-section:604-655 · .hip-stat:600-602 · .hip-stats:599-599 · .hip-sub:607-607 · .hip-vinc:606-606 · .hip-vr:617-628 · .mg-budget:140-149 · .mg-cat:150-150 · .mg-desgrav:151-151 · .mg-sort:146-146 · .rate-input:9-9 · .rate-label:8-8 · .rate-row:7-7 · .rate-suffix:10-10 · .rut-sub:79-86 · .sim-combo:258-262 · .sim-field:247-248 · .sim-hr:257-257 · .sim-period:254-254 · .sim-target:249-253 · .study-intro:91-93 · .sub-block:266-267 · .sub-row:268-274 · .sy-sublbl:29-29
+.ah-cuota:140-142 · .ah-donut:150-152 · .ah-section:137-139 · .ah-total:147-149 · .ah-vs:143-146 · .analisis-card:289-291 · .analisis-cards:278-278 · .analisis-hbar:292-297 · .analisis-input:307-310 · .analisis-ins:316-321 · .analisis-insurance:315-315 · .analisis-mortgage:298-314 · .econ-add:253-254 · .econ-ahorro:448-455 · .econ-annual:44-44 · .econ-avg:45-375 · .econ-bracket:207-213 · .econ-calc:358-359 · .econ-casc:362-369 · .econ-cascade:361-361 · .econ-chart:255-256 · .econ-comp:215-249 · .econ-decl:202-379 · .econ-distrib:688-702 · .econ-donut:466-481 · .econ-equiv:683-686 · .econ-fiscal:459-464 · .econ-formula:64-67 · .econ-gastos:381-393 · .econ-gear:172-173 · .econ-hdr:86-176 · .econ-ingresado:52-52 · .econ-irpf:395-457 · .econ-legend:257-258 · .econ-line:250-252 · .econ-month:69-82 · .econ-mr:680-681 · .econ-multi:672-682 · .econ-opt:354-357 · .econ-qcard:34-41 · .econ-qcell:30-33 · .econ-qm:39-39 · .econ-qmonth:37-38 · .econ-quarter:26-29 · .econ-rate:178-186 · .econ-row:53-63 · .econ-sc:218-231 · .econ-scenario:217-217 · .econ-section:83-83 · .econ-sim:260-270 · .econ-stats:190-195 · .econ-sub:89-102 · .econ-tab:87-88 · .econ-toggle:197-200 · .econ-tone:10-18 · .econ-val:68-68 · .est-btn:111-114 · .est-card:120-122 · .est-detail:117-117 · .est-field:129-135 · .est-fields:128-128 · .est-group:109-112 · .est-modo:123-123 · .est-nav:108-108 · .est-section:116-116 · .est-tariff:118-127 · .ev-sub:95-97 · .excl-item:188-188 · .excl-row:187-187 · .fiscal-add:347-510 · .fiscal-body:325-329 · .fiscal-bracket:338-346 · .fiscal-compras:539-574 · .fiscal-copy:169-171 · .fiscal-custom:335-335 · .fiscal-ded:549-563 · .fiscal-desgrav:512-564 · .fiscal-despacho:576-598 · .fiscal-error:351-351 · .fiscal-gasto:483-545 · .fiscal-gastos:565-565 · .fiscal-hdr:495-495 · .fiscal-highlight:536-536 · .fiscal-onoff:578-579 · .fiscal-pct:336-345 · .fiscal-period:491-492 · .fiscal-radio:330-334 · .fiscal-save:349-350 · .fiscal-section:326-503 · .fiscal-sticky:500-500 · .fiscal-subsection:504-505 · .fiscal-tab:496-498 · .fiscal-text:585-585 · .fiscal-viaje:506-507 · .fiscal-vinc:590-591 · .fiscal-year:167-168 · .hip-add:670-670 · .hip-auto:619-619 · .hip-bar:605-612 · .hip-cancel:657-657 · .hip-cf:624-629 · .hip-edit:653-655 · .hip-g2:623-623 · .hip-grid:617-617 · .hip-period:659-668 · .hip-resumen:600-604 · .hip-ro:644-651 · .hip-save:656-656 · .hip-section:618-669 · .hip-stat:614-616 · .hip-stats:613-613 · .hip-sub:621-621 · .hip-vinc:620-620 · .hip-vr:631-642 · .mg-budget:154-163 · .mg-cat:164-164 · .mg-desgrav:165-165 · .mg-sort:160-160 · .rate-input:23-23 · .rate-label:22-22 · .rate-row:21-21 · .rate-suffix:24-24 · .rut-sub:93-100 · .sim-combo:272-276 · .sim-field:261-262 · .sim-hr:271-271 · .sim-period:268-268 · .sim-target:263-267 · .study-intro:105-107 · .sub-block:280-281 · .sub-row:282-288 · .sy-sublbl:43-43
 
 ### css/source/birthdays.css  _(166 líneas)_
 
@@ -1030,7 +1036,7 @@
 - Ultimo dia de ensayo: distintivo compartido y pulso solo en el mensual.:14
 - Ventana energética: cabecera fija, scroll del cuerpo, gráficos de un año.:24
 - v646: conmutador Gas / Electricidad en el título del Estudio.:28
-- Llama en rojo anaranjado y rayo en amarillo, también cuando la opción no está elegida.:34
+- v649: la llama (gas) y el rayo (electricidad) llevan siempre su color, en cualquier pantalla.:34
 - El Estudio es parte de Gastos del Hogar: su acento (teal) también en Importar.:37
 - Cada pestaña ocupa su celda completa, igual que en Eventos.:54
 - Identidad propia de cada pestaña, sin alterar el sistema general.:57
@@ -1049,7 +1055,7 @@
 - Coste sin cobertura calculable: explicación en lugar de un gráfico vacío.:305
 
 **Rangos por prefijo de clase:**
-.boda-asg:117-300 · .boda-det:113-116 · .boda-last:15-18 · .contact-shortcuts:226-229 · .data-actions:150-151 · .energy-bar:102-102 · .energy-caption:2-2 · .energy-choice:12-12 · .energy-compare:144-144 · .energy-contract:4-5 · .energy-cost:98-308 · .energy-coverage:89-89 · .energy-extremes:85-85 · .energy-fee:52-53 · .energy-field:7-7 · .energy-fields:9-9 · .energy-info:73-75 · .energy-inline:95-95 · .energy-kind:30-36 · .energy-legend:103-103 · .energy-metric:136-138 · .energy-metrics:135-135 · .energy-overview:77-79 · .energy-period:80-83 · .energy-price:200-205 · .energy-range:104-104 · .energy-reconciliation:88-88 · .energy-scenario:145-145 · .energy-section:72-72 · .energy-supplier:86-139 · .energy-table:3-3 · .energy-tabs:55-66 · .energy-tariff:91-201 · .energy-tax:84-142 · .energy-vat:140-140 · .energy-window:25-134 · .energy-year:6-110 · .ev-btn:157-157 · .ev-cell:294-295 · .ev-day:296-296 · .ev-io:147-147 · .ev-main:177-178 · .ev-order:251-262 · .ev-routine:247-249 · .ev-routines:241-245 · .ev-stat:230-230 · .ev-stats:231-237 · .ev-type:246-246 · .ev-up:188-281 · .ev-upcoming:186-194 · .ev-wk:16-193 · .imp-mode:124-124 · .imp-preview:125-129 · .nav-bar:152-152 · .rut-addition:265-293 · .rut-bulk:211-216 · .rut-card:171-225 · .rut-day:158-164 · .rut-days:161-161 · .rut-dpick:156-291 · .rut-history:207-222 · .rut-hora:165-168 · .rut-month:215-215 · .rut-recovery:155-155 · .rut-routine:173-173 · .rut-session:154-154 · .rut-time:170-170 · .rut-weekdays:162-162 · .sy-body:184-184 · .sy-hdr:275-275
+.boda-asg:117-300 · .boda-det:113-116 · .boda-last:15-18 · .contact-shortcuts:226-229 · .data-actions:150-151 · .energy-bar:102-102 · .energy-caption:2-2 · .energy-choice:12-12 · .energy-compare:144-144 · .energy-contract:4-5 · .energy-cost:98-308 · .energy-coverage:89-89 · .energy-extremes:85-85 · .energy-fee:52-53 · .energy-field:7-7 · .energy-fields:9-9 · .energy-info:73-75 · .energy-inline:95-95 · .energy-kind:30-33 · .energy-legend:103-103 · .energy-metric:136-138 · .energy-metrics:135-135 · .energy-overview:77-79 · .energy-period:80-83 · .energy-price:200-205 · .energy-range:104-104 · .energy-reconciliation:88-88 · .energy-scenario:145-145 · .energy-section:72-72 · .energy-supplier:86-139 · .energy-table:3-3 · .energy-tabs:55-66 · .energy-tariff:91-201 · .energy-tax:84-142 · .energy-vat:140-140 · .energy-window:25-134 · .energy-year:6-110 · .ev-btn:157-157 · .ev-cell:294-295 · .ev-day:296-296 · .ev-io:147-147 · .ev-main:177-178 · .ev-order:251-262 · .ev-routine:247-249 · .ev-routines:241-245 · .ev-stat:230-230 · .ev-stats:231-237 · .ev-type:246-246 · .ev-up:188-281 · .ev-upcoming:186-194 · .ev-wk:16-193 · .imp-mode:124-124 · .imp-preview:125-129 · .line-icon:35-36 · .nav-bar:152-152 · .rut-addition:265-293 · .rut-bulk:211-216 · .rut-card:171-225 · .rut-day:158-164 · .rut-days:161-161 · .rut-dpick:156-291 · .rut-history:207-222 · .rut-hora:165-168 · .rut-month:215-215 · .rut-recovery:155-155 · .rut-routine:173-173 · .rut-session:154-154 · .rut-time:170-170 · .rut-weekdays:162-162 · .sy-body:184-184 · .sy-hdr:275-275
 
 ### css/source/home-reminders.css  _(127 líneas)_
 

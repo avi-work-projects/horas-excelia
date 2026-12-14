@@ -2,6 +2,20 @@
    elegido por Ángel el 14/12/2026 frente a oliva y ciruela. Una variable para toda la ventana. */
 :root{--econ-tone:#a3b5cf;--econ-tone-ink:#111827}
 [data-theme="light"],[data-theme="grey"]{--econ-tone:#4a5d78;--econ-tone-ink:#fff}
+/* v649: prueba temporal de oliva y ciruela (selector al final del menú ⋯, econ-tone.js). */
+html[data-econ-tone="oliva"]{--econ-tone:#b9c766}
+html[data-econ-tone="ciruela"]{--econ-tone:#d9a0cf}
+html[data-econ-tone="oliva"]:is([data-theme="light"],[data-theme="grey"]){--econ-tone:#6b7a12}
+html[data-econ-tone="ciruela"]:is([data-theme="light"],[data-theme="grey"]){--econ-tone:#7d3a72}
+.econ-tone-setting{display:flex;flex-direction:column;gap:6px;padding:6px 8px}
+.econ-tone-label{font-size:.74rem;font-weight:600;color:var(--text)}
+.econ-tone-label small{font-weight:500;color:var(--text-dim)}
+.econ-tone-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.econ-tone-opt{--opt:#4a5d78;display:flex;align-items:center;justify-content:center;gap:5px;min-height:34px;padding:0 6px;border:1px solid color-mix(in srgb,var(--opt) 40%,var(--border));border-radius:9px;background:var(--surface);color:var(--opt);font:600 .72rem var(--font);cursor:pointer}
+.econ-tone-opt i{width:10px;height:10px;border-radius:3px;background:var(--opt)}
+.econ-tone-opt[data-econ-tone-opt="oliva"]{--opt:#6b7a12}
+.econ-tone-opt[data-econ-tone-opt="ciruela"]{--opt:#7d3a72}
+.econ-tone-opt.active{background:color-mix(in srgb,var(--opt) 16%,var(--surface));border-color:var(--opt);-webkit-text-stroke:.35px currentColor}
 #econOverlay{--accent:var(--econ-tone);--accent-bright:var(--econ-tone);--accent-glow:color-mix(in srgb,var(--econ-tone) 12%,transparent);--section-accent:var(--econ-tone);--section-accent-ink:var(--econ-tone-ink);--c-blue:var(--econ-tone)}
 /* ── ECONOMICS ── */
 .rate-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm)}

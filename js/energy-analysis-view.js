@@ -27,7 +27,7 @@ function _energyAnalysisHtml(kind){
 /* v646: el título es el conmutador Gas / Electricidad (opción A aprobada por Ángel, 14/12/2026). */
 function energyKindSwitchHtml(kind){
   function opt(k,icon,label){var on=k===kind;return '<button type="button" class="energy-kind-opt'+(on?' active':'')+'" data-energy-kind="'+k+'" aria-pressed="'+on+'">'+lineIconHtml(icon)+label+'</button>';}
-  return '<h2 class="energy-kind-switch" role="group" aria-label="Estudio">'+opt('gas','flame','Estudio de Gas')+opt('luz','bolt','Electricidad')+'</h2>';
+  return '<h2 class="energy-kind-switch" role="group" aria-label="Estudio">'+opt('gas','flame','Gas')+opt('luz','bolt','Electricidad')+'</h2>';
 }
 function energyConsumptionHtml(kind,months,year){
   var prev=energyConsumptionMonths(energyBills(),year-1,kind);
