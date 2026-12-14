@@ -1031,7 +1031,7 @@
 **Rangos por prefijo de clase:**
 .hours-calendar:33-37 · .hours-check:4-5 · .hours-home:2-56 · .hours-job:7-7 · .hours-pending:13-14 · .hours-review:27-32 · .hours-verified:15-15 · .hours-week:19-20 · .kairo-vpn:70-73 · .mobile-connection:42-55 · .mobile-kairo:50-50 · .mobile-modes:47-54 · .settings-connection:57-66 · .week-actions:16-18 · .week-badge:11-11 · .week-card:68-69 · .week-info:9-26
 
-### css/source/energy-refinements.css  _(309 líneas)_
+### css/source/energy-refinements.css  _(310 líneas)_
 
 **Secciones:**
 
@@ -1040,26 +1040,27 @@
 - Ultimo dia de ensayo: distintivo compartido y pulso solo en el mensual.:14
 - Ventana energética: cabecera fija, scroll del cuerpo, gráficos de un año.:24
 - v646: conmutador Gas / Electricidad en el título del Estudio.:28
-- v649: la llama (gas) y el rayo (electricidad) llevan siempre su color, en cualquier pantalla.:34
-- El Estudio es parte de Gastos del Hogar: su acento (teal) también en Importar.:37
-- Cada pestaña ocupa su celda completa, igual que en Eventos.:54
-- Identidad propia de cada pestaña, sin alterar el sistema general.:57
-- Lados explícitos: CSSOM conserva los bordes al copiar la vista al swipe.:67
-- Filas de parejas: controles compactos, columnas alineadas.:112
-- Navegación: la misma geometría en Home y en las ventanas.:149
-- Tarjetas compactas: días visibles y un único estilo para inicio y fin.:160
-- Selección por fondo en las subpestañas de Eventos; cada una conserva su tono.:180
-- v609: Próximos más compacto; el primer rótulo y los de cumpleaños sin margen propio (basta el gap).:187
-- El rótulo del grupo queda a 12 px de su primera tarjeta, como en Próximos de Cumpleaños (16 de gap − 4).:189
-- Histórico: esquinas opacas incluso cuando la cabecera queda fija.:218
-- v609: Añadir centrado entre el VIP y «Próximos eventos», con su mismo alto.:271
-- El selector de día conserva marco y seis huecos semanales al cambiar de mes.:283
-- El ancho del nombre del mes no desplaza las flechas compartidas.:298
-- Deshacer acompaña a la ficha de sesión sin tapar sus controles de estado.:301
-- Coste sin cobertura calculable: explicación en lugar de un gráfico vacío.:305
+- v652: las dos partes miden lo mismo (opción B, compacta), aunque «Gas» sea más corto.:29
+- v649: la llama (gas) y el rayo (electricidad) llevan siempre su color, en cualquier pantalla.:35
+- El Estudio es parte de Gastos del Hogar: su acento (teal) también en Importar.:38
+- Cada pestaña ocupa su celda completa, igual que en Eventos.:55
+- Identidad propia de cada pestaña, sin alterar el sistema general.:58
+- Lados explícitos: CSSOM conserva los bordes al copiar la vista al swipe.:68
+- Filas de parejas: controles compactos, columnas alineadas.:113
+- Navegación: la misma geometría en Home y en las ventanas.:150
+- Tarjetas compactas: días visibles y un único estilo para inicio y fin.:161
+- Selección por fondo en las subpestañas de Eventos; cada una conserva su tono.:181
+- v609: Próximos más compacto; el primer rótulo y los de cumpleaños sin margen propio (basta el gap).:188
+- El rótulo del grupo queda a 12 px de su primera tarjeta, como en Próximos de Cumpleaños (16 de gap − 4).:190
+- Histórico: esquinas opacas incluso cuando la cabecera queda fija.:219
+- v609: Añadir centrado entre el VIP y «Próximos eventos», con su mismo alto.:272
+- El selector de día conserva marco y seis huecos semanales al cambiar de mes.:284
+- El ancho del nombre del mes no desplaza las flechas compartidas.:299
+- Deshacer acompaña a la ficha de sesión sin tapar sus controles de estado.:302
+- Coste sin cobertura calculable: explicación en lugar de un gráfico vacío.:306
 
 **Rangos por prefijo de clase:**
-.boda-asg:117-300 · .boda-det:113-116 · .boda-last:15-18 · .contact-shortcuts:226-229 · .data-actions:150-151 · .energy-bar:102-102 · .energy-caption:2-2 · .energy-choice:12-12 · .energy-compare:144-144 · .energy-contract:4-5 · .energy-cost:98-308 · .energy-coverage:89-89 · .energy-extremes:85-85 · .energy-fee:52-53 · .energy-field:7-7 · .energy-fields:9-9 · .energy-info:73-75 · .energy-inline:95-95 · .energy-kind:30-33 · .energy-legend:103-103 · .energy-metric:136-138 · .energy-metrics:135-135 · .energy-overview:77-79 · .energy-period:80-83 · .energy-price:200-205 · .energy-range:104-104 · .energy-reconciliation:88-88 · .energy-scenario:145-145 · .energy-section:72-72 · .energy-supplier:86-139 · .energy-table:3-3 · .energy-tabs:55-66 · .energy-tariff:91-201 · .energy-tax:84-142 · .energy-vat:140-140 · .energy-window:25-134 · .energy-year:6-110 · .ev-btn:157-157 · .ev-cell:294-295 · .ev-day:296-296 · .ev-io:147-147 · .ev-main:177-178 · .ev-order:251-262 · .ev-routine:247-249 · .ev-routines:241-245 · .ev-stat:230-230 · .ev-stats:231-237 · .ev-type:246-246 · .ev-up:188-281 · .ev-upcoming:186-194 · .ev-wk:16-193 · .imp-mode:124-124 · .imp-preview:125-129 · .line-icon:35-36 · .nav-bar:152-152 · .rut-addition:265-293 · .rut-bulk:211-216 · .rut-card:171-225 · .rut-day:158-164 · .rut-days:161-161 · .rut-dpick:156-291 · .rut-history:207-222 · .rut-hora:165-168 · .rut-month:215-215 · .rut-recovery:155-155 · .rut-routine:173-173 · .rut-session:154-154 · .rut-time:170-170 · .rut-weekdays:162-162 · .sy-body:184-184 · .sy-hdr:275-275
+.boda-asg:118-301 · .boda-det:114-117 · .boda-last:15-18 · .contact-shortcuts:227-230 · .data-actions:151-152 · .energy-bar:103-103 · .energy-caption:2-2 · .energy-choice:12-12 · .energy-compare:145-145 · .energy-contract:4-5 · .energy-cost:99-309 · .energy-coverage:90-90 · .energy-extremes:86-86 · .energy-fee:53-54 · .energy-field:7-7 · .energy-fields:9-9 · .energy-info:74-76 · .energy-inline:96-96 · .energy-kind:31-34 · .energy-legend:104-104 · .energy-metric:137-139 · .energy-metrics:136-136 · .energy-overview:78-80 · .energy-period:81-84 · .energy-price:201-206 · .energy-range:105-105 · .energy-reconciliation:89-89 · .energy-scenario:146-146 · .energy-section:73-73 · .energy-supplier:87-140 · .energy-table:3-3 · .energy-tabs:56-67 · .energy-tariff:92-202 · .energy-tax:85-143 · .energy-vat:141-141 · .energy-window:25-135 · .energy-year:6-111 · .ev-btn:158-158 · .ev-cell:295-296 · .ev-day:297-297 · .ev-io:148-148 · .ev-main:178-179 · .ev-order:252-263 · .ev-routine:248-250 · .ev-routines:242-246 · .ev-stat:231-231 · .ev-stats:232-238 · .ev-type:247-247 · .ev-up:189-282 · .ev-upcoming:187-195 · .ev-wk:16-194 · .imp-mode:125-125 · .imp-preview:126-130 · .line-icon:36-37 · .nav-bar:153-153 · .rut-addition:266-294 · .rut-bulk:212-217 · .rut-card:172-226 · .rut-day:159-165 · .rut-days:162-162 · .rut-dpick:157-292 · .rut-history:208-223 · .rut-hora:166-169 · .rut-month:216-216 · .rut-recovery:156-156 · .rut-routine:174-174 · .rut-session:155-155 · .rut-time:171-171 · .rut-weekdays:163-163 · .sy-body:185-185 · .sy-hdr:276-276
 
 ### css/source/home-reminders.css  _(127 líneas)_
 

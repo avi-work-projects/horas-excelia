@@ -4558,8 +4558,9 @@ html[data-theme=light] .hours-review-dialog>iframe{color-scheme:light}
 .energy-window-header{display:grid;grid-template-columns:70px 1fr 70px;align-items:center;gap:8px;padding:16px;flex-shrink:0;box-shadow:0 1px 0 var(--border)}
 .energy-window-header h2{font-size:1rem;text-align:center;margin:0}
 /* v646: conmutador Gas / Electricidad en el título del Estudio. */
-.energy-window-header .energy-kind-switch{display:flex;justify-self:center;max-width:100%;border:1px solid var(--hogar-accent);border-radius:11px;overflow:hidden;background:var(--surface)}
-.energy-kind-opt{display:inline-flex;align-items:center;gap:3px;min-height:36px;padding:0 7px;border:0;background:transparent;color:var(--hogar-accent);font:600 .7rem var(--font);white-space:nowrap;cursor:pointer}
+/* v652: las dos partes miden lo mismo (opción B, compacta), aunque «Gas» sea más corto. */
+.energy-window-header .energy-kind-switch{display:grid;grid-template-columns:1fr 1fr;justify-self:center;max-width:100%;border:1px solid var(--hogar-accent);border-radius:11px;overflow:hidden;background:var(--surface)}
+.energy-kind-opt{display:inline-flex;align-items:center;justify-content:center;min-width:104px;gap:3px;min-height:36px;padding:0 7px;border:0;background:transparent;color:var(--hogar-accent);font:600 .7rem var(--font);white-space:nowrap;cursor:pointer}
 .energy-kind-opt+.energy-kind-opt{border-left:1px solid var(--hogar-accent)}
 .energy-kind-opt.active{background:color-mix(in srgb,var(--hogar-accent) 18%,var(--surface));-webkit-text-stroke:.35px currentColor}
 .energy-kind-opt .line-icon{width:13px;height:13px;flex-shrink:0}
