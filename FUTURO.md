@@ -40,6 +40,7 @@ vigentes y consultar el histórico de los que se han tenido contratados.
 Cada seguro incluiría: medio o canal de contratación, precio, resumen de
 coberturas en texto, vigencia, comentarios, persona de contacto (por ejemplo,
 Ana de Rastreator), teléfono del seguro y enlace a su web o aplicación.
+Ángel lo recordó el 14/12/2026 y añadió: gasto (anual o mensual) y forma de pago.
 
 ## 3. Categorías múltiples y filtros de cumpleaños — implementado en v425
 
@@ -54,3 +55,12 @@ Amigos extranjeros y Otros.
 
 La lista de cumpleaños permitirá filtrar por una o varias categorías con
 criterio inclusivo: categoría A **o** B, no exigir pertenecer a A **y** B.
+
+## 4. Tipo de viaje con símbolo (propuesta del 14/12/2026, a valorar)
+
+Poder etiquetar cada viaje con un tipo: playa, cultural, esquí, con amigos,
+romántico, despedida de soltero, etc. Cada tipo tendría su símbolo dibujado:
+- En los calendarios de 1 mes y 4 meses, el símbolo iría junto al título de la barra.
+- En el Calendario Anual, donde el título no cabe, se vería solo el símbolo.
+Debería ser un valor opcional del evento (compatible con backups anteriores) y
+reutilizar los símbolos dibujados existentes donde ya los haya.

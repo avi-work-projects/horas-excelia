@@ -95,9 +95,11 @@ function openEvPlanPicker(form,key){
   wrap.querySelectorAll('[data-type]').forEach(function(button){
     button.setAttribute('aria-pressed',String(button.dataset.type===EV_PLAN_PICK.type));
     button.onclick=function(){
-      EV_PLAN_PICK.type=button.dataset.type;
-      wrap.querySelectorAll('[data-type]').forEach(function(b){b.classList.toggle('selected',b===button);b.setAttribute('aria-pressed',String(b===button));});
-      wrap.querySelector('#evPlanConfirm').disabled=false;
+      /* v645: pulsar la opción ya elegida la deselecciona (norma para todo lo deseleccionable). */
+      var again=EV_PLAN_PICK.type===button.dataset.type;
+      EV_PLAN_PICK.type=again?null:button.dataset.type;
+      wrap.querySelectorAll('[data-type]').forEach(function(b){var on=!again&&b===button;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on));});
+      wrap.querySelector('#evPlanConfirm').disabled=again;
     };
   });
   wrap.querySelector('#evPlanConfirm').onclick=function(){

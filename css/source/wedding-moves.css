@@ -57,7 +57,7 @@
 .hbar-val{width:28px;text-align:right;font-family:var(--mono);font-size:.66rem;color:var(--text)}
 .boda-mode-row{display:flex;gap:6px}
 .boda-mode-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;line-height:1.2;font-size:.72rem;padding:6px 10px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text-muted);cursor:pointer;transition:all .15s}
-.boda-mode-btn.active{border-color:var(--wm-wine);background:color-mix(in srgb,var(--wm-wine) 10%,var(--surface));color:var(--wm-wine);font-weight:600}
+.boda-mode-btn.active{border-color:var(--wm-wine);background:color-mix(in srgb,var(--wm-wine) 10%,var(--surface));color:var(--wm-wine);-webkit-text-stroke:.35px currentColor}
 .boda-summary{display:flex;gap:8px}
 .boda-sum-item{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 4px;text-align:center;display:flex;flex-direction:column}
 .boda-sum-item b{font-size:1.1rem;color:var(--text)}
@@ -105,7 +105,7 @@
 .boda-chips{display:flex;gap:6px;flex-wrap:wrap}
 .boda-chip,.ev-sort-chip{flex:1;min-width:0;font-size:.68rem;padding:7px 8px;border-radius:14px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text-muted);cursor:pointer;transition:all .15s;white-space:nowrap;text-align:center}
 .boda-chip b{font-family:var(--mono);font-size:.66rem;opacity:.8;margin-left:3px}
-.boda-chip.active{border-color:var(--wm-wine);background:color-mix(in srgb,var(--wm-wine) 10%,var(--surface));color:var(--wm-wine);font-weight:600}
+.boda-chip.active{border-color:var(--wm-wine);background:color-mix(in srgb,var(--wm-wine) 10%,var(--surface));color:var(--wm-wine);-webkit-text-stroke:.35px currentColor}
 .boda-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;display:flex;flex-direction:column;gap:6px}
 .boda-card-tap{cursor:pointer;transition:border-color .12s}
 .boda-card-tap:active{border-color:var(--accent)}
@@ -345,7 +345,7 @@
 .boda-sort-btn .ev-tax-chevron{width:6px;height:6px;flex:none}
 .boda-sort-btn:focus-visible{outline:2px solid var(--wm-wine);outline-offset:2px}
 #bodaSortOv .bd-panel-header{margin-bottom:10px}
-#bodaSortOv .ev-bfila[aria-pressed="true"]{color:var(--wm-wine);font-weight:700}
+#bodaSortOv .ev-bfila[aria-pressed="true"]{color:var(--wm-wine);-webkit-text-stroke:.45px currentColor}
 .boda-sort-groups{display:flex;flex-direction:column;gap:10px}
 .boda-sort-groups .ev-bfila{gap:8px}
 .boda-sort-label{margin:0 4px -4px;font-size:.72rem;font-weight:700;color:var(--text-muted)}

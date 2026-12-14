@@ -70,7 +70,7 @@
 .econ-sub-tabs{display:flex;gap:6px;padding:10px 16px;box-shadow:0 1px 0 var(--border);align-items:center;position:sticky;top:0;z-index:5;background:var(--hdr-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
 .econ-sub-tabs::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:rgba(192,132,252,.2);z-index:10}
 .econ-sub-tab{flex:1;font-size:.62rem;padding:5px 4px;border-radius:0;border:none;border-bottom:2px solid transparent;background:transparent;color:var(--text-dim);cursor:pointer;transition:all .15s;text-align:center;-webkit-user-select:none;user-select:none}
-.econ-sub-tab.active{border-bottom-color:var(--accent);color:var(--accent-bright);font-weight:600}
+.econ-sub-tab.active{border-bottom-color:var(--accent);color:var(--accent-bright);-webkit-text-stroke:.35px currentColor}
 .rut-sub-tabs{--section-tab-tone:#eceff5}
 :is([data-theme="light"],[data-theme="grey"]) .rut-sub-tabs{--section-tab-tone:#1f2937}
 .ev-sub-puentes{--section-tab-tone:var(--puente)}
@@ -195,7 +195,7 @@
 /* ── Comparar escenarios: tarjeta compacta por escenario ── */
 .econ-scenario-card{--sc-tone:var(--accent);display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid color-mix(in srgb,var(--sc-tone) 45%,var(--border));border-radius:12px;background:color-mix(in srgb,var(--sc-tone) 6%,var(--surface))}
 .econ-sc-header{display:flex;align-items:center;gap:8px;min-width:0}
-.econ-sc-badge{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:8px;background:var(--sc-tone);color:#10131c;font:700 .76rem/1 var(--font)}
+.econ-sc-badge{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:8px;background:var(--sc-tone);color:#fff;font:700 .76rem/1 var(--font)}
 .econ-sc-types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;flex:1;min-width:0}
 .econ-sc-type{min-width:0;min-height:32px;padding:4px 2px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text-muted);font:600 .68rem/1.15 var(--font);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .econ-sc-type.active{border-color:var(--sc-tone);background:color-mix(in srgb,var(--sc-tone) 20%,var(--surface));color:var(--text)}
@@ -332,7 +332,7 @@
 /* ── ECONOMICS v3: opt-buttons, cascade, gastos ── */
 .econ-opt-row{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:4px}
 .econ-opt-btn{flex:1;padding:7px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text-muted);font-size:.75rem;font-weight:500;cursor:pointer;transition:all .15s;-webkit-user-select:none;user-select:none;text-align:center;white-space:nowrap;min-width:60px}
-.econ-opt-btn.active{border-color:var(--accent);background:var(--accent-glow);color:var(--accent-bright);font-weight:600}
+.econ-opt-btn.active{border-color:var(--accent);background:var(--accent-glow);color:var(--accent-bright);-webkit-text-stroke:.35px currentColor}
 .econ-opt-row.multiline .econ-opt-btn{white-space:normal;line-height:1.25;min-height:38px;display:flex;align-items:center;justify-content:center;flex-basis:0}
 .econ-calc-btn{width:100%;padding:10px 14px;background:var(--section-accent,var(--accent));border:none;border-radius:var(--radius-sm);color:var(--section-accent-ink,#fff);font-size:.88rem;font-weight:700;cursor:pointer;transition:opacity .15s;margin-top:8px;letter-spacing:.02em}
 .econ-calc-btn:active{opacity:.75}

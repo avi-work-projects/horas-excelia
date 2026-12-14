@@ -87,7 +87,7 @@ function householdUtilityCard(kind,editable){
   var gas=DESPACHO.gas||{},fixed=kind==='gas'?(gas.activo||gas.modo)==='fijo':(DESPACHO.elect||{}).modo==='fijo';
   var source=kind==='gas'?(fixed?gas.fijo:gas.consumo)||gas:DESPACHO.elect||{},t=energyTariffDefaults(source),vat=kind==='gas'?gas.ivaGas:source.ivaElect;
   var configured=!!(fixed?t.cuotaFija:energyWeightedPrice(t)||t.terminoFijo||t.terminoFijoDia||t.precioPotP1||t.precioPotP2);
-  var h='<article class="household-card household-utility household-'+kind+'"><header><div><span class="household-eyebrow">'+(kind==='luz'?'Electricidad':'Gas')+'</span><h3>'+escHtml(source.comercializadora||'Sin comercializadora')+'</h3></div><span class="household-utility-icon" aria-hidden="true">'+(kind==='luz'?'⚡':'♨')+'</span></header>';
+  var h='<article class="household-card household-utility household-'+kind+'"><header><div><span class="household-eyebrow">'+(kind==='luz'?'Electricidad':'Gas')+'</span><h3>'+escHtml(source.comercializadora||'Sin comercializadora')+'</h3></div><span class="household-utility-icon" aria-hidden="true">'+lineIconHtml(kind==='luz'?'bolt':'flame','hogar-icon')+'</span></header>';
   if(!configured)h+='<p class="household-empty">Aún no hay una tarifa configurada.</p>';
   else{
     h+=householdUtilityPrices(kind,source,vat,fixed,false);

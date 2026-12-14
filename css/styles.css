@@ -471,7 +471,7 @@ input[type="checkbox"]:disabled{opacity:.4;cursor:default}
 .econ-sub-tabs{display:flex;gap:6px;padding:10px 16px;box-shadow:0 1px 0 var(--border);align-items:center;position:sticky;top:0;z-index:5;background:var(--hdr-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
 .econ-sub-tabs::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:rgba(192,132,252,.2);z-index:10}
 .econ-sub-tab{flex:1;font-size:.62rem;padding:5px 4px;border-radius:0;border:none;border-bottom:2px solid transparent;background:transparent;color:var(--text-dim);cursor:pointer;transition:all .15s;text-align:center;-webkit-user-select:none;user-select:none}
-.econ-sub-tab.active{border-bottom-color:var(--accent);color:var(--accent-bright);font-weight:600}
+.econ-sub-tab.active{border-bottom-color:var(--accent);color:var(--accent-bright);-webkit-text-stroke:.35px currentColor}
 .rut-sub-tabs{--section-tab-tone:#eceff5}
 :is([data-theme="light"],[data-theme="grey"]) .rut-sub-tabs{--section-tab-tone:#1f2937}
 .ev-sub-puentes{--section-tab-tone:var(--puente)}
@@ -596,7 +596,7 @@ input[type="checkbox"]:disabled{opacity:.4;cursor:default}
 /* ── Comparar escenarios: tarjeta compacta por escenario ── */
 .econ-scenario-card{--sc-tone:var(--accent);display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid color-mix(in srgb,var(--sc-tone) 45%,var(--border));border-radius:12px;background:color-mix(in srgb,var(--sc-tone) 6%,var(--surface))}
 .econ-sc-header{display:flex;align-items:center;gap:8px;min-width:0}
-.econ-sc-badge{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:8px;background:var(--sc-tone);color:#10131c;font:700 .76rem/1 var(--font)}
+.econ-sc-badge{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:8px;background:var(--sc-tone);color:#fff;font:700 .76rem/1 var(--font)}
 .econ-sc-types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;flex:1;min-width:0}
 .econ-sc-type{min-width:0;min-height:32px;padding:4px 2px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text-muted);font:600 .68rem/1.15 var(--font);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .econ-sc-type.active{border-color:var(--sc-tone);background:color-mix(in srgb,var(--sc-tone) 20%,var(--surface));color:var(--text)}
@@ -733,7 +733,7 @@ input[type="checkbox"]:disabled{opacity:.4;cursor:default}
 /* ── ECONOMICS v3: opt-buttons, cascade, gastos ── */
 .econ-opt-row{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:4px}
 .econ-opt-btn{flex:1;padding:7px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text-muted);font-size:.75rem;font-weight:500;cursor:pointer;transition:all .15s;-webkit-user-select:none;user-select:none;text-align:center;white-space:nowrap;min-width:60px}
-.econ-opt-btn.active{border-color:var(--accent);background:var(--accent-glow);color:var(--accent-bright);font-weight:600}
+.econ-opt-btn.active{border-color:var(--accent);background:var(--accent-glow);color:var(--accent-bright);-webkit-text-stroke:.35px currentColor}
 .econ-opt-row.multiline .econ-opt-btn{white-space:normal;line-height:1.25;min-height:38px;display:flex;align-items:center;justify-content:center;flex-basis:0}
 .econ-calc-btn{width:100%;padding:10px 14px;background:var(--section-accent,var(--accent));border:none;border-radius:var(--radius-sm);color:var(--section-accent-ink,#fff);font-size:.88rem;font-weight:700;cursor:pointer;transition:opacity .15s;margin-top:8px;letter-spacing:.02em}
 .econ-calc-btn:active{opacity:.75}
@@ -1353,7 +1353,9 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .ev-type-picker .ev-color-swatch{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--radius-sm);background:var(--surface);border:1.5px solid var(--border);cursor:pointer;transition:all .12s;outline:none;-webkit-tap-highlight-color:transparent}
 .ev-type-picker .ev-color-swatch.selected{border-color:currentColor;background:color-mix(in srgb,currentColor 12%,var(--surface));box-shadow:0 1px 3px #0001}
 .ev-type-picker .ev-type-name{color:var(--text)}
-.ev-type-picker .selected .ev-type-name{font-weight:600}
+/* v645: el seleccionado se engrosa sin cambiar el ancho de las letras (norma: seleccionar no
+   cambia el corte de línea ni la alineación); font-weight repartía distinto «Plan Cultural». */
+.ev-type-picker .selected .ev-type-name{-webkit-text-stroke:.35px currentColor}
 .ev-category-group{border:1px solid color-mix(in srgb,var(--category-tone) 45%,var(--border));border-radius:12px;padding:8px;background:color-mix(in srgb,var(--category-tone) 11%,var(--surface));margin-bottom:6px}
 .ev-category-group.chosen{border-color:var(--category-tone)}
 .ev-category-group>.ev-color-swatch{width:100%;font-weight:600;min-height:36px;background:transparent;border-color:transparent}
@@ -1578,7 +1580,7 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .ev-ann-vd-opt{display:flex;align-items:center;padding:10px 14px;font-size:.72rem;color:var(--text-muted);text-align:left;background:none;border:none;cursor:pointer;border-bottom:1px solid var(--border);transition:background .1s}
 .ev-ann-vd-opt:last-child{border-bottom:none}
 .ev-ann-vd-opt:active,.ev-ann-vd-opt:hover{background:var(--surface2)}
-.ev-ann-vd-opt.active{color:var(--text);font-weight:700;background:color-mix(in srgb,var(--vd-tone,var(--c-green)) 10%,var(--surface))}
+.ev-ann-vd-opt.active{color:var(--text);-webkit-text-stroke:.45px currentColor;background:color-mix(in srgb,var(--vd-tone,var(--c-green)) 10%,var(--surface))}
 /* Cada opción con el color de lo que enseña: puentes, vacaciones, festivos. */
 .ev-vd-puentes{--vd-tone:var(--puente)}.ev-vd-vacaciones{--vd-tone:var(--vacaciones)}.ev-vd-festivos{--vd-tone:var(--festivo)}.ev-vd-fiestas{--vd-tone:var(--vacaciones)}.ev-vd-none{--vd-tone:var(--text-muted)}
 .ev-ann-vd-opt .line-icon,.ev-ann-vd-btn .line-icon{color:var(--vd-tone)}
@@ -1677,7 +1679,7 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 
 /* Selección rápida visible sin alterar los colores de cada símbolo. */
 .ev-type-picker .ev-quick-group .ev-color-swatch.selected{background:color-mix(in srgb,var(--picker-accent) 25%,var(--surface));box-shadow:inset 0 0 0 1px var(--picker-accent),0 2px 5px #0002;border-color:var(--picker-accent)}
-.ev-type-picker .ev-quick-group .ev-color-swatch.selected .ev-type-name{font-weight:700;color:var(--picker-accent)}
+.ev-type-picker .ev-quick-group .ev-color-swatch.selected .ev-type-name{-webkit-text-stroke:.45px currentColor;color:var(--picker-accent)}
 .ev-tax-chevron{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 4px 4px;flex-shrink:0;transition:transform .18s}
 [aria-expanded=true]>.ev-tax-chevron{transform:rotate(225deg);margin-bottom:0}
 /* Monitoring (v585): barra fina fucsia que late mientras avisa (desde el lunes
@@ -2643,7 +2645,7 @@ button.stats-metric{cursor:pointer}
 .hbar-val{width:28px;text-align:right;font-family:var(--mono);font-size:.66rem;color:var(--text)}
 .boda-mode-row{display:flex;gap:6px}
 .boda-mode-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;line-height:1.2;font-size:.72rem;padding:6px 10px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text-muted);cursor:pointer;transition:all .15s}
-.boda-mode-btn.active{border-color:var(--wm-wine);background:color-mix(in srgb,var(--wm-wine) 10%,var(--surface));color:var(--wm-wine);font-weight:600}
+.boda-mode-btn.active{border-color:var(--wm-wine);background:color-mix(in srgb,var(--wm-wine) 10%,var(--surface));color:var(--wm-wine);-webkit-text-stroke:.35px currentColor}
 .boda-summary{display:flex;gap:8px}
 .boda-sum-item{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 4px;text-align:center;display:flex;flex-direction:column}
 .boda-sum-item b{font-size:1.1rem;color:var(--text)}
@@ -2691,7 +2693,7 @@ button.stats-metric{cursor:pointer}
 .boda-chips{display:flex;gap:6px;flex-wrap:wrap}
 .boda-chip,.ev-sort-chip{flex:1;min-width:0;font-size:.68rem;padding:7px 8px;border-radius:14px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text-muted);cursor:pointer;transition:all .15s;white-space:nowrap;text-align:center}
 .boda-chip b{font-family:var(--mono);font-size:.66rem;opacity:.8;margin-left:3px}
-.boda-chip.active{border-color:var(--wm-wine);background:color-mix(in srgb,var(--wm-wine) 10%,var(--surface));color:var(--wm-wine);font-weight:600}
+.boda-chip.active{border-color:var(--wm-wine);background:color-mix(in srgb,var(--wm-wine) 10%,var(--surface));color:var(--wm-wine);-webkit-text-stroke:.35px currentColor}
 .boda-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;display:flex;flex-direction:column;gap:6px}
 .boda-card-tap{cursor:pointer;transition:border-color .12s}
 .boda-card-tap:active{border-color:var(--accent)}
@@ -2931,7 +2933,7 @@ button.stats-metric{cursor:pointer}
 .boda-sort-btn .ev-tax-chevron{width:6px;height:6px;flex:none}
 .boda-sort-btn:focus-visible{outline:2px solid var(--wm-wine);outline-offset:2px}
 #bodaSortOv .bd-panel-header{margin-bottom:10px}
-#bodaSortOv .ev-bfila[aria-pressed="true"]{color:var(--wm-wine);font-weight:700}
+#bodaSortOv .ev-bfila[aria-pressed="true"]{color:var(--wm-wine);-webkit-text-stroke:.45px currentColor}
 .boda-sort-groups{display:flex;flex-direction:column;gap:10px}
 .boda-sort-groups .ev-bfila{gap:8px}
 .boda-sort-label{margin:0 4px -4px;font-size:.72rem;font-weight:700;color:var(--text-muted)}
@@ -3224,7 +3226,7 @@ body:has(#rutWkOv.open) .tasks-fab{visibility:hidden}
 .ev-annual-halo{border-width:1px;border-radius:6px}
 .ev-multi-bar.ev-label-top:not(.ev-stepped-bar),.ev-annual-mbar.ev-label-top:not(.ev-stepped-bar){align-items:flex-start;padding-top:1px}
 
-.ev-sort-chip.active{border-color:var(--accent);background:var(--accent-glow);color:var(--accent-bright);font-weight:600}
+.ev-sort-chip.active{border-color:var(--accent);background:var(--accent-glow);color:var(--accent-bright);-webkit-text-stroke:.35px currentColor}
 .bday-upcoming-name,.bday-list-day{color:var(--text)}
 
 
@@ -3514,9 +3516,10 @@ input[type="checkbox"]:not(:checked){border-color:var(--chk,currentColor)}
 
 /* --study-tone se redefine por herramienta en finance-views.css; el acento de la ventana se fija en la raíz. */
 :root{--study-accent:var(--study-tone)}
-.study-workspace{--section-accent:var(--study-accent);--section-accent-ink:#2a1a08}
-:root{--birthday-tone:#f08bb2;--study-tone:#e4ac72;--study-tone-home:#d29a6a}
-[data-theme="light"]{--birthday-tone:#b43868;--study-tone:#a56625;--study-tone-home:#8a5a32}
+/* v645: dentro de Herramientas el acento global también es el ocre (opciones activas, enlaces, sumas). */
+.study-workspace{--section-accent:var(--study-accent);--section-accent-ink:#2a1a08;--accent:var(--study-accent);--accent-bright:var(--study-accent);--accent-glow:color-mix(in srgb,var(--study-accent) 14%,transparent)}
+:root{--birthday-tone:#f08bb2;--study-tone:#e4ac72;--study-tone-home:#e08a72}
+[data-theme="light"]{--birthday-tone:#b43868;--study-tone:#a56625;--study-tone-home:#9c4a30}
 :is([data-theme="light"],[data-theme="grey"]) .study-workspace{--section-accent-ink:#fff}
 /* Los SVG comparten caja; Home solo es mas grande con los iconos originales. */
 .data-actions:has(.nav-pro-icon){align-items:center}
@@ -3728,7 +3731,7 @@ details[open]>summary{margin-bottom:10px}
 .bday-group-tools details .bday-group-chips,.bday-group-fields .bday-group-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 button.bday-group-chip{justify-content:center;min-width:0;width:100%;min-height:44px;padding:7px 5px;font:inherit;font-size:.69rem;line-height:1.25;text-align:center;color:var(--text);gap:4px}
 button.bday-group-chip small{font-size:.6rem;margin-left:0;flex-shrink:0}
-button.bday-group-chip[aria-pressed=true]{border-color:var(--birthday-tone);background:color-mix(in srgb,var(--birthday-tone) 18%,var(--surface));color:var(--birthday-tone);box-shadow:inset 0 0 0 1px var(--birthday-tone);font-weight:700}
+button.bday-group-chip[aria-pressed=true]{border-color:var(--birthday-tone);background:color-mix(in srgb,var(--birthday-tone) 18%,var(--surface));color:var(--birthday-tone);box-shadow:inset 0 0 0 1px var(--birthday-tone);-webkit-text-stroke:.45px currentColor}
 button.bday-group-chip:focus-visible{outline:2px solid var(--birthday-tone);outline-offset:2px}
 
 #bdDetailOv .bd-detail-sheet,#bdFormOv .bd-form-sheet,#bdCategoryOv .bd-form-sheet{display:flex;flex-direction:column;height:min(340px,86dvh);max-height:86dvh;overflow:hidden;padding:12px 16px;gap:8px}
@@ -3777,7 +3780,7 @@ body:has(#bdDetailOv.open,#bdFormOv.open,#bdCategoryOv.open) .tasks-fab{visibili
 .bday-group-chip,.bday-person-groups .bday-group-tag{--group-ink:hsl(var(--group-hue) 65% 78%);--group-bg:color-mix(in srgb,hsl(var(--group-hue) 60% 55%) 12%,var(--surface));--group-border:color-mix(in srgb,hsl(var(--group-hue) 60% 55%) 30%,var(--border))}
 :is([data-theme="light"],[data-theme="grey"]) .bday-group-chip{--group-ink:hsl(var(--group-hue) 55% 32%)}
 button.bday-group-chip{color:var(--group-ink);background:var(--group-bg);border-color:var(--group-border)}
-button.bday-group-chip[aria-pressed=true]{color:var(--group-ink);border-color:currentColor;background:color-mix(in srgb,hsl(var(--group-hue) 60% 55%) 23%,var(--surface));box-shadow:inset 0 0 0 1px currentColor;font-weight:600}
+button.bday-group-chip[aria-pressed=true]{color:var(--group-ink);border-color:currentColor;background:color-mix(in srgb,hsl(var(--group-hue) 60% 55%) 23%,var(--surface));box-shadow:inset 0 0 0 1px currentColor;-webkit-text-stroke:.35px currentColor}
 button.bday-group-chip:focus{outline:none}
 button.bday-group-chip:focus-visible{outline:2px dashed currentColor;outline-offset:2px}
 .bd-detail-name{display:flex;align-items:center;gap:8px}
@@ -5193,7 +5196,7 @@ body:has(#invoiceOv.open) .tasks-fab{visibility:hidden}
 --falta:#f8eedb;--falta-border:#dbc49c;
 --festivo:#ac514e;--vacaciones:#906b30;--puente:var(--birthday-tone);--ausencia:#73536f;--normal:#536f8a;
 --c-orange:#aa5d43;--c-red:#ac514e;--c-green:#466f62;--c-blue:#536f8a;--c-purple:#73536f;--c-yellow:#906b30;
---home-tone:#aa5d43;--birthday-tone:#a3536e;--study-tone:#906b30;--study-tone-home:#7a5636;
+--home-tone:#aa5d43;--birthday-tone:#a3536e;--study-tone:#906b30;--study-tone-home:#8f4b33;
 --household-tone:#536f8a;--calendar-tone:#466f62;--alarm-tone:#906b30;--alarm-accent:var(--alarm-tone);--alarm-ink:#7a5a24;--alarm-on-accent:#fff;
 --upcoming-tone:#536f8a;--upcoming-text:#456078;--wm-wine:#856148;
 --econ-contribution-tone:var(--c-purple);

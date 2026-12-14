@@ -673,8 +673,9 @@ function _evPinchReduced(){return typeof matchMedia==='function'&&matchMedia('(p
 function _evPinchLook(ratio){var r=Math.max(EV_PINCH_MIN,Math.min(1.04,ratio)),p=Math.max(0,(1-r)/(1-EV_PINCH_MIN));return {scale:r,opacity:Math.max(.15,1-.85*p)};}
 /* Se escalan los hijos de .sy-body, no la caja: así .sy-body (con scroll) recorta lo que se sale
    y nunca se pinta encima de las pestañas ni de la cabecera. Todos alrededor del mismo punto. */
+/* v645: desde 4 meses, los filtros (los mismos que los del Anual) se quedan quietos: no se escalan. */
 function _evPinchTargets(body,x,y){
-  return Array.from(body.children).map(function(el){var r=el.getBoundingClientRect();el.style.transformOrigin=(x-r.left)+'px '+(y-r.top)+'px';el.style.willChange='transform,opacity';return el;});
+  return Array.from(body.children).filter(function(el){return !(EV_VIEW==='quad'&&el.classList.contains('ev-annual-controls'));}).map(function(el){var r=el.getBoundingClientRect();el.style.transformOrigin=(x-r.left)+'px '+(y-r.top)+'px';el.style.willChange='transform,opacity';return el;});
 }
 function _evPinchSet(els,look){els.forEach(function(el){el.style.transform='scale('+look.scale+')';el.style.opacity=String(look.opacity);});}
 function _evPinchClear(els){(els||[]).forEach(function(el){el.style.transform='';el.style.opacity='';el.style.transformOrigin='';el.style.willChange='';});}
@@ -692,11 +693,16 @@ function _evPinchAnnualFrame(ov,x,y){
     var resolve=swipeContentResolver(ov),nodes=resolve();if(!nodes.length)return null;
     var region=swipeLayoutViewport(ov,nodes);
     /* v616: la zona empieza justo bajo la cabecera (.sy-body), donde van los botones del Anual. */
-    var body=ov.querySelector('.sy-body');if(body){var br=body.getBoundingClientRect(),top=Math.max(0,br.top);region=Object.assign({},region,{top:top,height:Math.min(innerHeight,br.bottom)-top});}
+    var body=ov.querySelector('.sy-body'),skip=0;if(body){var br=body.getBoundingClientRect(),top=Math.max(0,br.top);
+      /* v645: desde 4 meses la copia empieza bajo los filtros, que siguen a la vista sin velo. */
+      var ctl=EV_VIEW==='quad'&&body.querySelector(':scope>.ev-annual-controls');
+      if(ctl){skip=Math.max(0,ctl.getBoundingClientRect().bottom-top);top+=skip;}
+      region=Object.assign({},region,{top:top,height:Math.min(innerHeight,br.bottom)-top});}
     if(region.width<=0||region.height<=0)return null;
     var html=swipeWithState({EV_VIEW:'annual',EV_EDIT_MODE:false},function(){return swipeFrame('eventsOverlay',renderEvContent(),'full-overlay');});
     /* El Anual real abre arriba (EV_SCROLL_RESET): la copia también. */
-    var made=swipeLayoutFrame(ov,resolve,Object.assign({},region,{scroll:{scrollTop:0}}),html,'incoming',null,'.ev-annual-controls');
+    /* Desde 4 meses los filtros reales siguen a la vista: la copia no pinta los suyos encima. */
+    var made=swipeLayoutFrame(ov,resolve,Object.assign({},region,{scroll:{scrollTop:0}}),html,'incoming',null,EV_VIEW==='quad'?null:'.ev-annual-controls');
     if(!made)return null;
     /* La copia crece al escalar: un marco fijo del tamaño de la zona de contenido la recorta,
        para que nunca pise las pestañas ni la cabecera. Se escala la copia; el marco no se mueve. */

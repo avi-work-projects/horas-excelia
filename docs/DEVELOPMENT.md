@@ -160,6 +160,23 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   con otro al encajar (`.ev-cont-unout`, `.ev-month-arrive`). Si al encajar solo se ve el mes nuevo, el
   título ya lo nombra.
 
+## Revisión del 14/12/2026 (v645)
+
+- Norma: seleccionar no cambia el corte de línea ni la alineación del texto. El énfasis de lo
+  seleccionado usa `-webkit-text-stroke` (mismo ancho de letra) en vez de `font-weight`; aplicado a
+  Elige tu Plan/Gestión, chips de categorías de cumpleaños, pestañas y opciones económicas, chips de
+  Bodas, orden de eventos y Vacaciones/Festivos. «Plan Cultural» pasaba de una a dos líneas.
+- Norma: pulsar una opción ya elegida en algo que admite quedar sin elegir la deselecciona.
+  Aplicado en Elige tu Plan/Gestión (Confirmar se desactiva).
+- Pellizco desde 4 meses al Anual: los filtros (los mismos en las dos vistas) no se escalan y la
+  copia del Anual se recorta bajo ellos, sin velarlos.
+- Herramientas: dentro de `.study-workspace` el acento global (`--accent`) es el ocre, así que las
+  opciones activas de Calcular Tarifa, enlaces y sumas dejan el azul. La columna Hogar usa terracota
+  (`--study-tone-home`) para distinguirse de Trabajo. Escenarios en frambuesa, violeta, mostaza y
+  turquesa (`ECON_COMP_COLORS`), con la letra del distintivo en blanco.
+- Gastos del Hogar: el resumen de suministros usa los mismos iconos de línea (`bolt`, `flame`) que
+  el detalle, en vez de los emojis ⚡ y ♨.
+
 ## Rangos de horas (v644)
 
 - Decisión de Ángel (13/12/2026): todos los rangos de horas llevan espacios alrededor del guion,

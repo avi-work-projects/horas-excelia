@@ -9,7 +9,8 @@ var ECON_SCENARIOS=[
 ];
 var ECON_COMP_ACCUM=false;
 var ECON_COMP_DIFF=false;
-var ECON_COMP_COLORS=['#34d399','#6c8cff','#fb923c','#c084fc'];
+/* v645: colores llamativos lejos del verde y el azul, muy usados en la app. */
+var ECON_COMP_COLORS=['#e0567f','#7c5cf2','#d9a316','#14a5a0'];
 var SC_LABELS=['A','B','C','D'];
 var ECON_COMP_CALC=false; // true = mostrar tabla (esperando Calcular)
 
