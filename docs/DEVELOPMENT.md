@@ -160,6 +160,15 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   con otro al encajar (`.ev-cont-unout`, `.ev-month-arrive`). Si al encajar solo se ve el mes nuevo, el
   título ya lo nombra.
 
+## Revisión del 14/12/2026, tercera parte (v648)
+
+- Economía en pizarra (`--econ-tone`: #4a5d78 en claro y gris, #a3b5cf en oscuro), elegido frente a oliva y
+  ciruela. `#econOverlay` lo declara como acento; icono y botón de la barra y engranaje de la ventana también.
+  El engranaje de Herramientas sigue en violeta.
+- Formulario de eventos: Puntual y Grande usan `--form-tone`, el mismo acento que Continuar.
+- Dinero sin «,00» en cifras redondas, con la excepción de columnas y listas apiladas con céntimos
+  (`moneyAlignCents`, una pasada por fotograma tras cambios con «€»; tarjetas en rejilla no cuentan).
+
 ## Revisión del 14/12/2026, segunda parte (v646)
 
 - Calendario 1 mes sin scroll: las semanas miden 73 px y solo encogen (`flex:0 1 73px`) cuando no caben,

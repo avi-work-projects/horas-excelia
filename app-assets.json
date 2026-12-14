@@ -145,6 +145,9 @@
       "path": "js/economics.js"
     },
     {
+      "path": "js/money-align.js"
+    },
+    {
       "path": "js/economics-analisis.js"
     },
     {

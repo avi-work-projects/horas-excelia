@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v647 — Símbolos de Plan Cultural y Boda';
+var APP_VERSION = 'v648 — Economía en pizarra, Clase de evento en verde y céntimos';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

@@ -11,7 +11,7 @@ assert(Math.abs(a.energyTariffBase(t,'luz',300,30,30)-(300*.1249+30*3.3*.078456)
 // La nueva ficha comparte exactamente los datos de la consulta fiscal.
 a.DESPACHO.elect={...t,comercializadora:'Suministro de prueba',ivaElect:21};
 a.DESPACHO.gas={modo:'fijo',cuotaFija:30,comercializadora:'Gas de prueba',ivaGas:21};
-assert(a.householdUtilityCard('gas',false).includes('30,00'));
+assert(a.householdUtilityCard('gas',false).includes('30€'));
 const comp=a._defaultCompra();Object.assign(comp,{importePrestamo:120000,tipoInteres:3,plazoAnios:20,fechaInicio:'2024-01-01',entidadBanco:'Banco de prueba'});
 comp.vinculaciones.segHogar={enabled:true,costeAnual:420,reduccion:.2};a.DESPACHO.segurosNormales={segHogar:180};a.DESPACHO.compra=comp;
 const p=a.householdMortgagePeriod(comp,-1,new Date('2026-08-21T12:00:00'));

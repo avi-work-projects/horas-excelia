@@ -73,7 +73,7 @@ test('importar configuración revisable sin sustituir los meses y botones junto 
 test('mes de Home, título centrado, tarifa diaria y ojo sin alterar el cálculo',async({page},info)=>{
  await page.evaluate(()=>{CY=2027;CM=4;weeks(CY,CM).forEach(w=>SW[dk(w[0])]=true);render();});await page.locator('#invoiceHomeBtn').click();
  await expect(page.locator('#invoicePeriod')).toContainText('Mayo 2027');await expect(page.locator('#invoicePrev,#invoiceNext')).toHaveCount(0);
- await expect(page.locator('#invoiceAmounts')).toContainText('Precio por día');await expect(page.locator('#invoiceAmounts')).not.toContainText('€');await expect(page.locator('#invoiceAmounts')).not.toContainText('320,00');await page.getByRole('button',{name:'Mostrar importes',exact:true}).click();await expect(page.locator('#invoiceAmounts')).toContainText('320,00');
+ await expect(page.locator('#invoiceAmounts')).toContainText('Precio por día');await expect(page.locator('#invoiceAmounts')).not.toContainText('€');await expect(page.locator('#invoiceAmounts')).not.toContainText('320 €');await page.getByRole('button',{name:'Mostrar importes',exact:true}).click();await expect(page.locator('#invoiceAmounts')).toContainText('320 €');
  const stored=await page.evaluate(()=>JSON.stringify(invoiceData().months['2027-05']));
  for(const width of [360,400]){
   await page.setViewportSize({width,height:880});const title=await page.locator('#invoiceTitle').boundingBox(),sheet=await page.locator('.invoice-sheet').boundingBox();
@@ -81,11 +81,11 @@ test('mes de Home, título centrado, tarifa diaria y ojo sin alterar el cálculo
  }
  await page.screenshot({path:info.outputPath('resumen-visible.png'),animations:'disabled'});
  const before=await page.locator('#invoiceAmounts').boundingBox();await page.getByRole('button',{name:'Ocultar importes',exact:true}).click();
- await expect(page.locator('#invoiceAmounts')).not.toContainText('€');await expect(page.locator('#invoiceAmounts')).not.toContainText('320,00');
+ await expect(page.locator('#invoiceAmounts')).not.toContainText('€');await expect(page.locator('#invoiceAmounts')).not.toContainText('320 €');
  expect((await page.locator('#invoiceAmounts').boundingBox()).height).toBe(before.height);
  expect(await page.evaluate(()=>JSON.stringify(invoiceData().months['2027-05']))).toBe(stored);
  await page.screenshot({path:info.outputPath('resumen-oculto.png'),animations:'disabled'});
- await page.getByRole('button',{name:'Mostrar importes',exact:true}).click();await expect(page.locator('#invoiceAmounts')).toContainText('320,00');
+ await page.getByRole('button',{name:'Mostrar importes',exact:true}).click();await expect(page.locator('#invoiceAmounts')).toContainText('320 €');
  await page.locator('#invoiceBack').click();await page.locator('#invoiceHomeBtn').click();await expect(page.locator('#invoiceAmounts')).not.toContainText('€');await expect(page.getByRole('button',{name:'Mostrar importes',exact:true})).toBeVisible();await page.locator('#invoiceBack').click();await page.evaluate(()=>openEcon());await expect.poll(async()=>Math.round((await page.locator('#econOverlay').boundingBox()).y)).toBe(0);await page.locator('.econ-avg-card').filter({hasText:'IVA'}).first().scrollIntoViewIfNeeded();await expect(page.locator('#econOverlay')).not.toContainText('no toques');
  await page.screenshot({path:info.outputPath('resumen-economico.png'),animations:'disabled'});
 });
@@ -133,8 +133,8 @@ test('desglose por tramos antes del envío, sin scroll inicial y sin Excel en m�
   const amounts=page.locator('#invoiceAmounts');const height=(await amounts.boundingBox()).height;
   await page.getByRole('button',{name:'Mostrar importes',exact:true}).click();
   await expect(page.locator('.invoice-line-formula')).toHaveCount(2);
-  await expect(page.locator('.invoice-line-formula').first()).toContainText('11 días × 320,00');
-  await expect(page.locator('.invoice-line-formula').last()).toContainText('11 días × 340,00');
+  await expect(page.locator('.invoice-line-formula').first()).toContainText('11 días × 320 €');
+  await expect(page.locator('.invoice-line-formula').last()).toContainText('11 días × 340 €');
   await expect(amounts).toContainText('IVA · 21 %');await expect(amounts).toContainText('IRPF · 15 %');
   await expect(page.locator('.invoice-total')).toContainText('7695,60');await expect(page.locator('.invoice-total')).toContainText('Base + IVA − IRPF');
   expect((await amounts.boundingBox()).height).toBe(height);

@@ -170,7 +170,8 @@
 [data-time-picker]:disabled{cursor:default}
 .time-picker-drums .drum-picker:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 
-#evFormOv .ev-kind-btn{--kind-tone:#9470bc;gap:9px;padding:12px 8px;border-radius:14px;color:var(--kind-tone);border-color:color-mix(in srgb,var(--kind-tone) 35%,var(--border));background:color-mix(in srgb,var(--kind-tone) 5%,var(--surface));position:relative}
+/* v648: Puntual y Grande en el acento del formulario, igual que Continuar (verde en Calendario). */
+#evFormOv .ev-kind-btn{--kind-tone:var(--form-tone);gap:9px;padding:12px 8px;border-radius:14px;color:var(--kind-tone);border-color:color-mix(in srgb,var(--kind-tone) 35%,var(--border));background:color-mix(in srgb,var(--kind-tone) 5%,var(--surface));position:relative}
 #evFormOv .ev-kind-btn.selected{background:color-mix(in srgb,var(--kind-tone) 16%,var(--surface));border-color:var(--kind-tone);box-shadow:inset 0 0 0 .5px var(--kind-tone)}
 #evFormOv .ev-kind-btn.selected::after{content:'✓';position:absolute;right:9px;top:6px;font-size:.65rem}
 #evFormOv .ev-kind-btn b{font-size:.85rem;font-weight:600}

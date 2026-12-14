@@ -78,7 +78,7 @@
 [data-theme="grey"] .econ-gear-btn:active{background:color-mix(in srgb,var(--c-purple) 18%,var(--surface))}
 [data-theme="grey"] :is(button.hip-edit-btn,button.action-edit.action-edit-text,button.bday-vip-edit-btn:not(.active)){background:var(--c-orange)!important;border-color:var(--c-orange)!important;color:#fff!important}
 [data-theme="grey"] button.settings-edit-btn{background:var(--settings-tone,var(--c-orange))!important;border-color:var(--settings-tone,var(--c-orange))!important;color:#fff!important}
-[data-theme="grey"] #evFormOv .ev-kind-btn{--kind-tone:var(--c-purple)}
+
 [data-theme="grey"] .mg-desgrav-toggle{color:var(--c-purple)}
 [data-theme="grey"] .ev-btn.danger{background:var(--c-red);border-color:var(--c-red)}
 /* Bordes suaves en reposo; el color completo identifica la selección. */

@@ -1,3 +1,8 @@
+/* v648: Economía (Resumen Económico, Horas/Días, Gastos y Renta, Economía Personal) en pizarra,
+   elegido por Ángel el 14/12/2026 frente a oliva y ciruela. Una variable para toda la ventana. */
+:root{--econ-tone:#a3b5cf;--econ-tone-ink:#111827}
+[data-theme="light"],[data-theme="grey"]{--econ-tone:#4a5d78;--econ-tone-ink:#fff}
+#econOverlay{--accent:var(--econ-tone);--accent-bright:var(--econ-tone);--accent-glow:color-mix(in srgb,var(--econ-tone) 12%,transparent);--section-accent:var(--econ-tone);--section-accent-ink:var(--econ-tone-ink);--c-blue:var(--econ-tone)}
 /* ── ECONOMICS ── */
 .rate-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm)}
 .rate-label{font-size:.8rem;color:var(--text-muted);flex:1}
@@ -152,6 +157,8 @@
 .fiscal-copy-year-btn:active{background:var(--accent-glow)}
 .econ-gear-btn{flex-shrink:0;width:42px;height:42px;border:1px solid #c084fc55;border-radius:8px;background:#c084fc18;color:#c084fc;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-user-select:none;user-select:none;transition:all .15s}
 .econ-gear-btn:active{background:#c084fc33}
+#econOverlay .econ-gear-btn{color:var(--econ-tone);border-color:color-mix(in srgb,var(--econ-tone) 35%,var(--border));background:color-mix(in srgb,var(--econ-tone) 9%,var(--surface))}
+#econOverlay .econ-gear-btn:active{background:color-mix(in srgb,var(--econ-tone) 20%,var(--surface))}
 .econ-hdr-note{flex-shrink:0;font-size:.62rem;color:var(--text-dim);max-width:80px;line-height:1.25;padding:0 2px;align-self:center}
 /* §1.1 Tarifa dual */
 .econ-rate-dual{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:8px}

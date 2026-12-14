@@ -39,16 +39,15 @@ function computeSalaryNet(brutAnual){
 }
 
 /* ── Formato moneda ─────────────────────────────────────────── */
-function fc(n){
-  var parts=n.toFixed(2).split('.');
+/* v648: sin «,00» en cifras redondas (Ángel, 14/12/2026). Si en la misma columna o lista hay
+   alguna con céntimos, moneyAlignCents (money-align.js) devuelve el «,00» a las demás. */
+function fcNumber(n){
+  var parts=(Math.round(n*100)/100).toFixed(2).split('.');
   parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');
-  return parts[0]+','+parts[1]+'&#8364;';
+  return parts[1]==='00'?parts[0]:parts[0]+','+parts[1];
 }
-function fcPlain(n){
-  var parts=n.toFixed(2).split('.');
-  parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');
-  return parts[0]+','+parts[1]+'€';
-}
+function fc(n){return fcNumber(n)+'&#8364;';}
+function fcPlain(n){return fcNumber(n)+'€';}
 
 /* ── computeEconEx ──────────────────────────────────────────── */
 /* Helper: given date-based rate periods for a year, returns the effective daily rate for a given date.
@@ -259,7 +258,7 @@ function renderEconResumen(){
   h+='<div class="sy-section econ-tariff-settings"><details id="ecTariffDetails"'+(ECON_TARIFF_OPEN?' open':'')+'><summary>';
   h+='<span class="econ-equiv-rate"><span class="econ-equiv-label">'+(ECON_RATE_MODE==='salary'?'Salario bruto anual':'Tarifa equivalente')+'</span>';
   if(ECON_RATE_MODE==='salary')h+='<span class="econ-equiv-val">'+fc(window._ECON_SALARY||0)+'</span>';
-  else h+='<span class="econ-equiv-metric"><small>Por Día</small><b class="econ-equiv-val">'+Math.round(eqRate).toLocaleString('es-ES')+'&#8364;</b></span><span class="econ-equiv-metric econ-equiv-hourly"><small>Por hora</small><b class="econ-equiv-hour">'+fc(eqHourly)+'</b></span>';
+  else h+='<span class="econ-equiv-metric"><small>Por día</small><b class="econ-equiv-val">'+Math.round(eqRate).toLocaleString('es-ES')+'&#8364;</b></span><span class="econ-equiv-metric econ-equiv-hourly"><small>Por hora</small><b class="econ-equiv-hour">'+fc(eqHourly)+'</b></span>';
   h+='</span></summary><div class="econ-tariff-controls">';
   /* Selector de modo */
   h+='<div class="econ-opt-row" style="margin-bottom:8px">';
@@ -376,7 +375,7 @@ function renderEconResumen(){
   var d8_net=Math.round((d8_base-d8_irpf)*100)/100;
   h+='<div class="sy-section"><div class="sy-section-title">Estad&#237;sticas por hora y d&#237;a</div>';
   h+='<div class="econ-stats-wrap"><table class="econ-stats-table econ-rate-stats"><thead><tr>';
-  h+='<th scope="col">Concepto</th><th scope="col">Por hora<small>€/h real</small></th><th scope="col">Por Día<small>€/día</small></th><th scope="col">Hora de 8h<small>€/h fija</small></th></tr></thead><tbody>';
+  h+='<th scope="col">Concepto</th><th scope="col">Por hora<small>€/h real</small></th><th scope="col">Por día<small>€/día</small></th><th scope="col">Hora de 8h<small>€/h fija</small></th></tr></thead><tbody>';
   [['Base','col-base',hPerH_base,dPerD_base,d8_base],['IVA','col-iva',hPerH_iva,dPerD_iva,d8_iva],['IRPF','col-irpf',hPerH_irpf,dPerD_irpf,d8_irpf],['Neto','col-net',hPerH_net,dPerD_net,d8_net]].forEach(function(row){
     h+='<tr class="'+row[1]+'"><th scope="row">'+row[0]+'</th>'+row.slice(2).map(function(v){return '<td>'+fcPlain(v)+'</td>';}).join('')+'</tr>';
   });

@@ -35,7 +35,7 @@ test('mes visual con ausencias y envío previsto, sin eventos ni consultas al ab
  await page.setViewportSize({width:393,height:880});
  await page.screenshot({path:info.outputPath('invoice-calendar-planned.png'),animations:'disabled'});
  await page.getByRole('button',{name:'Mostrar importes',exact:true}).click();await expect(page.locator('#invoiceAmounts')).toBeVisible();
- await expect(page.locator('#invoiceAmounts')).toContainText('320,00');
+ await expect(page.locator('#invoiceAmounts')).toContainText('320 €');
  expect(await page.evaluate(()=>JSON.stringify(invoiceData().months))).toBe(before);expect(external).toBe(0);
 });
 test('fecha confirmada se conserva aunque cambie el calendario local; actualización sin recrear panel',async({page},info)=>{

@@ -40,7 +40,7 @@ function invoiceDecimal(value,scale){
   var s=String(value).trim().replace(',','.');if(!/^\d+(\.\d+)?$/.test(s))throw new Error('Revisa los importes: utiliza números positivos');
   var parts=s.split('.'),dec=parts[1]||'';if(dec.length>scale)throw new Error('Demasiados decimales');var n=Number(parts[0])*Math.pow(10,scale)+Number(dec.padEnd(scale,'0'));if(!Number.isSafeInteger(n))throw new Error('Importe demasiado grande');return n;
 }
-function invoiceMoney(cents){return (cents/100).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';}
+function invoiceMoney(cents){return (cents/100).toLocaleString('es-ES',{minimumFractionDigits:cents%100?2:0,maximumFractionDigits:2})+' €';}
 function invoiceLabel(period){return MN[Number(period.slice(5))-1]+' '+period.slice(0,4);}
 function invoiceText(text,period){return String(text||'').replace(/\{mes\}/g,MN[Number(period.slice(5))-1]).replace(/\{anio\}/g,period.slice(0,4)).replace(/\{periodo\}/g,period);}
 function invoiceDayRows(period,config){

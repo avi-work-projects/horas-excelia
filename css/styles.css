@@ -400,6 +400,11 @@ input[type="checkbox"]:disabled{opacity:.4;cursor:default}
 .bday-today-dock .today-btn{transform:translateY(6px);pointer-events:auto;width:52px;height:28px;padding:4px 0;background:var(--surface);border:1px solid var(--birthday-tone);color:var(--birthday-tone);box-shadow:0 2px 5px #0002}
 
 /* Fuente: css/source/economics.css */
+/* v648: Economía (Resumen Económico, Horas/Días, Gastos y Renta, Economía Personal) en pizarra,
+   elegido por Ángel el 14/12/2026 frente a oliva y ciruela. Una variable para toda la ventana. */
+:root{--econ-tone:#a3b5cf;--econ-tone-ink:#111827}
+[data-theme="light"],[data-theme="grey"]{--econ-tone:#4a5d78;--econ-tone-ink:#fff}
+#econOverlay{--accent:var(--econ-tone);--accent-bright:var(--econ-tone);--accent-glow:color-mix(in srgb,var(--econ-tone) 12%,transparent);--section-accent:var(--econ-tone);--section-accent-ink:var(--econ-tone-ink);--c-blue:var(--econ-tone)}
 /* ── ECONOMICS ── */
 .rate-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm)}
 .rate-label{font-size:.8rem;color:var(--text-muted);flex:1}
@@ -554,6 +559,8 @@ input[type="checkbox"]:disabled{opacity:.4;cursor:default}
 .fiscal-copy-year-btn:active{background:var(--accent-glow)}
 .econ-gear-btn{flex-shrink:0;width:42px;height:42px;border:1px solid #c084fc55;border-radius:8px;background:#c084fc18;color:#c084fc;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-user-select:none;user-select:none;transition:all .15s}
 .econ-gear-btn:active{background:#c084fc33}
+#econOverlay .econ-gear-btn{color:var(--econ-tone);border-color:color-mix(in srgb,var(--econ-tone) 35%,var(--border));background:color-mix(in srgb,var(--econ-tone) 9%,var(--surface))}
+#econOverlay .econ-gear-btn:active{background:color-mix(in srgb,var(--econ-tone) 20%,var(--surface))}
 .econ-hdr-note{flex-shrink:0;font-size:.62rem;color:var(--text-dim);max-width:80px;line-height:1.25;padding:0 2px;align-self:center}
 /* §1.1 Tarifa dual */
 .econ-rate-dual{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:8px}
@@ -2564,7 +2571,8 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 [data-time-picker]:disabled{cursor:default}
 .time-picker-drums .drum-picker:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 
-#evFormOv .ev-kind-btn{--kind-tone:#9470bc;gap:9px;padding:12px 8px;border-radius:14px;color:var(--kind-tone);border-color:color-mix(in srgb,var(--kind-tone) 35%,var(--border));background:color-mix(in srgb,var(--kind-tone) 5%,var(--surface));position:relative}
+/* v648: Puntual y Grande en el acento del formulario, igual que Continuar (verde en Calendario). */
+#evFormOv .ev-kind-btn{--kind-tone:var(--form-tone);gap:9px;padding:12px 8px;border-radius:14px;color:var(--kind-tone);border-color:color-mix(in srgb,var(--kind-tone) 35%,var(--border));background:color-mix(in srgb,var(--kind-tone) 5%,var(--surface));position:relative}
 #evFormOv .ev-kind-btn.selected{background:color-mix(in srgb,var(--kind-tone) 16%,var(--surface));border-color:var(--kind-tone);box-shadow:inset 0 0 0 .5px var(--kind-tone)}
 #evFormOv .ev-kind-btn.selected::after{content:'✓';position:absolute;right:9px;top:6px;font-size:.65rem}
 #evFormOv .ev-kind-btn b{font-size:.85rem;font-weight:600}
@@ -3537,7 +3545,7 @@ input[type="checkbox"]:not(:checked){border-color:var(--chk,currentColor)}
 #fiscalOverlay .econ-sub-tab.active{border-bottom-color:var(--c-purple);background:color-mix(in srgb,var(--c-purple) 10%,var(--surface))}
 
 .nav-pro-icon{width:34px;height:34px;display:block;box-sizing:border-box;padding:1px;color:var(--c-blue)}
-.nav-pro-econ{color:var(--c-blue)}.nav-pro-home{color:var(--home-tone)}.nav-pro-estudio{color:var(--study-tone)}.nav-pro-events{color:#65a367}.nav-pro-bday{color:var(--birthday-tone)}.nav-pro-alarm{color:#e5b600;width:31px;height:31px}
+.nav-pro-econ{color:var(--econ-tone)}.nav-pro-home{color:var(--home-tone)}.nav-pro-estudio{color:var(--study-tone)}.nav-pro-events{color:#65a367}.nav-pro-bday{color:var(--birthday-tone)}.nav-pro-alarm{color:#e5b600;width:31px;height:31px}
 
 /* --study-tone se redefine por herramienta en finance-views.css; el acento de la ventana se fija en la raíz. */
 :root{--study-accent:var(--study-tone)}
@@ -3551,7 +3559,7 @@ input[type="checkbox"]:not(:checked){border-color:var(--chk,currentColor)}
 .data-btn:has(.nav-pro-icon),.nav-bar-btn:has(.nav-pro-icon),#homeBtn:has(.nav-pro-icon),.nav-bar-btn[data-nav="home"]:has(.nav-pro-icon){width:44px!important;height:44px!important;flex-shrink:0;border-radius:8px!important}
 
 /* Una identidad de color por ventana para ambos juegos de iconos. */
-#econBtn,.nav-bar-btn[data-nav="econ"]{--nav-tone:var(--c-blue)}
+#econBtn,.nav-bar-btn[data-nav="econ"]{--nav-tone:var(--econ-tone)}
 #householdBtn,.nav-bar-btn[data-nav="household"]{--nav-tone:#169a94}
 .nav-pro-household{color:#169a94}
 /* Símbolos de trazo (lineIconHtml): tamaño del texto; el color lo da la ventana. */
@@ -5302,7 +5310,7 @@ body:has(#invoiceOv.open) .tasks-fab{visibility:hidden}
 [data-theme="grey"] .econ-gear-btn:active{background:color-mix(in srgb,var(--c-purple) 18%,var(--surface))}
 [data-theme="grey"] :is(button.hip-edit-btn,button.action-edit.action-edit-text,button.bday-vip-edit-btn:not(.active)){background:var(--c-orange)!important;border-color:var(--c-orange)!important;color:#fff!important}
 [data-theme="grey"] button.settings-edit-btn{background:var(--settings-tone,var(--c-orange))!important;border-color:var(--settings-tone,var(--c-orange))!important;color:#fff!important}
-[data-theme="grey"] #evFormOv .ev-kind-btn{--kind-tone:var(--c-purple)}
+
 [data-theme="grey"] .mg-desgrav-toggle{color:var(--c-purple)}
 [data-theme="grey"] .ev-btn.danger{background:var(--c-red);border-color:var(--c-red)}
 /* Bordes suaves en reposo; el color completo identifica la selección. */
