@@ -499,12 +499,12 @@ function renderEvContent(){
   var upcomingViews=['upcoming','birthdays','week','months','stats'];
   var buttons=[
     ['evViewTimeOff','Vacaciones<br>Festivos','ev-btn-timeoff ev-btn-split',EV_VIEW==='puentes'||EV_VIEW==='time-off'],
-    ['evViewQuad','Calendario<br>4 meses','ev-btn-calendar',EV_VIEW==='quad'],
+    ['evViewQuad','Calendario<br>4 Meses','ev-btn-calendar',EV_VIEW==='quad'],
     ['evViewAnnual','Calendario<br>Anual','ev-btn-calendar',EV_VIEW==='annual'],
     ['evViewBodas','<span class="wm-logo" role="img" aria-label="Wedding Moves"></span>','ev-btn-bodas',EV_VIEW==='bodas'],
     ['evViewBday',navIconHtml('bday','professional'),'ev-btn-bday',EV_VIEW==='bday'],
     ['evViewUpcoming','Eventos','ev-btn-upcoming',upcomingViews.indexOf(EV_VIEW)>=0],
-    ['evViewCal','Calendario<br>1 mes','ev-btn-calendar',EV_VIEW==='cal'],
+    ['evViewCal','Calendario<br>1 Mes','ev-btn-calendar',EV_VIEW==='cal'],
     ['evViewRutinas','Rutinas','ev-btn-rutinas',EV_VIEW==='rutinas']
   ];
   h+='<div class="ev-hdr-sub ev-main-tabs">';
@@ -533,7 +533,7 @@ function renderEvContent(){
     h+='<div class="sy-hdr-right"><button class="ev-share-btn" id="evCalendarExport" title="Compartir eventos" aria-label="Compartir eventos"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 28C3 16 9 8 20 8V3L30 13L20 22V17C11 16 6 21 3 28Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></button></div>';
   } else if(EV_VIEW==='puentes'||EV_VIEW==='time-off'){
     h+='<div class="sy-year-nav"><button class="sy-nav" id="evPrev">&#9664;</button><div class="sy-year">'+EV_YEAR+'</div><button class="sy-nav" id="evNext">&#9654;</button></div>';
-    h+='<div class="sy-hdr-right"><button class="sy-pdf" id="evSyPdf">PDF</button></div>';
+    /* v646: sin PDF en Vacaciones y Festivos ni en Puentes (Ángel, 14/12/2026). */
   } else if(EV_VIEW==='quad'){
     var _qMNS=MN_SHORT;
     var _qm3=(EV_QUAD_MONTH+3)%12,_qy3=EV_QUAD_YEAR+Math.floor((EV_QUAD_MONTH+3)/12);
@@ -614,7 +614,7 @@ function renderEvContent(){
       else{h+='<label class="excl-item"><input type="checkbox" id="evUpShowRut"'+(EV_UP_SHOW_RUT?' checked':'')+'> Ver Rutinas</label>';
       h+='<label class="excl-item"><input type="checkbox" id="evUpShowBoda"'+(EV_UP_SHOW_BODA?' checked':'')+'> Ver Ensayos <span class="wm-logo wm-logo-check" role="img" aria-label="Wedding Moves"></span></label>';
       }
-      h+='<button class="ev-up-birthday-toggle" id="evUpBirthdays" aria-pressed="'+(EV_VIEW==='birthdays')+'">'+(EV_VIEW==='birthdays'?'Próximos <br>eventos':'Próximos <br>cumpleaños')+'</button>';
+      h+='<button class="ev-up-birthday-toggle" id="evUpBirthdays" aria-pressed="'+(EV_VIEW==='birthdays')+'">'+(EV_VIEW==='birthdays'?'Próximos <br>Eventos':'Próximos <br>Cumpleaños')+'</button>';
       h+='</div>';
     }
   }

@@ -378,8 +378,8 @@ assert.throws(()=>energy.validateEnergyContracts([{...contract,start:'2025-02-30
 energy.ENERGY_ANALYSIS_YEAR=2025;
 assert.ok(energy.energyTariffsHtml('luz').includes('Comercializadora de prueba'));
 assert.ok(!energy.energyTariffsHtml('gas').includes('Comercializadora de prueba'));
-assert.ok(energy._renderGasDetalle().includes('Consumo y tarifas'));
-assert.ok(energy._renderElectDetalle().includes('Consumo y tarifas'));
+assert.ok(energy._renderGasDetalle().includes('Consumo y Tarifas'));
+assert.ok(energy._renderElectDetalle().includes('Consumo y Tarifas'));
 a.auditImport({version:7,energyContracts:[contract]},'merge');
 assert.equal(a.energyContracts().length,1);
 a.auditImport({version:7,energyContracts:[contract]},'merge');

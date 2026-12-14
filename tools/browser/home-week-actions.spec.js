@@ -22,7 +22,7 @@ test('una acción centrada por semana; despliegue y cancelar conservan los datos
     const button=actions.getByRole('button',{name:'Acciones',exact:true});
     expect(await button.evaluate(e=>{const p=e.parentElement.getBoundingClientRect(),b=e.getBoundingClientRect();return Math.abs(p.x+p.width/2-b.x-b.width/2);})).toBeLessThan(2);
     if(theme==='light'&&width===400)await card.screenshot({path:info.outputPath('semana-acciones.png')});
-    await button.click();await expect(actions.getByRole('button')).toHaveText(['Enviar a Outlook','Editar horas','']);
+    await button.click();await expect(actions.getByRole('button')).toHaveText(['Enviar a Outlook','Editar Horas','']);
     await expect(actions.locator('.home-week-cancel')).toHaveAccessibleName('Cancelar');await expect(actions.locator('.home-week-cancel .prohibition-icon')).toBeVisible();
     expect(await actions.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
     const geometry=await actions.evaluate(e=>{const boxes=[...e.children].map(b=>b.getBoundingClientRect()),p=e.getBoundingClientRect(),s=getComputedStyle(e);return {widths:boxes.map(b=>b.width),heights:boxes.map(b=>b.height),left:boxes[0].left-p.left-parseFloat(s.paddingLeft),right:p.right-boxes[2].right-parseFloat(s.paddingRight)};});
@@ -44,10 +44,10 @@ for(const state of ['scheduled','sent'])test('Editar horas protege la semana '+s
   await card.locator('.day-cell').first().click();await expect(page.locator('#bottomSheet.active')).toHaveCount(0);
   await card.getByRole('button',{name:'Acciones',exact:true}).click();
   let message='';page.once('dialog',d=>{message=d.message();return d.dismiss();});
-  await card.getByRole('button',{name:'Editar horas',exact:true}).click();
+  await card.getByRole('button',{name:'Editar Horas',exact:true}).click();
   expect(message).toContain(state==='sent'?'no se puede modificar su correo':'después deberás modificar el correo');
   expect(await page.evaluate(()=>homeWeekUnlocked('2027-02-01'))).toBe(false);
-  page.once('dialog',d=>d.accept());await card.getByRole('button',{name:'Editar horas',exact:true}).click();
+  page.once('dialog',d=>d.accept());await card.getByRole('button',{name:'Editar Horas',exact:true}).click();
   await card.locator('.day-cell').first().click();await expect(page.locator('#bottomSheet.active')).toBeVisible();
   await page.locator('.hour-chip-day[data-h="7"]').click();await expect(card.locator('.day-hours').first()).toHaveText('7h');
   expect(await page.evaluate(()=>JSON.stringify(HOURS_CACHE.weeks))).toBe(stored);
@@ -79,7 +79,7 @@ test('una confirmación pendiente no oculta el aviso si la semana se programa o 
   await card.locator('.day-cell').first().click();page.once('dialog',d=>d.accept());await page.locator('.hour-chip-day[data-h="7"]').click();
   await page.evaluate(()=>{HOURS_CACHE.weeks['2027-02-01']={state:'scheduled'};render();});
   await card.getByRole('button',{name:'Acciones',exact:true}).click();let message='';
-  page.once('dialog',d=>{message=d.message();return d.accept();});await card.getByRole('button',{name:'Editar horas',exact:true}).click();
+  page.once('dialog',d=>{message=d.message();return d.accept();});await card.getByRole('button',{name:'Editar Horas',exact:true}).click();
   expect(message).toContain('programado su envío');await card.locator('.day-cell').nth(1).click();
   await page.evaluate(()=>{HOURS_CACHE.weeks['2027-02-01'].state='sent';});
   page.once('dialog',d=>{message=d.message();return d.dismiss();});await page.locator('.hour-chip-day[data-h="8"]').click();

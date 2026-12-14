@@ -146,13 +146,13 @@ function renderEvDetail(ev,fromSummary,car,occurrenceDs){
   h+=rutRecoveryHtml(ev);
   h+='<div class="ev-detail-color-section" id="evDColorSection">';
   h+=_renderColorPicker(_ddc,false,false,'evDCp');
-  h+='<button class="econ-calc-btn" id="evDColorApply" style="margin-top:8px;font-size:.78rem;padding:8px 0">Probar color</button>';
+  h+='<button class="econ-calc-btn" id="evDColorApply" style="margin-top:8px;font-size:.78rem;padding:8px 0">Probar Color</button>';
   h+='</div>';
   if(getEvKind(ev)==='grande')h+=renderEvTripCard(ev);
   h+=renderEvDetailAlarm(ev,(car&&car.ds)||occurrenceDs);
   /* En una rutina la nota repite la hora que ya sale arriba */
   if(ev.note&&!ev._rut&&!isBirthday)h+='<div class="ev-detail-note"><span class="ev-detail-label">Notas</span>'+escHtml(ev.note)+'</div>';
-  if(_evType==='Peluquería')h+='<div class="ev-detail-note ev-hairdresser-note"><button type="button" class="ev-hairdresser-edit" id="evDHairdresser">Instrucciones para el peluquero <span>Editar ↗</span></button>'+escHtml(hairdresserNote()||'Añade tus instrucciones en Mis notas.')+'</div>';
+  if(_evType==='Peluquería')h+='<div class="ev-detail-note ev-hairdresser-note"><button type="button" class="ev-hairdresser-edit" id="evDHairdresser">Instrucciones para el Peluquero <span>Editar ↗</span></button>'+escHtml(hairdresserNote()||'Añade tus instrucciones en Mis notas.')+'</div>';
   /* Nota especifica del dia desde el que se abrio (puntuales de varios dias) */
   if(EV_EDIT_DS&&ev.dayNotes&&ev.dayNotes[EV_EDIT_DS]){
     h+='<div class="ev-detail-note ev-detail-daynote"><span class="ev-note-scope">'
@@ -193,8 +193,8 @@ function renderEvDetail(ev,fromSummary,car,occurrenceDs){
     /* El estado pertenece a esta sesión; Editar abre la rutina y Eliminar
        utiliza el borrado de una sola sesión, con confirmación y Deshacer. */
     h+='<div class="ev-routine-state-actions">';
-    if((!ev._rutExtra||rutSessionByKey(ev._rut,ev._rutKey||ev.start).recoveryOf)&&(!rutFlexible(ev._rut)||ev._rutSkip))h+='<button class="ev-btn '+(ev._rutSkip?'rut-done-action':'rut-skip-action')+'" id="evDRutSes">'+(ev._rutSkip?'Marcar como hecha':'Marcar como cancelada')+'</button>';
-    if(ev._rutSkip&&(!ev._rutExtra||rutSessionByKey(ev._rut,ev._rutKey||ev.start).recoveryOf)&&!rutRecoveryFor(ev._rut,ev._rutKey||ev.start))h+='<button class="ev-btn" id="evDRutRecover">Recuperar esta clase</button>';
+    if((!ev._rutExtra||rutSessionByKey(ev._rut,ev._rutKey||ev.start).recoveryOf)&&(!rutFlexible(ev._rut)||ev._rutSkip))h+='<button class="ev-btn '+(ev._rutSkip?'rut-done-action':'rut-skip-action')+'" id="evDRutSes">'+(ev._rutSkip?'Marcar como Hecha':'Marcar como Cancelada')+'</button>';
+    if(ev._rutSkip&&(!ev._rutExtra||rutSessionByKey(ev._rut,ev._rutKey||ev.start).recoveryOf)&&!rutRecoveryFor(ev._rut,ev._rutKey||ev.start))h+='<button class="ev-btn" id="evDRutRecover">Recuperar Esta Clase</button>';
     h+='</div>';
   }
   /* Misma fila de alarma que el resto de eventos (antes, un botón azul que se
@@ -437,7 +437,7 @@ function renderEvAlarmPanel(ev,firstDate){
   var _ac=getEvDisplayColor(ev);
   /* El atajo a la ficha va PEGADO a la tarjeta del evento y con su mismo
      alto: se lee como "mas sobre ESTE evento", que es lo que es. Al pie
-     pasaba desapercibido entre "Crear alarma" y "Editar evento".
+     pasaba desapercibido entre "Crear Alarma" y "Editar Evento".
      Toma el color del propio evento, el mismo que la tarjeta usa ya para su
      borde y su fondo: destaca sin salirse de la gama del panel.
      Ensayos y rutinas conservan aquí el acceso a su ficha. */
@@ -454,7 +454,7 @@ function renderEvAlarmPanel(ev,firstDate){
   h+='</div>';
   // Permanent 3-zone alarm marker
   h+='<label class="bd-alarm-marker-row" for="evAlarmMark">';
-  h+='<span class="bd-alarm-marker-text">Marcar como configurada</span>';
+  h+='<span class="bd-alarm-marker-text">Marcar como Configurada</span>';
   h+='<span class="bd-alarm-marker-bell">'+bellIconHtml(isSet?'on':'off')+'</span>';
   h+='<input type="checkbox" role="switch" class="boda-switch" id="evAlarmMark"'+(isSet?' checked':'')+'>';
   h+='</label>';
@@ -486,8 +486,8 @@ function renderEvAlarmPanel(ev,firstDate){
   h+=bdAlarmTimeField('evAlarmT',_evT);
   h+='</div>';
   h+='<div class="ev-form-actions">';
-  h+='<button class="ev-btn primary ev-alarm-create" id="evAlarmCreate">'+bellIconHtml('plain')+(_monLeft>1?'Crear '+_monLeft+' alarmas':'Crear alarma')+'</button>';
-  h+='<button class="action-edit action-edit-text ev-btn ev-edit-orange" id="evAlarmEdit">'+editPencilHtml()+' '+(ev._rut?'Editar rutina':'Editar evento')+'</button>';
+  h+='<button class="ev-btn primary ev-alarm-create" id="evAlarmCreate">'+bellIconHtml('plain')+(_monLeft>1?'Crear '+_monLeft+' Alarmas':'Crear Alarma')+'</button>';
+  h+='<button class="action-edit action-edit-text ev-btn ev-edit-orange" id="evAlarmEdit">'+editPencilHtml()+' '+(ev._rut?'Editar Rutina':'Editar Evento')+'</button>';
   h+='</div></div></div>';
   return h;
 }

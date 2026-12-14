@@ -38,7 +38,7 @@ function renderHomeWeekActions(card,key){
     more.setAttribute('aria-expanded','false');section.appendChild(more);return;
   }
   section.classList.add('expanded');section.setAttribute('aria-label','Acciones de la semana');
-  section.appendChild(homeWeekActionsButton('Editar horas',editPencilHtml(),'home-week-edit',function(){
+  section.appendChild(homeWeekActionsButton('Editar Horas',editPencilHtml(),'home-week-edit',function(){
     if(!homeConfirmWeekEdit(key))return;
     HOURS_WEEK_UNLOCKED[key]=true;HOME_WEEK_ACTIONS[key]=false;render();
     showToast('Selecciona un día de la semana para editarlo.','info');

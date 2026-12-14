@@ -312,7 +312,7 @@ var BODA_CAL_MONTH = new Date().getMonth();
 
 /* Leyenda de franjas: dos cuadraditos por franja (brazo izquierdo y derecho) */
 function _bodaLegendHtml(){
-  var h='<details class="boda-legend-box"><summary>Franjas horarias</summary><div class="boda-legend">';
+  var h='<details class="boda-legend-box"><summary>Franjas Horarias</summary><div class="boda-legend">';
   BODA_SLOTS.forEach(function(s){
     h+='<span class="boda-legend-i"><i style="background:'+s.left+'"></i><i style="background:'+s.right+'"></i>'+s.label+'</span>';
   });
@@ -478,7 +478,7 @@ function bodaSortOption(v){return BODA_PAREJAS_SORTS.find(function(o){return o[0
 /* Menú propio (no el selector nativo): una ficha con una fila por orden. */
 function openBodaSortPicker(){
   var cur=bodaSortOption(BODA_PAREJAS_SORT)[0];
-  var h='<div class="ev-detail-overlay" id="bodaSortOv"><div class="ev-detail-sheet"><div class="ev-detail-handle"></div><header class="bd-panel-header panel-header-centered"><button class="sy-back" id="bodaSortClose" aria-label="Volver">&#8592;</button><h2>Ordenar parejas</h2></header><div class="boda-sort-groups">';
+  var h='<div class="ev-detail-overlay" id="bodaSortOv"><div class="ev-detail-sheet"><div class="ev-detail-handle"></div><header class="bd-panel-header panel-header-centered"><button class="sy-back" id="bodaSortClose" aria-label="Volver">&#8592;</button><h2>Ordenar Parejas</h2></header><div class="boda-sort-groups">';
   /* Las opciones van por pares (boda, primera clase, nombre, alta): una ficha por par. */
   BODA_PAREJAS_SORTS.forEach(function(o,i){
     if(i===0&&o[3])h+='<div class="boda-sort-label">Ver primero</div>';
@@ -519,7 +519,7 @@ function _renderBodaParejas(){
   var _sort=bodaSortOption(BODA_PAREJAS_SORT);
   h+='</div><button type="button" class="boda-sort-btn" id="bodaPSort" aria-label="Ordenar parejas: '+_sort[1]+'"><span>'+_sort[2]+'</span><span class="ev-tax-chevron" aria-hidden="true"></span></button></div></div>';
   h+='<div class="boda-buscar-bar"><div class="bday-search-wrap boda-search"><input class="bday-search-input" id="bodaPSearch" type="text" '
-    +'placeholder="Buscar pareja…" value="'+escHtml(BODA_PAREJAS_SEARCH)+'"></div><button class="bday-io-btn io-primaria boda-create-button" id="bodaAddCouple">+ Añadir pareja</button></div>';
+    +'placeholder="Buscar pareja…" value="'+escHtml(BODA_PAREJAS_SEARCH)+'"></div><button class="bday-io-btn io-primaria boda-create-button" id="bodaAddCouple">+ Añadir Pareja</button></div>';
   var _q=BODA_PAREJAS_SEARCH.trim().toLowerCase();
   var list=BODA_COUPLES.filter(function(c){
     var p=bodaProgress(c);
@@ -578,7 +578,7 @@ function _renderBodaParejas(){
         h+='</div>';
       });
       h+='<div class="boda-det-actions boda-det-actions-row">';
-      h+='<button class="ev-btn boda-det-btn boda-c-asig" data-cid="'+c.id+'">Asignar clases'+(p.done>=p.total?' (extras)':'')+'</button>';
+      h+='<button class="ev-btn boda-det-btn boda-c-asig" data-cid="'+c.id+'">Asignar Clases'+(p.done>=p.total?' (extras)':'')+'</button>';
       h+='</div>';
       h+='</div>';
     }

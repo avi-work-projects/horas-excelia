@@ -26,7 +26,7 @@ function energyInfoHtml(title,body){return '<details class="energy-info"><summar
 function energySectionTitle(title,meta){return '<div class="energy-section-title"><h3>'+escHtml(title)+'</h3>'+(meta?'<span>'+escHtml(meta)+'</span>':'')+'</div>';}
 function energyPeriodsHtml(s){
   var names=['Punta','Llano','Valle'],total=s.periods.reduce(function(a,b){return a+b;},0);
-  var h='<section class="energy-contract">'+energySectionTitle('Reparto por tramos',s.periodDays+' días desglosados')+(total>0&&s.periodDays?'<div class="energy-period-track" aria-hidden="true">':'<div class="energy-period-empty">'+(s.periodDays?'Consumo desglosado: 0 kWh. Sin proporciones que representar.':'Sin lecturas por tramos. El reparto se mostrará cuando haya un desglose documentado.')+'</div>');
+  var h='<section class="energy-contract">'+energySectionTitle('Reparto por Tramos',s.periodDays+' días desglosados')+(total>0&&s.periodDays?'<div class="energy-period-track" aria-hidden="true">':'<div class="energy-period-empty">'+(s.periodDays?'Consumo desglosado: 0 kWh. Sin proporciones que representar.':'Sin lecturas por tramos. El reparto se mostrará cuando haya un desglose documentado.')+'</div>');
   if(total>0&&s.periodDays)s.periods.forEach(function(v,i){h+='<span class="energy-period-'+i+'" style="flex-grow:'+(total?v/total:1)+'"></span>';});
   if(total>0&&s.periodDays)h+='</div>';
   h+='<div class="energy-period-values">';
@@ -35,7 +35,7 @@ function energyPeriodsHtml(s){
   h+='<p class="sy-note">'+(s.periodDays&&s.periodDays<s.days?'Desglose parcial: '+s.periodDays+' de '+s.days+' días con lectura. Las proporciones corresponden solo a esos días.':'Solo lecturas con los tres tramos informados.')+'</p>';
   var note='<p>Solo lecturas con los tres tramos informados.</p>';
   names.forEach(function(n,i){var daily=s.periodDays?s.periods[i]/s.periodDays:null;note+='<p>'+n+': '+energyNumber(daily,'kWh',1)+'/día · '+energyNumber(daily===null?null:daily*365.25/12,'kWh')+'/mes equivalente.</p>';});
-  return h+energyInfoHtml('Medias por tramo',note)+'</section>';
+  return h+energyInfoHtml('Medias por Tramo',note)+'</section>';
 }
 function energySuppliersHtml(kind,year){
   var cs=energyContracts().filter(function(c){return c.kind===kind&&energyContractInYear(c,year);}).sort(function(a,b){return b.start.localeCompare(a.start);});
@@ -59,22 +59,22 @@ function energyCommercialPeriods(c){
 }
 function energyPriceExtremes(kind,year){
   var types=[{name:'Consumo',unit:'€/kWh',value:function(t){return t.modo==='fijo'?null:energyWeightedPrice(t);}}, {name:'Potencia P1',unit:'€/kW/día',value:function(t){return t.modo==='fijo'?null:t.precioPotP1;}},{name:'Potencia P2',unit:'€/kW/día',value:function(t){return t.modo==='fijo'||t.modoPotencia!=='doble'?null:t.precioPotP2;}}];
-  var h='<section class="energy-contract">'+energySectionTitle('Precios mínimos y máximos','Sin impuestos');
+  var h='<section class="energy-contract">'+energySectionTitle('Precios Mínimos y Máximos','Sin Impuestos');
   types.forEach(function(type){if(kind!=='luz'&&type.name!=='Consumo')return;var rows=[];energyContracts().filter(function(c){return c.kind===kind;}).forEach(function(c){var ps=energyContractPeriods(c).slice().sort(function(a,b){return a.start.localeCompare(b.start);});ps.forEach(function(p,i){var end=ps[i+1]?energyDate(energyUtc(ps[i+1].start)-1):(c.end||'9999-12-31');if(!p.start||(year!=null&&(p.start>year+'-12-31'||end<year+'-01-01')))return;var n=type.value(p.tariff);if(n!==null)rows.push({value:n,supplier:c.supplier});});});rows.sort(function(a,b){return a.value-b.value;});h+='<h4>'+type.name+'</h4>';if(!rows.length){h+='<p class="energy-caption">Sin precios comparables</p>';return;}h+='<div class="energy-extremes">';[rows[0],rows[rows.length-1]].forEach(function(r,i){h+='<div><span>'+(i?'Máximo':'Mínimo')+'</span><strong>'+energyUnitPrice(r.value)+'</strong><small>'+type.unit+'</small><b>'+escHtml(r.supplier)+'</b></div>';});h+='</div>';});
-  return h+energyInfoHtml('Criterio de comparación','<p>Extremos de las tarifas del período seleccionado. En consumo por tramos se compara la media ponderada; una cuota fija no es comparable por kWh.</p>')+'</section>';
+  return h+energyInfoHtml('Criterio de Comparación','<p>Extremos de las tarifas del período seleccionado. En consumo por tramos se compara la media ponderada; una cuota fija no es comparable por kWh.</p>')+'</section>';
 }
 function energySummaryHtml(kind,year){
   var label=year==null?'Histórico completo':String(year),s=energyYearIndicators(kind,year),h='<section class="energy-overview"><span>Consumo registrado · '+label+'</span><strong>'+energyNumber(s.days?s.kwh:null,'kWh')+'</strong><small>'+s.days+' días con lectura · '+s.active+' meses con datos</small><div class="energy-overview-averages">';
   h+=energyMetric('Media diaria',energyNumber(s.days?s.kwh/s.days:null,'kWh',1),'');
   h+=energyMetric('Media mensual',energyNumber(s.active?s.kwh/s.active:null,'kWh'),'');
-  h+='</div>'+energyInfoHtml('Cobertura y proyección','<p>Medias de los días y meses documentados, incluidos los parciales. No se completan los meses sin lecturas.</p><p>Proyección anual: <b>'+energyNumber(s.days?s.kwh/s.days*(year==null?365.25:new Date(year,1,29).getMonth()===1?366:365):null,'kWh')+'</b>. Es una extrapolación de la media diaria, no consumo medido.</p>')+'</section>';
+  h+='</div>'+energyInfoHtml('Cobertura y Proyección','<p>Medias de los días y meses documentados, incluidos los parciales. No se completan los meses sin lecturas.</p><p>Proyección anual: <b>'+energyNumber(s.days?s.kwh/s.days*(year==null?365.25:new Date(year,1,29).getMonth()===1?366:365):null,'kWh')+'</b>. Es una extrapolación de la media diaria, no consumo medido.</p>')+'</section>';
   if(kind==='luz')h+=energyPeriodsHtml(s);
   h+=energySuppliersHtml(kind,year);
-  h+='<section class="energy-contract">'+energySectionTitle('Impuestos y servicios',label+' · emisión')+'<div class="energy-tax-totals">';
+  h+='<section class="energy-contract">'+energySectionTitle('Impuestos y Servicios',label+' · emisión')+'<div class="energy-tax-totals">';
   var taxes=[['IVA facturado',s.vat],[kind==='luz'?'Otros impuestos':'Impuesto de hidrocarburos',s.otherTax]];if(kind==='luz')taxes.splice(1,0,['Impuesto eléctrico',s.electricityTax]);
   taxes.forEach(function(t){h+='<div><span>'+t[0]+'<small>'+t[1].count+'/'+t[1].total+' facturas con dato</small></span><b>'+energyNumber(t[1].value,'€')+'</b></div>';});
   h+='<div><span>Servicios adicionales<small>Fuera del coste del suministro</small></span><b>'+energyNumber(s.services,'€')+'</b></div></div>';
-  h+=energyInfoHtml('Qué incluyen estos importes','<p>Impuestos por fecha de emisión. Son importes documentados, no acreditación del pago bancario. Los datos ausentes no se convierten en cero. Servicios adicionales: mantenimiento y asistencia.</p>')+'</section>'+energyPriceExtremes(kind,year);return h;
+  h+=energyInfoHtml('Qué Incluyen Estos Importes','<p>Impuestos por fecha de emisión. Son importes documentados, no acreditación del pago bancario. Los datos ausentes no se convierten en cero. Servicios adicionales: mantenimiento y asistencia.</p>')+'</section>'+energyPriceExtremes(kind,year);return h;
 }
 function energyVatStrip(months,year){
   var bands=[];
@@ -94,5 +94,5 @@ function energyCompareChart(base,sim){
 }
 function energyCompareTable(base,sim){
   var diff=0,n=0,h='<div class="energy-table-scroll"><table class="sy-table"><thead><tr><th>Mes</th><th>Real estimado</th><th>Escenario</th><th>Ahorro</th></tr></thead><tbody>';
-  base.forEach(function(a,i){var b=sim[i],d=a.gross===null||b.gross===null?null:a.gross-b.gross;if(d!==null){diff+=d;n++;}h+='<tr><td>'+MN_SHORT[i]+'</td><td>'+energyNumber(a.gross,'€')+'</td><td>'+energyNumber(b.gross,'€')+'</td><td>'+energyNumber(d,'€')+'</td></tr>';});return '<div class="energy-scenario-result"><span>'+(diff>=0?'Ahorro estimado':'Coste adicional')+'</span><strong>'+energyNumber(n?Math.abs(diff):null,'€')+'</strong><small>'+n+' meses comparables · mismo consumo</small></div>'+energyInfoHtml('Comparación mes a mes',h+'</tbody></table></div><p>El caso real también es un cálculo por tarifas. Se comparan los mismos días con datos.</p>');
+  base.forEach(function(a,i){var b=sim[i],d=a.gross===null||b.gross===null?null:a.gross-b.gross;if(d!==null){diff+=d;n++;}h+='<tr><td>'+MN_SHORT[i]+'</td><td>'+energyNumber(a.gross,'€')+'</td><td>'+energyNumber(b.gross,'€')+'</td><td>'+energyNumber(d,'€')+'</td></tr>';});return '<div class="energy-scenario-result"><span>'+(diff>=0?'Ahorro estimado':'Coste adicional')+'</span><strong>'+energyNumber(n?Math.abs(diff):null,'€')+'</strong><small>'+n+' meses comparables · mismo consumo</small></div>'+energyInfoHtml('Comparación Mes a Mes',h+'</tbody></table></div><p>El caso real también es un cálculo por tarifas. Se comparan los mismos días con datos.</p>');
 }

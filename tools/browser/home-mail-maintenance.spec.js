@@ -89,7 +89,7 @@ test('una auditoría de tres meses; navegar, editar, foco y recarga reutilizan l
 });
 test('Acciones desbloquea edición y conserva la programación; V/F/A sombrean toda la celda',async({page,context})=>{
   const api=await setup(page,context),card=page.locator('.week-card').first();
-  await expect(card).toHaveClass(/sent/);await card.getByRole('button',{name:'Acciones',exact:true}).click();page.once('dialog',d=>d.accept());await card.getByRole('button',{name:'Editar horas',exact:true}).click();await expect(card).not.toHaveClass(/sent/);
+  await expect(card).toHaveClass(/sent/);await card.getByRole('button',{name:'Acciones',exact:true}).click();page.once('dialog',d=>d.accept());await card.getByRole('button',{name:'Editar Horas',exact:true}).click();await expect(card).not.toHaveClass(/sent/);
   await card.locator('.day-cell').first().click();await expect(page.locator('#bottomSheet')).toHaveClass(/active/);
   await page.evaluate(()=>{closeSheet();ST['2027-02-01']={type:'vacaciones'};ST['2027-02-02']={type:'festivo'};ST['2027-02-03']={type:'ausencia'};render();});
   await expect(card.locator('.day-hours')).toHaveText(['V','F','A','9h',/6,5\s*h/]);

@@ -19,12 +19,12 @@ function renderBodaYearPicker(all){
   var years=bodaStatsYears(all);
   if(BODA_STATS_YEAR&&years.indexOf(BODA_STATS_YEAR)===-1)BODA_STATS_YEAR=null;
   if(years.length<2)return '';
-  var label=BODA_STATS_YEAR?String(BODA_STATS_YEAR):'Todos los años';
+  var label=BODA_STATS_YEAR?String(BODA_STATS_YEAR):'Todos los Años';
   var h='<div class="boda-year-pick"><button type="button" class="boda-year-btn" id="bodaYearBtn" aria-haspopup="listbox" aria-expanded="false">'+label+'<span class="ev-tax-chevron" aria-hidden="true"></span></button>';
   h+='<div class="boda-year-list" id="bodaYearList" role="listbox" aria-label="Año de las estadísticas" hidden>';
   [null].concat(years).forEach(function(y){
     var on=BODA_STATS_YEAR===y;
-    h+='<button type="button" role="option" class="boda-year-opt'+(on?' on':'')+'" aria-selected="'+on+'" data-bstats-year="'+(y||'')+'">'+(y||'Todos los años')+'</button>';
+    h+='<button type="button" role="option" class="boda-year-opt'+(on?' on':'')+'" aria-selected="'+on+'" data-bstats-year="'+(y||'')+'">'+(y||'Todos los Años')+'</button>';
   });
   return h+'</div></div>';
 }
@@ -83,7 +83,7 @@ function renderBodaSeason(couples){
   var counts=MN_SHORT.map(function(){return 0;}),any=false;
   couples.forEach(function(c){if(c.weddingDate){counts[+c.weddingDate.slice(5,7)-1]++;any=true;}});
   if(!any)return '';
-  return renderStatsCard('Bodas por mes','<div data-swipe-lock>'+simpleBarChart(counts,MN_SHORT,'#a0703f',{height:70})+'</div>','','boda-stats-season');
+  return renderStatsCard('Bodas por Mes','<div data-swipe-lock>'+simpleBarChart(counts,MN_SHORT,'#a0703f',{height:70})+'</div>','','boda-stats-season');
 }
 /* Mapa de día de la semana × franja horaria; las clases sin hora no cuentan. */
 function bodaHeatData(all){
@@ -113,5 +113,5 @@ function renderBodaHeatmap(all){
     });
     h+='</div>';
   });
-  return renderStatsCard('Día y franja',h+'</div>','','boda-stats-heat');
+  return renderStatsCard('Día y Franja',h+'</div>','','boda-stats-heat');
 }

@@ -160,6 +160,22 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   con otro al encajar (`.ev-cont-unout`, `.ev-month-arrive`). Si al encajar solo se ve el mes nuevo, el
   título ya lo nombra.
 
+## Revisión del 14/12/2026, segunda parte (v646)
+
+- Calendario 1 mes sin scroll: las semanas miden 73 px y solo encogen (`flex:0 1 73px`) cuando no caben,
+  como noviembre de 2026 (6 semanas) en el Vivo (505 px útiles). Nunca se estiran: el grosor de las barras
+  depende del alto de la fila.
+- Puentes: los días conservan su fila de casillas; la lista de eventos usa la barra de color (grandes) o el
+  marcador real (puntuales), grandes primero y por categoría, con «Ver N eventos más» (`summary-puentes.js`).
+  Sin PDF en Vacaciones y Festivos ni en Puentes. Botón del calendario en verde.
+- Plan Cultural: sus opciones (Monólogo, Teatro, Scape Room, Otro) se despliegan en Elige tu Plan; son
+  optativas y se deseleccionan. `evCultureShape` da el símbolo de la opción en todos los marcadores.
+- Formulario de eventos abierto desde la ventana de Calendario: siempre en su verde (`ev-form-cal`).
+- Estudio: el título es el conmutador Gas / Electricidad (llama roja anaranjada, rayo amarillo); Importar y
+  el conmutador en el teal de Gastos del Hogar (`--hogar-accent`).
+- `.sy-pdf` toma el acento de su ventana y el radio de 9 px de los demás botones de cabecera.
+- Mayúsculas: aplicadas a títulos, pestañas y botones de acción en toda la app (ver AGENTS.md).
+
 ## Revisión del 14/12/2026 (v645)
 
 - Norma: seleccionar no cambia el corte de línea ni la alineación del texto. El énfasis de lo

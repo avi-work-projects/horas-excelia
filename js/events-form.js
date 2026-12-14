@@ -185,8 +185,10 @@ function openEvForm(ev,prefillDate,container){
      y una sola pulsacion de Guardar dispararia dos veces. */
   var wrap=abrirPanel('evFWrap',renderEvForm(ev),
     {contenedor:ov,overlay:'evFormOv',alCerrar:closeEvForm});
-  /* v599: abierto desde Calendario 1 mes, el formulario toma su verde (tono, botones y lo elegido). */
-  var fov=document.getElementById('evFormOv');if(fov)fov.classList.toggle('ev-form-cal',!container&&EV_VIEW==='cal');
+  /* v599: abierto desde Calendario 1 mes, el formulario toma su verde (tono, botones y lo elegido).
+     v646: también desde cualquier otra vista de la ventana de Calendario (Ángel, 14/12/2026). */
+  var evOv=document.getElementById('eventsOverlay');
+  var fov=document.getElementById('evFormOv');if(fov)fov.classList.toggle('ev-form-cal',!!(evOv&&evOv.classList.contains('open')));
   if(prefillDate&&!ev){
     setTimeout(function(){
       var si=document.getElementById('evFStart');

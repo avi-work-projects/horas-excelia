@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v645 — Selección estable, Herramientas en ocre e iconos de Hogar';
+var APP_VERSION = 'v646 — Puentes, Plan Cultural, Estudio y mayúsculas';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){
@@ -597,7 +597,7 @@ function buildHomeCalendar(c){
   var wks=weeks(CY,CM),submission=homeSubmissionStatus(CY,CM);
   /* Avisos del mes en su bandeja, separados de las semanas (v596). */
   var alerts=renderHomeSubmissionStatus(CY,CM,submission)+(typeof renderHomeInvoiceStatus==='function'?renderHomeInvoiceStatus(CY,CM):'');
-  c.innerHTML=alerts?'<section class="home-alerts" aria-label="Avisos del mes"><h2 class="home-section-title">Avisos del mes</h2>'+alerts+'</section><h2 class="home-section-title home-weeks-title">Semanas</h2>':'';
+  c.innerHTML=alerts?'<section class="home-alerts" aria-label="Avisos del mes"><h2 class="home-section-title">Avisos del Mes</h2>'+alerts+'</section><h2 class="home-section-title home-weeks-title">Semanas</h2>':'';
 
   wks.forEach(function(wk){
     var mon=wk[0],sun=wk[6],wkey=dk(mon),remote=submission.remote,mailState=submission.states[wkey]||'',covered=homeWeekCovered(wkey),unlocked=homeWeekUnlocked(wkey),sent=covered&&!unlocked,dias=0;

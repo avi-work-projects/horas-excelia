@@ -35,7 +35,7 @@ test('tarifa histórica editable, pesos por tarjeta, potencia y cuota fija; cons
     energyImportHistory({energyContracts:[{id:'copy-test',kind:'luz',supplier:'Tarifa anterior',tariff:'Tres tramos',start:'2025-01-01',end:'2025-12-31',supply:'Vivienda',commitment:'',notes:'',source:'',taxes:'excluidos',prices:[],analysis:tariff}]});
     loadDespacho();DESPACHO.electComparaciones=[];saveDespacho();ECON_ESTUDIO_SUB='elect';openEstudio();
   });
-  await page.getByRole('button',{name:'+ Añadir tarifa',exact:true}).click();
+  await page.getByRole('button',{name:'+ Añadir Tarifa',exact:true}).click();
   const card=page.locator('[data-electric-card="0"]');
   await card.locator('.electric-source summary').click();
   await card.getByRole('button',{name:/Tarifa anterior Tres tramos/}).click();
@@ -50,7 +50,7 @@ test('tarifa histórica editable, pesos por tarjeta, potencia y cuota fija; cons
   await expect(page.locator('.electric-results')).toContainText('Tarifa anterior');
   expect(await page.evaluate(()=>DESPACHO.electComparaciones[0].potenciaP1)).toBe(4.6);
   expect(await page.evaluate(()=>energyContracts()[0].analysis.potenciaP1)).toBe(3.3);
-  await card.getByRole('button',{name:'Cuota fija',exact:true}).click();
+  await card.getByRole('button',{name:'Cuota Fija',exact:true}).click();
   await card.getByLabel('Cuota mensual · €',{exact:true}).fill('40');
   await page.getByRole('button',{name:'Comparar 1 tarifa',exact:true}).click();
   await expect(page.locator('.electric-results')).toContainText('48,40€');
@@ -59,7 +59,7 @@ test('tarifa histórica editable, pesos por tarjeta, potencia y cuota fija; cons
   await card.getByRole('checkbox',{name:'Comparar',exact:true}).check();
   await page.reload();
   await page.evaluate(()=>{ECON_ESTUDIO_SUB='elect';openEstudio();});
-  await expect(card.getByRole('button',{name:'Cuota fija',exact:true})).toHaveAttribute('aria-pressed','true');
+  await expect(card.getByRole('button',{name:'Cuota Fija',exact:true})).toHaveAttribute('aria-pressed','true');
   await expect(card.getByLabel('Cuota mensual · €',{exact:true})).toHaveValue('40');
   expect(errors).toEqual([]);
 });
@@ -76,15 +76,15 @@ test('precios finales, identidad de compañía, espacio entre campos y recordato
   await expect(card.locator('[data-electric-source-label]')).toHaveText('Compañía de prueba');
   const gap=await card.evaluate(el=>el.querySelector('.electric-source').getBoundingClientRect().top-el.querySelector('.electric-name').getBoundingClientRect().bottom);
   expect(gap).toBeGreaterThanOrEqual(10);
-  await card.getByRole('button',{name:'Con impuestos',exact:true}).click();
+  await card.getByRole('button',{name:'Con Impuestos',exact:true}).click();
   await expect(card.getByLabel('Precio · €/kWh',{exact:true})).toHaveValue('0.1271831');
   await card.getByLabel('Precio · €/kWh',{exact:true}).fill('0.2543662');
-  await card.getByRole('button',{name:'Sin impuestos',exact:true}).click();
+  await card.getByRole('button',{name:'Sin Impuestos',exact:true}).click();
   await expect(card.getByLabel('Precio · €/kWh',{exact:true})).toHaveValue('0.2');
-  await card.getByRole('button',{name:'Con impuestos',exact:true}).click();
+  await card.getByRole('button',{name:'Con Impuestos',exact:true}).click();
   await page.getByRole('button',{name:'Comparar 1 tarifa',exact:true}).click();
   const result=await page.locator('.electric-results').textContent();
-  await card.getByRole('button',{name:'Sin impuestos',exact:true}).click();
+  await card.getByRole('button',{name:'Sin Impuestos',exact:true}).click();
   await page.getByRole('button',{name:'Comparar 1 tarifa',exact:true}).click();
   await expect(page.locator('.electric-results')).toHaveText(result);
   expect(await page.evaluate(()=>DESPACHO.electComparaciones[0].precioKwh)).toBeCloseTo(.2,12);

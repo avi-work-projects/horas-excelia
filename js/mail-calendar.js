@@ -38,7 +38,7 @@ function showMailCalendar(base,period){
   var modeButton=document.createElement('button');modeButton.type='button';modeButton.textContent='Activar VPN';modeButton.hidden=true;
   var frame=document.createElement('iframe');
   dialog.className='hours-review-dialog hours-calendar-dialog';dialog.setAttribute('aria-label','Programación');
-  back.textContent='←';back.setAttribute('aria-label','Volver a Gestify');title.textContent='Ver envíos';retry.textContent='Reintentar';
+  back.textContent='←';back.setAttribute('aria-label','Volver a Gestify');title.textContent='Ver Envíos';retry.textContent='Reintentar';
   body.className='hours-calendar-loading';note.setAttribute('role','status');
   frame.title='Programación de Kairo';frame.referrerPolicy='no-referrer';
   frame.setAttribute('sandbox','allow-same-origin allow-scripts allow-popups allow-popups-to-escape-sandbox');frame.setAttribute('allow','local-network-access');

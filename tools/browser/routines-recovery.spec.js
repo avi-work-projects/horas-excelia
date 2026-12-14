@@ -42,7 +42,7 @@ test('recuperación con calendario, agenda fija y estado enlazado',async({page})
   await expect(page.locator('[data-history-date="2026-10-08"]').filter({hasText:'18:00'})).toContainText('(Recuperada de 24/09/2026)');
   await page.locator('[data-history-edit="2026-10-15"]').click();await page.locator('#rutHistoryCancel').click();
   await expect(page.locator('#rutHistoryCancel')).toHaveText('Descancelar clase');
-  await page.locator('#rutHistoryCancel').click();await expect(page.locator('#rutHistoryCancel')).toHaveText('Cancelar clase');
+  await page.locator('#rutHistoryCancel').click();await expect(page.locator('#rutHistoryCancel')).toHaveText('Cancelar Clase');
 });
 test('selección múltiple y pausa con fecha de vuelta',async({page})=>{
   await history(page);

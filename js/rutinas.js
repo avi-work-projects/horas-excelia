@@ -329,12 +329,12 @@ function _renderRutLista(){
       h+='<div class="rut-card-ft"><span class="rut-vacio">Aún sin sesiones pasadas</span></div>';
     }
     h+='<div class="rut-card-actions"><button class="ev-btn" '+(r.flex?'data-rplan':'data-rweek')+'="'+escHtml(r.id)+'">'
-      +(r.flex?'Planificar sesiones':'Cambiar una semana')+'</button>'
-      +'<button class="ev-btn" data-rhistory="'+escHtml(r.id)+'">Consultar histórico</button>'
-      +'<button class="ev-btn" data-rextra="'+escHtml(r.id)+'">Añadir clase extra</button></div>';
+      +(r.flex?'Planificar Sesiones':'Cambiar una Semana')+'</button>'
+      +'<button class="ev-btn" data-rhistory="'+escHtml(r.id)+'">Consultar Histórico</button>'
+      +'<button class="ev-btn" data-rextra="'+escHtml(r.id)+'">Añadir Clase Extra</button></div>';
     h+='</div>';
   });
-  h+='<button class="ev-io-btn rut-add" id="rutAdd">+ Nueva rutina</button>';
+  h+='<button class="ev-io-btn rut-add" id="rutAdd">+ Nueva Rutina</button>';
   return h;
 }
 function _rutFmt(ds){return ds?ds.slice(8)+'/'+ds.slice(5,7)+'/'+ds.slice(0,4):'';}
@@ -348,8 +348,8 @@ function _renderRutStats(){
   if(!RUTINAS.length)return '<div class="stats-stack stats-stack-routines">'+renderStatsCard('Actividad de rutinas','<p class="stats-empty">Sin rutinas todavía.</p>')+'</div>';
   var hoy=new Date(),hoyDs=evDk(hoy),tH=0,tS=0,tR=0,tE=0,tP=0;
   RUTINAS.forEach(function(r){var s=rutStats(r);tH+=s.hechas;tS+=s.saltadas;tR+=s.recuperadas;tE+=s.extras;tP+=s.total;});
-  var h=renderStatsCard('Resumen de actividad',renderStatsMetrics([[tH,'hechas'],[tS,'canceladas'],[tR,'recuperadas'],[tE,'extras'],[tP,'previstas'],[(tP?Math.round((tH+tR+tE)*100/tP):0)+'%','cumplimiento']]));
-  h+=renderStatsCard('Actividad por rutina',hBarRows(RUTINAS.map(function(r){var s=rutStats(r);return {label:r.name,value:s.hechas+s.recuperadas+s.extras,color:rutDisplayColor(r)};}),{}),'Sesiones hechas, recuperadas y extras.');
+  var h=renderStatsCard('Resumen de Actividad',renderStatsMetrics([[tH,'hechas'],[tS,'canceladas'],[tR,'recuperadas'],[tE,'extras'],[tP,'previstas'],[(tP?Math.round((tH+tR+tE)*100/tP):0)+'%','cumplimiento']]));
+  h+=renderStatsCard('Actividad por Rutina',hBarRows(RUTINAS.map(function(r){var s=rutStats(r);return {label:r.name,value:s.hechas+s.recuperadas+s.extras,color:rutDisplayColor(r)};}),{}),'Sesiones hechas, recuperadas y extras.');
   RUTINAS.forEach(function(r){
     var s=rutStats(r);
     h+='<section class="stats-section rut-stat-card"><header class="stats-head rut-card-hd"><span class="rut-dot" style="background:'+rutDisplayColor(r)+'"></span><h3 class="rut-name">'+escHtml(r.name)+'</h3><span class="rut-pct">'+(s.total?s.pct+'%':'—')+'</span></header>';
@@ -476,8 +476,8 @@ function _rutWeekRender(r){
     +'<label class="rut-scope-opt"><input type="radio" name="rutWkScopeOpt" id="rutWkOnly" checked><span>Solo esta semana</span></label>'
     +'<label class="rut-scope-opt"><input type="radio" name="rutWkScopeOpt" id="rutWkForward"><span>Desde esta semana</span></label></div>';
   h+='</div><div class="ev-detail-actions rut-week-actions">';
-  if(o)h+='<button class="ev-btn cancel" id="rutWkReset">Quitar el cambio</button>';
-  h+='<button class="ev-btn primary" id="rutWkSave">Guardar semana</button>';
+  if(o)h+='<button class="ev-btn cancel" id="rutWkReset">Quitar el Cambio</button>';
+  h+='<button class="ev-btn primary" id="rutWkSave">Guardar Semana</button>';
   h+='</div></div></div>';
   abrirPanel('rutWkWrap',h,{overlay:'rutWkOv',alCerrar:closeRutWeek});
   function paintTimes(){
@@ -488,7 +488,7 @@ function _rutWeekRender(r){
   }
   document.getElementById('rutWkPerDay').onchange=paintTimes;
   ['rutWkOnly','rutWkForward'].forEach(function(id){document.getElementById(id).addEventListener('change',function(){
-    document.getElementById('rutWkSave').textContent=document.getElementById('rutWkForward').checked?'Guardar horario':'Guardar semana';
+    document.getElementById('rutWkSave').textContent=document.getElementById('rutWkForward').checked?'Guardar Horario':'Guardar Semana';
   });});
   document.getElementById('rutWkClose').addEventListener('click',function(){_rutWeekPick(r);});
   document.querySelectorAll('#rutWkDays .rut-day-btn').forEach(function(b){

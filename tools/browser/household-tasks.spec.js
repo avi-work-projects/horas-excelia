@@ -23,7 +23,7 @@ test('fiscal consulta, hogar edita y vuelve al mismo detalle conservando la prec
  }
  await page.locator('#householdDetailLink').click();
  await expect(page.locator('#householdOverlay')).toHaveClass(/open/);await expect(page.locator('#fiscalOverlay')).toBeHidden();
- await expect(page.locator('#householdOverlay h1')).toHaveText('Gastos del hogar');
+ await expect(page.locator('#householdOverlay h1')).toHaveText('Gastos del Hogar');
  await expect(page.locator('#householdOverlay .sy-body')).toContainText('0,078');
  await page.locator('#electEditBtn').click();await expect(page.locator('#desp-electPrecioKwh')).toHaveValue('0.1249');
  await page.locator('#desp-electComerc').fill('Compañía editada');await page.locator('#electSaveBtn').click();
@@ -38,7 +38,7 @@ test('fiscal consulta, hogar edita y vuelve al mismo detalle conservando la prec
   const button=page.locator('#householdOverlay .energy-analysis-open');await expect(button).toBeInViewport();
   const geometry=await button.evaluate(b=>{const r=b.getBoundingClientRect(),section=b.nextElementSibling.getBoundingClientRect(),tabs=b.closest('.sy-body').querySelector('.fiscal-hip-tabs');return {first:b.parentElement.firstElementChild===b,above:r.bottom<=section.top+1,gap:r.top-tabs.getBoundingClientRect().bottom,color:getComputedStyle(b).backgroundColor,accent:getComputedStyle(tabs.querySelector('.active')).color};});expect(geometry.first).toBe(true);expect(geometry.above).toBe(true);expect(geometry.gap).toBeGreaterThanOrEqual(12);expect(geometry.gap).toBeLessThanOrEqual(20);expect(geometry.color).toBe(geometry.accent);
   await page.screenshot({path:info.outputPath('hogar-'+tab+'.png'),animations:'disabled'});
-  await button.click();await expect(page.locator('#energyAnalysisOverlay')).toContainText(tab==='gas'?'Estudio de gas':'Estudio de electricidad');await page.locator('#energyAnalysisBack').click();
+  await button.click();await expect(page.locator('#energyAnalysisOverlay')).toHaveCount(1);await expect(page.locator('#energyAnalysisOverlay .energy-kind-opt.active')).toHaveAttribute('data-energy-kind',tab==='gas'?'gas':'luz');await page.locator('#energyAnalysisBack').click();
  }
  expect(errors).toEqual([]);
 });

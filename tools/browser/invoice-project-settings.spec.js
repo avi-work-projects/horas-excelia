@@ -27,7 +27,7 @@ async function setup(page,context,{loseReply=false,reject=false}={}){
   invoiceSave({config:c,months:{}});await invoicePrepare('2027-02',c,invoiceDayRows('2027-02',c));openInvoiceSettings();
  },base);
  await page.locator('#invoiceSettingsEdit').click();
- await page.getByText('Cliente y servicio',{exact:true}).click();
+ await page.getByText('Cliente y Servicio',{exact:true}).click();
  return ()=>({writes,requests});
 }
 async function fields(page){await page.locator('[data-invoice-field="project"]').fill('DEMO/NEW');await page.locator('[data-invoice-field="projectFrom"]').fill('2027-03');}

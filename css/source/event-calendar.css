@@ -1,6 +1,15 @@
+/* v646 — Puentes: botón del calendario en verde y lista de eventos con su símbolo. */
+.sy-puente-goto{display:grid;place-items:center;flex-shrink:0;width:32px;height:32px;padding:0;border-radius:9px;border:1px solid var(--calendar-tone,var(--c-green));background:color-mix(in srgb,var(--calendar-tone,var(--c-green)) 12%,var(--surface));color:var(--calendar-tone,var(--c-green));cursor:pointer;font-size:1rem;line-height:1}
+.sy-puente-goto .line-icon{display:block;width:18px;height:18px;margin:0}
+.sy-puente-goto:active{background:color-mix(in srgb,var(--calendar-tone,var(--c-green)) 24%,var(--surface))}
+.sy-puente-evs{display:flex;flex-direction:column;gap:3px;margin-top:8px}
+.sy-puente-ev{display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:7px;background:var(--surface2);color:var(--text);border:1px solid var(--border-light);font-size:.72rem;cursor:pointer}
+.sy-pe-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sy-pe-swatch{width:16px;height:7px;border:1px solid;border-radius:4px;flex-shrink:0;box-sizing:border-box}
+.sy-puente-ev .ev-annual-marker.sy-pe-mark{width:11px;height:11px;flex-shrink:0;margin:0 2.5px}
+.sy-pe-more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:2px;padding:8px;background:transparent;border:0;border-top:1px solid var(--border-light);color:var(--puente);font:600 .68rem var(--font);cursor:pointer}
+.sy-pe-more[aria-expanded="true"] .ev-tax-chevron{transform:rotate(225deg)}
 /* Events in puentes (summary) — one per line */
-.sy-puente-evs{display:flex;flex-direction:column;gap:3px;margin-top:6px}
-.sy-puente-ev{display:flex;justify-content:space-between;align-items:baseline;padding:4px 8px;border-radius:6px;background:var(--surface3);color:var(--text-muted);border:1px solid var(--border-light);font-size:.72rem;gap:6px}
 .sy-puente-ev-date{font-size:.65rem;color:var(--text-dim);flex-shrink:0}
 /* Events upcoming view */
 .ev-upcoming-section{display:flex;flex-direction:column;gap:6px}
@@ -275,8 +284,6 @@
 /* Calendario 4 meses: 2 columnas × 2 filas */
 .ev-quad-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:4px 0}
 /* Botón ir al calendario mensual en puentes del resumen */
-.sy-puente-goto{border:none;background:transparent;color:var(--accent);font-size:.85rem;cursor:pointer;padding:2px 6px;border-radius:4px;line-height:1;transition:background .12s}
-.sy-puente-goto:active{background:var(--surface3)}
 .ev-annual-month{cursor:pointer;transition:opacity .15s}
 .ev-edit-mode .ev-annual-day[data-ds]{cursor:crosshair}
 .ev-edit-mode .ev-annual-day[data-ds]:hover{outline:1.5px solid rgba(255,255,255,.5);outline-offset:-1px}
@@ -388,6 +395,16 @@
 #eventsOverlay .ev-plan-flags input[type="checkbox"]{color:var(--chk)}
 @media(max-width:360px){.ev-plan-flags{gap:6px}.ev-plan-flags .ev-romantic-toggle{gap:8px;padding:7px 6px}}
 .ev-plan-options{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;padding:4px 16px 18px;overflow-y:auto;min-height:0}
+/* v646: opciones de Plan cultural, desplegadas bajo su fila mientras está elegido. */
+.ev-culture-pick{grid-column:1 / -1;grid-row:span 2;display:none}
+.ev-culture-pick.open{display:block;animation:evCultureOpen .28s ease-out}
+@keyframes evCultureOpen{from{opacity:0;transform:translateY(-8px);max-height:0}to{opacity:1;transform:none;max-height:140px}}
+.ev-culture-pick-inner{border:1px solid color-mix(in srgb,var(--picker-accent) 35%,var(--border));border-radius:12px;background:color-mix(in srgb,var(--picker-accent) 6%,var(--surface));padding:6px 8px 8px}
+.ev-culture-pick-title{margin:0 0 6px 2px;font-size:.66rem;font-weight:600;color:var(--picker-accent)}
+.ev-culture-pick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ev-culture-pick-grid .ev-color-swatch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%;min-height:96px;padding:6px 2px;text-align:center}
+.ev-culture-pick-grid .ev-type-dot{width:26px;height:26px}
+.ev-culture-pick-grid .ev-type-name{font-size:.66rem;line-height:1.2}
 .ev-plan-option>.ev-color-swatch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;width:100%;height:100%;min-height:86px;padding:10px 3px;text-align:center}
 .ev-plan-options .ev-type-dot{width:28px;height:28px}
 .ev-plan-options .ev-type-name{font-size:.7rem;line-height:1.2;max-width:100%;overflow-wrap:anywhere}

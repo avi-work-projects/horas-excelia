@@ -10,7 +10,7 @@ function rutAdditionPanel(title,body,back){
 function openRutAddition(r){
   /* v609: menú sin textos de ayuda; los títulos de cada opción bastan. */
   var h='<div class="rut-addition-choices">';
-  [['extra','Añadir una clase extra'],['recover','Recuperar una clase cancelada'],['cancel','Cancelar una clase']].filter(function(o){return o[0]!=='cancel'||!rutFlexible(r);}).forEach(function(o){h+='<button class="ev-btn" data-addition-mode="'+o[0]+'"><strong>'+o[1]+'</strong></button>';});
+  [['extra','Añadir una Clase Extra'],['recover','Recuperar una Clase Cancelada'],['cancel','Cancelar una Clase']].filter(function(o){return o[0]!=='cancel'||!rutFlexible(r);}).forEach(function(o){h+='<button class="ev-btn" data-addition-mode="'+o[0]+'"><strong>'+o[1]+'</strong></button>';});
   var wrap=rutAdditionPanel(r.name+' · Clase extra/recuperada',h+'</div>');
   wrap.querySelectorAll('[data-addition-mode]').forEach(function(b){b.onclick=function(){
     var mode=b.dataset.additionMode;
@@ -40,9 +40,9 @@ function rutAdditionForm(r,key,date,back,onSaved){
   var source=key&&rutSessionByKey(r,key),today=evDk(new Date()),ds=date||(source&&source.ds>today?source.ds:today);
   var h=source?'<div class="rut-recovery-origin"><span>Clase a recuperar</span><div><strong>'+_rutFmt(source.ds)+'</strong><b>'+source.time+'</b></div></div>':'';
   h+='<section class="rut-addition-agenda" id="rutDestinationAgenda">'+rutReadOnlyDayHtml(ds)+'</section>';
-  h+='<section class="rut-addition-new"><h3>Nueva sesión</h3><div class="rut-addition-fields"><div class="ev-field rut-addition-date"><label for="rutExtraDate">Día</label>'+pickFieldOpen('calendar')+'<input class="ev-input" type="date" id="rutExtraDate" value="'+ds+'">'+PICK_FIELD_CLOSE+'</div>';
+  h+='<section class="rut-addition-new"><h3>Nueva Sesión</h3><div class="rut-addition-fields"><div class="ev-field rut-addition-date"><label for="rutExtraDate">Día</label>'+pickFieldOpen('calendar')+'<input class="ev-input" type="date" id="rutExtraDate" value="'+ds+'">'+PICK_FIELD_CLOSE+'</div>';
   h+='<div class="ev-field"><label for="rutExtraTime">Hora</label>'+pickFieldOpen('clock')+'<input class="ev-input" type="text" readonly data-time-picker data-time-quarter aria-haspopup="dialog" placeholder="Sin hora" id="rutExtraTime" value="'+(source?source.time:r.time||RUT_TIME_DEFAULT)+'">'+PICK_FIELD_CLOSE+'</div><div class="ev-field"><label for="rutExtraDur">Duración · min</label>'+unitFieldOpen()+'<input class="ev-input" type="number" min="15" max="480" id="rutExtraDur" value="'+(source?source.dur:r.dur||60)+'">'+unitFieldClose('min')+'</div></div></section>';
-  h+='<div class="ev-form-actions"><button class="ev-btn primary" id="rutExtraSave">'+(source?'Guardar recuperación':'Añadir clase extra')+'</button></div>';
+  h+='<div class="ev-form-actions"><button class="ev-btn primary" id="rutExtraSave">'+(source?'Guardar Recuperación':'Añadir Clase Extra')+'</button></div>';
   if(source&&!source.skip)h+='<button class="ev-io-btn rut-addition-entry" id="rutCancelForLater">Cancelar ahora y recuperar más adelante</button>';
   var wrap=rutAdditionPanel(source?'Programar recuperación':'Clase extra',h,back||function(){openRutAddition(r);});
   wrap.querySelector('#rutExtraDate').onchange=function(e){wrap.querySelector('#rutDestinationAgenda').innerHTML=rutReadOnlyDayHtml(e.target.value);};

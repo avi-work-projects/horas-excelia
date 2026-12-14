@@ -134,7 +134,7 @@ function renderEconSim(){
   h+='<button class="econ-opt-btn'+(SIM_NET_MODE==='decl'?' active':'')+'" data-val="decl" data-opt="simNetMode">Neto tras<br>Dec. Renta</button>';
   h+='</div></div>';
 
-  h+='<button class="econ-calc-btn" id="simCalc" style="margin-top:16px">Calcular tarifa</button>';
+  h+='<button class="econ-calc-btn" id="simCalc" style="margin-top:16px">Calcular Tarifa</button>';
   h+='</div>';
 
   return h;

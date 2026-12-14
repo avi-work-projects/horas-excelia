@@ -4,7 +4,7 @@
 
 /* ── Estudio Cambio (sub-tabs) ─────────────────────────────── */
 function renderEconEstudio(){
-  var h='<div class="study-intro"><h2>Herramientas de comparación</h2></div><div class="est-nav">';
+  var h='<div class="study-intro"><h2>Herramientas de Comparación</h2></div><div class="est-nav">';
   h+='<div class="est-group">';
   h+='<div class="est-group-label">Trabajo · ingresos</div>';
   h+='<button class="est-btn'+(ECON_ESTUDIO_SUB==='comparador'?' active':'')+'" id="ecSubComp">Comparar Escenarios</button>';
@@ -49,14 +49,14 @@ function _renderEstudioHipotecaComp(){
   if(act.vinc){['segHogar','segSalud','segVida'].forEach(function(k){if(act.vinc[k]&&act.vinc[k].enabled)vincAnual+=act.vinc[k].costeAnual||0;});}
   var cuotaActConSeg=Math.round((cuotaAct+vincAnual/12)*100)/100;
 
-  h+='<section class="sy-section study-reference"><div class="sy-section-title">Tu hipoteca actual</div>';
+  h+='<section class="sy-section study-reference"><div class="sy-section-title">Tu Hipoteca Actual</div>';
   h+='<h3 class="study-company">'+escHtml(act.banco||'Hipoteca actual')+'</h3><div class="study-mortgage-payment"><strong>'+fcPlain(Math.round(cuotaAct*100)/100)+'</strong><span>/mes</span></div>';
   if(vincAnual>0)h+='<p class="study-rate-note">Con seguros: <b>'+fcPlain(cuotaActConSeg)+'/mes</b> · '+fcPlain(Math.round(vincAnual/12*100)/100)+' de seguros.</p>';
   h+='<dl class="study-mortgage-facts"><div><dt>Tipo bonificado</dt><dd>'+tipoEfAct.toFixed(2).replace('.',',')+' %</dd></div><div><dt>Plazo</dt><dd>'+act.plazo+' años</dd></div><div><dt>Capital</dt><dd>'+fcPlain(act.importe)+'</dd></div></dl></section>';
 
   /* Alternative mortgages */
   h+='<div class="sy-section">';
-  h+='<div class="sy-section-title">Hipotecas a comparar</div>';
+  h+='<div class="sy-section-title">Hipotecas a Comparar</div>';
   ESTUDIO_HIP_ALTS.forEach(function(alt,ai){
     if(!alt.importe&&act)alt.importe=act.importe;
     if(!alt.plazo&&act)alt.plazo=act.plazo;
@@ -83,7 +83,7 @@ function _renderEstudioHipotecaComp(){
     h+=_hipVincSum(av,alt.tipo);
     h+='</div>';
   });
-  if(ESTUDIO_HIP_ALTS.length<3)h+='<button class="hip-add-sub-btn" id="estHipAddAlt">+ A\u00f1adir alternativa</button>';
+  if(ESTUDIO_HIP_ALTS.length<3)h+='<button class="hip-add-sub-btn" id="estHipAddAlt">+ A\u00f1adir Alternativa</button>';
   h+='<button class="econ-calc-btn" id="estHipCalc" style="margin-top:6px">Comparar</button>';
 
   /* Results */

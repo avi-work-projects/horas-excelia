@@ -83,7 +83,7 @@ function homeReminderGroup(title,content,extra,tone){
 }
 function homeReminderPendingHtml(warnings){
   var count=tasksItems(tasksData(),'pending').length;
-  var button='<button type="button" id="homeTasksOpen" class="home-tasks-button">'+TASKS_ICON+'<span>Mis tareas'+(count?' ('+count+')':'')+'</span><span aria-hidden="true">›</span></button>';
+  var button='<button type="button" id="homeTasksOpen" class="home-tasks-button">'+TASKS_ICON+'<span>Mis Tareas'+(count?' ('+count+')':'')+'</span><span aria-hidden="true">›</span></button>';
   return '<section class="home-reminder-pending'+(count||warnings.length?' has-pending':'')+(warnings.some(function(w){return w.urgent;})?' has-urgent':'')+'" aria-label="Pendientes"><div class="home-pending-header"><strong>Pendientes</strong>'+button+'</div><div class="home-pending-body">'+homeReminderTasksHtml()+(warnings.length?'<div class="home-pending-warnings" aria-label="Avisos pendientes">'+warnings.map(homeReminderCardHtml).join('')+'</div>':'')+'</div></section>';
 }
 function homeReminderLargeHtml(items){
@@ -141,7 +141,7 @@ function homeReminderItemsHtml(items){
   return h;
 }
 function closeHomePopup(){
-  HOME_REMINDER_EDITING=null;
+  HOME_REMINDER_EDITING=null;
   document.getElementById('homePopup').style.display='none';
   try{sessionStorage.setItem('excelia-popup-dismissed','1');}catch(e){}
   if(HOME_POPUP_KEYS){homePopupAutoMark(HOME_POPUP_KEYS,Date.now());HOME_POPUP_KEYS=null;}

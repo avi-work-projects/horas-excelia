@@ -12,7 +12,7 @@ function invoiceKairoState(state){
 function invoiceKairoSection(p,record,url,problem){
   var locked=!url;
   var h='<section class="invoice-kairo-card'+(locked?' invoice-card invoice-kairo-locked':'')+'" aria-label="Kairo">';
-  if(locked)h+='<header class="invoice-kairo-header"><h3>Kairo</h3><span class="invoice-kairo-badge">Sin configurar</span></header><button class="ev-btn invoice-connection-action" id="invoiceKairoConfig">Configurar conexión</button>';
+  if(locked)h+='<header class="invoice-kairo-header"><h3>Kairo</h3><span class="invoice-kairo-badge">Sin configurar</span></header><button class="ev-btn invoice-connection-action" id="invoiceKairoConfig">Configurar Conexión</button>';
   else h+='<div class="invoice-actions"><button class="ev-btn ev-btn-primary invoice-primary-action" id="invoiceKairoContinue">Continuar en Kairo</button></div>';
   var note=locked&&record.kairo?'Configura de nuevo la dirección privada para consultar Kairo.':record.kairo?invoiceKairoState(record.kairo.state):!locked&&problem?'Completa los datos de facturación para preparar una factura nueva.':'';
   if(record.kairo&&p&&record.kairo.contentHash!==p.contentHash)note+=' La preparación local ha cambiado.';

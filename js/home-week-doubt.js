@@ -47,7 +47,7 @@ function openWeekDoubt(key){
   WEEK_DOUBT_DAYS.forEach(function(n,i){var on=d.days.indexOf(i)!==-1;h+='<button type="button" class="week-doubt-day'+(on?' on':'')+'" data-doubt-day="'+i+'" aria-pressed="'+on+'">'+n+'<small>'+fd(ad(mon,i))+'</small></button>';});
   h+='</div></div>';
   h+='<div class="ev-field"><label for="weekDoubtNote">Comentario</label><textarea class="ev-textarea" id="weekDoubtNote" maxlength="200" placeholder="Qué hay que confirmar">'+escHtml(d.note||'')+'</textarea></div>';
-  h+='</div><footer class="bd-panel-footer ev-detail-actions">'+(weekDoubt(key)?'<button class="ev-btn" id="weekDoubtClear">Quitar duda</button>':'')+'<button class="ev-btn primary" id="weekDoubtSave">Marcar en duda</button></footer>';
+  h+='</div><footer class="bd-panel-footer ev-detail-actions">'+(weekDoubt(key)?'<button class="ev-btn" id="weekDoubtClear">Quitar duda</button>':'')+'<button class="ev-btn primary" id="weekDoubtSave">Marcar en Duda</button></footer>';
   h+='</section></div>';
   var wrap=abrirPanel('weekDoubtWrap',h,{contenedor:document.body,overlay:'weekDoubtOv',alCerrar:closeWeekDoubt});
   wrap.querySelector('#weekDoubtClose').onclick=closeWeekDoubt;

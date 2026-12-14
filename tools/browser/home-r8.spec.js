@@ -46,7 +46,7 @@ test('R8 aplicada: temas, anchuras y estados sin cambios de datos ni botones dup
   for(const theme of ['light','dark','grey'])for(const width of [320,400,440]){
     await page.setViewportSize({width,height:920});await page.evaluate(theme=>{document.documentElement.dataset.theme=theme;render();},theme);
     const invoice=page.locator('#homeInvoiceStatus');await expect(invoice).toHaveClass(/scheduled/);
-    await expect(invoice.getByRole('button',{name:'Ver envíos'})).toHaveCount(0);
+    await expect(invoice.getByRole('button',{name:'Ver Envíos'})).toHaveCount(0);
     await expect(invoice.locator('time')).toHaveText('19/02');
     await expect(page.locator('.home-submission')).toContainText('Correos al día');
     expect(await page.locator('.home-invoice-actions button').evaluateAll(nodes=>nodes.every(e=>getComputedStyle(e).borderTopColor===getComputedStyle(e.querySelector('svg')).color))).toBe(true);
@@ -141,7 +141,7 @@ test('programar el mes exige su predecesor y no afecta al envío manual ni a edi
   await expect(page.locator('#toast')).toContainText('Primero deben estar programados los correos de enero de 2027');
   expect(popups).toHaveLength(0);
   await page.locator('.week-card').first().getByRole('button',{name:'Acciones'}).click();await expect(page.locator('.week-card').first().getByRole('button',{name:'Enviar a Outlook',exact:true})).toBeVisible();
-  page.once('dialog',d=>d.accept());await page.locator('.week-card').first().getByRole('button',{name:'Editar horas',exact:true}).click();
+  page.once('dialog',d=>d.accept());await page.locator('.week-card').first().getByRole('button',{name:'Editar Horas',exact:true}).click();
   await expect(page.locator('.week-card').first()).not.toHaveClass(/sent/);
   await page.evaluate(()=>{HOURS_CACHE.weeks['2026-12-28'].state='sent';});
   expect(await page.evaluate(()=>homePreviousMailMonth(CY,CM).ready)).toBe(true);

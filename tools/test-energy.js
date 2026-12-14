@@ -111,7 +111,7 @@ roundtrip.ENERGY_ANALYSIS_TAB='resumen';
 const study=roundtrip.energyAnalysisHtml('luz');
 assert.equal((study.match(/data-energy-tab=/g)||[]).length,5);
 assert.ok(study.indexOf('energy-year-nav')>study.indexOf('data-energy-tab="comparar"'));
-assert.equal((roundtrip._renderElectDetalle().match(/Consumo y tarifas/g)||[]).length,1);
+assert.equal((roundtrip._renderElectDetalle().match(/Consumo y Tarifas/g)||[]).length,1);
 assert.ok(!roundtrip._renderElectDetalle().includes('energyLegacyluz'));
 console.log('Energía: lecturas rectificadas, tramos medidos, impuestos documentados y cinco pestañas OK');
 

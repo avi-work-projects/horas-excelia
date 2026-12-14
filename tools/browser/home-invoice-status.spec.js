@@ -80,7 +80,7 @@ test('factura sin enviar parpadea y abre el mismo circuito de Enviar factura',as
   await setup(page,context);const panel=page.locator('#homeInvoiceStatus');
   await expect(panel).toHaveClass(/unsent/);await expect(panel).toHaveCSS('animation-name','home-panel-pulse');
   await panel.getByRole('button',{name:'Enviar factura',exact:true}).click();await expect(page.locator('#invoiceOv')).toBeVisible();
-  await expect(page.locator('#invoiceOv')).toContainText('Enviar factura');
+  await expect(page.locator('#invoiceOv')).toContainText('Enviar Factura');
 });
 
 test('mes futuro: primero horas del mes, después factura, con prioridad para una aprobación confirmada',async({page,context})=>{
@@ -107,8 +107,8 @@ test('Ver programación explica una conexión fallida sin perder la fecha confir
   api.set(result('scheduled'));
   await page.locator('#homeSyncBtn').click();await page.locator('[data-hours-check]').click();await page.locator('[data-close-sync]').click();
   const link=page.locator('#hoursCalendarBtn');
-  await expect(page.locator('#homeInvoiceStatus').getByRole('button',{name:'Ver envíos'})).toHaveCount(0);
-  await expect(link).toHaveAccessibleName('Ver envíos');
+  await expect(page.locator('#homeInvoiceStatus').getByRole('button',{name:'Ver Envíos'})).toHaveCount(0);
+  await expect(link).toHaveAccessibleName('Ver Envíos');
   await context.route(new URL('/horas/reachable',base).href,r=>r.abort());
   await page.evaluate(()=>forgetKairoVpn());
   await link.click();

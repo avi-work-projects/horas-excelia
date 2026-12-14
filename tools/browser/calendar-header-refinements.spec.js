@@ -47,7 +47,7 @@ test('Crear alarma centra el título y deja márgenes a Ahora sin cambiar su acc
  for(const width of [320,400]){
   await page.setViewportSize({width,height:880});await page.locator('#alarmTestBtn').click();await settled(page);
   await expect(page.getByRole('heading',{name:'Alarma',exact:true}).locator('.bell-icon')).toBeVisible();
-  await expect(page.getByRole('button',{name:'Crear alarma',exact:true}).locator('.bell-icon')).toBeVisible();
+  await expect(page.getByRole('button',{name:'Crear Alarma',exact:true}).locator('.bell-icon')).toBeVisible();
   await expect(page.locator('#alarmNapBtn .line-icon')).toBeVisible();
   await expect(page.getByText('Repetir (vacío = una vez)',{exact:true})).toHaveCount(0);
   await expect(page.getByRole('group',{name:'Repetir',exact:true}).getByRole('button')).toHaveCount(7);

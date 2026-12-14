@@ -110,7 +110,7 @@ function mobileModesHtml(){
 }
 /* Ajustes muestra los modos directamente. Sin enlace de MacroDroid abre el diálogo para vincularlo. */
 function initSettingsConnection(container){
-  container.innerHTML='<div class="settings-connection-title">Conexión del móvil</div>'+mobileModesHtml()+'<p class="settings-connection-status" role="status"></p>';
+  container.innerHTML='<div class="settings-connection-title">Conexión del Móvil</div>'+mobileModesHtml()+'<p class="settings-connection-status" role="status"></p>';
   var status=container.querySelector('.settings-connection-status'),statusTimer=null;
   function linkedBase(){return mobileWebhookBase(appStorage.getItem('excelia-alarm-url')||'');}
   function paint(){container.querySelectorAll('[data-mobile-mode]').forEach(function(button){button.disabled=!!mobileModeRequest;button.setAttribute('aria-busy',String(mobileModeRequest===button.dataset.mobileMode));});}
@@ -131,7 +131,7 @@ function openMobileConnection(onVpnReady,initialMode){
   var restore=settingsPanelBack(),dialog=document.createElement('dialog');
   dialog.id='mobileConnectionDialog';dialog.className='mobile-connection-dialog';
   dialog.setAttribute('aria-labelledby','mobileConnectionTitle');
-  dialog.innerHTML='<header><h2 id="mobileConnectionTitle">Conexión del móvil</h2><button type="button" data-back aria-label="Volver">←</button></header>'+
+  dialog.innerHTML='<header><h2 id="mobileConnectionTitle">Conexión del Móvil</h2><button type="button" data-back aria-label="Volver">←</button></header>'+
     mobileModesHtml()+
     '<div data-link hidden><label>Enlace de MacroDroid<input type="password" autocomplete="off" spellcheck="false" placeholder="https://trigger.macrodroid.com/…"></label>'+
     '<button type="button" data-save>Guardar para conexión y alarmas</button></div>';

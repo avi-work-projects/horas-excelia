@@ -36,7 +36,7 @@ function bindBdayCategoryButton(root,onSave){
 }
 function openBdayCategoryPicker(groups,onSave){
   function close(){cerrarPanel('bdCategoryWrap','bdCategoryOv');}
-  var html='<div class="bd-form-overlay" id="bdCategoryOv"><div class="bd-form-sheet bd-category-sheet"><header class="bd-panel-header"><button class="sy-back" id="bdCategoryClose" aria-label="Volver">←</button><h2>Categorías</h2></header><div class="bd-panel-body">'+renderBdayGroupPickerFields({categories:groups})+'</div><footer class="bd-panel-footer"><button class="ev-btn primary" id="bdCategorySave">Guardar categorías</button></footer></div></div>';
+  var html='<div class="bd-form-overlay" id="bdCategoryOv"><div class="bd-form-sheet bd-category-sheet"><header class="bd-panel-header"><button class="sy-back" id="bdCategoryClose" aria-label="Volver">←</button><h2>Categorías</h2></header><div class="bd-panel-body">'+renderBdayGroupPickerFields({categories:groups})+'</div><footer class="bd-panel-footer"><button class="ev-btn primary" id="bdCategorySave">Guardar Categorías</button></footer></div></div>';
   var wrap=abrirPanel('bdCategoryWrap',html,{contenedor:bdayPanelHost(),overlay:'bdCategoryOv',alCerrar:close});
   wrap.querySelectorAll('[data-bd-category]').forEach(function(button){button.onclick=function(){button.setAttribute('aria-pressed',button.getAttribute('aria-pressed')!=='true');};});
   wrap.querySelector('#bdCategoryClose').onclick=close;
@@ -70,7 +70,7 @@ function bdaySaveGroupDraft(draft){
 function cancelBdayGroupEdit(){BDAY_EDIT_GROUP='';BDAY_GROUP_PENDING=null;}
 function openBdayGroupEdit(){
   function close(){cerrarPanel('bdGroupEditWrap','bdGroupEditOv');}
-  var html='<div class="bd-form-overlay" id="bdGroupEditOv"><div class="bd-form-sheet bd-category-sheet"><header class="bd-panel-header"><button class="sy-back" id="bdGroupEditClose" aria-label="Volver">←</button><h2>Editar categorías</h2></header><div class="bd-panel-body"><p>Elige la categoría que quieres asignar o quitar.</p><div class="bday-group-chips">'+bdayGroupChips(bdayGroupCatalog(),[],'data-bd-edit-group')+'</div></div></div></div>';
+  var html='<div class="bd-form-overlay" id="bdGroupEditOv"><div class="bd-form-sheet bd-category-sheet"><header class="bd-panel-header"><button class="sy-back" id="bdGroupEditClose" aria-label="Volver">←</button><h2>Editar Categorías</h2></header><div class="bd-panel-body"><p>Elige la categoría que quieres asignar o quitar.</p><div class="bday-group-chips">'+bdayGroupChips(bdayGroupCatalog(),[],'data-bd-edit-group')+'</div></div></div></div>';
   var wrap=abrirPanel('bdGroupEditWrap',html,{contenedor:bdayPanelHost(),overlay:'bdGroupEditOv',alCerrar:close});
   wrap.querySelector('#bdGroupEditClose').onclick=close;
   wrap.querySelectorAll('[data-bd-edit-group]').forEach(function(button){button.onclick=function(){

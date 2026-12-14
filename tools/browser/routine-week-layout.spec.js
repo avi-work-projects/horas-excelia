@@ -53,7 +53,7 @@ test('La tarjeta de alcance cambia la opción y conserva las horas al alternar h
  // Alcance: conmutador de dos opciones, sin textos explicativos.
  await expect(page.locator('.rut-scope-opt')).toHaveText(['Solo esta semana','Desde esta semana']);await expect(page.locator('#rutWkOnly')).toBeChecked();
  await page.locator('.rut-scope-opt').nth(1).click();await expect(page.locator('#rutWkForward')).toBeChecked();
- await expect(page.locator('.rut-week-sheet small')).toHaveCount(0);await expect(page.locator('#rutWkSave')).toHaveText('Guardar horario');
+ await expect(page.locator('.rut-week-sheet small')).toHaveCount(0);await expect(page.locator('#rutWkSave')).toHaveText('Guardar Horario');
  await page.evaluate(async()=>Promise.all(document.getAnimations().filter(a=>a.effect.getTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{}))));
  await page.screenshot({path:info.outputPath('semana-horarios.png')});
  await page.locator('#rutWkSave').click();await expect(page.locator('#rutWkOv')).toHaveCount(0);

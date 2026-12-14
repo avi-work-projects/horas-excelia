@@ -136,6 +136,9 @@
       "path": "js/summary.js"
     },
     {
+      "path": "js/summary-puentes.js"
+    },
+    {
       "path": "js/economics-helpers.js"
     },
     {

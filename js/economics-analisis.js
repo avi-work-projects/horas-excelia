@@ -21,7 +21,7 @@ function renderEconAnalisis(){
   var h='';
   /* Sub-tabs */
   h+='<div class="econ-sub-tabs">';
-  h+='<button class="econ-sub-tab'+(ANALISIS_SUB==='gastos'?' active':'')+'" id="analisisSubGastos">Mis gastos</button>';
+  h+='<button class="econ-sub-tab'+(ANALISIS_SUB==='gastos'?' active':'')+'" id="analisisSubGastos">Mis Gastos</button>';
   h+='<button class="econ-sub-tab'+(ANALISIS_SUB==='hipoteca'?' active':'')+'" id="analisisSubHipoteca">An\u00e1lisis Hipoteca</button>';
   h+='</div>';
   if(ANALISIS_SUB==='gastos'){h+=_renderAnalisisGastos();}
@@ -583,7 +583,7 @@ function _renderSubrogacionAnalysis(comp,sub){
   var ahorroSegEquiv=Math.round((diffEquiv*(maxMeses/12))*100)/100;
 
   h+='<div class="sy-section">';
-  h+='<div class="sy-section-title">An\u00e1lisis de la subrogaci\u00f3n</div>';
+  h+='<div class="sy-section-title">An\u00e1lisis de la Subrogaci\u00f3n</div>';
 
   /* Cards resumen — siempre visibles */
   h+='<div class="analisis-cards">';

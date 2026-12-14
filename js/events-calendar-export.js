@@ -145,17 +145,17 @@ function evIcsFilterRows(rows,kind,type,query,excluded){
 function renderEvCalendarExport(){
   var F=EV_CAL_EXPORT;
   return '<div class="ev-detail-overlay" id="evCalendarExportOv"><div class="ev-detail-sheet ev-cal-export-sheet">'
-    +'<div class="ev-detail-handle"></div><div class="boda-config-head"><button class="sy-back" id="evCalendarExportClose" aria-label="Volver">&#8592;</button><h3>Compartir eventos</h3><span></span></div>'
-    +'<div class="ev-cal-export-tabs"><button id="evIcsBrowse" aria-pressed="true">Buscar eventos</button><button id="evIcsSelected" aria-pressed="false">Seleccionados (0)</button></div>'
+    +'<div class="ev-detail-handle"></div><div class="boda-config-head"><button class="sy-back" id="evCalendarExportClose" aria-label="Volver">&#8592;</button><h3>Compartir Eventos</h3><span></span></div>'
+    +'<div class="ev-cal-export-tabs"><button id="evIcsBrowse" aria-pressed="true">Buscar Eventos</button><button id="evIcsSelected" aria-pressed="false">Seleccionados (0)</button></div>'
     +'<input class="ev-input" id="evIcsSearch" type="search" placeholder="Buscar evento" aria-label="Buscar evento para exportar">'
     +'<div id="evIcsKinds" class="ev-cal-export-filters" aria-label="Clase de evento"></div><div id="evIcsCategoryBlock"><div class="ev-cal-export-filter-label">Categorías visibles <span>Toca para incluir o excluir</span></div><div id="evIcsTypes" class="ev-cal-export-filters ev-cal-export-types" aria-label="Categorías visibles"></div></div>'
     +'<label id="evIcsRoutineMonthWrap" class="ev-field" hidden>Mes de las rutinas<input id="evIcsRoutineMonth" class="ev-input" type="month" value="'+F.month+'">Sesiones futuras, sin las canceladas</label>'
     +'<details id="evIcsDates" class="ev-cal-export-options"><summary>Fechas</summary><div class="ev-date-row"><label class="ev-field">Desde<input class="ev-input" id="evIcsFrom" type="date" value="'+F.from+'"></label><label class="ev-field">Hasta<input class="ev-input" id="evIcsTo" type="date" value="'+F.to+'"></label></div></details>'
     +'<section id="evIcsOptions" class="ev-cal-export-settings" hidden><div class="ev-cal-export-filter-label">Opciones de exportación</div><label class="ev-field ev-cal-export-signature">Firma<input class="ev-input" id="evIcsAuthor" maxlength="60" placeholder="Nombre (opcional)" value="'+escHtml(evIcsAuthor())+'"></label><label class="ev-cal-export-notes"><input id="evIcsNotes" type="checkbox"'+(appStorage.getItem(EV_ICS_NOTES_KEY)==='true'?' checked':'')+'> Incluir notas</label><label class="ev-cal-export-notes"><input id="evIcsUpper" type="checkbox"'+(appStorage.getItem(EV_ICS_UPPER_KEY)==='true'?' checked':'')+'> Poner título en mayúsculas</label></section>'
-    +'<div class="ev-cal-export-tools"><button class="ev-io-btn" id="evIcsAll">Seleccionar visibles</button><button class="ev-io-btn" id="evIcsNone">Limpiar selección</button><button class="ev-io-btn" id="evIcsReset">Quitar filtros</button></div>'
+    +'<div class="ev-cal-export-tools"><button class="ev-io-btn" id="evIcsAll">Seleccionar Visibles</button><button class="ev-io-btn" id="evIcsNone">Limpiar Selección</button><button class="ev-io-btn" id="evIcsReset">Quitar Filtros</button></div>'
     +'<div id="evIcsList" class="ev-cal-export-list"></div>'
     +'<div class="ev-cal-export-footer"><p id="evIcsChanges" aria-live="polite"></p>'
-    +'<button class="ev-io-btn io-primaria" id="evIcsNext">Siguiente paso</button><button class="ev-io-btn io-primaria" id="evIcsDownload" hidden disabled>Exportar selección</button></div></div></div>';
+    +'<button class="ev-io-btn io-primaria" id="evIcsNext">Siguiente Paso</button><button class="ev-io-btn io-primaria" id="evIcsDownload" hidden disabled>Exportar selección</button></div></div></div>';
 }
 function openEvCalendarExport(){
   var today=new Date(),until=new Date(today);until.setFullYear(until.getFullYear()+1);

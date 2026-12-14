@@ -40,7 +40,7 @@ function energyMergeContracts(current,incoming){
   validateEnergyContracts(result);return result;
 }
 function energySaveContracts(list){validateEnergyContracts(list);appStorage.setItem(ENERGY_HISTORY_KEY,JSON.stringify(list));}
-function energyHistoryButton(kind){return '<button class="ev-io-btn io-primaria energy-analysis-open" data-energy-kind="'+kind+'">Consumo y tarifas</button>';}
+function energyHistoryButton(kind){return '<button class="ev-io-btn io-primaria energy-analysis-open" data-energy-kind="'+kind+'">Consumo y Tarifas</button>';}
 
 function energyContractStatus(c){
   var today=dk(new Date());

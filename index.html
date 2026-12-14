@@ -76,7 +76,7 @@ var BDAYS_FROM_SECRET=[];
               <!-- generado dinámicamente al abrir (ordenado desde hoy) -->
             </div>
           </div>
-          <button class="data-menu-item alarm-create-btn" id="alarmCreateBtn"><span data-alarm-bell></span>Crear alarma</button>
+          <button class="data-menu-item alarm-create-btn" id="alarmCreateBtn"><span data-alarm-bell></span>Crear Alarma</button>
           <div class="alarm-quick-row">
             <button class="data-menu-item alarm-quick-btn" id="alarmInBtn" type="button"><span data-line-icon="hourglass"></span><span class="alarm-quick-txt"><b>Dentro de</b><small>Hasta 24 h</small></span></button>
             <button class="data-menu-item alarm-quick-btn" id="alarmNapBtn" type="button"><span data-line-icon="nap"></span><span class="alarm-quick-txt"><b>Siesta</b><small>22 minutos</small></span></button>
@@ -90,7 +90,7 @@ var BDAYS_FROM_SECRET=[];
               <div class="alarm-in-col"><div class="drum-wrap"><div class="drum-picker" id="drumInMin" role="spinbutton" tabindex="0" aria-label="Minutos"></div><div class="drum-sel-lines"></div></div><span class="alarm-in-unit">min</span></div>
             </div>
             <p class="alarm-in-result" id="alarmInResult" aria-live="polite"></p>
-            <button class="data-menu-item alarm-create-btn" id="alarmInCreate" type="button"><span data-alarm-bell></span>Crear alarma</button>
+            <button class="data-menu-item alarm-create-btn" id="alarmInCreate" type="button"><span data-alarm-bell></span>Crear Alarma</button>
           </div>
         </div>
       </div>
@@ -103,9 +103,9 @@ var BDAYS_FROM_SECRET=[];
           <div class="settings-connection" id="settingsConnection" role="group" aria-label="Conexión del móvil"></div>
           <div class="settings-menu-separator" role="separator"></div>
           <div class="settings-edit-links">
-            <button class="data-menu-item settings-edit-btn settings-edit-connections" id="editConnectionsBtn">Correo de horas</button>
+            <button class="data-menu-item settings-edit-btn settings-edit-connections" id="editConnectionsBtn">Correo de Horas</button>
             <button class="data-menu-item settings-edit-btn settings-edit-macro" id="editMacroBtn">MacroDroid</button>
-            <button class="data-menu-item settings-edit-btn settings-edit-invoices" id="invoiceSettingsBtn">Facturas y correo</button>
+            <button class="data-menu-item settings-edit-btn settings-edit-invoices" id="invoiceSettingsBtn">Facturas y Correo</button>
             <button class="data-menu-item settings-edit-btn settings-edit-directory" id="exportFolderBtn">Modificar Ruta de Guardado</button>
             </div>
           <div class="settings-menu-separator" role="separator"></div>
@@ -137,7 +137,7 @@ var BDAYS_FROM_SECRET=[];
     </button>
     <div class="home-invoice-actions">
       <button type="button" id="hoursExportBtn">Exportar Horas</button>
-      <button type="button" id="hoursCalendarBtn" class="home-schedule-action" aria-label="Ver envíos">Ver envíos</button>
+      <button type="button" id="hoursCalendarBtn" class="home-schedule-action" aria-label="Ver Envíos">Ver Envíos</button>
       <button type="button" id="homeSyncBtn" aria-haspopup="dialog" aria-controls="homeSyncDialog" aria-label="Sync Kairo" aria-describedby="homeSyncDate"><span class="home-sync-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17H6a4.5 4.5 0 0 1-.6-9A6.5 6.5 0 0 1 18 7a5 5 0 0 1 1 9.8M8.5 13v7m-2.4-4.6L8.5 13l2.4 2.4M15.5 20v-7m-2.4 4.6 2.4 2.4 2.4-2.4"/></svg><span>Sync Kairo</span></span><small id="homeSyncDate"></small></button>
     </div>
     <button class="default-hours-btn csv-export-btn" id="csvExportBtn" hidden><svg viewBox="0 0 24 24" class="ico-doc" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>CSV</button>
@@ -145,8 +145,8 @@ var BDAYS_FROM_SECRET=[];
     <dialog id="homeSyncDialog" class="mobile-connection-dialog home-sync-dialog" aria-labelledby="homeSyncTitle">
       <header><h2 id="homeSyncTitle">Sync Kairo</h2><button type="button" data-close-sync aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
       <div class="home-sync-options">
-        <button type="button" data-hours-check><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M20 7a8 8 0 0 0-14-1L3 9m0-6v6h6M4 17a8 8 0 0 0 14 1l3-3m0 6v-6h-6"/></svg><span>Sincronizar correos y factura</span></button>
-        <button type="button" data-hours-auth><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span>Comprobar acceso a Outlook</span></button>
+        <button type="button" data-hours-check><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M20 7a8 8 0 0 0-14-1L3 9m0-6v6h6M4 17a8 8 0 0 0 14 1l3-3m0 6v-6h-6"/></svg><span>Sincronizar Correos y Factura</span></button>
+        <button type="button" data-hours-auth><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span>Comprobar Acceso a Outlook</span></button>
       </div>
       <p id="homeSyncResult" role="status"></p>
     </dialog>
@@ -257,7 +257,7 @@ var BDAYS_FROM_SECRET=[];
     <button class="logo-popup-close" id="logoPopupClose">&#10005;</button>
     <div class="logo-gallery" id="logoGallery">
         <div class="logo-gallery-slide"><img src="logo.png" alt="Gestify"><div class="logo-gallery-label">Gestify</div></div>
-        <div class="logo-gallery-slide"><img src="icon-household.png" alt="Gastos del hogar"><div class="logo-gallery-label">Gastos del hogar</div></div>
+        <div class="logo-gallery-slide"><img src="icon-household.png" alt="Gastos del hogar"><div class="logo-gallery-label">Gastos del Hogar</div></div>
         <div class="logo-gallery-slide"><img src="icon-econ.png" alt="Económico"><div class="logo-gallery-label">Económico</div></div>
         <div class="logo-gallery-slide"><img src="icon-estudio.png" alt="Estudio"><div class="logo-gallery-label">Estudio Cambio</div></div>
         <div class="logo-gallery-slide"><img src="icon-home.png" alt="Inicio" style="width:115px;height:115px"><div class="logo-gallery-label">Inicio</div></div>
@@ -308,6 +308,7 @@ var BDAYS_FROM_SECRET=[];
 <script defer src="js/tasks-float.js"></script>
 <script defer src="js/csv-sync.js"></script>
 <script defer src="js/summary.js"></script>
+<script defer src="js/summary-puentes.js"></script>
 <script defer src="js/economics-helpers.js"></script>
 <script defer src="js/economics.js"></script>
 <script defer src="js/economics-analisis.js"></script>

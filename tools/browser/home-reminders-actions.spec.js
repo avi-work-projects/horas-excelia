@@ -32,7 +32,7 @@ test('panel único de cumpleaños y accesos compactos desde tareas y ajustes',as
   await expect(page.locator('.home-pending-tasks li')).toHaveCount(3);
   await expect(page.locator('.home-pending-warnings .warn')).toHaveCount(1);
   await expect(page.locator('.home-pending-warnings')).toContainText('Semana del 19/10');
-  await expect(page.locator('.home-pending-header #homeTasksOpen')).toHaveText('Mis tareas (3)›');
+  await expect(page.locator('.home-pending-header #homeTasksOpen')).toHaveText('Mis Tareas (3)›');
   await expect(page.locator('.home-pending-header small')).toHaveCount(0);
   expect(await page.evaluate(()=>Object.keys(ST).length)).toBe(0);
   await page.screenshot({path:'test-results/recordatorios-pendientes-semana.png'});

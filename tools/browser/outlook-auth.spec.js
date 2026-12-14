@@ -24,7 +24,7 @@ test('MFA se avisa sin consultar el buzón y se retira tras recuperar acceso',as
   // v622: título centrado en una línea y X a la derecha, en la misma fila.
   const dlg=await page.locator('#homeSyncDialog').boundingBox(),title=await page.locator('#homeSyncTitle').boundingBox(),x=await page.locator('[data-close-sync]').boundingBox();
   expect(Math.abs(title.x+title.width/2-dlg.x-dlg.width/2)).toBeLessThan(2);expect(x.x).toBeGreaterThan(title.x+title.width);expect(Math.abs(x.y+x.height/2-title.y-title.height/2)).toBeLessThan(3);expect(title.height).toBeLessThan(40);
-  const access=page.getByRole('button',{name:'Comprobar acceso a Outlook'}),result=page.locator('#homeSyncResult');
+  const access=page.getByRole('button',{name:'Comprobar Acceso a Outlook'}),result=page.locator('#homeSyncResult');
   // Error: una línea en rojo y el botón sin estado.
   await access.click();await expect(result).toContainText('Microsoft pide MFA');await expect(result).toHaveClass('is-error');await expect(result).toBeVisible();expect(await result.evaluate(el=>el.getClientRects().length===1&&el.getBoundingClientRect().height<30)).toBe(true);await expect(access).not.toHaveAttribute('data-state');expect(reads).toBe(1);
   // Éxito: el botón acaba con ✓ y no queda texto visible (solo para lectores de pantalla).
@@ -36,7 +36,7 @@ test('MFA se avisa sin consultar el buzón y se retira tras recuperar acceso',as
   await page.locator('[data-close-sync]').click();
   await page.evaluate(()=>{ST['2026-10-12']={type:'festivo'};render();});
   await expect(page.locator('[data-home-invoice=calendar]')).toHaveCount(0);
-  await expect(page.locator('#hoursCalendarBtn')).toHaveAccessibleName('Ver envíos');
+  await expect(page.locator('#hoursCalendarBtn')).toHaveAccessibleName('Ver Envíos');
   await page.screenshot({path:info.outputPath('home-v536.png'),animations:'disabled'});
   await expect(page.locator('.home-submission')).not.toContainText(/Comprobado|Outlook/);
 });

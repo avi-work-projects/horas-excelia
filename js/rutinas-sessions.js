@@ -46,7 +46,7 @@ function rutChangeFromDetail(r,key,after){
   var recovery=session.skip&&rutRecoveryFor(r,key);
   if(!recovery){apply();return;}
   function close(){cerrarPanel('rutDoneWrap','rutDoneOv');}
-  var html='<div class="ev-form-overlay" id="rutDoneOv"><div class="ev-form-sheet rut-done-sheet"><header class="rut-history-head"><button class="sy-back" id="rutDoneClose" aria-label="Volver">←</button><strong>Recuperación programada</strong></header><p>Esta clase ya tenía una recuperación el '+_rutFmt(recovery.date)+'. Para marcar la original como hecha, elige qué hacer con esa otra clase.</p><button class="ev-btn rut-skip-action" id="rutDoneDelete">Eliminar la recuperación</button><button class="ev-btn" id="rutDoneExtra">Conservar como clase extra</button><button class="ev-btn" id="rutDoneCancel">Cancelar</button></div></div>';
+  var html='<div class="ev-form-overlay" id="rutDoneOv"><div class="ev-form-sheet rut-done-sheet"><header class="rut-history-head"><button class="sy-back" id="rutDoneClose" aria-label="Volver">←</button><strong>Recuperación programada</strong></header><p>Esta clase ya tenía una recuperación el '+_rutFmt(recovery.date)+'. Para marcar la original como hecha, elige qué hacer con esa otra clase.</p><button class="ev-btn rut-skip-action" id="rutDoneDelete">Eliminar la Recuperación</button><button class="ev-btn" id="rutDoneExtra">Conservar como Clase Extra</button><button class="ev-btn" id="rutDoneCancel">Cancelar</button></div></div>';
   var wrap=abrirPanel('rutDoneWrap',html,{overlay:'rutDoneOv',alCerrar:close});
   wrap.querySelector('#rutDoneClose').onclick=close;wrap.querySelector('#rutDoneCancel').onclick=close;
   wrap.querySelector('#rutDoneDelete').onclick=function(){apply('delete');close();};
@@ -117,10 +117,10 @@ function rutDeleteSession(r,key){
 function openRutSessionDelete(r,key,afterDelete){
   var session=rutSessionByKey(r,key);if(!session)return;
   var linked=(r.extraSessions||[]).some(function(s){return s.recoveryOf===key;});
-  var h='<div class="ev-form-overlay" id="rutDeleteOv"><div class="ev-form-sheet" role="alertdialog" aria-modal="true" aria-labelledby="rutDeleteTitle"><div class="ev-form-handle"></div><header class="bd-panel-header panel-header-centered ev-sheet-head"><button type="button" class="sy-back" id="rutDeleteBack" aria-label="Volver">&#8592;</button><h2 id="rutDeleteTitle">Eliminar sesión</h2></header>';
+  var h='<div class="ev-form-overlay" id="rutDeleteOv"><div class="ev-form-sheet" role="alertdialog" aria-modal="true" aria-labelledby="rutDeleteTitle"><div class="ev-form-handle"></div><header class="bd-panel-header panel-header-centered ev-sheet-head"><button type="button" class="sy-back" id="rutDeleteBack" aria-label="Volver">&#8592;</button><h2 id="rutDeleteTitle">Eliminar Sesión</h2></header>';
   h+='<p class="ev-del-sub">'+escHtml(r.name)+' · '+_rutFmt(session.ds)+' · '+session.time+'</p><p class="sy-note">Se quitará esta sesión del calendario y del histórico. No aparecerá como cancelada.</p>';
   if(linked)h+='<p class="sy-note warn">La recuperación se conservará como clase extra, sin vínculo con esta sesión.</p>';
-  h+='<div class="ev-form-actions"><button class="ev-btn" id="rutDeleteCancel">Cancelar</button><button class="ev-btn danger" id="rutDeleteConfirm">Eliminar sesión</button></div></div></div>';
+  h+='<div class="ev-form-actions"><button class="ev-btn" id="rutDeleteCancel">Cancelar</button><button class="ev-btn danger" id="rutDeleteConfirm">Eliminar Sesión</button></div></div></div>';
   var close=function(){cerrarPanel('rutDeleteWrap','rutDeleteOv');};
   var wrap=abrirPanel('rutDeleteWrap',h,{overlay:'rutDeleteOv',alCerrar:close});
   wrap.querySelector('#rutDeleteCancel').onclick=close;wrap.querySelector('#rutDeleteBack').onclick=close;

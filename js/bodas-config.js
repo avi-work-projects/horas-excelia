@@ -103,7 +103,7 @@ function bodaTeacherStats(){
   });return counts;
 }
 function renderBodaPackStats(){
-  var s=bodaPackStats(),h='<section class="stats-section boda-distribution" aria-label="Clases impartidas por pareja"><header class="stats-head"><h3>Clases impartidas por pareja</h3></header>';
+  var s=bodaPackStats(),h='<section class="stats-section boda-distribution" aria-label="Clases impartidas por pareja"><header class="stats-head"><h3>Clases Impartidas por Pareja</h3></header>';
   var nums=Object.keys(s.counts).map(Number).sort(function(a,b){return a-b;});
   if(!nums.length)h+='<p class="stats-note">Todavía no hay parejas registradas.</p>';
   else{
@@ -114,10 +114,10 @@ function renderBodaPackStats(){
   h+='</section>';
   var packs='<p class="stats-note">'+s.extras+(s.extras===1?' pareja':' parejas')+' con clases extras.</p>';
   BODA_CONFIG.packs.forEach(function(p){var row=s.byPack[p.id]||{couples:0,classes:0};packs+='<div class="stats-list-row boda-pack-stat"><b>'+escHtml(p.name)+'</b><span>'+row.couples+' parejas · '+row.classes+' extras</span></div>';});
-  h+=renderStatsCard('Clases extras por pack',packs);
+  h+=renderStatsCard('Clases Extras por Pack',packs);
   var teachers=bodaTeacherStats();
   var items=[['both',bodaTeacherName('angel')+' y '+bodaTeacherName('celia')],['celia','Solo '+bodaTeacherName('celia')],['angel','Solo '+bodaTeacherName('angel')],['substitute','Con sustituto']].map(function(t){return [teachers[t[0]],t[1]];});
-  h+=renderStatsCard('Clases dadas por profesores',renderStatsMetrics(items));
+  h+=renderStatsCard('Clases Dadas por Profesores',renderStatsMetrics(items));
   return h;
 }
 function renderBodaConfig(){

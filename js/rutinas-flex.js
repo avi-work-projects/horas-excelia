@@ -38,11 +38,11 @@ function rutFlexOptionsHtml(r){
   if(locked&&!f)return '';
   var firstTarget=f&&f.monthTargets&&Object.prototype.hasOwnProperty.call(f.monthTargets,month)?f.monthTargets[month]:(f?f.target:'');
   return (locked?'':'<div class="ev-field"><label>Modalidad</label><div class="rut-flex-choice">'
-    +'<button type="button" class="ev-btn'+(!f?' primary':'')+'" data-rmode="fixed">Horario fijo</button>'
-    +'<button type="button" class="ev-btn'+(f?' primary':'')+'" data-rmode="flex">Sesiones flexibles</button></div></div>')
+    +'<button type="button" class="ev-btn'+(!f?' primary':'')+'" data-rmode="fixed">Horario Fijo</button>'
+    +'<button type="button" class="ev-btn'+(f?' primary':'')+'" data-rmode="flex">Sesiones Flexibles</button></div></div>')
     +'<div id="rutFlexOptions"'+(!f?' hidden':'')+'>'+(locked?'':'<div class="ev-field"><label>Cupo de sesiones</label><div class="rut-flex-choice">'
-    +'<button type="button" class="ev-btn'+(!f||f.period==='month'?' primary':'')+'" data-rperiod="month">Al mes</button>'
-    +'<button type="button" class="ev-btn'+(f&&f.period==='week'?' primary':'')+'" data-rperiod="week">A la semana</button></div></div>')
+    +'<button type="button" class="ev-btn'+(!f||f.period==='month'?' primary':'')+'" data-rperiod="month">Al Mes</button>'
+    +'<button type="button" class="ev-btn'+(f&&f.period==='week'?' primary':'')+'" data-rperiod="week">A la Semana</button></div></div>')
     +'<div class="ev-date-row"><div><label>Sesiones '+(locked?(f.period==='month'?'al mes':'a la semana'):'del cupo')+'</label><input class="ev-input" type="number" min="1" max="'+(f&&f.period==='week'?7:31)+'" id="rutFTarget" value="'+(f?f.target:8)+'"></div>'
     +'<div id="rutWeeklyGoal"'+(f&&f.period==='week'?' hidden':'')+'><label>Objetivo semanal</label><input class="ev-input" type="number" min="1" max="7" id="rutFWeekly" value="'+(f?f.weeklyTarget:2)+'"></div></div>'
     +(locked?'':'<div class="ev-field rut-first-quota" id="rutFirstQuota" hidden><label id="rutFirstQuotaLabel" for="rutFFirstTarget"></label><input class="ev-input" type="number" min="0" max="31" id="rutFFirstTarget" value="'+firstTarget+'"><p class="sy-note">Incluye las sesiones ya realizadas.</p></div>')
@@ -116,7 +116,7 @@ function renderRutPlan(r){
   var month=RUT_PLAN.month,selected=RUT_PLAN.selected||[];
   var range=rutFlexRange(month+'-01','month'),first=new Date(range.start+'T12:00:00'),days=+range.end.slice(8),offset=(first.getDay()+6)%7;
   var h='<div class="ev-form-overlay" id="rutPlanOv"><div class="ev-form-sheet rut-plan"><div class="ev-form-handle"></div>'
-    +'<div class="rut-plan-header"><button class="sy-back" id="rutPlanClose">←</button><div><strong>Planificar sesiones</strong><span>'+escHtml(r.name)+'</span></div><span></span></div>'
+    +'<div class="rut-plan-header"><button class="sy-back" id="rutPlanClose">←</button><div><strong>Planificar Sesiones</strong><span>'+escHtml(r.name)+'</span></div><span></span></div>'
     +'<div class="rut-plan-body">'
     +'<div class="ev-date-row rut-session-fields"><div class="ev-field"><label for="rutPlanTime">Hora común</label>'+pickFieldOpen('clock')+'<input class="ev-input" id="rutPlanTime" type="text" readonly data-time-picker data-time-quarter aria-haspopup="dialog" value="'+escHtml(RUT_PLAN.time||r.time||RUT_TIME_DEFAULT)+'">'+PICK_FIELD_CLOSE+'</div><div class="ev-field"><label for="rutPlanDur">Duración · min</label>'+unitFieldOpen()+'<input class="ev-input" id="rutPlanDur" type="number" min="15" max="480" value="'+(RUT_PLAN.dur==null?r.dur:RUT_PLAN.dur)+'">'+unitFieldClose('min')+'</div></div>'
     +'<div class="rut-plan-month"><button class="sy-back" data-rmonth="-1">◀</button><b>'+MN[first.getMonth()]+' '+first.getFullYear()+'</b><button class="sy-back" data-rmonth="1">▶</button></div>'

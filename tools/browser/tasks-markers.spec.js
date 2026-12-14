@@ -146,6 +146,6 @@ test('recordatorios: acceso desde tareas, tres pendientes, cumpleaños plegables
  await page.locator('#homeTasksOpen').click();await expect(page.locator('#tasksOverlay')).toBeVisible();await expect(page.locator('.task-title')).toHaveCount(4);
  await page.locator('#tasksReminders').click();await expect(page.locator('#homePopup')).toBeVisible();await page.locator('#homePopupClose').click();
  await page.locator('#tasksFab').click();await page.locator('#tasksReminders').click();await page.locator('#homePopup').click({position:{x:3,y:3}});await expect(page.locator('#homePopup')).toBeHidden();
- await page.locator('#econBtn').click();await expect(page.locator('.econ-equiv-metric').first()).toContainText('Por día');
+ await page.locator('#econBtn').click();await expect(page.locator('.econ-equiv-metric').first()).toContainText('Por Día');
  await expect(page.locator('.econ-equiv-hourly')).toContainText('Por hora');await expect(page.locator('.econ-equiv-val')).not.toContainText(',');
 });

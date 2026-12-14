@@ -193,7 +193,7 @@ function renderSummaryWeekdays(year,title){
   function seg(n,cls){return n?'<i class="sy-wd-seg '+cls+'" style="flex:'+n+'"></i>':'';}
   var most=0,least=0;rows.forEach(function(r,i){if(r.count>rows[most].count)most=i;if(r.count<rows[least].count)least=i;});
   var free=rows[0].vac+rows[0].fest+rows[4].vac+rows[4].fest;
-  var h='<div class="sy-section sy-weekdays"><div class="sy-section-title">'+title+' por día de la semana</div>';
+  var h='<div class="sy-section sy-weekdays"><div class="sy-section-title">'+title+' por Día de la Semana</div>';
   h+='<div class="sy-wd-legend"><span><i class="sy-wd-past"></i>Trabajados</span><span><i class="sy-wd-fut"></i>Por trabajar</span><span><i class="sy-wd-vac"></i>Vacaciones</span><span><i class="sy-wd-fest"></i>Festivos</span>'+(rows.some(function(r){return r.aus;})?'<span><i class="sy-wd-aus"></i>Bajas</span>':'')+'</div>';
   rows.forEach(function(r,i){
     h+='<div class="sy-wd-row"><span class="sy-wd-name">'+names[i]+'</span><span class="sy-wd-bar" style="width:'+(r.total/max*100)+'%">'
@@ -210,13 +210,13 @@ function renderSummaryWorkBody(year){
   var s=computeYearlySummary(year);
   var festPend=Math.max(0,FEST_REQUIRED-s.festTotal);
   var cm=year===new Date().getFullYear()?new Date().getMonth():-1;
-  var hTitleParts=['Horas trabajadas'];
-  if(!EXCL_FEST)hTitleParts.push('festivos');
-  if(!EXCL_VAC)hTitleParts.push('vacaciones');
+  var hTitleParts=['Horas Trabajadas'];
+  if(!EXCL_FEST)hTitleParts.push('Festivos');
+  if(!EXCL_VAC)hTitleParts.push('Vacaciones');
   var htTitle=hTitleParts.join(' + ');
-  var dTitleParts=['D\u00edas trabajados'];
-  if(!EXCL_FEST)dTitleParts.push('festivos');
-  if(!EXCL_VAC)dTitleParts.push('vacaciones');
+  var dTitleParts=['D\u00edas Trabajados'];
+  if(!EXCL_FEST)dTitleParts.push('Festivos');
+  if(!EXCL_VAC)dTitleParts.push('Vacaciones');
   var dtTitle=dTitleParts.join(' + ');
   var h='';
     // ── Horas / Días Trabajados ──
@@ -353,14 +353,6 @@ function renderSummaryPuentesBody(year){
         var fCount=seq.filter(function(x){return x.type==='festivo';}).length;
         var wCount=seq.filter(function(x){return x.type==='weekend';}).length;
         var parts=[];if(fCount)parts.push(fCount+' festivo'+(fCount>1?'s':''));if(vCount)parts.push(vCount+' vacac.');if(wCount)parts.push(wCount+' fin'+(wCount>1?'es':'')+' semana');
-        var evItems=[];
-        if(typeof getEventsOn==='function'){
-          seq.forEach(function(x){
-            getEventsOn(dk(x.date),{rutinas:false}).forEach(function(ev){
-              if(!evItems.some(function(e){return e.id===ev.id;}))evItems.push(ev);
-            });
-          });
-        }
         h+='<div class="sy-puente">';
         h+='<div class="sy-puente-hdr">';
         h+='<div class="sy-puente-range">'+fdd(first)+' &#8594; '+fdd(last)+'</div>';
@@ -382,19 +374,8 @@ function renderSummaryPuentesBody(year){
           h+='</div>';
         });
         h+='</div>';
-        if(evItems.length){
-          h+='<div class="sy-puente-evs">';
-          evItems.forEach(function(ev){
-            var dateStr;
-            if(ev.start===ev.end){
-              dateStr=ev.start.slice(8,10)+'/'+ev.start.slice(5,7);
-            } else {
-              dateStr=ev.start.slice(8,10)+'/'+ev.start.slice(5,7)+' &#8594; '+ev.end.slice(8,10)+'/'+ev.end.slice(5,7);
-            }
-            h+='<div class="sy-puente-ev" data-id="'+ev.id+'" style="cursor:pointer"><span>'+lineIconHtml('calendar')+escHtml(ev.title)+'</span><span class="sy-puente-ev-date">'+dateStr+'</span></div>';
-          });
-          h+='</div>';
-        }
+        /* v646: lista de eventos con su símbolo, grandes primero (summary-puentes.js). */
+        h+=syPuenteEventsHtml(seq,dk(first));
         h+='</div>';
       });
     }
@@ -516,6 +497,9 @@ function bindSummaryPuentesBodyEvents(reRenderFn,overlayId){
       if(!ev)return;
       openEvDetail(ev,document.getElementById(overlayId));
     });
+  });
+  document.querySelectorAll('.sy-pe-more[data-puente]').forEach(function(btn){
+    btn.addEventListener('click',function(){var k=btn.dataset.puente;SY_PUENTE_OPEN[k]=!SY_PUENTE_OPEN[k];reRenderFn();});
   });
   document.querySelectorAll('.sy-puente-goto').forEach(function(btn){
     btn.addEventListener('click',function(e){

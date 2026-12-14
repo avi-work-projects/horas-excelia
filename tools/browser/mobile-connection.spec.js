@@ -27,7 +27,7 @@ async function setup(page,{configured=true,linked=true,paused=false}={}){
 async function closeAgenda(page){await page.frameLocator('iframe[title="Programación de Kairo"]').getByRole('button',{name:'Volver a Gestify',exact:true}).click();}
 async function openDialog(page){
   await page.evaluate(()=>openMobileConnection());
-  return page.getByRole('dialog',{name:'Conexión del móvil'});
+  return page.getByRole('dialog',{name:'Conexión del Móvil'});
 }
 test('el selector conserva el formato de Kairo en los tres temas',async({page},info)=>{
   const state=await setup(page);const dialog=await openDialog(page);
@@ -47,7 +47,7 @@ test('el selector conserva el formato de Kairo en los tres temas',async({page},i
 });
 test('la vuelta automática espera acceso real y solo reanuda una vez',async({page})=>{
   const state=await setup(page,{paused:true});
-  const dialog=page.getByRole('dialog',{name:'Conexión del móvil'});
+  const dialog=page.getByRole('dialog',{name:'Conexión del Móvil'});
   await page.evaluate(()=>{window.connectionResumed=0;openMobileConnection(function(){window.connectionResumed++;},'vpn');});
   await expect.poll(()=>state.commands.length).toBe(1);
   await expect(dialog.getByRole('status')).toContainText('solicitud enviada');
@@ -85,7 +85,7 @@ test('Ajustes muestra los tres modos en línea, limita toques repetidos y no son
 test('sin enlace, un modo de Ajustes abre el diálogo para vincular MacroDroid sin enviar órdenes',async({page})=>{
   const state=await setup(page,{linked:false});await page.locator('#menuBtn').click();
   await page.locator('#settingsConnection').getByRole('button',{name:'VPN Kairo'}).click();
-  const dialog=page.getByRole('dialog',{name:'Conexión del móvil'});
+  const dialog=page.getByRole('dialog',{name:'Conexión del Móvil'});
   await expect(dialog.locator('[data-link]')).toBeVisible();expect(state.commands).toEqual([]);
   await dialog.getByRole('button',{name:'Volver'}).click();await expect(page.locator('#dataMenu')).toHaveClass(/open/);
 });
@@ -166,7 +166,7 @@ test('cancelar la espera detiene las comprobaciones y una agenda fallida ofrece 
 
 test('vinculación privada sin Kairo permite los modos y rechaza orígenes ajenos',async({page})=>{
   const state=await setup(page,{linked:false,configured:false});await page.locator('#menuBtn').click();
-  await page.locator('#settingsConnection [data-mobile-mode=dns]').click();const dialog=page.getByRole('dialog',{name:'Conexión del móvil'});
+  await page.locator('#settingsConnection [data-mobile-mode=dns]').click();const dialog=page.getByRole('dialog',{name:'Conexión del Móvil'});
   const input=dialog.getByLabel('Enlace de MacroDroid');
   await input.fill('https://trigger.macrodroid.com.ejemplo.invalid/device');await dialog.getByRole('button',{name:/Guardar para/}).click();
   await expect(dialog.getByRole('button',{name:'OFF',exact:true})).toBeDisabled();
@@ -193,7 +193,7 @@ test('los modos de Ajustes tienen fondo visible y contraste en todos los temas; 
    }
    const button=page.locator('#settingsConnection [data-mobile-mode=vpn]');
    await button.focus();await page.keyboard.press('Enter');
-   const dialog=page.getByRole('dialog',{name:'Conexión del móvil'});await expect(dialog).toBeVisible();
+   const dialog=page.getByRole('dialog',{name:'Conexión del Móvil'});await expect(dialog).toBeVisible();
    await dialog.getByRole('button',{name:'Volver',exact:true}).click();await expect(page.locator('#dataMenu')).toHaveClass(/open/);await expect(button).toBeFocused();
    await page.locator('#menuBtn').click();
   }

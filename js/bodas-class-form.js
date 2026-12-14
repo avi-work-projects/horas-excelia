@@ -39,7 +39,7 @@ function _bodaFormRender(){
   h+='<div class="ev-detail-handle"></div>';
   h+='<header class="bd-panel-header panel-header-centered boda-form-header">';
   h+='<button class="sy-back" id="bodaFormClose">&#8592;</button>';
-  h+='<h2>'+(F.nuevo?'Nueva clase':'Editar clase')+'</h2>';
+  h+='<h2>'+(F.nuevo?'Nueva Clase':'Editar Clase')+'</h2>';
   if(!F.nuevo)h+='<button class="ev-btn danger" id="bodaFormDel" style="flex:none;padding:6px 12px;font-size:.75rem">Eliminar</button>';
   h+='</header>';
   var _multi=(F.dates&&F.dates.length)?F.dates.slice().sort():null;
@@ -205,7 +205,7 @@ function openBodaCouplePicker(ev,opts){
     h+='<div class="boda-cpk-t">Ya completas <span>(asignarles aquí cuenta como clase extra)</span></div>';
     completas.forEach(function(c){h+=row(c,true);});
   }
-  h+='<div class="ev-detail-actions"><button class="ev-btn" id="bodaCpkNone">Dejar sin asignar</button></div>';
+  h+='<div class="ev-detail-actions"><button class="ev-btn" id="bodaCpkNone">Dejar sin Asignar</button></div>';
   h+='</div></div>';
   bodaOpenSheet('bodaCpkWrap','bodaCpkOv',h,closeBodaCouplePicker);
   function apply(cid){
@@ -243,7 +243,7 @@ function closeBodaTimePicker(){var c=document.getElementById('timePickerCancel')
 
 function openBodaDurationPicker(){
   if(!BODA_FORM)return;
-  var b=BODA_FORM.tmp.boda,h='<div class="ev-detail-overlay" id="bodaDurationOv"><div class="ev-detail-sheet"><div class="ev-detail-handle"></div><div class="boda-config-head"><button class="sy-back" id="bodaDurationClose">&#8592;</button><h3>Duración del ensayo</h3></div><div class="ev-bficha">';
+  var b=BODA_FORM.tmp.boda,h='<div class="ev-detail-overlay" id="bodaDurationOv"><div class="ev-detail-sheet"><div class="ev-detail-handle"></div><div class="boda-config-head"><button class="sy-back" id="bodaDurationClose">&#8592;</button><h3>Duración del Ensayo</h3></div><div class="ev-bficha">';
   BODA_CONFIG.durations.filter(function(d){return d.active!==false||d.id===b.durationId;}).forEach(function(d){h+='<button class="ev-bfila" data-duration="'+d.id+'"><span class="ev-bfila-lbl">'+d.minutes+' min</span><span class="ev-bfila-val">'+(d.id===b.durationId&&d.minutes===b.duration?'&#10003;':'')+'</span></button>';});
   h+='</div></div></div>';
   var close=function(){cerrarPanel('bodaDurationWrap','bodaDurationOv');};
@@ -257,7 +257,7 @@ function bodaTeachersLabel(t){
 function openBodaTeachersPicker(){
   var F=BODA_FORM;if(!F)return;
   var draft=JSON.parse(JSON.stringify(F.tmp.boda.teachers));
-  var h='<div class="ev-detail-overlay" id="bodaTeachersOv"><div class="ev-detail-sheet"><div class="ev-detail-handle"></div><div class="boda-config-head"><button class="sy-back" id="bodaTeachersClose">&#8592;</button><h3>Profesores del ensayo</h3></div><div class="ev-bficha">';
+  var h='<div class="ev-detail-overlay" id="bodaTeachersOv"><div class="ev-detail-sheet"><div class="ev-detail-handle"></div><div class="boda-config-head"><button class="sy-back" id="bodaTeachersClose">&#8592;</button><h3>Profesores del Ensayo</h3></div><div class="ev-bficha">';
   [['angel',bodaTeacherName('angel')],['celia',bodaTeacherName('celia')],['substitute','Sustituto']].forEach(function(t){h+='<label class="ev-bfila"><span class="ev-bfila-lbl">'+escHtml(t[1])+'</span><span class="ev-bfila-val"><input type="checkbox" data-teacher="'+t[0]+'"'+((t[0]==='substitute'?draft.substitute!=null:draft[t[0]])?' checked':'')+'></span></label>';});
   h+='</div><input class="ev-input" id="bodaTeacherName" maxlength="80" placeholder="Nombre del sustituto" aria-label="Nombre del sustituto" value="'+escHtml(draft.substitute||'')+'"'+(draft.substitute!=null?'':' hidden')+'><div class="ev-form-actions"><button class="ev-btn primary" id="bodaTeachersSave">Aceptar</button></div></div></div>';
   var close=function(){cerrarPanel('bodaTeachersWrap','bodaTeachersOv');};

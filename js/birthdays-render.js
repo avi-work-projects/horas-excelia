@@ -88,7 +88,7 @@ function renderBdayCalendarDay(day,month){
   var people=bdayCalendarPeople(day,month);
   return '<div class="bd-detail-overlay" id="bdDayOv"><div class="bd-detail-sheet bday-day-sheet"><header class="bd-panel-header panel-header-centered"><button class="sy-back" id="bdDayClose" aria-label="Volver">&#8592;</button><h2>'+day+' '+MN[month-1].toLowerCase()+'</h2><span></span></header><div class="bd-panel-body">'
     +people.map(function(b){return '<button class="bday-day-person" data-day-person="'+BDAYS.indexOf(b)+'"><span>'+bdName(b.name)+'</span>'+(b.vip?'<img src="./VIP.png" alt="VIP">':'')+'<span class="ev-tax-chevron" aria-hidden="true"></span></button>';}).join('')
-    +'</div><footer class="bd-panel-footer"><button class="ev-btn primary" id="bdDayAdd">Añadir cumpleaños</button></footer></div></div>';
+    +'</div><footer class="bd-panel-footer"><button class="ev-btn primary" id="bdDayAdd">Añadir Cumpleaños</button></footer></div></div>';
 }
 function renderBdayCalMonth(){
   var today=new Date();today.setHours(0,0,0,0);
@@ -223,7 +223,7 @@ function renderBdayContent(){
     h+='<button class="bday-vip-chip chip-novip'+(BDAY_FILTER_VIP==='novip'?' active':'')+'" id="bdVipNone"><span class="vip-no-icon"><img src="./VIP.png" style="width:20px;height:auto;display:block" alt="no VIP"></span></button>';
     h+='</div>';
     h+='<button class="bday-vip-edit-btn'+(BDAY_EDIT_VIP?' active':'')+'" id="bdEditVip"'+(BDAY_EDIT_GROUP?' disabled':'')+'>'+(BDAY_EDIT_VIP?'\u2713 Listo':'Editar VIPs')+'</button>';
-    h+='<button class="bday-vip-edit-btn'+(BDAY_EDIT_GROUP?' active':'')+'" id="bdEditGroups"'+(BDAY_EDIT_VIP?' disabled':'')+'>'+(BDAY_EDIT_GROUP?'✓ Listo':'Editar categorías')+'</button>';
+    h+='<button class="bday-vip-edit-btn'+(BDAY_EDIT_GROUP?' active':'')+'" id="bdEditGroups"'+(BDAY_EDIT_VIP?' disabled':'')+'>'+(BDAY_EDIT_GROUP?'✓ Listo':'Editar Categorías')+'</button>';
     h+='</div>';
     if(BDAY_EDIT_GROUP)h+='<p class="bday-edit-group-hint">'+escHtml(BDAY_EDIT_GROUP)+' · Pulsa cada persona para asignar o quitar la categoría.</p>';
   }

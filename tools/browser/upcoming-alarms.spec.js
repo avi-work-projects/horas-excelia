@@ -34,7 +34,7 @@ test('rutina: alarma de la sesión correcta, ficha y edición conservadas',async
   });
   const card=page.locator('.ev-upcoming-item[data-id="rut-alarm-routine-2026-10-07"]');
   await card.click();await expect(page.locator('#evAlarmOv')).toContainText('18:00');
-  await expect(page.locator('#evAlarmEdit')).toContainText('Editar rutina');
+  await expect(page.locator('#evAlarmEdit')).toContainText('Editar Rutina');
   await expect(page.locator('#evAlarmInfo')).toBeVisible();
   await page.locator('#evAlarmCreate').click();await expect(page.locator('#evAlarmWrap')).toHaveCount(0);
   await expect.poll(()=>requests.length).toBe(1);

@@ -19,14 +19,14 @@ for(const width of [320,400,440])test(`P3: navegación, campos y Recordatorios e
  expect(reminderHeight).toBe(themeHeight);expect(themeHeight).toBeLessThanOrEqual(34);
  await reminders.click();await expect(page.locator('#homePopup')).toBeVisible();await page.locator('#homePopupClose').click();
  await page.locator('#estudioBtn').click();await expect(page.locator('#estudioOverlay')).toHaveCSS('transform','matrix(1, 0, 0, 1, 0, 0)');
- await expect(page.locator('.study-intro h2')).toHaveText('Herramientas de comparación');
+ await expect(page.locator('.study-intro h2')).toHaveText('Herramientas de Comparación');
  for(const id of ['ecSubComp','ecSubSim','ecSubHip','ecSubGas','ecSubElect']){
   await page.locator('#'+id).click();await expect(page.locator('#'+id)).toHaveClass(/active/);
   expect((await page.locator('#'+id).boundingBox()).height).toBeGreaterThanOrEqual(44);
  }
  await page.locator('#estGearFiscal').click();await expect(page.locator('#fiscalOverlay')).toHaveCSS('transform','matrix(1, 0, 0, 1, 0, 0)');
  await page.locator('#fiscalTabGastosDesg').click();const body=page.locator('#fiscalOverlay .sy-body'),save=page.locator('#fiscalSave');
- await expect(body.locator('h2')).toHaveText('Gastos desgravables');
+ await expect(body.locator('h2')).toHaveText('Gastos Desgravables');
  const sections=await body.locator(':scope > .fiscal-section').evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {top:r.top,bottom:r.bottom};}));
  expect(sections[1].top-sections[0].bottom).toBeCloseTo(12,0);
  const frame=await page.locator('#fiscalOverlay').boundingBox(),footer=await save.boundingBox();

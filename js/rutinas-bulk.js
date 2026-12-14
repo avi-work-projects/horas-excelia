@@ -19,7 +19,7 @@ function rutPauseAfter(r,key,returnDate){
 function rutHistorySelectionHtml(state,r){
   if(!state.bulk)return '';
   var n=(state.selected||[]).length;
-  var cancel=r&&rutFlexible(r)?'':'<button class="ev-io-btn" data-rut-bulk-action="cancel"'+(!n?' disabled':'')+'>Cancelar clases</button>';
+  var cancel=r&&rutFlexible(r)?'':'<button class="ev-io-btn" data-rut-bulk-action="cancel"'+(!n?' disabled':'')+'>Cancelar Clases</button>';
   return '<div class="rut-bulk-actions"><span>'+n+' seleccionada'+(n===1?'':'s')+'</span>'+cancel+'<button class="ev-io-btn io-peligro" data-rut-bulk-action="delete"'+(!n?' disabled':'')+'>Eliminar</button><button class="ev-io-btn" data-rut-bulk-action="pause"'+(n!==1?' disabled':'')+'>Última antes del parón</button></div>';
 }
 function bindRutHistorySelection(wrap,r){
@@ -37,7 +37,7 @@ function bindRutHistorySelection(wrap,r){
 function openRutBulkConfirm(r,keys,action){
   if(!keys.length)return;
   var pause=action==='pause',deleting=action==='delete',session=pause&&rutSessionByKey(r,keys[0]);
-  var h='<div class="ev-form-overlay" id="rutBulkOv"><div class="ev-form-sheet" role="dialog" aria-modal="true"><div class="ev-form-handle"></div><header class="bd-panel-header panel-header-centered ev-sheet-head"><button type="button" class="sy-back" id="rutBulkBack" aria-label="Volver">&#8592;</button><h2>'+(pause?'Pausa temporal':deleting?'Eliminar clases':'Cancelar clases')+'</h2></header>';
+  var h='<div class="ev-form-overlay" id="rutBulkOv"><div class="ev-form-sheet" role="dialog" aria-modal="true"><div class="ev-form-handle"></div><header class="bd-panel-header panel-header-centered ev-sheet-head"><button type="button" class="sy-back" id="rutBulkBack" aria-label="Volver">&#8592;</button><h2>'+(pause?'Pausa temporal':deleting?'Eliminar Clases':'Cancelar Clases')+'</h2></header>';
   if(pause){
     h+='<p class="sy-note">Última clase: '+_rutFmt(session.ds)+' · '+session.time+'. La pausa empieza al día siguiente. Las sesiones anteriores se conservan.</p><label class="energy-field">Fecha de vuelta<input id="rutPauseReturn" type="date" min="'+rutOffsetDate(session.ds,2)+'"></label><p id="rutPausePreview" class="sy-note"></p>';
 

@@ -17,7 +17,7 @@ test('consumo de 2026, aviso de pesos, plegado sin pérdida y precisión del imp
   });
   await expect(page.locator('[data-sidx="0"][data-sf="consumoKwh"]')).toHaveValue('300');
   await expect(page.locator('#estElectTax')).toHaveValue('5.1');
-  await page.getByRole('button',{name:'+ Otro consumo',exact:true}).click();
+  await page.getByRole('button',{name:'+ Otro Consumo',exact:true}).click();
   await expect(page.locator('[data-sidx="1"][data-sf="consumoKwh"]')).toHaveValue('250');
   const card=page.locator('[data-electric-card="0"]'),weight=card.getByLabel('Punta · peso %',{exact:true});
   await weight.fill('10');await expect(card.locator('[data-electric-weight-warning]')).toContainText('90 %');
@@ -44,7 +44,7 @@ test('gas con tres precios en fila y análisis de hipoteca desde ambas ventanas'
     const prices=await page.locator('.household-gas-option.is-current .energy-price-pair').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {top:r.top,overflow:e.scrollWidth-e.clientWidth};}));
     expect(prices).toHaveLength(3);expect(new Set(prices.map(p=>p.top)).size).toBe(1);expect(Math.max(...prices.map(p=>p.overflow))).toBeLessThanOrEqual(1);
   }
-  await page.locator('#gasActivoFijo').click();await expect(page.locator('.household-gas-option.is-current')).toContainText('Cuota fija');
+  await page.locator('#gasActivoFijo').click();await expect(page.locator('.household-gas-option.is-current')).toContainText('Cuota Fija');
   await expect(page.locator('.household-active-badge')).toHaveText('✓ En uso');
   for(const fiscal of [false,true])for(const tab of ['resumen','detalle']){
     await page.evaluate(({fiscal,tab})=>{closeEcon();if(fiscal){FISCAL_TAB='despacho';FISCAL_HIP_SUB=tab;openFiscal(2026);}else openHousehold(tab);},{fiscal,tab});

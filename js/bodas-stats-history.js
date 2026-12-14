@@ -131,9 +131,9 @@ function bodaPadMonths(months){
 }
 function renderBodaHistoryCharts(all,today){
   var months=bodaPadMonths(bodaMonthSeries(all,today)),weeks=bodaWeekSeries(all,today);
-  var h=renderStatsCard('Clases por mes',bodaScrollBarChart(months,function(it,i){return [MN_SHORT[it.month],it.month===0||i===0?String(it.year):''];},'#c08a5a','Clases por mes desde la primera clase'));
+  var h=renderStatsCard('Clases por Mes',bodaScrollBarChart(months,function(it,i){return [MN_SHORT[it.month],it.month===0||i===0?String(it.year):''];},'#c08a5a','Clases por mes desde la primera clase'));
   /* Cada semana cuenta en el mes de su jueves (como las semanas ISO); el año va con enero y con el primer tramo. */
-  h+=renderStatsCard('Clases por semana',bodaScrollBarChart(weeks,function(it){return [it.key.slice(8)+'/'+it.key.slice(5,7),''];},'#e879a8','Clases por semana desde la primera clase',function(it,i){
+  h+=renderStatsCard('Clases por Semana',bodaScrollBarChart(weeks,function(it){return [it.key.slice(8)+'/'+it.key.slice(5,7),''];},'#e879a8','Clases por semana desde la primera clase',function(it,i){
     var d=new Date(it.key+'T12:00:00');d.setDate(d.getDate()+3);var m=d.getMonth(),y=d.getFullYear();
     return {key:y+'-'+m,text:MN_SHORT[m]+(m===0||i===0?' '+y:'')};
   }));

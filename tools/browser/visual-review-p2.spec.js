@@ -52,7 +52,7 @@ for(const width of [320,400,440])test(`formularios: pies fijos y borradores canc
 });
 test('Ajustes: nombres de consulta y edición explícita sin guardar al entrar',async({page})=>{
  const before=await page.evaluate(()=>JSON.stringify(localStorage));await page.locator('#eventsOverlay [data-nav="menu"]').click();
- await expect(page.locator('#editConnectionsBtn')).toHaveText('Correo de horas');await expect(page.locator('#editMacroBtn')).toHaveText('MacroDroid');await expect(page.locator('#invoiceSettingsBtn')).toHaveText('Facturas y correo');
+ await expect(page.locator('#editConnectionsBtn')).toHaveText('Correo de Horas');await expect(page.locator('#editMacroBtn')).toHaveText('MacroDroid');await expect(page.locator('#invoiceSettingsBtn')).toHaveText('Facturas y Correo');
  await page.locator('#editMacroBtn').click();await expect(page.locator('#connectionsOv')).toBeVisible();
  expect(await page.evaluate(()=>JSON.stringify(localStorage))).toBe(before);
 });

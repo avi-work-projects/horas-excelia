@@ -62,8 +62,8 @@ var _g2=document.getElementById('pdfExportBtn'); if(_g2)_g2.addEventListener('cl
     columnStyles:{0:{halign:'left',fontStyle:'bold'}},
     head:[['','Pasados','Futuros','Total']],
     body:[
-      ['Días trabajados',String(s.worked),String(s.toWork),String(s.workedTotal)],
-      ['Horas trabajadas',s.hoursWorked.toFixed(1),s.hoursToWork.toFixed(1),s.hoursTotal.toFixed(1)],
+      ['Días Trabajados',String(s.worked),String(s.toWork),String(s.workedTotal)],
+      ['Horas Trabajadas',s.hoursWorked.toFixed(1),s.hoursToWork.toFixed(1),s.hoursTotal.toFixed(1)],
       ['Vacaciones',String(s.vacTaken),String(s.vacFuture),String(s.vacTotal)],
       ['Festivos',String(s.festTaken),String(s.festFuture),String(s.festTotal)],
       ['Ausencias',String(s.ausTaken),String(s.ausFuture),String(s.ausTotal)]

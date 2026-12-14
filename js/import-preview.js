@@ -5,7 +5,7 @@ function renderImportPreview(d){
   if(Array.isArray(d.importNotes))add('Información del archivo',d.importNotes.filter(function(x){return typeof x==='string';}));
   if(d.tasks)add('Tareas',[tasksItems(d.tasks,'pending').length+' pendientes',tasksItems(d.tasks,'done').length+' completadas','Fechas de finalización, tareas marcadas sin mover y orden de prioridad','Recordatorio semanal']);
   if(Array.isArray(d.events)){
-    ['grande','puntual'].forEach(function(kind){var counts={};d.events.forEach(function(e){if(getEvKind(e)===kind){var t=getEvType(e);counts[t]=(counts[t]||0)+1;}});add(kind==='grande'?'Eventos grandes':'Eventos puntuales',Object.keys(counts).sort().map(function(t){return counts[t]+' · '+t;}));});
+    ['grande','puntual'].forEach(function(kind){var counts={};d.events.forEach(function(e){if(getEvKind(e)===kind){var t=getEvType(e);counts[t]=(counts[t]||0)+1;}});add(kind==='grande'?'Eventos grandes':'Eventos Puntuales',Object.keys(counts).sort().map(function(t){return counts[t]+' · '+t;}));});
     if(!d.events.length)add('Eventos',['0 eventos (lista vacía)']);
   }
   var people=[];[['birthdays','cumpleaños'],['bodas','parejas'],['rutinas','rutinas'],['alarms','alarmas']].forEach(function(x){if(Array.isArray(d[x[0]]))people.push(d[x[0]].length+' '+x[1]);});add('Personas y actividades',people);

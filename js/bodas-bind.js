@@ -11,7 +11,7 @@ function renderBodaCoupleForm(c){
   h+='<div class="ev-form-handle"></div>';
   h+='<header class="bd-panel-header panel-header-centered ev-fixed-form-header">';
   h+='<button class="sy-back" id="bodaCClose">&#8592;</button>';
-  h+='<h2>'+(isEdit?'Editar pareja':'Nueva pareja')+'</h2>';
+  h+='<h2>'+(isEdit?'Editar Pareja':'Nueva Pareja')+'</h2>';
   if(isEdit)h+='<button class="ev-btn danger" id="bodaCDel" style="flex:none;padding:6px 12px;font-size:.75rem">Eliminar</button>';
   else h+='<div style="width:36px"></div>';
   h+='</header><div class="bd-panel-body ev-fixed-form-body">';

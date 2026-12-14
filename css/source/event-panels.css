@@ -20,6 +20,13 @@
 /* Contenedor del calendario 1-mes: bloque propio para que .sy-body no meta su
    gap:16px entre semanas (así entran las 6 semanas de meses como agosto 2026) */
 .ev-month-wrap{display:block}
+/* v646: el mes cabe sin scroll. Las semanas miden 73 px y solo encogen si no caben (meses de
+   6 semanas en pantallas bajas); nunca se estiran, porque el grosor de las barras sigue al alto. */
+.sy-body>.ev-month-wrap:only-child{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+.sy-body>.ev-month-wrap:only-child>.ev-week-hdr{flex-shrink:0}
+.sy-body>.ev-month-wrap:only-child>.ev-week-outer{flex:0 1 73px;min-height:0}
+.sy-body>.ev-month-wrap:only-child>.ev-week-outer>.ev-week-grid{height:100%}
+.sy-body>.ev-month-wrap:only-child>.ev-week-outer .ev-cell{min-height:0}
 /* Cabecera L M X J V S D: compacta y pegada (sticky) al header del mes.
    top:-16px (y no 0) porque la línea de anclaje del sticky va al borde del
    PADDING de .sy-body (padding:16px) — con top:0 quedaba una banda de 16px por

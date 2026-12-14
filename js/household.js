@@ -3,7 +3,7 @@
 var HOUSEHOLD_RETURN=null;
 function householdHost(){return document.getElementById(FISCAL_ENTRY==='household'?'householdOverlay':'fiscalOverlay');}
 function renderHouseholdContent(){
-  return renderNavBar('household')+'<div class="sy-header with-tabs household-header"><button class="sy-back" id="householdBack" aria-label="Volver">←</button><h1>Gastos del hogar</h1></div><div class="sy-body household-body">'+renderFiscalTabDespacho(true)+'</div>';
+  return renderNavBar('household')+'<div class="sy-header with-tabs household-header"><button class="sy-back" id="householdBack" aria-label="Volver">←</button><h1>Gastos del Hogar</h1></div><div class="sy-body household-body">'+renderFiscalTabDespacho(true)+'</div>';
 }
 function openHousehold(tab,fromFiscal){
   HOUSEHOLD_RETURN=fromFiscal?{year:FISCAL_YEAR}:null;

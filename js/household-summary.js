@@ -13,7 +13,7 @@ function householdMortgagePeriod(comp,index,today){
   ['segHogar','segSalud','segVida'].forEach(function(k){if(vinc[k]&&vinc[k].enabled)extra+=Math.max(0,(vinc[k].costeAnual||0)-(reference[k]||0));});
   var equivalentRate=effective;
   if(extra){var low=effective,high=Math.max(effective+1,100);for(var i=0;i<60;i++){var mid=(low+high)/2;if(householdMortgagePayment(capital,mid,months)<payment+extra/12)low=mid;else high=mid;}equivalentRate=(low+high)/2;}
-  return {index:index,bank:(sub?sub.entidadBanco:comp.entidadBanco)||'Entidad sin indicar',label:sub?'Subrogación '+(index+1):'Préstamo original',active:!next,capital:capital,rate:rate||0,effective:effective,years:years,start:start,end:end,paid:paid,remaining:end?0:Math.max(0,months-paid),payment:payment,extra:extra,equivalentRate:equivalentRate};
+  return {index:index,bank:(sub?sub.entidadBanco:comp.entidadBanco)||'Entidad sin indicar',label:sub?'Subrogación '+(index+1):'Préstamo Original',active:!next,capital:capital,rate:rate||0,effective:effective,years:years,start:start,end:end,paid:paid,remaining:end?0:Math.max(0,months-paid),payment:payment,extra:extra,equivalentRate:equivalentRate};
 }
 function householdValue(label,value,extra){return '<div class="household-value"><dt>'+label+'</dt><dd>'+value+'</dd>'+(extra?'<small>'+extra+'</small>':'')+'</div>';}
 function householdLoanPayments(period){
@@ -95,7 +95,7 @@ function householdUtilityCard(kind,editable){
   if(editable)h+='<button class="household-card-link" data-hipsub="'+(kind==='luz'?'elect':'gas')+'">Ver tarifa y consumo <span>›</span></button>';
   return h+'</article>';
 }
-function householdMortgageAnalysisButton(){return '<button class="ev-io-btn household-analysis-link" id="hipGoAnalisis">Ver análisis de hipoteca</button>';}
+function householdMortgageAnalysisButton(){return '<button class="ev-io-btn household-analysis-link" id="hipGoAnalisis">Ver Análisis de Hipoteca</button>';}
 function renderHouseholdSummary(editable){
   var comp=DESPACHO.compra||_defaultCompra(),total=['valorCompraTotal','itpMadrid','notariaRegistro','tasacion','reformas','inmobiliaria'].reduce(function(n,k){return n+(comp[k]||0);},0),periods=[];
   for(var i=-1;i<(comp.subrogaciones||[]).length;i++){var p=householdMortgagePeriod(comp,i,new Date());if(p)periods.push(p);}
@@ -103,7 +103,7 @@ function renderHouseholdSummary(editable){
   if(total)h+='<div class="household-investment"><span>Inversión en la vivienda<small>Compra, impuestos y gastos</small></span><strong>'+fcPlain(total)+'</strong></div>';
   if(periods.length){
     h+=householdMortgageCard(comp,periods[periods.length-1],editable);
-    if(periods.length>1){h+='<details class="household-history"><summary>Hipotecas anteriores <span>'+ (periods.length-1)+'</span></summary>';periods.slice(0,-1).reverse().forEach(function(p){h+=householdMortgageCard(comp,p,editable);});h+='</details>';}
+    if(periods.length>1){h+='<details class="household-history"><summary>Hipotecas Anteriores <span>'+ (periods.length-1)+'</span></summary>';periods.slice(0,-1).reverse().forEach(function(p){h+=householdMortgageCard(comp,p,editable);});h+='</details>';}
   }else h+='<div class="household-empty">Sin hipoteca configurada. Puedes consultar tus suministros a continuación.</div>';
   h+='<h2 class="household-section-title">Suministros</h2><div class="household-utilities">'+householdUtilityCard('luz',editable)+householdUtilityCard('gas',editable)+'</div>';
   return h+'</div>';

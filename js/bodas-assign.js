@@ -180,14 +180,14 @@ function _renderBodaStats(){
   h+=renderBodaPackStats();
   if(!all.length)return '<div class="stats-stack stats-stack-wedding">'+h+'</div>';
   if(porFranja.length){
-    h+=renderStatsCard('Por franja horaria',hBarRows(porFranja));
+    h+=renderStatsCard('Por Franja Horaria',hBarRows(porFranja));
   }
   if(porDia.length){
     h+=renderStatsCard('Por día de la semana',hBarRows(porDia,{}));
   }
   h+=renderBodaHeatmap(all);
   if(porLugar.length){
-    h+=renderStatsCard('Por lugar',hBarRows(porLugar,{}));
+    h+=renderStatsCard('Por Lugar',hBarRows(porLugar,{}));
   }
   return '<div class="stats-stack stats-stack-wedding">'+h+'</div>';
 }
@@ -262,7 +262,7 @@ function renderBodaAssignHtml(A){
   /* Conmutador: solo dias de ensayo / todos los dias */
   h+='<div class="boda-mode-row">';
   h+='<button class="boda-mode-btn'+(A.open?'':' active')+'" data-asgmode="ensayo">Días de ensayo</button>';
-  h+='<button class="boda-mode-btn'+(A.open?' active':'')+'" data-asgmode="abierto">Todos los días</button>';
+  h+='<button class="boda-mode-btn'+(A.open?' active':'')+'" data-asgmode="abierto">Todos los Días</button>';
   h+='</div>';
   /* Navegacion de mes */
   h+='<div class="boda-asg-nav">';

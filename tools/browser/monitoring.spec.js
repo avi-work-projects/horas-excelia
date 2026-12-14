@@ -24,7 +24,7 @@ test('Monitoring: alta por semana, días laborables, barra que late y aviso el p
   await page.locator('#evFTypePicker [data-type="Monitoring"]').click();
   await expect(page.locator('#evFTitle')).toHaveValue('Monitoring');
   await expect(page.locator('#evFDateRow')).toBeHidden();await expect(page.locator('#evFTitle')).toBeVisible();await expect(page.locator('.ev-title-box')).toHaveJSProperty('offsetWidth',await page.locator('#evFNote').evaluate(e=>e.offsetWidth));await expect(page.locator('#evFViajeBox')).toBeHidden();
-  await expect(page.locator('#evFMonWeek')).toHaveText(/Elegir semana/);
+  await expect(page.locator('#evFMonWeek')).toHaveText(/Elegir Semana/);
   await shot(page,'1-form');
   await page.locator('#evFMonWeek').click();await expect(page.locator('#monWkOv')).toHaveClass(/open/);
   await page.waitForTimeout(400);await shot(page,'2-semana');

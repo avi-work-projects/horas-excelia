@@ -18,13 +18,13 @@ test('períodos editables, parón, copia a ambos lados y recarga sin perder dato
  await page.evaluate(()=>{FISCAL_TAB='personal';openFiscal(2026);});
  const advanced=page.locator('#personalGastosSem [data-pp-edit]');await advanced.click();
  await page.getByLabel('Hasta período 1',{exact:true}).fill('2026-06-30');
- await page.getByRole('button',{name:'+ Añadir período',exact:true}).click();
+ await page.getByRole('button',{name:'+ Añadir Período',exact:true}).click();
  await page.getByLabel('Importe período 2',{exact:true}).fill('80');
  await page.locator('.personal-pause summary').click();await page.locator('#personalPauseDate').fill('2026-10-01');
- await page.getByRole('button',{name:'Aplicar parón',exact:true}).click();
+ await page.getByRole('button',{name:'Aplicar Parón',exact:true}).click();
  await expect(page.getByLabel('Hasta período 2',{exact:true})).toHaveValue('2026-09-30');
  await expect(page.getByLabel('Importe período 3',{exact:true})).toBeDisabled();
- await page.getByRole('button',{name:'Guardar períodos',exact:true}).click();
+ await page.getByRole('button',{name:'Guardar Períodos',exact:true}).click();
  await expect(page.locator('#personalGastosSem .personal-period-line')).toHaveCount(3);
  await expect(page.locator('#personalGastosSem')).toContainText('Paralizado');
  await page.reload();await page.evaluate(()=>{FISCAL_TAB='personal';openFiscal(2026);});
@@ -39,9 +39,9 @@ test('períodos editables, parón, copia a ambos lados y recarga sin perder dato
  await expect(page.locator('#personalGastosSem .personal-amount')).toHaveText('50,00€');
  await expect(page.locator('#personalGastosSem')).not.toContainText('Paralizado');
  // Una coincidencia de fechas nunca se guarda; cerrar descarta el borrador.
- await page.locator('#personalGastosSem [data-pp-edit]').click();await page.getByRole('button',{name:'+ Añadir período',exact:true}).click();
+ await page.locator('#personalGastosSem [data-pp-edit]').click();await page.getByRole('button',{name:'+ Añadir Período',exact:true}).click();
  await page.getByLabel('Desde período 2',{exact:true}).fill('2025-01-01');
- await page.getByRole('button',{name:'Guardar períodos',exact:true}).click();
+ await page.getByRole('button',{name:'Guardar Períodos',exact:true}).click();
  await expect(page.locator('.personal-period-error')).toContainText('coinciden');
  await page.locator('#personalPeriodsOverlay').getByRole('button',{name:'Volver',exact:true}).click();
  await expect(page.locator('#personalGastosSem .personal-period-line')).toHaveCount(1);expect(errors).toEqual([]);

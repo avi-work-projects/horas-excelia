@@ -105,9 +105,9 @@ function renderEconComp(){
     if(ECON_SCENARIOS.length>2){h+='<button type="button" class="econ-sc-del" data-sci="'+i+'" aria-label="Quitar escenario '+sc.label+'">&#10005;</button>';}
     h+='</div></div></div>';
   });
-  if(ECON_SCENARIOS.length<4){h+='<button class="econ-add-sc-btn" id="ecAddScenario">+ A&#241;adir escenario</button>';}
+  if(ECON_SCENARIOS.length<4){h+='<button class="econ-add-sc-btn" id="ecAddScenario">+ A&#241;adir Escenario</button>';}
   h+='</div>';
-  h+='<button class="econ-calc-btn" id="ecCompCalcular">Calcular comparativa</button>';
+  h+='<button class="econ-calc-btn" id="ecCompCalcular">Calcular Comparativa</button>';
   h+='</div>';
 
   if(!ECON_COMP_CALC){return h;}

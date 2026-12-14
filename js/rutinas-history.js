@@ -60,7 +60,7 @@ function renderRutHistory(r,state){
   var today=evDk(new Date()),groups=rutHistoryMonthGroups(r,state);
   var h='<div class="ev-detail-overlay" id="rutHistoryOv"><div class="ev-detail-sheet rut-history-sheet">';
   h+='<div class="ev-detail-handle"></div><div class="rut-history-head"><button class="sy-back" id="rutHistoryClose" aria-label="Cerrar histórico">&#8592;</button><div><strong>'+escHtml(r.name)+'</strong><span>Histórico de sesiones</span></div><button class="today-btn" id="rutHistoryToday">Hoy</button></div>';
-  h+='<div class="rut-history-actions"><button class="ev-io-btn io-primaria" id="rutHistoryAdd">Añadir clase extra/recuperada</button><button class="ev-io-btn" id="rutHistoryBulk">'+(state.bulk?'Terminar selección':'Seleccionar clases / parón')+'</button></div>'+(state.bulk?rutHistorySelectionHtml(state,r):'')+'<div class="rut-history-body">';
+  h+='<div class="rut-history-actions"><button class="ev-io-btn io-primaria" id="rutHistoryAdd">Añadir Clase Extra/Recuperada</button><button class="ev-io-btn" id="rutHistoryBulk">'+(state.bulk?'Terminar Selección':'Seleccionar clases / parón')+'</button></div>'+(state.bulk?rutHistorySelectionHtml(state,r):'')+'<div class="rut-history-body">';
   (r.pauses||[]).forEach(function(p){h+='<p class="sy-note">Pausa: '+_rutFmt(p.from)+' a '+_rutFmt(p.to)+' · vuelta '+_rutFmt(rutOffsetDate(p.to,1))+'</p>';});
   if(state.from>(r.flex?rutFlexEarliest(r):r.start))h+='<button class="ev-io-btn rut-history-more" id="rutHistoryPast">Ver 12 meses anteriores</button>';
   Object.keys(groups).forEach(function(month){
@@ -72,7 +72,7 @@ function renderRutHistory(r,state){
     var lastSignature=null;
     sessions.forEach(function(x){
       var schedule=rutScheduleOn(r,x.ds),signature=r.flex?'flex':rutScheduleSignature(schedule);
-      if(signature!==lastSignature){h+='<div class="rut-history-schedule">'+escHtml(r.flex?'Sesiones flexibles':rutHistoryLabel(schedule))+'</div>';lastSignature=signature;}
+      if(signature!==lastSignature){h+='<div class="rut-history-schedule">'+escHtml(r.flex?'Sesiones Flexibles':rutHistoryLabel(schedule))+'</div>';lastSignature=signature;}
       h+=renderRutHistorySession(r,x,today,state);
     });
     h+='</section>';
@@ -159,7 +159,7 @@ function rutRescheduleSession(r,key,ds,time,dur){
 function openRutHistoryEdit(r,key,onSave){
   var session=rutSessionByKey(r,key);if(!session)return;var ds=session.ds;
   var h='<div class="ev-form-overlay" id="rutHistoryEditOv"><div class="ev-form-sheet ev-fixed-form-sheet rut-session-editor"><div class="ev-form-handle"></div>';
-  h+='<div class="ev-fixed-form-header rut-session-header"><button class="sy-back" id="rutHistoryEditClose" aria-label="Volver">&#8592;</button><div><h2>Editar sesión</h2><span>'+_rutFmtCorto(ds)+'</span></div><button type="button" class="ev-btn danger rut-session-delete" id="rutHistoryDelete">Eliminar</button></div>';
+  h+='<div class="ev-fixed-form-header rut-session-header"><button class="sy-back" id="rutHistoryEditClose" aria-label="Volver">&#8592;</button><div><h2>Editar Sesión</h2><span>'+_rutFmtCorto(ds)+'</span></div><button type="button" class="ev-btn danger rut-session-delete" id="rutHistoryDelete">Eliminar</button></div>';
   h+='<div class="ev-fixed-form-body"><fieldset class="rut-session-card"><legend>'+escHtml(r.name)+'</legend>';
   if(rutFlexible(r)&&!session.extra)h+='<div class="ev-field rut-session-date"><label for="rutHistoryDate">Día de la clase</label>'+pickFieldOpen('calendar')+'<input type="date" class="ev-input" id="rutHistoryDate" min="'+rutFlexEarliest(r)+'" value="'+ds+'">'+PICK_FIELD_CLOSE+'</div>';
   h+='<div class="ev-date-row rut-session-fields"><div class="ev-field"><label for="rutHistoryTime">Hora</label>'+pickFieldOpen('clock')+'<input type="text" readonly data-time-picker data-time-quarter aria-haspopup="dialog" placeholder="Sin hora" class="ev-input" id="rutHistoryTime" value="'+session.time+'">'+PICK_FIELD_CLOSE+'</div><div class="ev-field"><label for="rutHistoryDuration">Duración · min</label>'+unitFieldOpen()+'<input type="number" class="ev-input" id="rutHistoryDuration" min="15" max="480" value="'+session.dur+'">'+unitFieldClose('min')+'</div></div>';
@@ -168,9 +168,9 @@ function openRutHistoryEdit(r,key,onSave){
     h+='<button class="ev-io-btn" id="rutHistoryCancel">Descancelar clase</button>';
     if(!rutRecoveryFor(r,key))h+='<button class="ev-io-btn rut-recovery-confirm" id="rutHistoryRecover">Recuperar clase</button>';
     else h+='<p class="sy-note">'+escHtml(rutRecoveryNote(r,key))+'</p>';
-  }else if(!rutFlexible(r)&&(!session.extra||session.recoveryOf))h+='<button class="ev-io-btn io-peligro" id="rutHistoryCancel">Cancelar clase</button>';
+  }else if(!rutFlexible(r)&&(!session.extra||session.recoveryOf))h+='<button class="ev-io-btn io-peligro" id="rutHistoryCancel">Cancelar Clase</button>';
   h+='</div></div>';
-  h+='<div class="ev-fixed-form-actions"><button class="ev-btn primary" id="rutHistorySave">Guardar cambios</button></div></div></div>';
+  h+='<div class="ev-fixed-form-actions"><button class="ev-btn primary" id="rutHistorySave">Guardar Cambios</button></div></div></div>';
   var close=function(){cerrarPanel('rutHistoryEditWrap','rutHistoryEditOv');};
   var wrap=abrirPanel('rutHistoryEditWrap',h,{overlay:'rutHistoryEditOv',alCerrar:close});
   wrap.querySelector('#rutHistoryEditClose').onclick=close;

@@ -426,7 +426,7 @@ function _renderHipDetalle(editable){
     h+='</div>';
   }
   /* Add subrogation button */
-  if(editable)h+='<button class="hip-add-sub-btn" id="hipAddSub">+ A\u00f1adir subrogaci\u00f3n</button>';
+  if(editable)h+='<button class="hip-add-sub-btn" id="hipAddSub">+ A\u00f1adir Subrogaci\u00f3n</button>';
   return h;
 }
 
@@ -455,7 +455,7 @@ function _renderCompraSection(comp,isEditing,editable){
     h+=_hipMoney('compraReformas','Reformas',comp.reformas);
     h+=_hipMoney('compraInmobiliaria','Inmobiliaria',comp.inmobiliaria||0);
     h+='</div>';
-    h+='<div class="hip-edit-actions"><button class="hip-save-btn" data-savesection="compra">Guardar cambios</button><button class="hip-cancel-btn" data-cancelsection="compra">Cancelar</button></div>';
+    h+='<div class="hip-edit-actions"><button class="hip-save-btn" data-savesection="compra">Guardar Cambios</button><button class="hip-cancel-btn" data-cancelsection="compra">Cancelar</button></div>';
   } else {
     h+='<div class="hip-ro-grid">';
     h+=_hipROmoney('Valor escritura',comp.valorCompraTotal);
@@ -501,7 +501,7 @@ function _renderPrestamoSection(comp,isEditing,editable){
     h+=_hipVinc('vincSegSalud','Seg. salud',vinc.segSalud);
     h+=_hipVinc('vincSegVida','Seg. vida',vinc.segVida);
     h+=_hipVincSum(vinc,comp.tipoInteres);
-    h+='<div class="hip-edit-actions"><button class="hip-save-btn" data-savesection="prestamo">Guardar cambios</button><button class="hip-cancel-btn" data-cancelsection="prestamo">Cancelar</button></div>';
+    h+='<div class="hip-edit-actions"><button class="hip-save-btn" data-savesection="prestamo">Guardar Cambios</button><button class="hip-cancel-btn" data-cancelsection="prestamo">Cancelar</button></div>';
   } else {
     h+=_hipRO('Importe',comp.importePrestamo?_fmtMiles(comp.importePrestamo)+' \u20ac':'\u2014');
     h+=_hipRateDetail(comp.tipoInteres,vinc);
@@ -556,7 +556,7 @@ function _renderSubSection(comp,sub,idx,isEditing,editable){
     h+=_hipVinc(pfx+'VincSegSalud','Seg. salud',sv.segSalud);
     h+=_hipVinc(pfx+'VincSegHogar','Seg. hogar',sv.segHogar);
     h+=_hipVincSum(sv,sub.nuevoTipoInteres);
-    h+='<div class="hip-edit-actions"><button class="hip-save-btn" data-savesection="sub-'+idx+'">Guardar cambios</button><button class="hip-cancel-btn" data-cancelsection="sub-'+idx+'">Cancelar</button></div>';
+    h+='<div class="hip-edit-actions"><button class="hip-save-btn" data-savesection="sub-'+idx+'">Guardar Cambios</button><button class="hip-cancel-btn" data-cancelsection="sub-'+idx+'">Cancelar</button></div>';
   } else {
     h+=_hipRO('Fecha',sub.fecha?sub.fecha.split('-').reverse().join('/'):'\u2014');
     var costes=(sub.comisionCancelacion||0)+(sub.notaria||0)+(sub.tasacion||0)+(sub.registro||0);

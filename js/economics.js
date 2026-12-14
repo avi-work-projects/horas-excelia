@@ -259,7 +259,7 @@ function renderEconResumen(){
   h+='<div class="sy-section econ-tariff-settings"><details id="ecTariffDetails"'+(ECON_TARIFF_OPEN?' open':'')+'><summary>';
   h+='<span class="econ-equiv-rate"><span class="econ-equiv-label">'+(ECON_RATE_MODE==='salary'?'Salario bruto anual':'Tarifa equivalente')+'</span>';
   if(ECON_RATE_MODE==='salary')h+='<span class="econ-equiv-val">'+fc(window._ECON_SALARY||0)+'</span>';
-  else h+='<span class="econ-equiv-metric"><small>Por día</small><b class="econ-equiv-val">'+Math.round(eqRate).toLocaleString('es-ES')+'&#8364;</b></span><span class="econ-equiv-metric econ-equiv-hourly"><small>Por hora</small><b class="econ-equiv-hour">'+fc(eqHourly)+'</b></span>';
+  else h+='<span class="econ-equiv-metric"><small>Por Día</small><b class="econ-equiv-val">'+Math.round(eqRate).toLocaleString('es-ES')+'&#8364;</b></span><span class="econ-equiv-metric econ-equiv-hourly"><small>Por hora</small><b class="econ-equiv-hour">'+fc(eqHourly)+'</b></span>';
   h+='</span></summary><div class="econ-tariff-controls">';
   /* Selector de modo */
   h+='<div class="econ-opt-row" style="margin-bottom:8px">';
@@ -276,8 +276,8 @@ function renderEconResumen(){
   } else {
     /* Multi-tarifa toggle */
     h+='<div class="econ-opt-row" style="margin-bottom:8px">';
-    h+='<button class="econ-opt-btn'+(!ECON_MULTI_RATE?' active':'')+'" id="ecRateSingle">Tarifa \u00fanica</button>';
-    h+='<button class="econ-opt-btn'+(ECON_MULTI_RATE?' active':'')+'" id="ecRateMulti">M\u00faltiples tarifas</button>';
+    h+='<button class="econ-opt-btn'+(!ECON_MULTI_RATE?' active':'')+'" id="ecRateSingle">Tarifa \u00danica</button>';
+    h+='<button class="econ-opt-btn'+(ECON_MULTI_RATE?' active':'')+'" id="ecRateMulti">M\u00faltiples Tarifas</button>';
     h+='</div>';
     if(!ECON_MULTI_RATE){
       /* ── Tarifa única: €/día ↔ €/hora ── */
@@ -311,7 +311,7 @@ function renderEconResumen(){
         h+='</div>';
       });
       if(_datePeriods.length<4){
-        h+='<button class="econ-multi-rate-add" id="ecRateAddPeriod">+ A\u00f1adir per\u00edodo</button>';
+        h+='<button class="econ-multi-rate-add" id="ecRateAddPeriod">+ A\u00f1adir Per\u00edodo</button>';
       }
       h+='</div>';
     }
@@ -376,7 +376,7 @@ function renderEconResumen(){
   var d8_net=Math.round((d8_base-d8_irpf)*100)/100;
   h+='<div class="sy-section"><div class="sy-section-title">Estad&#237;sticas por hora y d&#237;a</div>';
   h+='<div class="econ-stats-wrap"><table class="econ-stats-table econ-rate-stats"><thead><tr>';
-  h+='<th scope="col">Concepto</th><th scope="col">Por hora<small>€/h real</small></th><th scope="col">Por día<small>€/día</small></th><th scope="col">Hora de 8h<small>€/h fija</small></th></tr></thead><tbody>';
+  h+='<th scope="col">Concepto</th><th scope="col">Por hora<small>€/h real</small></th><th scope="col">Por Día<small>€/día</small></th><th scope="col">Hora de 8h<small>€/h fija</small></th></tr></thead><tbody>';
   [['Base','col-base',hPerH_base,dPerD_base,d8_base],['IVA','col-iva',hPerH_iva,dPerD_iva,d8_iva],['IRPF','col-irpf',hPerH_irpf,dPerD_irpf,d8_irpf],['Neto','col-net',hPerH_net,dPerD_net,d8_net]].forEach(function(row){
     h+='<tr class="'+row[1]+'"><th scope="row">'+row[0]+'</th>'+row.slice(2).map(function(v){return '<td>'+fcPlain(v)+'</td>';}).join('')+'</tr>';
   });
@@ -445,8 +445,8 @@ function renderEconContent(){
   h+='<div class="econ-hdr-sub">';
   h+='<button class="econ-tab-btn'+(ECON_VIEW==='resumen'?' active':'')+'" id="ecTabResumen">Resumen<br>Econ\u00f3mico</button>';
   h+='<button class="econ-tab-btn'+(ECON_VIEW==='dias'?' active':'')+'" id="ecTabDias">Resumen<br>Horas/D\u00edas</button>';
-  h+='<button class="econ-tab-btn'+(ECON_VIEW==='gastos'?' active':'')+'" id="ecTabGastos">Gastos<br>y renta</button>';
-  h+='<button class="econ-tab-btn'+(ECON_VIEW==='analisis'?' active':'')+'" id="ecTabAnalisis">Economía<br>personal</button>';
+  h+='<button class="econ-tab-btn'+(ECON_VIEW==='gastos'?' active':'')+'" id="ecTabGastos">Gastos<br>y Renta</button>';
+  h+='<button class="econ-tab-btn'+(ECON_VIEW==='analisis'?' active':'')+'" id="ecTabAnalisis">Economía<br>Personal</button>';
   h+='</div>';
   h+='<div class="sy-header with-tabs">';
   h+='<button class="econ-gear-btn" id="ecGear">&#9881;</button>';

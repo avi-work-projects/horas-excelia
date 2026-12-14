@@ -77,7 +77,7 @@ test('Parejas: orden en desplegable, «faltan» rojo solo con boda cercana y Eli
   await expect(page.locator('.boda-falta.urgente')).toHaveCount(0);
   await page.evaluate(()=>openBodaClaseForm(EVENTS.find(e=>e.id==='cl8')));
   const header=page.locator('#bodaFormOv .boda-form-header');
-  await expect(header.locator('h2')).toHaveText('Editar clase');
+  await expect(header.locator('h2')).toHaveText('Editar Clase');
   await header.locator('#bodaFormDel').click();
   await expect.poll(()=>page.evaluate(()=>EVENTS.some(e=>e.id==='cl8'))).toBe(false);
 });
@@ -89,7 +89,7 @@ test('Calendario: pulsar un día lista sus clases y Configuración usa interrupt
   const list=page.locator('.boda-cal-daylist');
   await expect(list.locator('.boda-class-ro')).toHaveCount(1);
   await list.locator('.boda-cl-edit').click();
-  await expect(page.locator('#bodaFormOv .boda-form-header h2')).toHaveText('Editar clase');
+  await expect(page.locator('#bodaFormOv .boda-form-header h2')).toHaveText('Editar Clase');
   await page.locator('#bodaFormClose').click();
   await page.evaluate(()=>{BODA_SUBTAB='config';refreshEvents(false);});
   const sw=page.getByRole('switch',{name:'Activo: '+await page.evaluate(()=>BODA_CONFIG.packs[0].name)});
@@ -105,7 +105,7 @@ test('Calendario: pulsar un día lista sus clases y Configuración usa interrupt
 test('Estadísticas por año, aviso de boda cercana en Recordatorios y Duplicar clase',async({page})=>{
   // Por año: 2025 deja solo las clases de la pareja antigua; Récords sigue contándolas todas.
   await page.locator('#bodaYearBtn').click();
-  await expect(page.locator('#bodaYearList .boda-year-opt')).toHaveText(['Todos los años','2026','2025']);
+  await expect(page.locator('#bodaYearList .boda-year-opt')).toHaveText(['Todos los Años','2026','2025']);
   await page.locator('[data-bstats-year="2025"]').click();
   await expect(page.locator('#bodaYearBtn')).toContainText('2025');
   const rows=page.locator('.boda-stats-summary .boda-sum-row');
@@ -118,7 +118,7 @@ test('Estadísticas por año, aviso de boda cercana en Recordatorios y Duplicar 
   // Duplicar: misma pareja y hora, una semana después, sin tocar el original hasta Guardar.
   await page.evaluate(()=>{BODA_SUBTAB='clases';refreshEvents(false);openBodaClaseForm(EVENTS.find(e=>e.id==='cl8'));});
   await page.locator('#bodaFormDup').click();
-  await expect(page.locator('#bodaFormOv h2')).toHaveText('Nueva clase');
+  await expect(page.locator('#bodaFormOv h2')).toHaveText('Nueva Clase');
   await expect(page.locator('#bodaFormDia')).toHaveValue('2026-10-09');
   await page.locator('#bodaFormSave').click();
   await expect.poll(()=>page.evaluate(()=>EVENTS.filter(e=>e.start==='2026-10-09').map(e=>[e.boda.coupleId,e.boda.time,e.id!=='cl8']))).toEqual([['b','18:00',true]]);

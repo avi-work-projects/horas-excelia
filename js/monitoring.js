@@ -94,7 +94,7 @@ function monitoringDayChipsHtml(ev,today){
 
 /* ── Formulario: semana y días laborables ─────────────────── */
 function renderMonitoringField(days){
-  var h='<label>Semana</label><button type="button" class="ev-monitoring-week" id="evFMonWeek" aria-haspopup="dialog"><span id="evFMonWeekText">'+(days.length?escHtml(monitoringRange(days)):'Elegir semana')+'</span><span class="ev-tax-chevron" aria-hidden="true"></span></button>';
+  var h='<label>Semana</label><button type="button" class="ev-monitoring-week" id="evFMonWeek" aria-haspopup="dialog"><span id="evFMonWeekText">'+(days.length?escHtml(monitoringRange(days)):'Elegir Semana')+'</span><span class="ev-tax-chevron" aria-hidden="true"></span></button>';
   h+='<div class="ev-monitoring-days" id="evFMonDays"'+(days.length?'':' hidden')+'>';
   if(days.length)monitoringWeekDays(monitoringMonday(days[0])).forEach(function(ds,i){
     var on=days.indexOf(ds)>=0;

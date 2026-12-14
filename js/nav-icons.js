@@ -2,8 +2,8 @@
 var NAV_ICON_STYLE=(function(){try{return appStorage.getItem('excelia-nav-icons-v1')==='professional'?'professional':'original';}catch(e){return 'original';}})();
 /* Una sola lista para la cabecera, los overlays y la vista previa del selector. */
 var NAV_MAIN_ITEMS=[
- {key:'household',id:'householdBtn',title:'Gastos del hogar'},
- {key:'estudio',id:'estudioBtn',title:'Herramientas de comparación'},
+ {key:'household',id:'householdBtn',title:'Gastos del Hogar'},
+ {key:'estudio',id:'estudioBtn',title:'Herramientas de Comparación'},
  {key:'home',id:'homeBtn',title:'Inicio'},
  {key:'events',id:'eventsBtn',title:'Eventos'},
  {key:'econ',id:'econBtn',title:'Resumen económico'}

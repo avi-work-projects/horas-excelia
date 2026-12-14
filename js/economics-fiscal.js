@@ -18,7 +18,7 @@ function renderFiscalContent(){
   h+='<button class="fiscal-tab-btn'+(FISCAL_TAB==='despacho'?' active':'')+'" id="fiscalTabDespacho">Hipoteca<br>y Facturas</button>';
   h+='</div>';
   if(FISCAL_TAB!=='despacho')h+=_renderYearSelector();
-  var descriptions={personal:['Economía personal','Organiza tus ingresos y gastos personales del año.'],gastos_desg:['Gastos desgravables','Configura aportaciones y gastos para tus cálculos fiscales.'],irpf_deduc:['IRPF y deducciones','Revisa la retención y los criterios de cálculo de la renta.'],despacho:['Hipoteca y facturas','Consulta los datos del hogar. Abre el detalle para editarlos.']};
+  var descriptions={personal:['Economía personal','Organiza tus ingresos y gastos personales del año.'],gastos_desg:['Gastos Desgravables','Configura aportaciones y gastos para tus cálculos fiscales.'],irpf_deduc:['IRPF y Deducciones','Revisa la retención y los criterios de cálculo de la renta.'],despacho:['Hipoteca y Facturas','Consulta los datos del hogar. Abre el detalle para editarlos.']};
   var description=descriptions[FISCAL_TAB];
   var intro='<div class="fiscal-intro"><h2>'+description[0]+'</h2></div>';
   h+='<div class="sy-body fiscal-body">';
@@ -29,7 +29,7 @@ function renderFiscalContent(){
   else if(FISCAL_TAB==='despacho')h+=renderFiscalTabDespacho(false,intro);
   h+='</div>';
   h+='<div class="fiscal-sticky-save"'+(FISCAL_TAB==='personal'?' id="personalSaveFooter"'+(personalHasChanges()?'':' hidden'):'')+'>';
-  h+=FISCAL_TAB==='despacho'?'<button class="fiscal-save-btn household-detail-link" id="householdDetailLink">Editar / Ver en detalle</button>':'<button class="fiscal-save-btn" id="fiscalSave">Guardar configuraci\u00f3n</button>';
+  h+=FISCAL_TAB==='despacho'?'<button class="fiscal-save-btn household-detail-link" id="householdDetailLink">Editar / Ver en detalle</button>':'<button class="fiscal-save-btn" id="fiscalSave">Guardar Configuraci\u00f3n</button>';
   h+='</div>';
   return h;
 }
@@ -94,11 +94,11 @@ function renderFiscalTabPersonal(){
   h+='<div class="fiscal-section-title expense">Gastos Recurrentes Personales</div>';
   /* Gastos semanales primero */
   h+='<div id="personalGastosSem">'+_personalListHtml(PERSONAL_DATA.gastosSemanales,'gastosSemanales','weekly')+'</div>';
-  if(PERSONAL_DATA.gastosSemanales.length<2){h+='<button class="fiscal-add-btn fiscal-add-btn-expense" data-padd="gastosSemanales" style="margin-bottom:6px">+ A\u00f1adir gasto semanal</button>';}
+  if(PERSONAL_DATA.gastosSemanales.length<2){h+='<button class="fiscal-add-btn fiscal-add-btn-expense" data-padd="gastosSemanales" style="margin-bottom:6px">+ A\u00f1adir Gasto Semanal</button>';}
   /* Gastos recurrentes (suscripciones, etc.) a continuación */
   h+='<div id="personalGastosRec">'+_personalListHtml(PERSONAL_DATA.gastosRecurrentes,'gastosRecurrentes','monthly')+'</div>';
-  h+='<button class="fiscal-add-btn fiscal-add-btn-expense" data-padd="gastosRecurrentes" style="margin-bottom:4px">+ A\u00f1adir gasto</button>';
-  h+='<button class="fiscal-add-btn fiscal-add-btn-expense" data-padd="gastosRecurrentes" data-viaje="1">+ A\u00f1adir viaje</button>';
+  h+='<button class="fiscal-add-btn fiscal-add-btn-expense" data-padd="gastosRecurrentes" style="margin-bottom:4px">+ A\u00f1adir Gasto</button>';
+  h+='<button class="fiscal-add-btn fiscal-add-btn-expense" data-padd="gastosRecurrentes" data-viaje="1">+ A\u00f1adir Viaje</button>';
   /* Total combinado */
   var tGS=_personalTotalWeekly(PERSONAL_DATA.gastosSemanales);
   var tGR=_personalTotal(PERSONAL_DATA.gastosRecurrentes);
@@ -112,7 +112,7 @@ function renderFiscalTabPersonal(){
   h+='<div id="personalInversiones">'+_personalListHtml(PERSONAL_DATA.inversiones,'inversiones','monthly')+'</div>';
   var tInv=_personalTotal(PERSONAL_DATA.inversiones);
   if(tInv>0)h+='<div class="fiscal-compras-total">Total anual: <b>'+fcPlain(tInv)+'</b></div>';
-  h+='<button class="fiscal-add-btn fiscal-add-btn-income" data-padd="inversiones">+ A\u00f1adir inversi\u00f3n</button>';
+  h+='<button class="fiscal-add-btn fiscal-add-btn-income" data-padd="inversiones">+ A\u00f1adir Inversi\u00f3n</button>';
   h+='</div>';
   /* 3. Ingresos (migrado) */
   h+='<div class="fiscal-section">';
@@ -121,7 +121,7 @@ function renderFiscalTabPersonal(){
   h+='<div id="personalIngresos">'+_personalListHtml(PERSONAL_DATA.ingresos,'ingresos','monthly')+'</div>';
   var tIng=_personalTotal(PERSONAL_DATA.ingresos);
   if(tIng>0)h+='<div class="fiscal-compras-total">Total anual: <b>'+fcPlain(tIng)+'</b></div>';
-  h+='<button class="fiscal-add-btn fiscal-add-btn-income" data-padd="ingresos">+ A\u00f1adir ingreso</button>';
+  h+='<button class="fiscal-add-btn fiscal-add-btn-income" data-padd="ingresos">+ A\u00f1adir Ingreso</button>';
   h+='</div>';
   return h;
 }
@@ -167,7 +167,7 @@ function renderFiscalTabIrpf(){
     h+='</tr>';
   }
   h+='</tbody></table></div>';
-  h+='<button class="fiscal-add-btn" id="fiscalAddBracket">+ A\u00f1adir tramo</button>';
+  h+='<button class="fiscal-add-btn" id="fiscalAddBracket">+ A\u00f1adir Tramo</button>';
   h+='</div>';
   h+='<button class="econ-toggle-btn" id="fiscalRestore" style="margin-bottom:8px;color:var(--text-muted)">&#8635; Restaurar tramos Madrid 2025 por defecto</button>';
   return h;
@@ -178,7 +178,7 @@ function renderFiscalTabGastosDesg(){
   var h=_renderCopyYearBtn();
   /* Ingresos desgravables (plan de pensiones, etc.) */
   h+='<div class="fiscal-section">';
-  h+='<div class="fiscal-section-title income">Ingresos desgravables</div>';
+  h+='<div class="fiscal-section-title income">Ingresos Desgravables</div>';
   h+='<div style="font-size:.72rem;color:var(--text-dim);margin-bottom:8px">Plan de pensiones y similares — reducen la base imponible del IRPF.</div>';
   h+='<div id="fiscalIngresosDesgList">'+_renderIngresosDesgList()+'</div>';
   h+='</div>';
@@ -187,7 +187,7 @@ function renderFiscalTabGastosDesg(){
   h+='<div class="fiscal-section-title expense">Gastos Desgravables</div>';
   h+='<div style="font-size:.72rem;color:var(--text-dim);margin-bottom:8px">Gastos recurrentes: cotizaciones SS, asesor\u00eda, hipoteca, suministros, etc.</div>';
   h+='<div id="fiscalGastosList">'+renderGastosList()+'</div>';
-  h+='<button class="fiscal-add-btn fiscal-add-btn-expense" id="fiscalAddGasto">+ A\u00f1adir gasto</button>';
+  h+='<button class="fiscal-add-btn fiscal-add-btn-expense" id="fiscalAddGasto">+ A\u00f1adir Gasto</button>';
   h+='</div>';
   /* Compras / Gastos profesionales (rojo) */
   h+='<div class="fiscal-section">';
@@ -199,7 +199,7 @@ function renderFiscalTabGastosDesg(){
   h+='</div>';
   h+='<div style="font-size:.7rem;color:var(--text-dim);margin-bottom:6px">Importes <b>sin IVA</b> por defecto. Activa \u201cCon IVA\u201d por item para que la app calcule autom\u00e1ticamente la base y el IVA soportado (Mod.303).</div>';
   h+='<div id="fiscalComprasList">'+renderComprasList()+'</div>';
-  h+='<button class="fiscal-add-btn fiscal-add-btn-expense" id="fiscalAddCompra">+ A\u00f1adir compra</button>';
+  h+='<button class="fiscal-add-btn fiscal-add-btn-expense" id="fiscalAddCompra">+ A\u00f1adir Compra</button>';
   h+='</div>';
   return h;
 }
@@ -257,7 +257,7 @@ function renderComprasList(){
 function renderFiscalTabIrpfDeduc(intro){
   var h='<div class="econ-sub-tabs">';
   h+='<button class="econ-sub-tab'+(FISCAL_IRPF_SUB==='desgrav'?' active':'')+'" data-firsub="desgrav">Desgravaciones</button>';
-  h+='<button class="econ-sub-tab'+(FISCAL_IRPF_SUB==='irpf'?' active':'')+'" data-firsub="irpf">Retención y tramos</button>';
+  h+='<button class="econ-sub-tab'+(FISCAL_IRPF_SUB==='irpf'?' active':'')+'" data-firsub="irpf">Retención y Tramos</button>';
   h+='<button class="econ-sub-tab'+(FISCAL_IRPF_SUB==='despacho'?' active':'')+'" data-firsub="despacho">Despacho</button>';
   h+='</div>';
   h+=intro||'';
@@ -283,7 +283,7 @@ function renderFiscalTabDesgrav(){
   } else {
     h+='<div id="fiscalDesgravList">'+renderDesgravList([],'all')+'</div>';
   }
-  h+='<button class="fiscal-add-btn" id="fiscalAddDesgrav">+ A\u00f1adir desgravaci\u00f3n</button>';
+  h+='<button class="fiscal-add-btn" id="fiscalAddDesgrav">+ A\u00f1adir Desgravaci\u00f3n</button>';
   h+='</div>';
   /* Sección informativa: gastos del hogar deducibles vía despacho */
   h+=renderDesgravDespachoInfo();

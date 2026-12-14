@@ -149,7 +149,7 @@ function hoursReviewSurface(url){
     return {window:popup,close:function(){popup.close();},isClosed:function(){return popup.closed;}};
   }
   var dialog=document.createElement('dialog'),header=document.createElement('header'),title=document.createElement('strong'),back=document.createElement('button'),frame=document.createElement('iframe'),previous=document.activeElement;
-  dialog.className='hours-review-dialog';title.id='hours-review-title';title.textContent='Correo de horas';dialog.setAttribute('aria-labelledby',title.id);
+  dialog.className='hours-review-dialog';title.id='hours-review-title';title.textContent='Correo de Horas';dialog.setAttribute('aria-labelledby',title.id);
   back.type='button';back.textContent='Volver a Home';frame.title='Revisión de programación de horas';frame.referrerPolicy='no-referrer';frame.setAttribute('sandbox','allow-scripts allow-same-origin');frame.setAttribute('allow','local-network-access');
   function close(){if(!dialog.isConnected)return;dialog.close();dialog.remove();if(previous&&previous.isConnected)previous.focus();}
   header.append(title,back);dialog.append(header,frame);document.body.append(dialog);dialog.showModal();

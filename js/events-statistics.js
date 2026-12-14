@@ -36,7 +36,7 @@ function renderEventStatistics(){
   var now=new Date(),stats=computeEventStatistics(EVENTS,EV_STATS_YEAR,EV_STATS_PERIOD,now);
   var h='<div class="ev-stat-controls"><div class="ev-stat-period">';
   [['past','Realizados'],['future','Futuros'],['all','Ambos']].forEach(function(p){h+='<button class="ev-sort-chip'+(EV_STATS_PERIOD===p[0]?' active':'')+'" aria-pressed="'+(EV_STATS_PERIOD===p[0])+'" data-stats-period="'+p[0]+'">'+p[1]+'</button>';});h+='</div></div>';
-  h+=renderStatsCard('Resumen del período','<div class="ev-stat-cards">'+renderStatsMetrics([[stats.trips,'Viajes'],[stats.asturias,'Visitas a Asturias'],[stats.rural,'Casas Rurales'],[stats.travelDays,'Días Fuera'],[stats.plansDays,'Días de Planes'],[stats.ruralDays,'Días de Casa Rural']])+'</div>');
+  h+=renderStatsCard('Resumen del Período','<div class="ev-stat-cards">'+renderStatsMetrics([[stats.trips,'Viajes'],[stats.asturias,'Visitas a Asturias'],[stats.rural,'Casas Rurales'],[stats.travelDays,'Días Fuera'],[stats.plansDays,'Días de Planes'],[stats.ruralDays,'Días de Casa Rural']])+'</div>');
   if(!stats.rows.length)h+=renderStatsCard('Eventos registrados','<p class="stats-empty">No hay eventos registrados en este período.</p>');
   [['grandes','Viajes y Estancias'],['management','Recordatorio Gestiones'],['plans','Planes y Quedadas'],['other','Otros Puntuales']].forEach(function(g){
     var rows=stats.rows.filter(function(r){return g[0]==='grandes'?r.kind==='grande':r.group===g[0];}).sort(function(a,b){return b.days-a.days||a.type.localeCompare(b.type,'es');});if(!rows.length)return;
@@ -45,7 +45,7 @@ function renderEventStatistics(){
     rows.forEach(function(r){table+='<tr><th scope="row"><span class="ev-stat-dot" style="background:'+r.color+'"></span>'+escHtml(menuTitle(r.type))+'</th><td>'+r.count+'</td>'+(showDays?'<td>'+r.days+'</td>':'')+'</tr>';});table+='</tbody><tfoot><tr><th>Total</th><td>'+stats.groups[g[0]].count+'</td>'+(showDays?'<td>'+stats.groups[g[0]].days+'</td>':'')+'</tr></tfoot></table>';
     h+=renderStatsCard(g[1],table,'','ev-stat-section');
   });
-  h+=renderStatsCard('Otras estadísticas','<div class="ev-stats-links"><button class="ev-view-toggle ev-btn-bodas" id="evStatsRehearsals" aria-label="Estadísticas de Wedding Moves"><span class="wm-logo" aria-hidden="true"></span></button><button class="ev-view-toggle ev-btn-rutinas" id="evStatsRoutines">Rutinas</button></div>');
+  h+=renderStatsCard('Otras Estadísticas','<div class="ev-stats-links"><button class="ev-view-toggle ev-btn-bodas" id="evStatsRehearsals" aria-label="Estadísticas de Wedding Moves"><span class="wm-logo" aria-hidden="true"></span></button><button class="ev-view-toggle ev-btn-rutinas" id="evStatsRoutines">Rutinas</button></div>');
   return '<div class="stats-stack stats-stack-events">'+h+'</div>';
 }
 function bindEventStatistics(){

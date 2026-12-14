@@ -151,7 +151,7 @@ function renderEconGastos(){
     var sinDesgrav=typeof computeIrpfBrackets==='function'?computeIrpfBrackets(dr.baseAfterGD):null;
     /* Comparar cuota BRUTA con bruta: totalTax es neta (ya descuenta el mínimo personal) */
     var ahorroDesgrav=sinDesgrav?Math.round((sinDesgrav.totalTax-(dr.decl.totalTaxBruto||dr.decl.totalTax)+dr.totalQuotaDesgrav)*100)/100:0;
-    h+='<div class="sy-section"><div class="sy-section-title">Resumen fiscal</div>';
+    h+='<div class="sy-section"><div class="sy-section-title">Resumen Fiscal</div>';
     h+='<div class="econ-fiscal-summary">';
     h+='<div class="econ-fiscal-summary-item">';
     h+='<div class="econ-fiscal-summary-val" style="color:var(--c-red)">'+dr.decl.effectivePct.toFixed(2).replace('.',',')+'\u202f%</div>';
@@ -208,7 +208,7 @@ function renderResultadoDeclaracion(e,dr){
   var diffSign=dr.declDiff<0?'':'+';
   var cuotaLiquida=Math.round((dr.decl.totalTax-dr.totalQuotaDesgrav)*100)/100;
   var hasAnyAhorro=(_ahorroGD>0&&dr.gdAmount>0)||(_ahorroBaseDg>0&&dr.totalBaseDesgrav>0);
-  var h='<div class="sy-section" id="resultadoDeclaracion"><div class="sy-section-title">Resultado declaración</div>';
+  var h='<div class="sy-section" id="resultadoDeclaracion"><div class="sy-section-title">Resultado Declaración</div>';
   h+='<div class="econ-irpf-card">';
   h+='<div class="econ-irpf-block econ-irpf-summary-block">';
   h+='<div class="econ-irpf-flow-summary">';
@@ -485,7 +485,7 @@ function renderIncomeDistrib(e,dr){
   var totalGastos=Math.round((ccss+semiobl+gasaCasa+compras+otrosG)*100)/100;
   var neto=Math.round((e.totBase-irpfPagado+devolucion-ccss-semiobl-gasaCasa-compras-otrosG)*100)/100;
 
-  var h='<div class="sy-section"><div class="sy-section-title">Distribuci\u00f3n del ingreso</div>';
+  var h='<div class="sy-section"><div class="sy-section-title">Distribuci\u00f3n del Ingreso</div>';
   h+='<div class="econ-distrib-card">';
   h+='<div class="econ-distrib-header">';
   h+='<span class="econ-distrib-bruto">Bruto anual: <b>'+fcPlain(bruto)+'</b></span>';
@@ -509,7 +509,7 @@ function renderIncomeDistrib(e,dr){
   }
   /* Gastos del hogar */
   if(gasaCasa>0){
-    h+=grpLbl('Gastos del hogar',gasaCasa,'#60a5fa');
+    h+=grpLbl('Gastos del Hogar',gasaCasa,'#60a5fa');
     h+=distRow('Hipoteca, suministros, comunidad\u2026',gasaCasa,'#60a5fa',false);
   }
   if(otrosG>0){

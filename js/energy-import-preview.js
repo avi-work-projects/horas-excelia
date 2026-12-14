@@ -15,7 +15,7 @@ function energyImportPreview(data){
   var h='<div class="imp-preview">';
   definitions.forEach(function(d){if(!Array.isArray(data[d[1]]))return;var current=d[2](),merged=d[3](current,data[d[1]]),changes=energyImportChanges(current,merged,d[4],d[5]);
     h+='<section><h4>'+d[0]+'</h4><p><b>'+changes.added.length+' nuevos · '+changes.updated.length+' actualizados</b></p><p>'+data[d[1]].length+(data[d[1]].length===1?' registro recibido.':' registros recibidos.')+' El resto se conserva.</p>';
-    if(changes.added.length||changes.updated.length){h+='<details><summary>Ver cambios</summary>';changes.added.forEach(function(v){h+='<p>Nuevo: '+escHtml(v)+'</p>';});changes.updated.forEach(function(v){h+='<p>Antes: '+escHtml(v.before)+'<br>Después: '+escHtml(v.after)+(v.before===v.after?'<br>Se actualizan precios, desglose o datos del documento.':'')+'</p>';});h+='</details>';}
+    if(changes.added.length||changes.updated.length){h+='<details><summary>Ver Cambios</summary>';changes.added.forEach(function(v){h+='<p>Nuevo: '+escHtml(v)+'</p>';});changes.updated.forEach(function(v){h+='<p>Antes: '+escHtml(v.before)+'<br>Después: '+escHtml(v.after)+(v.before===v.after?'<br>Se actualizan precios, desglose o datos del documento.':'')+'</p>';});h+='</details>';}
     h+='</section>';
   });
   if(data.energyCurrentTariffs)h+='<section><h4>Tarifa actual de configuración fiscal</h4>'+energyCurrentPreview(data).map(function(x){return '<p>'+escHtml(x)+'</p>';}).join('')+'</section>';

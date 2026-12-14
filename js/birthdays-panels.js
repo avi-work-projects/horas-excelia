@@ -52,7 +52,7 @@ function renderBdayAlarmPanel(b){
   h+='<div class="bda-card-bd">'+b.day+' de '+MN[b.month-1].toLowerCase()+' <span>· '+lbl+'</span></div></section>';
   h+='<section class="bda-ficha">';
   h+='<label class="bda-row" for="bdAlarmVip"><span class="bda-lbl"><img src="./VIP.png" class="bday-vip-img bda-vip" alt=""> VIP</span><input type="checkbox" role="switch" class="boda-switch" id="bdAlarmVip"'+(b.vip?' checked':'')+'></label>';
-  h+='<label class="bda-row" for="bdAlarmMark"><span class="bda-lbl"><span class="bd-alarm-marker-bell">'+(isSet?'&#128276;':'&#128277;')+'</span> Marcar como configurada</span><input type="checkbox" role="switch" class="boda-switch" id="bdAlarmMark"'+(isSet?' checked':'')+'></label>';
+  h+='<label class="bda-row" for="bdAlarmMark"><span class="bda-lbl"><span class="bd-alarm-marker-bell">'+(isSet?'&#128276;':'&#128277;')+'</span> Marcar como Configurada</span><input type="checkbox" role="switch" class="boda-switch" id="bdAlarmMark"'+(isSet?' checked':'')+'></label>';
   h+='</section>';
   if(hasCount){
     h+='<div class="bda-seg" role="radiogroup" aria-label="Número de alarmas">';
@@ -219,13 +219,13 @@ function renderBdayForm(b,prefillDay,prefillMonth){
   h+='<div class="bd-form-handle"></div>';
   h+='<header class="bd-panel-header panel-header-centered bday-form-header">';
   h+='<button class="sy-back" id="bdFClose" aria-label="Volver">&#8592;</button>';
-  h+='<h2>'+(isEdit?'Editar cumplea\u00f1os':'Nuevo cumplea\u00f1os')+'</h2>';
+  h+='<h2>'+(isEdit?'Editar Cumplea\u00f1os':'Nuevo Cumplea\u00f1os')+'</h2>';
   if(isEdit)h+='<button class="ev-btn danger" id="bdFDel">Eliminar</button>';
   h+='</header><div class="bd-panel-body">';
   h+='<section class="bday-form-panel"><div class="ev-field"><label>Nombre</label>';
   h+='<div class="bday-form-name-row"><input class="ev-input" id="bdFName" type="text" maxlength="60" placeholder="Nombre completo" value="'+escHtml(name)+'">'+renderBdayVipToggle('bdFVip',vip)+'</div></div>';
   h+='<div class="ev-field ev-date-row">';
-  h+='<div><label>Día</label><input type="hidden" id="bdFDay" value="'+escHtml(String(day))+'"><button type="button" class="ev-input bday-date-button" id="bdFDayPick" aria-describedby="bdFDateError">'+(day||'Elegir día')+' <span class="ev-tax-chevron" aria-hidden="true"></span></button></div>';
+  h+='<div><label>Día</label><input type="hidden" id="bdFDay" value="'+escHtml(String(day))+'"><button type="button" class="ev-input bday-date-button" id="bdFDayPick" aria-describedby="bdFDateError">'+(day||'Elegir Día')+' <span class="ev-tax-chevron" aria-hidden="true"></span></button></div>';
   h+='<div><label>Mes</label><input type="hidden" id="bdFMonth" value="'+month+'"><button type="button" class="ev-input bday-date-button" id="bdFMonthPick">'+MN[month-1]+' <span class="ev-tax-chevron" aria-hidden="true"></span></button></div></div>';
   h+='<div id="bdFDateError" class="bday-date-error" role="status"></div></section>';
   h+=renderBdayGroupFields(b);
@@ -282,7 +282,7 @@ function bindBdayDateFields(){
   var day=document.getElementById('bdFDay'),month=document.getElementById('bdFMonth');
   function update(){
     var valid=validBirthday(+day.value,+month.value),message=valid?'':(day.value?'El '+day.value+' de '+MN[+month.value-1]+' no existe.':'Elige un día.');
-    document.getElementById('bdFDayPick').innerHTML=(day.value||'Elegir día')+' <span class="ev-tax-chevron" aria-hidden="true"></span>';
+    document.getElementById('bdFDayPick').innerHTML=(day.value||'Elegir Día')+' <span class="ev-tax-chevron" aria-hidden="true"></span>';
     document.getElementById('bdFMonthPick').innerHTML=MN[+month.value-1]+' <span class="ev-tax-chevron" aria-hidden="true"></span>';
     document.getElementById('bdFDateError').textContent=message;
     document.getElementById('bdFDayPick').setAttribute('aria-invalid',!valid);
@@ -298,7 +298,7 @@ function openBdayDatePicker(kind,value,onPick){
   if(isDay){
     h+='<div class="drum-wrap"><div class="drum-picker" id="bdDayDrum" role="spinbutton" tabindex="0" aria-label="Día" aria-valuemin="1" aria-valuemax="31"><div style="height:44px"></div>';
     for(var cycle=0;cycle<3;cycle++)for(var d=1;d<=31;d++)h+='<div class="drum-picker-item" data-day="'+d+'">'+d+'</div>';
-    h+='<div style="height:44px"></div></div><div class="drum-sel-lines"></div></div><button class="ev-btn primary" id="bdDateApply">Elegir día</button>';
+    h+='<div style="height:44px"></div></div><div class="drum-sel-lines"></div></div><button class="ev-btn primary" id="bdDateApply">Elegir Día</button>';
   }else{
     h+='<div class="bday-month-options">';
     MN.forEach(function(name,i){h+='<button class="ev-btn" data-month="'+(i+1)+'" aria-pressed="'+(value===i+1)+'">'+name+'</button>';});h+='</div>';

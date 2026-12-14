@@ -16,7 +16,7 @@ function _renderElectDetalle(editable){
     h+='<div style="margin-bottom:8px"><span class="hip-cf-lbl">Precio potencia</span>';
     h+='<div style="display:flex;gap:6px;margin-top:4px">';
     h+='<button class="fiscal-onoff'+(e.modoPotencia==='doble'?' on':'')+'" id="electModoDoble">2 tramos (P1+P2)</button>';
-    h+='<button class="fiscal-onoff'+(e.modoPotencia==='simple'?' on':'')+'" id="electModoSimple">Precio \u00fanico</button>';
+    h+='<button class="fiscal-onoff'+(e.modoPotencia==='simple'?' on':'')+'" id="electModoSimple">Precio \u00danico</button>';
     h+='</div></div>';
     /* Nivel 1: Potencia */
     h+='<div class="hip-g2" style="margin-bottom:0">';
@@ -46,7 +46,7 @@ function _renderElectDetalle(editable){
     h+=_hipNum('electIva','IVA',e.ivaElect,'%');
     h+=_hipText('electComerc','Comercializadora',e.comercializadora,'Ej: Endesa...');
     h+='</div>';
-    h+='<div class="hip-edit-actions"><button class="hip-save-btn" id="electSaveBtn">Guardar cambios</button><button class="hip-cancel-btn" id="electCancelBtn">Cancelar</button></div>';
+    h+='<div class="hip-edit-actions"><button class="hip-save-btn" id="electSaveBtn">Guardar Cambios</button><button class="hip-cancel-btn" id="electCancelBtn">Cancelar</button></div>';
   } else {
     h+='<div class="household-detail-supplier">'+escHtml(e.comercializadora||'Sin comercializadora')+'</div>';
     h+=householdUtilityPrices('luz',e,e.ivaElect,e.modo==='fijo',true);

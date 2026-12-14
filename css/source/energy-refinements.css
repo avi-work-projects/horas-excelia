@@ -25,8 +25,24 @@
 .energy-window{display:flex!important;flex-direction:column;z-index:320;background:var(--bg);overflow:hidden}
 .energy-window-header{display:grid;grid-template-columns:70px 1fr 70px;align-items:center;gap:8px;padding:16px;flex-shrink:0;box-shadow:0 1px 0 var(--border)}
 .energy-window-header h2{font-size:1rem;text-align:center;margin:0}
+/* v646: conmutador Gas / Electricidad en el título del Estudio. */
+.energy-window-header .energy-kind-switch{display:flex;justify-self:center;max-width:100%;border:1px solid var(--hogar-accent);border-radius:11px;overflow:hidden;background:var(--surface)}
+.energy-kind-opt{display:inline-flex;align-items:center;gap:3px;min-height:36px;padding:0 7px;border:0;background:transparent;color:var(--hogar-accent);font:600 .7rem var(--font);white-space:nowrap;cursor:pointer}
+.energy-kind-opt+.energy-kind-opt{border-left:1px solid var(--hogar-accent)}
+.energy-kind-opt.active{background:color-mix(in srgb,var(--hogar-accent) 18%,var(--surface));-webkit-text-stroke:.35px currentColor}
+.energy-kind-opt .line-icon{width:13px;height:13px;flex-shrink:0}
+/* Llama en rojo anaranjado y rayo en amarillo, también cuando la opción no está elegida. */
+.energy-kind-opt[data-energy-kind="gas"] .line-icon{color:#e2572f}
+.energy-kind-opt[data-energy-kind="luz"] .line-icon{color:#e0a400}
+/* El Estudio es parte de Gastos del Hogar: su acento (teal) también en Importar. */
+.energy-window{--hogar-accent:#53c6b8}
+[data-theme=light] .energy-window{--hogar-accent:#237d73}
+[data-theme=grey] .energy-window{--hogar-accent:var(--household-tone)}
+.energy-window-header .energy-import-button{border-color:var(--hogar-accent);color:var(--hogar-accent);background:color-mix(in srgb,var(--hogar-accent) 8%,var(--surface));font-weight:600}
+.energy-window-header:has(.energy-kind-switch){grid-template-columns:40px 1fr 64px;gap:6px;padding:16px 12px}
+.energy-window-header:has(.energy-kind-switch) .energy-import-button{width:64px}
 .energy-window-header .energy-import-button{width:70px;height:36px;padding:0 6px;flex:none;font-size:.72rem;border-radius:10px}
-.energy-year-nav{position:relative}.energy-total-button{position:absolute;right:16px;background:var(--surface);color:var(--energy-resumen);border:1px solid currentColor;border-radius:9px;padding:7px 10px;font:inherit;font-size:.75rem}.energy-total-button[aria-pressed="true"]{background:color-mix(in srgb,var(--energy-resumen) 15%,var(--surface));box-shadow:0 2px 5px #0001}
+.energy-year-nav{position:relative}.energy-total-button{position:absolute;right:16px;background:var(--surface);color:var(--hogar-accent);border:1px solid currentColor;border-radius:9px;padding:7px 10px;font:inherit;font-size:.75rem}.energy-total-button[aria-pressed="true"]{background:color-mix(in srgb,var(--hogar-accent) 15%,var(--surface));box-shadow:0 2px 5px #0001}
 .energy-year-nav:has(.energy-total-button){padding-right:86px}
 .energy-window>.energy-year-nav{margin:0;padding:12px;flex-shrink:0;min-height:58px}
 .energy-year-selector{display:flex;align-items:center;justify-content:center;gap:22px}
@@ -39,9 +55,9 @@
 .energy-tabs{top:0;z-index:3;background:var(--bg);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:stretch;gap:4px;padding:10px 12px;flex-shrink:0}
 .energy-tabs .econ-sub-tab{min-width:0;padding:10px 0;font-size:.62rem;font-weight:600;white-space:nowrap}
 /* Identidad propia de cada pestaña, sin alterar el sistema general. */
-.energy-window{--energy-tone:var(--energy-resumen);--energy-resumen:#65b9bd;--energy-consumo:#84b994;--energy-costes:#d4aa63;--energy-tarifas:#91b4e8;--energy-comparar:#c09bd3}
+.energy-window{--energy-tone:var(--hogar-accent);--energy-resumen:#65b9bd;--energy-consumo:#84b994;--energy-costes:#d4aa63;--energy-tarifas:#91b4e8;--energy-comparar:#c09bd3}
 :is([data-theme="light"],[data-theme="grey"]) .energy-window{--energy-resumen:#267b7e;--energy-consumo:#457a51;--energy-costes:#a2691c;--energy-tarifas:#426aaa;--energy-comparar:#86549b}
-.energy-window [data-energy-tab="resumen"],.energy-window [data-energy-view="resumen"]{--energy-tone:var(--energy-resumen)}
+.energy-window [data-energy-tab="resumen"],.energy-window [data-energy-view="resumen"]{--energy-tone:var(--hogar-accent)}
 .energy-window [data-energy-tab="consumo"],.energy-window [data-energy-view="consumo"]{--energy-tone:var(--energy-consumo)}
 .energy-window [data-energy-tab="costes"],.energy-window [data-energy-view="costes"]{--energy-tone:var(--energy-costes)}
 .energy-window [data-energy-tab="tarifas"],.energy-window [data-energy-view="tarifas"]{--energy-tone:var(--energy-tarifas)}
