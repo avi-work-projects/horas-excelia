@@ -49,6 +49,9 @@
       "path": "js/nav-icons.js"
     },
     {
+      "path": "js/app-symbols.js"
+    },
+    {
       "path": "js/home-status.js"
     },
     {

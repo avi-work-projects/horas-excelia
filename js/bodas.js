@@ -35,10 +35,11 @@ var BODA_PLACE_NONE = '';
 var BODA_PLACE_SHORT = (function(){var o={};BODA_PLACE_LIST.forEach(function(p){o[p.k]=p.n;});return o;})();
 var BODA_PLACE_DESC  = (function(){var o={};BODA_PLACE_LIST.forEach(function(p){o[p.k]=p.d;});return o;})();
 /* Emoji del lugar: de un vistazo se distingue casa de sala */
-var BODA_PLACE_EMOJI = {sala:'\ud83c\udfe2', casa:'\ud83c\udfe0', pareja:'\ud83c\udfe1', otro:'\ud83d\udccd'};
+/* v654: las salas se dibujan con símbolos de color (app-symbols.js); bodaPlaceEmoji devuelve HTML. */
+var BODA_PLACE_EMOJI = {sala:'sala-escuela', casa:'sala-casa', pareja:'sala-pareja', otro:'sala-otro'};
 function bodaPlaceEmoji(k){
-  if(k===BODA_PLACE_NONE||k==null)return '\u2753';
-  return BODA_PLACE_EMOJI[k]||'\ud83d\udccd';
+  if(k===BODA_PLACE_NONE||k==null)return appSymbolHtml('sala-ninguna','emo-sym');
+  return appSymbolHtml(BODA_PLACE_EMOJI[k]||'sala-otro','emo-sym');
 }
 function bodaPlaceOf(ev){
   var p=(ev&&ev.boda)?ev.boda.place:undefined;
@@ -387,7 +388,7 @@ function _renderBodaCalendario(){
     h+='<div class="'+cls+'" data-ds="'+ds+'" role="button" tabindex="0" aria-label="Ver parejas del '+_bodaFmt(ds)+'" aria-pressed="'+(BODA_CAL_DAY===ds)+'"'+sty+'>';
     h+='<span class="boda-cal-num">'+cur.getDate()+'</span>';
     wedDia.forEach(function(c){
-      h+='<span class="boda-cal-wed" style="color:'+c.color+'">&#128141; <b>Boda</b></span>';
+      h+='<span class="boda-cal-wed" style="color:'+c.color+'">'+weddingRingsHtml()+' <b>Boda</b></span>';
     });
     clsDia.forEach(function(ev){
       var c=bodaCouple(ev.boda&&ev.boda.coupleId);
@@ -405,7 +406,7 @@ function _renderBodaCalendario(){
     h+='<div class="boda-day boda-cal-daylist" data-day="'+BODA_CAL_DAY+'"><div class="boda-day-hd">'+_bodaFmtCorto(BODA_CAL_DAY)
       +(clsSel.length?'<span class="boda-day-n">'+clsSel.length+' clase'+(clsSel.length>1?'s':'')+'</span>':'')+'</div>';
     (bodasDia[BODA_CAL_DAY]||[]).forEach(function(c){
-      h+='<div class="boda-cal-dayw boda-cal-pick'+(BODA_CAL_HL===c.id?' on':'')+'" data-hl="'+c.id+'" role="button" tabindex="0"><span class="ev-bpunto" style="background:'+c.color+'"></span>&#128141; Boda de '+escHtml(c.name)+'</div>';
+      h+='<div class="boda-cal-dayw boda-cal-pick'+(BODA_CAL_HL===c.id?' on':'')+'" data-hl="'+c.id+'" role="button" tabindex="0"><span class="ev-bpunto" style="background:'+c.color+'"></span>'+weddingRingsHtml()+' Boda de '+escHtml(c.name)+'</div>';
     });
     clsSel.forEach(function(ev){h+=bodaClassRoHtml(ev,true);});
     h+='</div>';
@@ -419,7 +420,7 @@ function _renderBodaCalendario(){
       +(on?' style="border-color:'+c.color+';background:'+c.color+'1f"':'')+'>'
       +'<i style="background:'+c.color+'"></i>'
       +'<b>'+escHtml(c.name)+'</b>'
-      +(c.weddingDate?'<em>&#128141; '+_bodaFmtCorto(c.weddingDate).slice(4)+'</em>':'')
+      +(c.weddingDate?'<em>'+weddingRingsHtml()+' '+_bodaFmtCorto(c.weddingDate).slice(4)+'</em>':'')
       +'</button>';
   });
   h+='</div>';
@@ -552,7 +553,7 @@ function _renderBodaParejas(){
     h+='<div class="boda-card-hd">';
     h+='<span class="boda-dot" style="background:'+c.color+'"></span>';
     h+='<span class="boda-name">'+escHtml(c.name)+'</span>';
-    if(c.weddingDate)h+='<span class="boda-wed-tag">&#128141; '+_bodaFmt(c.weddingDate)+'</span>';
+    if(c.weddingDate)h+='<span class="boda-wed-tag">'+weddingRingsHtml()+' '+_bodaFmt(c.weddingDate)+'</span>';
     /* Editar, junto al nombre. El 📅 que habia aqui era el mismo "Asignar"
        de la tarjeta desplegada; con dos puertas a lo mismo sobra una. */
     h+='<button class="action-edit boda-mini-btn boda-c-edit boda-hd-edit" data-cid="'+c.id+'" title="Editar pareja">'+editPencilHtml()+'</button>';
@@ -657,11 +658,11 @@ function _renderBodaClases(){
     h+='<div class="boda-day-hd">'+_bodaFmtCorto(ds)
       +'<span class="boda-day-n">'+byDay[ds].length+' clase'+(byDay[ds].length>1?'s':'')+'</span>'
       +(cerrado?('<span class="boda-day-cerr" title="Día cerrado: añadir una clase lo reabre">'
-        +'&#10003; &#128274;</span>'):'');
+        +'&#10003; '+appSymbolHtml('candado','emo-sym')+'</span>'):'');
     if(edit){
       h+='<button class="boda-mini-btn boda-day-lock'+(cerrado?' on':'')+'" data-lock="'+ds+'" title="'
         +(cerrado?'Reabrir el día':'Marcar el día como cerrado')+'">'
-        +(cerrado?'&#128274;':'&#128275;')+'</button>';
+        +appSymbolHtml(cerrado?'candado':'candado-abierto','emo-sym')+'</button>';
       if(!cerrado)h+='<button class="boda-mini-btn boda-day-add" data-ds="'+ds+'" title="Añadir clase este día">+</button>';
     }
     h+='</div>';

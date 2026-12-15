@@ -204,7 +204,7 @@ function renderResultadoDeclaracion(e,dr){
   var _ahorroBaseDg=Math.round((_cuotaTrasGD-(dr.decl.totalTaxBruto||dr.decl.totalTax))*100)/100;
   if(_ahorroBaseDg<0)_ahorroBaseDg=0;
   var diffColor=dr.declDiff<0?'var(--c-green)':'var(--c-red)';
-  var diffLabel=dr.declDiff<0?'\u2B07\uFE0F Devolución estimada':'\u2B06\uFE0F A pagar estimado';
+  var diffLabel=dr.declDiff<0?appSymbolHtml('devolucion','emo-sym')+' Devolución estimada':appSymbolHtml('a-pagar','emo-sym')+' A pagar estimado';
   var diffSign=dr.declDiff<0?'':'+';
   var cuotaLiquida=Math.round((dr.decl.totalTax-dr.totalQuotaDesgrav)*100)/100;
   var hasAnyAhorro=(_ahorroGD>0&&dr.gdAmount>0)||(_ahorroBaseDg>0&&dr.totalBaseDesgrav>0);
@@ -407,7 +407,7 @@ function renderIrpfBreakdown(e,dr){
   /* — Bloque 2: IRPF resultante (segunda forma de cálculo desde la base) — */
   var _cuotaLiq=Math.round((dr.decl.totalTax-(dr.totalQuotaDesgrav||0))*100)/100;
   var _diffCol=dr.declDiff<=0?'var(--c-green)':'var(--c-red)';
-  var _diffLbl=dr.declDiff<=0?'⬇️ Devolución estimada':'⬆️ A pagar estimado';
+  var _diffLbl=dr.declDiff<=0?appSymbolHtml('devolucion','emo-sym')+' Devolución estimada':appSymbolHtml('a-pagar','emo-sym')+' A pagar estimado';
   h+='<div class="econ-irpf-block">';
   h+='<div class="econ-irpf-block-title">IRPF resultante</div>';
   h+='<div class="econ-irpf-flow">';

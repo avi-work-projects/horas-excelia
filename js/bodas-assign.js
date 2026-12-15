@@ -68,9 +68,9 @@ function openBodaIssue(kind){
       var p=bodaProgress(c);
       h+='<div class="boda-iss-row">';
       h+='<span class="boda-dot" style="background:'+c.color+'"></span>';
-      h+='<span class="boda-iss-main">'+escHtml(c.name)+'<em>'+p.done+' / '+p.total+(c.weddingDate?' · &#128141; '+_bodaFmt(c.weddingDate):'')+'</em></span>';
+      h+='<span class="boda-iss-main">'+escHtml(c.name)+'<em>'+p.done+' / '+p.total+(c.weddingDate?' · '+weddingRingsHtml()+' '+_bodaFmt(c.weddingDate):'')+'</em></span>';
       h+=bodaFaltaHtml(c,p.falta);
-      h+='<button class="boda-mini-btn" data-iss-assign="'+c.id+'" title="Asignar clases">&#128197;</button>';
+      h+='<button class="boda-mini-btn" data-iss-assign="'+c.id+'" title="Asignar clases">'+lineIconHtml('calendar','emo-ic assign-cal-ic')+'</button>';
       h+='</div>';
     });
   } else {
@@ -304,8 +304,8 @@ function renderBodaAssignHtml(A){
     if(selN>1)h+='<span class="boda-asg-badge" style="background:'+c.color+'">'+selN+'</span>';
     else if(selN)h+='<span class="boda-asg-tick" style="color:'+c.color+'">&#10003;</span>';
     else if(hasLibre)h+='<span class="boda-asg-free">'+libres[ds]+'</span>';
-    if(isClosed)h+='<span class="boda-asg-lock" aria-label="Día cerrado">&#128274;</span>';
-    if(isWed)h+='<span class="boda-asg-wed">&#128141;</span>';
+    if(isClosed)h+='<span class="boda-asg-lock" aria-label="Día cerrado">'+appSymbolHtml('candado','emo-sym')+'</span>';
+    if(isWed)h+='<span class="boda-asg-wed">'+weddingRingsHtml()+'</span>';
     h+='</div>';
     cur.setDate(cur.getDate()+1);
   }
@@ -315,7 +315,7 @@ function renderBodaAssignHtml(A){
   h+='<div class="boda-asg-legend">'
     +'<span><i class="lg-libre"></i>Libre</span>'
     +'<span><i class="lg-sel" style="background:'+c.color+'"></i>Esta pareja</span>'
-    +'<span><i class="lg-ajena"></i>Otra pareja</span><span>&#128274; Cerrado</span></div>';
+    +'<span><i class="lg-ajena"></i>Otra pareja</span><span>'+appSymbolHtml('candado','emo-sym')+' Cerrado</span></div>';
   h+='<div class="ev-detail-actions">';
   h+='<button class="ev-btn primary" id="bodaAsgSave">Guardar</button>';
   h+='</div>';

@@ -399,6 +399,23 @@ input[type="checkbox"]:disabled{opacity:.4;cursor:default}
 #bdToday{font-size:.7rem;padding:6px 12px}
 .bday-today-dock .today-btn{transform:translateY(6px);pointer-events:auto;width:52px;height:28px;padding:4px 0;background:var(--surface);border:1px solid var(--birthday-tone);color:var(--birthday-tone);box-shadow:0 2px 5px #0002}
 
+/* v656: Atrás (←) y las flechas de año/mes (◀ ▶) llevan el acento de su ventana (Ángel, 15/12/2026).
+   Cada ventana declara --nav-accent; el aspecto (borde y fondo suaves, flecha en el color) es común. */
+#eventsOverlay{--nav-accent:#65a367}
+#eventsOverlay:has(#evViewTimeOff.active){--nav-accent:var(--vacaciones)}
+#eventsOverlay:has(#evViewUpcoming.active){--nav-accent:var(--upcoming-text)}
+#eventsOverlay:has(#evViewBday.active){--nav-accent:var(--birthday-tone)}
+#eventsOverlay:has(#evViewBodas.active){--nav-accent:var(--wm-wine)}
+#eventsOverlay:has(#evViewRutinas.active){--nav-accent:#eceff5}
+:is([data-theme="light"],[data-theme="grey"]) #eventsOverlay:has(#evViewRutinas.active){--nav-accent:#1f2937}
+#econOverlay{--nav-accent:var(--econ-tone)}
+#householdOverlay{--nav-accent:#53c6b8}
+:is([data-theme="light"],[data-theme="grey"]) #householdOverlay{--nav-accent:#237d73}
+#estudioOverlay{--nav-accent:var(--study-accent)}
+.energy-window{--nav-accent:var(--hogar-accent)}
+#fiscalOverlay{--nav-accent:var(--c-purple)}
+:is(.full-overlay,.energy-window) :is(.sy-nav,.sy-back,.nav-btn,#energyAnalysisBack){color:var(--nav-accent,var(--text))!important;border-color:color-mix(in srgb,var(--nav-accent,var(--text)) 45%,var(--border))!important;background:color-mix(in srgb,var(--nav-accent,var(--text)) 9%,var(--surface))!important}
+
 /* Fuente: css/source/economics.css */
 /* v648: Economía (Resumen Económico, Horas/Días, Gastos y Renta, Economía Personal) en pizarra,
    elegido por Ángel el 14/12/2026 frente a oliva y ciruela. Una variable para toda la ventana. */
@@ -1931,6 +1948,16 @@ svg.bell-icon.bell-on path:first-child{fill:#ffd21f;fill-opacity:1}
 
 .ev-upcoming-bell{opacity:1}
 #evAlarmOv .bda-head h2 .bell-icon{width:18px;height:18px;margin:0;vertical-align:0}
+/* v654: símbolos de color y de línea que sustituyen a emojis. */
+.app-symbol.emo-sym,.emo-sym>svg{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.25em;flex:none}
+.ring-sym{display:inline-flex;vertical-align:-.22em}
+.line-icon.emo-ic,.trash-icon.emo-ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+.line-icon.assign-cal-ic{color:#d6336c}
+.ev-detail-color-btn .app-symbol{width:22px;height:22px}
+.ev-bright-btn .bulb-icon{width:20px;height:20px;display:block;color:var(--text-muted)}
+.ev-bright-btn.on .bulb-icon{color:#2b2b2b;stroke-width:1.5}
+.ev-bright-btn.on .bulb-icon path:first-child{fill:#ffd21f}
+.ev-wk-multi-trans .ev-transport-svg{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em}
 
 /* Fuente: css/source/event-panels.css */
 /* ── EVENTS ── */

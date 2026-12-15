@@ -157,3 +157,13 @@ svg.bell-icon.bell-on path:first-child{fill:#ffd21f;fill-opacity:1}
 
 .ev-upcoming-bell{opacity:1}
 #evAlarmOv .bda-head h2 .bell-icon{width:18px;height:18px;margin:0;vertical-align:0}
+/* v654: símbolos de color y de línea que sustituyen a emojis. */
+.app-symbol.emo-sym,.emo-sym>svg{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.25em;flex:none}
+.ring-sym{display:inline-flex;vertical-align:-.22em}
+.line-icon.emo-ic,.trash-icon.emo-ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+.line-icon.assign-cal-ic{color:#d6336c}
+.ev-detail-color-btn .app-symbol{width:22px;height:22px}
+.ev-bright-btn .bulb-icon{width:20px;height:20px;display:block;color:var(--text-muted)}
+.ev-bright-btn.on .bulb-icon{color:#2b2b2b;stroke-width:1.5}
+.ev-bright-btn.on .bulb-icon path:first-child{fill:#ffd21f}
+.ev-wk-multi-trans .ev-transport-svg{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em}

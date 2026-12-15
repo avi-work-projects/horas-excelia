@@ -345,7 +345,7 @@ function evWeekTravelRow(segments,day,footer){
       if(!seg.isFirstSeg)h+='<span class="ev-wk-multi-from">desde '+ev.start.slice(8,10)+'/'+ev.start.slice(5,7)+'</span>';
     }
     evTramos(ev).forEach(function(tr){
-      if(footer?tr.k==='vuelta':seg.isFirstSeg&&tr.k==='ida')h+='<span class="ev-wk-multi-trans">'+escHtml(ev.title)+' - '+evTramoTexto(tr)+'</span>';
+      if(footer?tr.k==='vuelta':seg.isFirstSeg&&tr.k==='ida')h+='<span class="ev-wk-multi-trans">'+escHtml(ev.title)+' - '+evTramoTexto(tr,true)+'</span>';
     });
     h+='</button>';
   });
@@ -453,7 +453,7 @@ function renderEvWeek(){
         var _dc=getEvDisplayColor(ev);
         var _isVip=ev.id.indexOf('ev-bday-vip-')===0;
         var _t=_isVip?escHtml(ev.title.replace(/^\u2b50\s*/,'').replace(/^Cumple\s+/,'')):escHtml(ev.title);
-        var _ic=_isVip?'\u2b50 ':'';
+        var _ic=_isVip?'<img src="./VIP.png" class="bday-vip-img" alt="VIP" style="height:1em;vertical-align:-.12em;margin-right:3px">':'';
         h+='<div class="ev-wk-chip'+(ev._rutSkip?' rut-cancelled':'')+'" data-id="'+ev.id+'" data-ds="'+ds+'" style="border-left:3px solid '+_dc+';background:'+hexA(_dc,0.95)+';--chip-ink:'+inkOn(_dc)+'">';
         if(evPlanBadge(ev))h+=evUpcomingMarkHtml(ev);
         h+='<span class="ev-wk-chip-title">'+(ev._rutSkip?'<span class="rut-skipped-title">'+_ic+_t+'</span> <span class="rut-skipped-label">(cancelada)</span>':_ic+_t)+rutRecoveryHtml(ev)+'</span>';
@@ -523,7 +523,7 @@ function renderEvContent(){
     h+='<div class="sy-year-nav"><button class="sy-nav" id="evPrev">&#9664;</button>';
     h+='<div class="sy-year sy-year-2line">'+MN[EV_MONTH]+'<span class="sy-year-sub">'+EV_YEAR+'</span></div>';
     h+='<button class="sy-nav" id="evNext">&#9654;</button></div>';
-    h+='<button class="ev-bright-btn ev-bright-mid'+(EV_BRIGHT_PAST?' on':'')+'" id="evBright" aria-label="Resaltar eventos pasados">\uD83D\uDCA1</button>';
+    h+='<button class="ev-bright-btn ev-bright-mid'+(EV_BRIGHT_PAST?' on':'')+'" id="evBright" aria-label="Resaltar eventos pasados">'+bulbIconHtml()+'</button>';
     h+='<div class="sy-hdr-right"><button class="today-btn ev-agenda-today" id="evToday">Hoy</button></div>';
   } else if(EV_VIEW==='stats'||EV_VIEW==='months'){
     h+=renderEvYearHeader(EV_VIEW==='stats'?'stats':'list');
@@ -555,7 +555,7 @@ function renderEvContent(){
     if(EV_VIEW==='annual')h+='<div class="sy-year">'+EV_YEAR+'</div>';
     else h+='<div class="sy-year sy-year-2line">'+MN[EV_MONTH]+'<span class="sy-year-sub">'+EV_YEAR+'</span></div>';
     h+='<button class="sy-nav" id="evNext">&#9654;</button></div>';
-    if(EV_VIEW!=='annual')h+='<button class="ev-bright-btn ev-bright-mid'+(EV_BRIGHT_PAST?' on':'')+'" id="evBright" aria-label="Resaltar eventos pasados">\uD83D\uDCA1</button>';
+    if(EV_VIEW!=='annual')h+='<button class="ev-bright-btn ev-bright-mid'+(EV_BRIGHT_PAST?' on':'')+'" id="evBright" aria-label="Resaltar eventos pasados">'+bulbIconHtml()+'</button>';
     h+='<div class="sy-hdr-right">';
     h+='<button class="today-btn" id="evToday">Hoy</button>';
     h+='</div>';
@@ -583,7 +583,7 @@ function renderEvContent(){
     });
     h+='</div></div>';
     // Bombilla simétrica al lápiz: a la derecha del filtro (fuera del dropdown)
-    h+='<button class="ev-bright-btn ev-bright-round'+(EV_BRIGHT_PAST?' on':'')+'" id="evBright">\uD83D\uDCA1</button>';
+    h+='<button class="ev-bright-btn ev-bright-round'+(EV_BRIGHT_PAST?' on':'')+'" id="evBright">'+bulbIconHtml()+'</button>';
     h+='</div>';
     h+='<div class="ev-annual-filter-row">';
     _typeOrder.forEach(function(type){

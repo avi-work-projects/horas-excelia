@@ -16,6 +16,11 @@
 
 **Funciones:** saveAlarms:18 · addAlarm:24 · removeAlarm:31 · isAlarmPast:36 · nextAlarmTime:44 · requestMacroAlarm:50 · settled:54
 
+### js/app-symbols.js  _(59 líneas)_
+**Estado global:** APP_SYMBOL_STROKE:3 · APP_SYMBOLS:4
+
+**Funciones:** appSymbolHtml:43 · weddingRingsHtml:48 · trashIconHtml:50 · bulbIconHtml:55
+
 ### js/birthdays-bind.js  _(357 líneas)_
 **Funciones:** bindBdayFormEvents:1 · openBday:49 · closeBday:53 · refreshBday:54 · applyBdaySearch:58 · bindBdayEvents:93 (!208) · updateListOffset:99 · _bdResetScroll:139 · _bdScrollToToday:141 · bindBdayUpcoming:301 · bdayPanelHost:341 · openBdayCalendarDay:348 · close:349
 
@@ -67,10 +72,10 @@
 
 **Funciones:** bodaStatsYears:6 · bodaStatsInYear:12 · bodaStatsCouples:13 · renderBodaYearPicker:18 · bodaComplianceStats:32 · bodaLeadStats:42 · bodaSumRow:55 · bodaSumPart:59 · renderBodaSummary:62 · n:65 · renderBodaSeason:82 · bodaHeatData:89 · renderBodaHeatmap:99
 
-### js/bodas.js  _(712 líneas)_
-**Estado global:** BODAS_SK:13 · BODA_COUPLES:14 · BODA_PLACE_LIST:25 · BODA_PLACE_DEFAULT:31 · BODA_PLACE_NONE:34 · BODA_PLACE_SHORT:35 · BODA_PLACE_DESC:36 · BODA_PLACE_EMOJI:38 · BODA_WHITE:55 · BODA_SLOTS:56 · BODA_NO_TIME_COLOR:62 · BODA_NO_COUPLE_COLOR:63 · BODA_DEFAULT_TIME:64 · BODA_PALETTE:67 · BODA_CLOSED_SK:235 · BODA_CLOSED:236 · BODA_PENDING:255 · BODA_SUBTAB:297 · BODA_CLASS_MODE:298 · BODA_CLASES_SEARCH:299 · BODA_HIDE_PAST:300 · BODA_HIDE_CLOSED:301 · BODA_CARD_OPEN:302 · BODA_PAREJAS_SEARCH:303 · BODA_PAREJAS_SORT:305 · BODA_PAREJAS_CLASSES:306 · BODA_PAREJAS_FILTER:307 · BODA_CAL_DAY:308 · BODA_CAL_HL:309 · BODA_CAL_YEAR:310 · BODA_CAL_MONTH:311 · BODA_PAREJAS_SORTS:472
+### js/bodas.js  _(713 líneas)_
+**Estado global:** BODAS_SK:13 · BODA_COUPLES:14 · BODA_PLACE_LIST:25 · BODA_PLACE_DEFAULT:31 · BODA_PLACE_NONE:34 · BODA_PLACE_SHORT:35 · BODA_PLACE_DESC:36 · BODA_PLACE_EMOJI:39 · BODA_WHITE:56 · BODA_SLOTS:57 · BODA_NO_TIME_COLOR:63 · BODA_NO_COUPLE_COLOR:64 · BODA_DEFAULT_TIME:65 · BODA_PALETTE:68 · BODA_CLOSED_SK:236 · BODA_CLOSED:237 · BODA_PENDING:256 · BODA_SUBTAB:298 · BODA_CLASS_MODE:299 · BODA_CLASES_SEARCH:300 · BODA_HIDE_PAST:301 · BODA_HIDE_CLOSED:302 · BODA_CARD_OPEN:303 · BODA_PAREJAS_SEARCH:304 · BODA_PAREJAS_SORT:306 · BODA_PAREJAS_CLASSES:307 · BODA_PAREJAS_FILTER:308 · BODA_CAL_DAY:309 · BODA_CAL_HL:310 · BODA_CAL_YEAR:311 · BODA_CAL_MONTH:312 · BODA_PAREJAS_SORTS:473
 
-**Funciones:** saveBodas:18 · bodaPlaceEmoji:39 · bodaPlaceOf:43 · bodaPlaceLabel:48 · bodaNextColor:69 · bodaCouple:77 · bodaSlot:81 · bodaSlotColors:91 · bodaMarkFor:96 · evBodaSvg:102 · bodaClasses:119 · bodaPrimeraClase:123 · bodaClassesOfCouple:127 · bodaEsUltimoEnsayo:131 · bodaUltimoEnsayoHtml:137 · bodaFreeClasses:140 · bodaClaseById:143 · bodaSortClasses:147 · bodaClassesOnDay:154 · bodaNewClass:157 · bodaNormalizeClasses:172 · bodaPlaceForNewOn:209 · bodaDayFull:214 · bodaBulkCreate:218 · bodaProgress:229 · saveBodaClosed:240 · bodaIsClosed:241 · bodaReopenDay:242 · bodaToggleClosed:246 · bodaPendingCount:256 · bodaEff:258 · bodaSetPending:267 · bodaPendingApply:271 · bodaPendingDiscard:294 · _bodaLegendHtml:314 · _renderBodaCalendario:325 (!108) · _renderBodasBody:433 · _bodaCmpFecha:463 · bodaSortOption:477 · openBodaSortPicker:479 · close:490 · bodaFaltaUrgente:495 · bodaFaltaHtml:500 · bodaUrgentCouples:504 · _renderBodaParejas:508 (!82) · _bodaFmt:590 · bodaClassRoHtml:592 · _bodaFmtCorto:606 · _renderBodaClases:613 (!99)
+**Funciones:** saveBodas:18 · bodaPlaceEmoji:40 · bodaPlaceOf:44 · bodaPlaceLabel:49 · bodaNextColor:70 · bodaCouple:78 · bodaSlot:82 · bodaSlotColors:92 · bodaMarkFor:97 · evBodaSvg:103 · bodaClasses:120 · bodaPrimeraClase:124 · bodaClassesOfCouple:128 · bodaEsUltimoEnsayo:132 · bodaUltimoEnsayoHtml:138 · bodaFreeClasses:141 · bodaClaseById:144 · bodaSortClasses:148 · bodaClassesOnDay:155 · bodaNewClass:158 · bodaNormalizeClasses:173 · bodaPlaceForNewOn:210 · bodaDayFull:215 · bodaBulkCreate:219 · bodaProgress:230 · saveBodaClosed:241 · bodaIsClosed:242 · bodaReopenDay:243 · bodaToggleClosed:247 · bodaPendingCount:257 · bodaEff:259 · bodaSetPending:268 · bodaPendingApply:272 · bodaPendingDiscard:295 · _bodaLegendHtml:315 · _renderBodaCalendario:326 (!108) · _renderBodasBody:434 · _bodaCmpFecha:464 · bodaSortOption:478 · openBodaSortPicker:480 · close:491 · bodaFaltaUrgente:496 · bodaFaltaHtml:501 · bodaUrgentCouples:505 · _renderBodaParejas:509 (!82) · _bodaFmt:591 · bodaClassRoHtml:593 · _bodaFmtCorto:607 · _renderBodaClases:614 (!99)
 
 ### js/core.js  _(886 líneas)_
 **Estado global:** APP_VERSION:6 · SWIPE_ACTIVE_STOP:22 · NAV_BACK:123 · THEME_STORAGE_KEY:126 · THEME:127 · THEME_LABELS:133 · THEME_META:134 · THEME_SEQUENCE:135 · ACTION_STYLE_KEY:151 · ACTION_STYLE:152 · ECON_YEAR_CONFIG:169 · MN_SHORT:171 · INK_DARK:226 · DN5:546 · FESTIVOS_ANIO:750 · HOURS_WEEK_UNLOCKED:760 · NAV_SWITCH_TIMER:867
@@ -245,8 +250,8 @@
 ### js/events-carousel.js  _(60 líneas)_
 **Funciones:** bindEvCarouselDrag:2 · preview:6 · position:15 · clear:20 · finish:24
 
-### js/events-detail.js  _(641 líneas)_
-**Funciones:** openEvDeleteSheet:7 · closeEvDeleteSheet:37 · evDetailTitleColor:40 · renderEvDetailAlarm:49 · evDetailDateText:55 · evDetailDayText:56 · renderEvTripCard:58 · renderEvDetail:71 (!153) · fd2:75 · _row:133 · _fila:173 · evDayCarItems:224 · evCarGo:237 · _evCarShow:245 · openEvDayCarousel:253 · closeEvDayCarousel:261 · openEvDetail:268 (!155) · repaintRoutine:302 · repintar:319 · closeEvDetail:423 · renderEvAlarmPanel:426 · fd2:428 · fdLong:434 · openEvAlarm:495 · closeEvAlarm:506 · openBdayAlarmFromEvents:515 · bindEvAlarmEvents:520 (!121) · _syncPre:544 · fmtD:570
+### js/events-detail.js  _(643 líneas)_
+**Funciones:** openEvDeleteSheet:7 · closeEvDeleteSheet:37 · evDetailTitleColor:40 · renderEvDetailAlarm:49 · evDetailDateText:55 · evDetailDayText:56 · renderEvTripCard:58 · renderEvDetail:71 (!155) · fd2:75 · _row:135 · _fila:175 · evDayCarItems:226 · evCarGo:239 · _evCarShow:247 · openEvDayCarousel:255 · closeEvDayCarousel:263 · openEvDetail:270 (!155) · repaintRoutine:304 · repintar:321 · closeEvDetail:425 · renderEvAlarmPanel:428 · fd2:430 · fdLong:436 · openEvAlarm:497 · closeEvAlarm:508 · openBdayAlarmFromEvents:517 · bindEvAlarmEvents:522 (!121) · _syncPre:546 · fmtD:572
 
 ### js/events-form-controls.js  _(175 líneas)_
 **Funciones:** _evFormEl:2 · _evFormAll:3 · _evFormKind:4 · _evFormColor:5 · _evFormSuggestTitle:9 · _evFormTypeUI:14 · apply:20 · _evFormExtrasAnimate:31 · done:35 · _evFormClearType:48 · _bindEvFormTypes:53 · _bindEvFormCategories:75 · _evFormShapePreviews:94 · _bindEvFormAppearance:97 · _evFormTravelUI:114 · _bindEvFormDetails:120 · _evFormStaysOnCategory:138 · _evFormPickerGroup:142 · _evFormCategoryLabel:145 · _evFormPaintSummary:149 · _evFormStep:158 · _evFormAfterType:164 · _bindEvFormSteps:168
@@ -611,7 +616,7 @@
 **Rangos por prefijo de clase:**
 .action-btn:154-158 · .app-logo:52-52 · .app-version:119-119 · .bd-export:254-254 · .bottom-sheet:164-167 · .btn-icon:91-91 · .csv-export:63-64 · .data-actions:87-87 · .data-btn:88-103 · .data-menu:105-111 · .day-cell:132-234 · .day-date:137-137 · .day-hours:138-138 · .day-name:136-136 · .day-status:145-145 · .days-grid:131-131 · .default-hours:59-69 · .edit-pencil:67-67 · .ev-dot:150-150 · .ev-dots:149-149 · .ev-upcoming:327-327 · .ev-week:323-324 · .excl-item:353-355 · .excl-row:333-333 · .full-overlay:237-238 · .header:48-50 · .header-brand:51-51 · .hour-chip:78-79 · .hour-chips:77-77 · .hour-picker:75-76 · .hours-chip:72-73 · .hours-chips:71-71 · .hours-control:58-58 · .hours-label:70-70 · .hours-panel:74-74 · .ico-doc:65-65 · .ico-exportar:255-255 · .month-nav:53-55 · .month-stat:81-84 · .month-summary:80-80 · .ms-breakdown:357-358 · .ms-hrs:86-86 · .ms-label:85-85 · .ms-num:82-82 · .ms-sep:359-359 · .option-dot:179-183 · .option-hours:186-186 · .option-info:184-184 · .option-label:185-185 · .overlay:162-163 · .sent-badge:128-128 · .settings-quick:112-117 · .sheet-handle:168-168 · .sheet-head:172-174 · .sheet-option:176-178 · .sheet-options:175-175 · .sheet-subtitle:170-170 · .sheet-title:169-169 · .sw-upd:203-203 · .sy-body:258-258 · .sy-card:285-292 · .sy-cards3:261-261 · .sy-cards4:278-278 · .sy-chart:303-303 · .sy-hdr:247-247 · .sy-header:242-246 · .sy-lbl:294-294 · .sy-list:307-361 · .sy-month:321-321 · .sy-note:304-306 · .sy-pdf:252-253 · .sy-puente:313-317 · .sy-section:259-260 · .sy-spain:279-284 · .sy-suelto:318-320 · .sy-table:295-299 · .sy-td:300-300 · .sy-tr:301-302 · .sy-val:290-293 · .sy-wd:263-277 · .sy-year:244-250 · .toast:189-208 · .toast-undo:205-205 · .vac-config:329-331 · .week-actions:153-153 · .week-card:123-221 · .week-header:125-125 · .week-info:126-127 · .week-total:129-129 · .weeks-container:122-122
 
-### css/source/navigation-controls.css  _(36 líneas)_
+### css/source/navigation-controls.css  _(53 líneas)_
 
 **Secciones:**
 
@@ -620,7 +625,7 @@
 - Wedding Moves: el mismo Hoy con tinte suave, en el tono de la sección.:30
 
 **Rangos por prefijo de clase:**
-.bday-today:35-35 · .ev-agenda:28-28 · .ev-calendar:32-32 · .fiscal-year:20-21 · .nav-btn:12-13 · .sy-back:4-8 · .sy-nav:9-17 · .today-btn:24-25
+.bday-today:35-35 · .energy-window:50-50 · .ev-agenda:28-28 · .ev-calendar:32-32 · .fiscal-year:20-21 · .nav-btn:12-13 · .sy-back:4-8 · .sy-nav:9-17 · .today-btn:24-25
 
 ### css/source/economics.css  _(703 líneas)_
 
@@ -757,7 +762,7 @@
 **Rangos por prefijo de clase:**
 .color-row:140-144 · .dp-actions:266-267 · .dp-counter:253-254 · .dp-day:261-265 · .dp-days:260-260 · .dp-grid:255-255 · .dp-handle:248-248 · .dp-hdr:249-249 · .dp-mhdr:258-259 · .dp-mname:257-257 · .dp-month:256-256 · .dp-overlay:243-247 · .dp-sheet:245-246 · .dp-title:250-250 · .dp-yearnav:251-252 · .ev-ann:297-343 · .ev-annual:28-366 · .ev-bar:456-457 · .ev-barsize:216-225 · .ev-category:117-136 · .ev-chip:352-352 · .ev-color:130-160 · .ev-cont:491-492 · .ev-culture:400-408 · .ev-dates:238-240 · .ev-detail:162-375 · .ev-edit:288-294 · .ev-filter:346-367 · .ev-hora:32-32 · .ev-io:295-295 · .ev-management:206-424 · .ev-monitoring:465-470 · .ev-month:474-494 · .ev-otros:214-214 · .ev-picker:422-422 · .ev-plan:371-428 · .ev-quad:285-285 · .ev-quick:430-444 · .ev-romantic:384-389 · .ev-sep:65-65 · .ev-shape:226-233 · .ev-tax:437-449 · .ev-title:460-460 · .ev-transport:49-49 · .ev-type:109-448 · .ev-up:17-30 · .ev-upcoming:15-64 · .ev-vd:341-341 · .ev-viaje:34-48 · .ev-wk:52-107 · .monitoring-week:471-471 · .sy-body:70-326 · .sy-pe:7-11 · .sy-puente:2-13 · .sy-year:476-476
 
-### css/source/navigation-alarms.css  _(160 líneas)_
+### css/source/navigation-alarms.css  _(170 líneas)_
 
 **Secciones:**
 
@@ -780,9 +785,10 @@
 - v650: lápiz naranja (sin texto) a la derecha de la ficha; Crear Alarma a todo el ancho.:138
 - El interruptor encendido en el color de la hoja (dentro de Calendario lo pisaba la regla general de casillas).:144
 - Sin configurar en listas: campana tachada tenue.:151
+- v654: símbolos de color y de línea que sustituyen a emojis.:160
 
 **Rangos por prefijo de clase:**
-.bd-alarm:26-95 · .bd-detail:114-121 · .bda-body:66-66 · .bda-card:67-71 · .bda-edit:141-142 · .bda-foot:85-132 · .bda-head:64-130 · .bda-ic:77-77 · .bda-info:125-140 · .bda-lbl:74-131 · .bda-lbl2:78-79 · .bda-row:72-73 · .bda-seg:82-84 · .bda-vip:76-76 · .bday-hdr:6-6 · .bday-upcoming:24-24 · .bday-vip:23-23 · .ev-alarm:49-55 · .ev-detail:155-156 · .ev-hdr:7-7 · .ev-upcoming:29-158 · .macro-section:98-99 · .macro-url:100-102 · .nav-bar:3-112 · .overlay-nav:2-4 · .pick-field:61-61 · .sy-puente:14-21 · .sy-tab:9-12
+.app-symbol:161-161 · .bd-alarm:26-95 · .bd-detail:114-121 · .bda-body:66-66 · .bda-card:67-71 · .bda-edit:141-142 · .bda-foot:85-132 · .bda-head:64-130 · .bda-ic:77-77 · .bda-info:125-140 · .bda-lbl:74-131 · .bda-lbl2:78-79 · .bda-row:72-73 · .bda-seg:82-84 · .bda-vip:76-76 · .bday-hdr:6-6 · .bday-upcoming:24-24 · .bday-vip:23-23 · .ev-alarm:49-55 · .ev-bright:166-168 · .ev-detail:155-165 · .ev-hdr:7-7 · .ev-upcoming:29-158 · .ev-wk:169-169 · .line-icon:163-164 · .macro-section:98-99 · .macro-url:100-102 · .nav-bar:3-112 · .overlay-nav:2-4 · .pick-field:61-61 · .ring-sym:162-162 · .sy-puente:14-21 · .sy-tab:9-12
 
 ### css/source/event-panels.css  _(518 líneas)_
 

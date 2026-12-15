@@ -13,7 +13,7 @@ function openEvDeleteSheet(ev){
   h+='<div class="ev-del-sub">'+getEvType(ev)+' \u00b7 '+_fmtDayEs(ev.start)+'</div>';
   h+='<div class="ev-detail-actions">';
   h+='<button class="action-edit action-edit-text ev-btn" id="evDelEdit">'+editPencilHtml()+' Editar</button>';
-  h+='<button class="ev-btn danger" id="evDelGo">&#128465; Eliminar</button>';
+  h+='<button class="ev-btn danger" id="evDelGo">'+trashIconHtml('emo-ic')+' Eliminar</button>';
   h+='</div></div></div>';
   abrirPanel('evDelWrap',h,{overlay:'evDelOv',alCerrar:closeEvDeleteSheet});
   document.getElementById('evDelEdit').addEventListener('click',function(){
@@ -128,9 +128,11 @@ function renderEvDetail(ev,fromSummary,car,occurrenceDs){
   h+='<div class="ev-detail-title" style="color:'+evDetailTitleColor(ev)+'" id="evDTitle">'+escHtml(displayTitle)+'</div>';
   if(_nDays)h+='<span class="ev-dcard-days">'+_nDays+' días</span>';
   /* Paleta de color sólo en tipos Viaje y Otros */
-  if(_evType==='Viaje'||_evType==='Otros')h+='<button class="ev-detail-color-btn" id="evDColorBtn" aria-label="Cambiar color">🎨</button>';
+  if(_evType==='Viaje'||_evType==='Otros')h+='<button class="ev-detail-color-btn" id="evDColorBtn" aria-label="Cambiar color">'+appSymbolHtml('paleta','emo-sym')+'</button>';
   h+='</div>';
-  var _row=function(icon,lbl,val,sub){return '<div class="ev-drow"><span class="ev-drow-lbl">'+lineIconHtml(icon,'ev-drow-ic')+lbl+'</span><span class="ev-drow-val">'+val+(sub?'<small>'+sub+'</small>':'')+'</span></div>';};
+  /* v654: los iconos de las filas (día, horario…) toman el color del tipo de evento. */
+  var _drTone=getEvDisplayColor(ev);
+  var _row=function(icon,lbl,val,sub){return '<div class="ev-drow"><span class="ev-drow-lbl">'+lineIconHtml(icon,'ev-drow-ic').replace('<svg ','<svg style="color:'+_drTone+'" ')+lbl+'</span><span class="ev-drow-val">'+val+(sub?'<small>'+sub+'</small>':'')+'</span></div>';};
   var managementCheck=evManagementCheckHtml(ev,(car&&car.ds)||EV_EDIT_DS);
   if(_multiDay){
     h+=_row('calendar','Desde',evDetailDayText(ev.start));
@@ -179,9 +181,9 @@ function renderEvDetail(ev,fromSummary,car,occurrenceDs){
     h+='<div class="ev-bficha">';
     h+=_fila('hora','\ud83d\udd52','Hora',
       _b.time?(_b.time+' \u2013 '+bodaEndAt(_b.time,bodaDuration(ev))):'Sin asignar',!_b.time);
-    h+=_fila('sala',_pl?bodaPlaceEmoji(_pl):'\ud83c\udfe0','Sala',
+    h+=_fila('sala',bodaPlaceEmoji(_pl),'Sala',
       _pl?escHtml(BODA_PLACE_SHORT[_pl]):'Sin asignar',!_pl);
-    h+=_fila('pareja','\ud83d\udc8d','Pareja',
+    h+=_fila('pareja',weddingRingsHtml(),'Pareja',
       _c?('<span class="ev-bpunto" style="background:'+_c.color+'"></span>'+escHtml(_c.name)):'Sin asignar',!_c,
       _c?('<span class="ev-bver" data-cid="'+_c.id+'">Ver</span>'):'');
     h+='</div>';

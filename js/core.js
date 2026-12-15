@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v655 — Puentes con días del mismo ancho';
+var APP_VERSION = 'v656 — Símbolos nuevos y flechas con el color de cada ventana';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

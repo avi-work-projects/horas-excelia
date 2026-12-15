@@ -160,6 +160,16 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   con otro al encajar (`.ev-cont-unout`, `.ev-month-arrive`). Si al encajar solo se ve el mes nuevo, el
   título ya lo nombra.
 
+## Revisión del 15/12/2026 (v656)
+
+- Símbolos de color en `js/app-symbols.js` (estilo de los transportes: marco -10..10, contorno negro suave):
+  salas de Wedding Moves, candado, A pagar / Devolución y paleta. `bodaPlaceEmoji` devuelve ya HTML.
+- Bombilla de «Resaltar pasados» (`bulbIconHtml`) como la campana: contorno apagada, rellena de amarillo con
+  borde negro suave encendida. Papelera de línea (`trashIconHtml`). Anillos de boda = símbolo de Boda del plan.
+- Agenda: trayectos con los iconos de transporte y cumpleaños VIP con la imagen VIP.
+- Ficha del evento: los iconos de las filas toman el color del evento (`getEvDisplayColor`).
+- Atrás y flechas de año/mes con el acento de su ventana (`--nav-accent`, en `navigation-controls.css`).
+
 ## Revisión del 14/12/2026, sexta parte (v651)
 
 - Campana única: `bellIconHtml` en todos los sitios (fichas del día, Próximos, cumpleaños, Recordatorios,

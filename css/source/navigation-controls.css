@@ -33,3 +33,20 @@
 #bdToday,.bday-jump-today{color:var(--birthday-tone);border-color:var(--birthday-tone);background:color-mix(in srgb,var(--birthday-tone) 12%,var(--surface))}
 #bdToday{font-size:.7rem;padding:6px 12px}
 .bday-today-dock .today-btn{transform:translateY(6px);pointer-events:auto;width:52px;height:28px;padding:4px 0;background:var(--surface);border:1px solid var(--birthday-tone);color:var(--birthday-tone);box-shadow:0 2px 5px #0002}
+
+/* v656: Atrás (←) y las flechas de año/mes (◀ ▶) llevan el acento de su ventana (Ángel, 15/12/2026).
+   Cada ventana declara --nav-accent; el aspecto (borde y fondo suaves, flecha en el color) es común. */
+#eventsOverlay{--nav-accent:#65a367}
+#eventsOverlay:has(#evViewTimeOff.active){--nav-accent:var(--vacaciones)}
+#eventsOverlay:has(#evViewUpcoming.active){--nav-accent:var(--upcoming-text)}
+#eventsOverlay:has(#evViewBday.active){--nav-accent:var(--birthday-tone)}
+#eventsOverlay:has(#evViewBodas.active){--nav-accent:var(--wm-wine)}
+#eventsOverlay:has(#evViewRutinas.active){--nav-accent:#eceff5}
+:is([data-theme="light"],[data-theme="grey"]) #eventsOverlay:has(#evViewRutinas.active){--nav-accent:#1f2937}
+#econOverlay{--nav-accent:var(--econ-tone)}
+#householdOverlay{--nav-accent:#53c6b8}
+:is([data-theme="light"],[data-theme="grey"]) #householdOverlay{--nav-accent:#237d73}
+#estudioOverlay{--nav-accent:var(--study-accent)}
+.energy-window{--nav-accent:var(--hogar-accent)}
+#fiscalOverlay{--nav-accent:var(--c-purple)}
+:is(.full-overlay,.energy-window) :is(.sy-nav,.sy-back,.nav-btn,#energyAnalysisBack){color:var(--nav-accent,var(--text))!important;border-color:color-mix(in srgb,var(--nav-accent,var(--text)) 45%,var(--border))!important;background:color-mix(in srgb,var(--nav-accent,var(--text)) 9%,var(--surface))!important}
