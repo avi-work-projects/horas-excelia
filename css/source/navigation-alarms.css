@@ -181,3 +181,11 @@ svg.bell-icon.bell-on path:first-child{fill:#ffd21f;fill-opacity:1}
 .ev-drow.ev-trip-row .ev-trip-time{width:auto;min-width:56px}
 .ev-drow.ev-trip-row .ev-trip-time small{white-space:nowrap}
 .ev-drow.ev-trip-row{grid-template-columns:minmax(0,1fr) 30px auto}
+/* v659: transporte más pequeño en las filas de Ida y Vuelta. */
+.ev-drow.ev-trip-row{grid-template-columns:minmax(0,1fr) 22px auto}
+.ev-drow.ev-trip-row .ev-trip-mode .ev-transport-svg{width:22px;height:22px}
+/* v659: símbolo del evento en la ficha de la alarma. */
+.bd-alarm-name{display:flex;align-items:center;gap:8px}
+.ev-alarm-sym{display:inline-flex;flex:none}
+.ev-alarm-sym .ev-annual-marker{width:20px;height:20px}
+.ev-alarm-sym-bar{display:inline-block;flex:none;width:22px;height:9px;border:1px solid;border-radius:5px;box-sizing:border-box}

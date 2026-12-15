@@ -160,6 +160,16 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   con otro al encajar (`.ev-cont-unout`, `.ev-month-arrive`). Si al encajar solo se ve el mes nuevo, el
   título ya lo nombra.
 
+## Revisión del 15/12/2026, tercera parte (v659)
+
+- Atrás en la alarma de un evento abierta desde su ficha vuelve a la ficha (y al carrusel del día, en la
+  misma tarjeta): `openEvAlarm(…,onBack)` y `backFromEvAlarm`.
+- Ficha de la alarma: símbolo del evento delante del título y nada si no hay notas.
+- Puentes: solo los eventos grandes van como barra; los puntuales de varios días llevan su símbolo y los días
+  del puente en que caen («14, 15 y 18/08» o «Todo el puente»).
+- Vacaciones y Festivos usa el rosa de Puentes en Atrás y en el año. Festivos sueltos con rayado más rojo
+  y fondo rojizo entre rayas; transporte de 22 px en Ida y Vuelta.
+
 ## Revisión del 15/12/2026, segunda parte (v657)
 
 - Calendario 1 mes: festivos y vacaciones sueltos con rayado diagonal en su color, como el puente.

@@ -305,7 +305,9 @@ function openEvDetail(ev,container,car,occurrenceDs){
     var date=evDetailAlarmDate(ev,(car&&car.ds)||occurrenceDs);
     if(!date)return;
     closeEvDetail();
-    setTimeout(function(){openEvAlarm(ev,date,ov);},320);
+    /* v659: Atrás en la alarma vuelve a esta ficha (y al carrusel del día, en la misma tarjeta). */
+    var back=function(){if(car&&typeof openEvDayCarousel==='function')openEvDayCarousel(car.ds,ev.id);else openEvDetail(ev,container,null,occurrenceDs);};
+    setTimeout(function(){openEvAlarm(ev,date,ov,back);},320);
   };
   document.getElementById('evDClose').addEventListener('click',car?closeEvDayCarousel:closeEvDetail);
   /* Flechas, puntos y deslizamiento del carrusel */
@@ -458,7 +460,8 @@ function renderEvAlarmPanel(ev,firstDate){
   h+='<div class="bd-alarm-handle"></div>';
   h+='<header class="bd-panel-header panel-header-centered bda-head"><button class="sy-back" id="evAlarmClose" aria-label="Volver">&#8592;</button><h2>'+bellIconHtml('on')+'Alarma de Evento</h2><span></span></header>';
   h+='<div class="bda-body">';
-  var note=ev.note&&ev.note.trim()?escHtml(ev.note):'<span style="opacity:.45;font-style:italic">Sin descripci\u00f3n</span>';
+  /* v659: sin notas, no se muestra nada. */
+  var note=ev.note&&ev.note.trim()?escHtml(ev.note):'';
   var _ac=getEvDisplayColor(ev);
   /* El atajo a la ficha va PEGADO a la tarjeta del evento y con su mismo
      alto: se lee como "mas sobre ESTE evento", que es lo que es. Al pie
@@ -469,9 +472,11 @@ function renderEvAlarmPanel(ev,firstDate){
   var _conFicha=(getEvType(ev)==='Ensayos boda'||!!ev._rut);
   h+='<div class="bd-alarm-top'+(_conFicha?' con-ficha':'')+'">';
   h+='<div class="bd-alarm-info bda-info" style="border-color:'+_ac+'44;background:'+_ac+'11"><div class="bda-info-txt">';
-  h+='<div class="bd-alarm-name" style="color:'+_ac+'">'+(evPlanBadge(ev)?evUpcomingMarkHtml(ev):'')+escHtml(ev.title)+'</div>';
+  /* v659: el símbolo del evento delante del título, como en la ficha. */
+  h+='<div class="bd-alarm-name" style="color:'+_ac+'">'+(evPlanBadge(ev)?evUpcomingMarkHtml(ev):evAlarmSymbolHtml(ev))+escHtml(ev.title)+'</div>';
   h+='<div class="bd-alarm-date">'+fdLong(firstDate)+' \u00b7 '+diffLbl+'</div>';
-  h+='<div class="ev-alarm-note">'+note+'</div></div>';
+  if(note)h+='<div class="ev-alarm-note">'+note+'</div>';
+  h+='</div>';
   h+='<button type="button" class="action-edit bda-edit" id="evAlarmEdit" aria-label="'+(ev._rut?'Editar rutina':'Editar evento')+'" title="Editar">'+editPencilHtml()+'</button></div>';
   if(_conFicha)
     h+='<button class="ev-alarm-info" id="evAlarmInfo" style="--event-tone:'+_ac+'">'
@@ -514,14 +519,22 @@ function renderEvAlarmPanel(ev,firstDate){
   return h;
 }
 
-function openEvAlarm(ev,firstDate,container){
+var EV_ALARM_RETURN=null;
+/* Atrás (botón o gesto) en la alarma: si se abrió desde una ficha, se vuelve a ella. */
+function backFromEvAlarm(){var back=EV_ALARM_RETURN;EV_ALARM_RETURN=null;closeEvAlarm();if(back)setTimeout(back,320);}
+function evAlarmSymbolHtml(ev){
+  if(getEvKind(ev)==='grande'){var c=getEvDisplayColor(ev);return '<span class="ev-alarm-sym-bar" style="background:'+fakeTrans(c,.65)+';border-color:'+c+'"></span>';}
+  return '<span class="ev-alarm-sym">'+evMarkerHtml(ev,'','ev-alarm-sym-mark',evDefaultShape(ev))+'</span>';
+}
+function openEvAlarm(ev,firstDate,container,onBack){
+  EV_ALARM_RETURN=onBack||null;
   var options=evAlarmOptions(ev,evIsoDate(firstDate));
   if(!options.length){
     showToast('Este evento ya no admite alarmas','error');openEvDetail(ev,container,null,evIsoDate(firstDate));return;
   }
   firstDate=new Date(options[0].ds+'T00:00:00');
   abrirPanel('evAlarmWrap',renderEvAlarmPanel(ev,firstDate),
-    {contenedor:container,overlay:'evAlarmOv',alCerrar:closeEvAlarm});
+    {contenedor:container,overlay:'evAlarmOv',alCerrar:backFromEvAlarm});
   bindEvAlarmEvents(ev,firstDate);
 }
 
@@ -540,7 +553,7 @@ function openBdayAlarmFromEvents(b){
 }
 
 function bindEvAlarmEvents(ev,firstDate){
-  document.getElementById('evAlarmClose').addEventListener('click',closeEvAlarm);
+  document.getElementById('evAlarmClose').addEventListener('click',backFromEvAlarm);
   // Interruptor «Marcar como configurada»: solo cambia el estado guardado.
   var markSw=document.getElementById('evAlarmMark');
   if(markSw)markSw.addEventListener('change',function(){

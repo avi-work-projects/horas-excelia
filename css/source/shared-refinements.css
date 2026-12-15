@@ -1020,3 +1020,6 @@ body:has(#personalNotesOv.open) .tasks-fab{visibility:hidden}
 /* v657: festivos y vacaciones sueltos (no puente) con el mismo rayado diagonal que el puente, en su color. */
 .ev-month-wrap .ev-cell.ev-day-festivo:not(.ev-puente){background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--festivo) 30%,transparent),color-mix(in srgb,var(--festivo) 30%,transparent) 3px,transparent 3px,transparent 8px),var(--surface)}
 .ev-month-wrap .ev-cell.ev-day-vacaciones:not(.ev-puente){background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--vacaciones) 38%,transparent),color-mix(in srgb,var(--vacaciones) 38%,transparent) 3px,transparent 3px,transparent 8px),var(--surface)}
+/* v659: rayado de festivos sueltos más rojo y con fondo rojizo entre rayas (como el puente). */
+.ev-month-wrap .ev-cell.ev-day-festivo:not(.ev-puente){background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--festivo) 48%,transparent),color-mix(in srgb,var(--festivo) 48%,transparent) 3px,transparent 3px,transparent 8px),color-mix(in srgb,var(--festivo) 16%,var(--surface))}
+.ev-month-wrap .ev-cell.ev-day-vacaciones:not(.ev-puente){background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--vacaciones) 45%,transparent),color-mix(in srgb,var(--vacaciones) 45%,transparent) 3px,transparent 3px,transparent 8px),color-mix(in srgb,var(--vacaciones) 15%,var(--surface))}

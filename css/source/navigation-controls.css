@@ -57,3 +57,5 @@
 /* v657: «Total» del Estudio de gas y electricidad como «Importar» (acento de Gastos del Hogar). */
 .energy-window .energy-total-button:not(.ev-period-total){color:var(--hogar-accent)!important;border-color:var(--hogar-accent)!important;background:color-mix(in srgb,var(--hogar-accent) 8%,var(--surface))!important;font-weight:600}
 .energy-window .energy-total-button:not(.ev-period-total)[aria-pressed="true"]{background:color-mix(in srgb,var(--hogar-accent) 22%,var(--surface))!important}
+/* v659: Vacaciones y Festivos (y Puentes) en el rosa de Puentes. */
+#eventsOverlay:has(#evViewTimeOff.active){--nav-accent:var(--puente)}

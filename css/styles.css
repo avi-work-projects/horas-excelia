@@ -422,6 +422,8 @@ input[type="checkbox"]:disabled{opacity:.4;cursor:default}
 /* v657: «Total» del Estudio de gas y electricidad como «Importar» (acento de Gastos del Hogar). */
 .energy-window .energy-total-button:not(.ev-period-total){color:var(--hogar-accent)!important;border-color:var(--hogar-accent)!important;background:color-mix(in srgb,var(--hogar-accent) 8%,var(--surface))!important;font-weight:600}
 .energy-window .energy-total-button:not(.ev-period-total)[aria-pressed="true"]{background:color-mix(in srgb,var(--hogar-accent) 22%,var(--surface))!important}
+/* v659: Vacaciones y Festivos (y Puentes) en el rosa de Puentes. */
+#eventsOverlay:has(#evViewTimeOff.active){--nav-accent:var(--puente)}
 
 /* Fuente: css/source/economics.css */
 /* v648: Economía (Resumen Económico, Horas/Días, Gastos y Renta, Economía Personal) en pizarra,
@@ -1979,6 +1981,14 @@ svg.bell-icon.bell-on path:first-child{fill:#ffd21f;fill-opacity:1}
 .ev-drow.ev-trip-row .ev-trip-time{width:auto;min-width:56px}
 .ev-drow.ev-trip-row .ev-trip-time small{white-space:nowrap}
 .ev-drow.ev-trip-row{grid-template-columns:minmax(0,1fr) 30px auto}
+/* v659: transporte más pequeño en las filas de Ida y Vuelta. */
+.ev-drow.ev-trip-row{grid-template-columns:minmax(0,1fr) 22px auto}
+.ev-drow.ev-trip-row .ev-trip-mode .ev-transport-svg{width:22px;height:22px}
+/* v659: símbolo del evento en la ficha de la alarma. */
+.bd-alarm-name{display:flex;align-items:center;gap:8px}
+.ev-alarm-sym{display:inline-flex;flex:none}
+.ev-alarm-sym .ev-annual-marker{width:20px;height:20px}
+.ev-alarm-sym-bar{display:inline-block;flex:none;width:22px;height:9px;border:1px solid;border-radius:5px;box-sizing:border-box}
 
 /* Fuente: css/source/event-panels.css */
 /* ── EVENTS ── */
@@ -4326,6 +4336,9 @@ body:has(#personalNotesOv.open) .tasks-fab{visibility:hidden}
 /* v657: festivos y vacaciones sueltos (no puente) con el mismo rayado diagonal que el puente, en su color. */
 .ev-month-wrap .ev-cell.ev-day-festivo:not(.ev-puente){background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--festivo) 30%,transparent),color-mix(in srgb,var(--festivo) 30%,transparent) 3px,transparent 3px,transparent 8px),var(--surface)}
 .ev-month-wrap .ev-cell.ev-day-vacaciones:not(.ev-puente){background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--vacaciones) 38%,transparent),color-mix(in srgb,var(--vacaciones) 38%,transparent) 3px,transparent 3px,transparent 8px),var(--surface)}
+/* v659: rayado de festivos sueltos más rojo y con fondo rojizo entre rayas (como el puente). */
+.ev-month-wrap .ev-cell.ev-day-festivo:not(.ev-puente){background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--festivo) 48%,transparent),color-mix(in srgb,var(--festivo) 48%,transparent) 3px,transparent 3px,transparent 8px),color-mix(in srgb,var(--festivo) 16%,var(--surface))}
+.ev-month-wrap .ev-cell.ev-day-vacaciones:not(.ev-puente){background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--vacaciones) 45%,transparent),color-mix(in srgb,var(--vacaciones) 45%,transparent) 3px,transparent 3px,transparent 8px),color-mix(in srgb,var(--vacaciones) 15%,var(--surface))}
 
 /* Fuente: css/source/home-sharing.css */
 /* Cabecera de Home opaca, incluso sobre los botones oscuros de las semanas. */

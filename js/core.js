@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v658 — Bombilla con rayos al encender';
+var APP_VERSION = 'v659 — Alarma que vuelve a la ficha y Puentes con días';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){
