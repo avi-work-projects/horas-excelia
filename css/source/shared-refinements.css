@@ -1017,3 +1017,6 @@ body:has(#personalNotesOv.open) .tasks-fab{visibility:hidden}
 .boda-stat-link{font:inherit;cursor:pointer;color:inherit}
 #rutWkTimes[hidden]{display:none}
 #rutWkOv .ev-detail-sheet{height:min(720px,88dvh);max-height:88dvh;overflow-y:auto}
+/* v657: festivos y vacaciones sueltos (no puente) con el mismo rayado diagonal que el puente, en su color. */
+.ev-month-wrap .ev-cell.ev-day-festivo:not(.ev-puente){background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--festivo) 30%,transparent),color-mix(in srgb,var(--festivo) 30%,transparent) 3px,transparent 3px,transparent 8px),var(--surface)}
+.ev-month-wrap .ev-cell.ev-day-vacaciones:not(.ev-puente){background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--vacaciones) 38%,transparent),color-mix(in srgb,var(--vacaciones) 38%,transparent) 3px,transparent 3px,transparent 8px),var(--surface)}

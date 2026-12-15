@@ -160,6 +160,18 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   con otro al encajar (`.ev-cont-unout`, `.ev-month-arrive`). Si al encajar solo se ve el mes nuevo, el
   título ya lo nombra.
 
+## Revisión del 15/12/2026, segunda parte (v657)
+
+- Calendario 1 mes: festivos y vacaciones sueltos con rayado diagonal en su color, como el puente.
+- Ficha del evento: los iconos de las filas en el color de la categoría (planes naranja, gestiones verde,
+  rutinas `--rut-ink`, Wedding Moves vino, cumpleaños rosa; Otros y grandes en su color). El título de la
+  hoja nunca queda vacío: día pulsado en el carrusel; día o intervalo fuera de él (sustituye a v600).
+- Eventos grandes: Ida y Vuelta como filas de la ficha (hora, símbolo del transporte y quién conduce), en
+  lugar de «Horario» y de la tarjeta «Ida y vuelta».
+- «Recuperar esta Clase» con el formato de «Marcar como Hecha», en azul.
+- Atrás con acento solo en la cabecera de la ventana, no en las hojas que se abren encima.
+- «Total» de Eventos con el aspecto de Atrás; «Total» del Estudio como «Importar».
+
 ## Revisión del 15/12/2026 (v656)
 
 - Símbolos de color en `js/app-symbols.js` (estilo de los transportes: marco -10..10, contorno negro suave):

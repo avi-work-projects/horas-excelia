@@ -414,7 +414,14 @@ input[type="checkbox"]:disabled{opacity:.4;cursor:default}
 #estudioOverlay{--nav-accent:var(--study-accent)}
 .energy-window{--nav-accent:var(--hogar-accent)}
 #fiscalOverlay{--nav-accent:var(--c-purple)}
-:is(.full-overlay,.energy-window) :is(.sy-nav,.sy-back,.nav-btn,#energyAnalysisBack){color:var(--nav-accent,var(--text))!important;border-color:color-mix(in srgb,var(--nav-accent,var(--text)) 45%,var(--border))!important;background:color-mix(in srgb,var(--nav-accent,var(--text)) 9%,var(--surface))!important}
+/* v657: solo en la cabecera de la ventana; las hojas que se abren encima (fichas, formularios, alarmas) no. */
+:is(.full-overlay,.energy-window) :is(.sy-nav,.sy-back,.nav-btn,#energyAnalysisBack):not(:is(.ev-detail-overlay,.ev-form-overlay,.ev-alarm-overlay,.bd-alarm-overlay,.bd-form-overlay,.bd-detail-overlay,.bd-panel,[class*="-sheet"]) *){color:var(--nav-accent,var(--text))!important;border-color:color-mix(in srgb,var(--nav-accent,var(--text)) 45%,var(--border))!important;background:color-mix(in srgb,var(--nav-accent,var(--text)) 9%,var(--surface))!important}
+/* v657: «Total» de Eventos (Estadísticas y Todos) con el mismo aspecto que Atrás, en el acento de la ventana. */
+#eventsOverlay .ev-period-total{color:var(--nav-accent)!important;border-color:color-mix(in srgb,var(--nav-accent) 45%,var(--border))!important;background:color-mix(in srgb,var(--nav-accent) 9%,var(--surface))!important}
+#eventsOverlay .ev-period-total[aria-pressed="true"]{background:color-mix(in srgb,var(--nav-accent) 22%,var(--surface))!important;border-color:var(--nav-accent)!important}
+/* v657: «Total» del Estudio de gas y electricidad como «Importar» (acento de Gastos del Hogar). */
+.energy-window .energy-total-button:not(.ev-period-total){color:var(--hogar-accent)!important;border-color:var(--hogar-accent)!important;background:color-mix(in srgb,var(--hogar-accent) 8%,var(--surface))!important;font-weight:600}
+.energy-window .energy-total-button:not(.ev-period-total)[aria-pressed="true"]{background:color-mix(in srgb,var(--hogar-accent) 22%,var(--surface))!important}
 
 /* Fuente: css/source/economics.css */
 /* v648: Economía (Resumen Económico, Horas/Días, Gastos y Renta, Economía Personal) en pizarra,
@@ -1958,6 +1965,18 @@ svg.bell-icon.bell-on path:first-child{fill:#ffd21f;fill-opacity:1}
 .ev-bright-btn.on .bulb-icon{color:#2b2b2b;stroke-width:1.5}
 .ev-bright-btn.on .bulb-icon path:first-child{fill:#ffd21f}
 .ev-wk-multi-trans .ev-transport-svg{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em}
+/* v657: Recuperar esta Clase con el mismo formato que Marcar como Hecha, en azul. */
+.ev-btn.rut-recover-action{background:color-mix(in srgb,var(--upcoming-text) 10%,var(--surface));color:var(--upcoming-text);border:1px solid color-mix(in srgb,var(--upcoming-text) 40%,var(--border))}
+/* v657: tinta de rutinas (negro en claro, gris claro en oscuro). */
+:root{--rut-ink:#eceff5}
+[data-theme="light"],[data-theme="grey"]{--rut-ink:#1f2937}
+/* v657: el botón de la paleta, más pequeño. */
+.ev-detail-color-btn:has(.app-symbol){width:34px;height:30px;padding:0;display:grid;place-items:center}
+.ev-detail-color-btn .app-symbol{width:18px;height:18px}
+/* v657: quién conduce, en una línea bajo la hora. */
+.ev-drow.ev-trip-row .ev-trip-time{width:auto;min-width:56px}
+.ev-drow.ev-trip-row .ev-trip-time small{white-space:nowrap}
+.ev-drow.ev-trip-row{grid-template-columns:minmax(0,1fr) 30px auto}
 
 /* Fuente: css/source/event-panels.css */
 /* ── EVENTS ── */
@@ -4302,6 +4321,9 @@ body:has(#personalNotesOv.open) .tasks-fab{visibility:hidden}
 .boda-stat-link{font:inherit;cursor:pointer;color:inherit}
 #rutWkTimes[hidden]{display:none}
 #rutWkOv .ev-detail-sheet{height:min(720px,88dvh);max-height:88dvh;overflow-y:auto}
+/* v657: festivos y vacaciones sueltos (no puente) con el mismo rayado diagonal que el puente, en su color. */
+.ev-month-wrap .ev-cell.ev-day-festivo:not(.ev-puente){background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--festivo) 30%,transparent),color-mix(in srgb,var(--festivo) 30%,transparent) 3px,transparent 3px,transparent 8px),var(--surface)}
+.ev-month-wrap .ev-cell.ev-day-vacaciones:not(.ev-puente){background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--vacaciones) 38%,transparent),color-mix(in srgb,var(--vacaciones) 38%,transparent) 3px,transparent 3px,transparent 8px),var(--surface)}
 
 /* Fuente: css/source/home-sharing.css */
 /* Cabecera de Home opaca, incluso sobre los botones oscuros de las semanas. */

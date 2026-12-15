@@ -54,6 +54,24 @@ function renderEvDetailAlarm(ev,ds){
 }
 function evDetailDateText(ds){var d=new Date(ds+'T00:00:00');return d.getDate()+' '+MN_SHORT[d.getMonth()].toLowerCase()+' '+d.getFullYear();}
 function evDetailDayText(ds){var d=new Date(ds+'T00:00:00');return d.toLocaleDateString('es-ES',{weekday:'short'}).replace('.','')+' '+d.getDate()+' '+MN_SHORT[d.getMonth()].toLowerCase()+' '+d.getFullYear();}
+/* v657: filas de Ida y Vuelta dentro de la ficha principal. Con tramos, su hora y transporte; sin tramos,
+   la hora de inicio y de fin del evento. */
+function renderEvTripRows(ev,tone){
+  var tramos=evTramos(ev),ic=function(k){return lineIconHtml(k,'ev-drow-ic').replace('<svg ','<svg style="color:'+tone+'" ');};
+  if(!tramos.length){
+    var st=evStartTime(ev),en=typeof evEndTime==='function'?evEndTime(ev):null;if(!st&&!en)return '';
+    return '<div class="ev-drow"><span class="ev-drow-lbl">'+ic('trip-out')+'Ida</span><span class="ev-drow-val">'+(st||'—')+'</span></div>'
+      +'<div class="ev-drow"><span class="ev-drow-lbl">'+ic('trip-back')+'Vuelta</span><span class="ev-drow-val">'+(en||'—')+'</span></div>';
+  }
+  return tramos.map(function(tr){
+    var k=tr.t.modo,mode=k&&k!=='ninguno'?EV_TRANSPORTES.find(function(t){return t.k===k;}):null;
+    /* Sin fecha (ya está en Desde/Hasta) ni nombre del medio (lo dice el símbolo); solo quién conduce. */
+    var sub=k==='coche'&&tr.t.conductor?'conduce '+escHtml(tr.t.conductor):'';
+    return '<div class="ev-drow ev-trip-row"><span class="ev-drow-lbl">'+ic(tr.lbl==='Ida'?'trip-out':'trip-back')+tr.lbl+'</span>'
+      +'<span class="ev-trip-mode">'+evTransportIconHtml(mode,mode&&mode.l)+'</span>'
+      +'<span class="ev-drow-val ev-trip-time">'+(tr.t.time||'—')+(sub?'<small>'+sub+'</small>':'')+'</span></div>';
+  }).join('');
+}
 /* Ida y vuelta (v600): símbolo y hora en columnas fijas a la derecha; el día y quién conduce, bajo el trayecto. */
 function renderEvTripCard(ev){
   var tramos=evTramos(ev);if(!tramos.length)return '';
@@ -91,17 +109,14 @@ function renderEvDetail(ev,fromSummary,car,occurrenceDs){
   h+='<div class="ev-detail-toolbar">';
   h+='<button class="sy-back" id="evDClose">&#8592;</button>';
   var _multiDay=getEvKind(ev)==='grande'&&ev.end&&ev.end!==ev.start;
-  if(car&&_multiDay){
-    /* v600: un evento grande de varios días ya dice sus fechas en la ficha. */
-    h+='<div class="ev-detail-day-title"></div>';
-  } else if(car){
-    var _wn=['Dom','Lun','Mar','Mi\u00e9','Jue','Vie','S\u00e1b'];
-    var _cd=new Date(car.ds+'T00:00:00');
-    h+='<div class="ev-detail-day-title">'
-      +_wn[_cd.getDay()]+' '+car.ds.slice(8)+'/'+car.ds.slice(5,7)+'</div>';
-
+  /* v657: el título nunca queda vacío ni genérico (Ángel, 15/12/2026). En el carrusel, el día pulsado
+     (como en los puntuales); fuera de él, el día o el intervalo del evento. */
+  var _wn=['Dom','Lun','Mar','Mi\u00e9','Jue','Vie','S\u00e1b'];
+  var _dayTitle=function(ds){var d=new Date(ds+'T00:00:00');return _wn[d.getDay()]+' '+ds.slice(8)+'/'+ds.slice(5,7);};
+  if(car){
+    h+='<div class="ev-detail-day-title">'+_dayTitle(car.ds)+'</div>';
   } else {
-    h+='<div class="ev-detail-day-title">Evento</div>';
+    h+='<div class="ev-detail-day-title">'+(_multiDay?_dayTitle(ev.start)+' \u2013 '+_dayTitle(ev.end):_dayTitle(ev.start))+'</div>';
   }
   h+='<div class="ev-detail-tools">';
   if(car)h+='<div class="ev-car-count">'+(car.i+1)+' / '+car.n+'</div>';
@@ -131,7 +146,10 @@ function renderEvDetail(ev,fromSummary,car,occurrenceDs){
   if(_evType==='Viaje'||_evType==='Otros')h+='<button class="ev-detail-color-btn" id="evDColorBtn" aria-label="Cambiar color">'+appSymbolHtml('paleta','emo-sym')+'</button>';
   h+='</div>';
   /* v654: los iconos de las filas (día, horario…) toman el color del tipo de evento. */
-  var _drTone=getEvDisplayColor(ev);
+  /* v657: color de la CATEGORÍA: planes en naranja, gestiones en verde, rutinas en negro, Wedding Moves en
+     vino, cumpleaños en rosa; los demás (Otros, grandes) en su propio color. */
+  var _drTone=ev._rut?'var(--rut-ink)':isBirthday?'var(--birthday-tone)':_evType==='Ensayos boda'?'var(--wm-wine)'
+    :evIsPlan(_evType)?evTypeColor('puntual','Plan/Quedada'):evIsManagement(_evType)?evTypeColor('puntual','Rec. Gestiones'):getEvDisplayColor(ev);
   var _row=function(icon,lbl,val,sub){return '<div class="ev-drow"><span class="ev-drow-lbl">'+lineIconHtml(icon,'ev-drow-ic').replace('<svg ','<svg style="color:'+_drTone+'" ')+lbl+'</span><span class="ev-drow-val">'+val+(sub?'<small>'+sub+'</small>':'')+'</span></div>';};
   var managementCheck=evManagementCheckHtml(ev,(car&&car.ds)||EV_EDIT_DS);
   if(_multiDay){
@@ -140,7 +158,10 @@ function renderEvDetail(ev,fromSummary,car,occurrenceDs){
   } else h+=_row('calendar','Día',isBirthday?dateStr:evDetailDayText((car&&car.ds)||ev.start));
   /* En una clase de boda la hora sale abajo en su ficha, no aqui */
   var _dt=_evType==='Ensayos boda'?'':evTimeLabel(ev);
-  if(_dt)h+=_row('clock','Horario',_dt);
+  /* v657: en los eventos grandes, Ida y Vuelta (hora y transporte) en lugar de «Horario». */
+  var _trips=getEvKind(ev)==='grande'?renderEvTripRows(ev,_drTone):'';
+  if(_trips)h+=_trips;
+  else if(_dt)h+=_row('clock','Horario',_dt);
   if(ev.type==='Presentar Modelo'&&ev.taxModel)h+=_row('note','Modelo',escHtml(ev.taxModel));
   if(repeatStr&&!isBirthday)h+=_row('repeat','Repetición',repeatStr.replace(/^🔁\s*/,''));
   if(managementCheck)h+='<div class="ev-drow ev-drow-check">'+managementCheck+'</div>';
@@ -150,7 +171,6 @@ function renderEvDetail(ev,fromSummary,car,occurrenceDs){
   h+=_renderColorPicker(_ddc,false,false,'evDCp');
   h+='<button class="econ-calc-btn" id="evDColorApply" style="margin-top:8px;font-size:.78rem;padding:8px 0">Probar Color</button>';
   h+='</div>';
-  if(getEvKind(ev)==='grande')h+=renderEvTripCard(ev);
   h+=renderEvDetailAlarm(ev,(car&&car.ds)||occurrenceDs);
   /* En una rutina la nota repite la hora que ya sale arriba */
   if(ev.note&&!ev._rut&&!isBirthday)h+='<div class="ev-detail-note"><span class="ev-detail-label">Notas</span>'+escHtml(ev.note)+'</div>';
@@ -196,7 +216,7 @@ function renderEvDetail(ev,fromSummary,car,occurrenceDs){
        utiliza el borrado de una sola sesión, con confirmación y Deshacer. */
     h+='<div class="ev-routine-state-actions">';
     if((!ev._rutExtra||rutSessionByKey(ev._rut,ev._rutKey||ev.start).recoveryOf)&&(!rutFlexible(ev._rut)||ev._rutSkip))h+='<button class="ev-btn '+(ev._rutSkip?'rut-done-action':'rut-skip-action')+'" id="evDRutSes">'+(ev._rutSkip?'Marcar como Hecha':'Marcar como Cancelada')+'</button>';
-    if(ev._rutSkip&&(!ev._rutExtra||rutSessionByKey(ev._rut,ev._rutKey||ev.start).recoveryOf)&&!rutRecoveryFor(ev._rut,ev._rutKey||ev.start))h+='<button class="ev-btn" id="evDRutRecover">Recuperar Esta Clase</button>';
+    if(ev._rutSkip&&(!ev._rutExtra||rutSessionByKey(ev._rut,ev._rutKey||ev.start).recoveryOf)&&!rutRecoveryFor(ev._rut,ev._rutKey||ev.start))h+='<button class="ev-btn rut-recover-action" id="evDRutRecover">Recuperar esta Clase</button>';
     h+='</div>';
   }
   /* Misma fila de alarma que el resto de eventos (antes, un botón azul que se

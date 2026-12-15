@@ -49,4 +49,11 @@
 #estudioOverlay{--nav-accent:var(--study-accent)}
 .energy-window{--nav-accent:var(--hogar-accent)}
 #fiscalOverlay{--nav-accent:var(--c-purple)}
-:is(.full-overlay,.energy-window) :is(.sy-nav,.sy-back,.nav-btn,#energyAnalysisBack){color:var(--nav-accent,var(--text))!important;border-color:color-mix(in srgb,var(--nav-accent,var(--text)) 45%,var(--border))!important;background:color-mix(in srgb,var(--nav-accent,var(--text)) 9%,var(--surface))!important}
+/* v657: solo en la cabecera de la ventana; las hojas que se abren encima (fichas, formularios, alarmas) no. */
+:is(.full-overlay,.energy-window) :is(.sy-nav,.sy-back,.nav-btn,#energyAnalysisBack):not(:is(.ev-detail-overlay,.ev-form-overlay,.ev-alarm-overlay,.bd-alarm-overlay,.bd-form-overlay,.bd-detail-overlay,.bd-panel,[class*="-sheet"]) *){color:var(--nav-accent,var(--text))!important;border-color:color-mix(in srgb,var(--nav-accent,var(--text)) 45%,var(--border))!important;background:color-mix(in srgb,var(--nav-accent,var(--text)) 9%,var(--surface))!important}
+/* v657: «Total» de Eventos (Estadísticas y Todos) con el mismo aspecto que Atrás, en el acento de la ventana. */
+#eventsOverlay .ev-period-total{color:var(--nav-accent)!important;border-color:color-mix(in srgb,var(--nav-accent) 45%,var(--border))!important;background:color-mix(in srgb,var(--nav-accent) 9%,var(--surface))!important}
+#eventsOverlay .ev-period-total[aria-pressed="true"]{background:color-mix(in srgb,var(--nav-accent) 22%,var(--surface))!important;border-color:var(--nav-accent)!important}
+/* v657: «Total» del Estudio de gas y electricidad como «Importar» (acento de Gastos del Hogar). */
+.energy-window .energy-total-button:not(.ev-period-total){color:var(--hogar-accent)!important;border-color:var(--hogar-accent)!important;background:color-mix(in srgb,var(--hogar-accent) 8%,var(--surface))!important;font-weight:600}
+.energy-window .energy-total-button:not(.ev-period-total)[aria-pressed="true"]{background:color-mix(in srgb,var(--hogar-accent) 22%,var(--surface))!important}
