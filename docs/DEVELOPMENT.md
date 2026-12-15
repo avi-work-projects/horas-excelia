@@ -461,6 +461,36 @@ las pruebas. Windows sigue usando Edge; Linux local conserva el valor por defect
 si no se declara el canal. Referencias: [imagen oficial](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md)
 y [canales admitidos por Playwright](https://playwright.dev/docs/browsers#google-chrome--microsoft-edge).
 
+### Edge con perfil reservado (15/12/2026)
+
+Edge 159 comprueba, al arrancar con un perfil nuevo, si la contraseña de Windows
+está en blanco: intenta un inicio de sesión con contraseña vacía que Windows
+registra como fallido (evento 4625, `msedge.exe`, tipo 2, `0xc000006a`) y que
+cuenta para el bloqueo de la cuenta (10 intentos en 10 minutos). Playwright
+estrenaba un perfil temporal en cada arranque, así que cada worker sumaba un
+intento: el 14/12/2026 la batería completa (8 workers) y los scripts de captura
+bloquearon dos veces la cuenta de Ángel. Referencia: [incidencia de Edge](https://github.com/MicrosoftEdge/WebView2Feedback/issues/5794).
+
+Edge guarda el resultado en `Local State` (`password_manager.os_password_blank` y
+`os_password_last_changed`) y no repite la comprobación con ese perfil.
+`tools/browser/edge-profile.cjs` mantiene una reserva de perfiles en
+`%LOCALAPPDATA%\gestify-playwright\edge-profiles` (o `GESTIFY_EDGE_PROFILES`),
+compartida por todos los worktrees, con un candado por perfil para que dos Edge
+no abran el mismo. Un perfil nuevo hereda ese dato antes de abrirse; solo el
+primero de la reserva cuesta un intento, una única vez.
+
+- Las pruebas importan `test` y `expect` de `tools/browser/fixtures.cjs`, nunca de
+  `@playwright/test`. El navegador de cada worker sale de la reserva; cada prueba
+  sigue recibiendo un contexto nuevo (`browser.newContext()`) y el perfil no se
+  usa para navegar, así que el aislamiento es el mismo que con `chromium.launch()`.
+- Los scripts abren el navegador con `launchBrowser(chromium,{...})`; una prueba
+  que necesite un perfil real usa `launchProfileContext`, que borra antes los datos
+  del sitio. Vale también para scripts temporales de una sesión (`.vm/`).
+- `node tools/test-browser-launch.js` (parte de `npm test`) falla si una
+  herramienta lanza el navegador por su cuenta o si una spec importa
+  `@playwright/test`.
+- En CI (Chrome, Linux) todo funciona como antes: la reserva solo se usa con Edge.
+
 Desde v519, CI compila y ejecuta las pruebas rápidas una vez. Cuatro máquinas
 independientes reparten los archivos de navegador mediante `--shard=N/4`,
 con un trabajador por máquina: no comparten puertos ni bases de prueba.

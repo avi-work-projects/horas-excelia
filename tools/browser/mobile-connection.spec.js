@@ -1,4 +1,4 @@
-const {test,expect}=require('@playwright/test');
+const {test,expect}=require('./fixtures.cjs');
 const service='https://network-fixture.test.ts.net';
 const trigger='https://trigger.macrodroid.com/synthetic-test-device';
 async function setup(page,{configured=true,linked=true,paused=false}={}){

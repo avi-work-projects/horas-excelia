@@ -1,8 +1,9 @@
 // Diagnóstico de rutas durante el mantenimiento del catálogo, con el mismo perfil aislado.
+const {launchBrowser}=require('../browser/edge-profile.cjs');
 const fs=require('node:fs'),path=require('node:path');const {chromium}=require('@playwright/test');
 const {setup,perform}=require('./generate.cjs'),{startServer}=require('./serve.cjs'),{scenes,edges}=require('./catalog.cjs');
 (async()=>{
- const server=await startServer(),url='http://127.0.0.1:'+server.address().port;const browser=await chromium.launch({channel:'msedge',headless:true});
+ const server=await startServer(),url='http://127.0.0.1:'+server.address().port;const browser=await launchBrowser(chromium,{channel:'msedge',headless:true});
  const ids=process.argv[2]?.split(','),selected=scenes.filter(s=>!ids||ids.includes(s.id)),failures=[];let cursor=0;
  try{await Promise.all(Array.from({length:3},async()=>{while(cursor<selected.length){const s=selected[cursor++],r=await setup(browser,url);r.page.setDefaultTimeout(1300);try{
    for(const action of s.route)await perform(r.page,action);await r.page.locator(s.ready).first().waitFor({state:'visible',timeout:1500});

@@ -1,4 +1,4 @@
-const {test,expect}=require('@playwright/test');
+const {test,expect}=require('./fixtures.cjs');
 const {chooseTime}=require('./time-picker-helper');
 const {pickCategory}=require('./event-form-steps-helper');
 test.use({timezoneId:'Europe/Madrid'});

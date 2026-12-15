@@ -1,5 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm');
 const {execFileSync}=require('node:child_process');
+const {launchBrowser}=require('../browser/edge-profile.cjs');
 const {chromium,expect}=require('@playwright/test'),{startServer}=require('./serve.cjs');
 const root=path.resolve(__dirname,'../..'),out=path.join(root,'docs/visual-map/review');
 async function main(){
@@ -11,7 +12,7 @@ async function main(){
  for(const f of findings){for(const source of f.sources)if(!fs.existsSync(path.join(root,source)))throw Error('Fuente inexistente: '+source);for(const [file]of f.evidence)if(!fs.existsSync(path.resolve(out,file)))throw Error('Falta evidencia: '+file);}
  const server=await startServer(),url='http://127.0.0.1:'+server.address().port;let browser;
  try{
-  browser=await chromium.launch({channel:'msedge',headless:true});const page=await browser.newPage({viewport:{width:1280,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  browser=await launchBrowser(chromium,{channel:'msedge',headless:true});const page=await browser.newPage({viewport:{width:1280,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(url+'/docs/visual-map/review/index.html');await expect(page.locator('.finding')).toHaveCount(13);
   await page.locator('#priority').selectOption('P1');await expect(page.locator('.finding:visible')).toHaveCount(3);await page.locator('#priority').selectOption('');
   await page.locator('#search').fill('Elsa Pruebas');await expect(page.locator('.finding:visible')).toHaveCount(1);await page.locator('#search').fill('');

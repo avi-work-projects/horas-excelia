@@ -1,6 +1,7 @@
 const {exportFile}=require('./export-helper');
-const {test,expect}=require('@playwright/test');
+const {test,expect}=require('./fixtures.cjs');
 const {fullChannel}=require('./browser-channel.cjs');
+const {launchProfileContext}=require('./edge-profile.cjs');
 /* Fecha fija por defecto (cada prueba puede fijar otra): en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
 test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 // Usa el navegador completo para probar handles de carpetas reales al recargar,
@@ -59,7 +60,8 @@ test('sin compartir descarga; permiso revocado no pierde el archivo',async({page
 test('la carpeta se recuerda localmente y los nombres no se repiten',async({playwright},testInfo)=>{
  // La carpeta pertenece a un perfil de navegador: probar persistencia fuera del
  // contexto de incógnito de Playwright, con un perfil aislado y datos inventados.
- const context=await playwright.chromium.launchPersistentContext(testInfo.outputPath('profile'),{headless:true,channel:fullChannel,viewport:{width:400,height:880}});
+ // Con Edge, perfil reservado y datos del sitio borrados (ver edge-profile.cjs).
+ const context=await launchProfileContext(playwright.chromium,testInfo.outputPath('profile'),new URL(testInfo.project.use.baseURL).origin,{channel:fullChannel,viewport:{width:400,height:880}});
  const page=await context.newPage();
  try{
  await prepareExports(page);

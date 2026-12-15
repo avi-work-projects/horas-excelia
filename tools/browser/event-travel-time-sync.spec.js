@@ -1,4 +1,4 @@
-const {test,expect}=require('@playwright/test');
+const {test,expect}=require('./fixtures.cjs');
 const {toCategory,toDetails,pickKind,pickCategory}=require('./event-form-steps-helper');
 const {chooseTime}=require('./time-picker-helper');
 /* Fecha fija por defecto (cada prueba puede fijar otra): en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */

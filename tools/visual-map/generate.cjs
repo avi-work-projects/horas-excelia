@@ -1,6 +1,7 @@
 // Capturas documentales aisladas. Nunca abre el perfil del usuario ni publica la app.
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {execFileSync}=require('node:child_process');
+const {launchBrowser}=require('../browser/edge-profile.cjs');
 const {chromium,expect}=require('@playwright/test');
 const {setup,perform,settle,measure,VIEWPORT,DATE}=require('./capture.cjs');
 const {scenes,edges,sections}=require('./catalog.cjs');
@@ -81,7 +82,7 @@ async function main(){
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const url='http://127.0.0.1:'+server.address().port;
   let browser;
   try{
-    browser=await chromium.launch({channel:process.platform==='win32'?'msedge':undefined,headless:true});
+    browser=await launchBrowser(chromium,{channel:process.platform==='win32'?'msedge':undefined,headless:true});
     let cursor=0;const failures=[];
     await Promise.all(Array.from({length:3},async()=>{while(cursor<selected.length){const scene=selected[cursor++];
       const {context,page,errors}=await setup(browser,url);

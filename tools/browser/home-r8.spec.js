@@ -1,4 +1,4 @@
-const {test,expect}=require('@playwright/test');
+const {test,expect}=require('./fixtures.cjs');
 require('./vpn-confirmation-fixture.cjs').confirmedVpn(test,'https://home-r8.test.ts.net');
 const receiver=require('./kairo-receiver-fixture.cjs');
 /* Fecha fija por defecto (cada prueba puede fijar otra): en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */

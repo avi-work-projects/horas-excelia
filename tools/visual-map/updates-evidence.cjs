@@ -1,5 +1,6 @@
 // Comparativa v501/v502: imágenes históricas y perfiles aislados con el mismo fixture.
 const fs=require('node:fs'),path=require('node:path'),{execFileSync}=require('node:child_process');
+const {launchBrowser}=require('../browser/edge-profile.cjs');
 const {chromium,expect}=require('@playwright/test');
 const {startServer}=require('./serve.cjs'),{setup,perform}=require('./generate.cjs');
 const {scenes}=require('./catalog.cjs');
@@ -17,7 +18,7 @@ async function historical(){
  const scripts=['js/bodas-assign.js','js/bodas-config.js','js/rutinas.js','js/events-statistics.js'].map(p=>old(p).toString('utf8'));
  const css=old('css/styles.css').toString('utf8'),server=await startServer();let browser;
  try{
-  browser=await chromium.launch({channel:'msedge',headless:true});
+  browser=await launchBrowser(chromium,{channel:'msedge',headless:true});
   for(const [base,target,id]of [['wedding-stats','.boda-distribution','wedding-stats-packs'],['routine-stats','.rut-stat-card','routine-stats-detail'],['event-stats','.ev-stat-section','event-stats-breakdown']]){
    const {context,page,errors}=await setup(browser,'http://127.0.0.1:'+server.address().port);
    try{

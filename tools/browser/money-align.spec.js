@@ -1,4 +1,4 @@
-const {test,expect}=require('@playwright/test');
+const {test,expect}=require('./fixtures.cjs');
 /* v648: cifras redondas sin «,00», salvo en columnas o listas apiladas donde otra lleva céntimos. */
 test('céntimos: redondas sin ,00 y alineadas en columnas con decimales',async({page})=>{
   await page.addInitScript(()=>{localStorage.setItem('excelia-theme-v1','light');});

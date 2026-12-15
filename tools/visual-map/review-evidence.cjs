@@ -10,9 +10,10 @@ for(const [name,id]of Object.entries(scenes)){
 // Ampliación de la recuperación: desplazar el histórico hasta los días vinculados,
 // sin cambiar el estado que la app acaba de guardar.
 async function recoveryEvidence(){
+ const {launchBrowser}=require('../browser/edge-profile.cjs');
  const {chromium,expect}=require('@playwright/test');
  const {setup,perform,settle}=require('./generate.cjs'),{startServer}=require('./serve.cjs'),{scenes}=require('./catalog.cjs');
- const server=await startServer(),browser=await chromium.launch({channel:'msedge',headless:true});
+ const server=await startServer(),browser=await launchBrowser(chromium,{channel:'msedge',headless:true});
  let state;
  try{
   state=await setup(browser,'http://127.0.0.1:'+server.address().port);

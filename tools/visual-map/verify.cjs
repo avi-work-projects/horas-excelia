@@ -1,5 +1,6 @@
 // Verificación funcional del visor y exportación de dos láminas PNG para revisión.
 const fs=require('node:fs'),path=require('node:path');
+const {launchBrowser}=require('../browser/edge-profile.cjs');
 const {chromium,expect}=require('@playwright/test');
 const {startServer}=require('./serve.cjs');
 const {createTracker,exportFingerprint,digest}=require('./tracking.cjs');
@@ -32,7 +33,7 @@ async function main(){
   if(data.inventory.some(x=>x.status==='Pendiente de captura'))throw Error('Quedan entradas del inventario pendientes de captura');
   const server=await startServer(),url='http://127.0.0.1:'+server.address().port;let browser;
   try{
-    browser=await chromium.launch({channel:process.platform==='win32'?'msedge':undefined,headless:true});
+    browser=await launchBrowser(chromium,{channel:process.platform==='win32'?'msedge':undefined,headless:true});
     const page=await browser.newPage({viewport:{width:1500,height:1100}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.goto(url+'/docs/visual-map/index.html');await page.locator('#nodes img').first().waitFor();
     await expect(page.locator('.screen-node')).toHaveCount(generalIds.size);await expect(page.locator('#connections > g')).toHaveCount(edgesIn(generalIds));

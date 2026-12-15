@@ -1,4 +1,4 @@
-const {test,expect}=require('@playwright/test');
+const {test,expect}=require('./fixtures.cjs');
 require('./vpn-confirmation-fixture.cjs').confirmedVpn(test,'https://synthetic-kairo.test.ts.net');
 const receiverHtml=require('./kairo-receiver-fixture.cjs');
 const {verifyInvoiceExport}=require('../verify-invoice-export');

@@ -1,6 +1,6 @@
 const {exportFile}=require('./export-helper');
 const {chooseTime}=require('./time-picker-helper');
-const {test,expect}=require('@playwright/test');
+const {test,expect}=require('./fixtures.cjs');
 // Estas pruebas inspeccionan el archivo descargado; Compartir se valida en export-sharing.spec.js.
 /* Fecha fija por defecto (las pruebas que necesitan otra la cambian): en diciembre
    Recordatorios se abre solo para pedir el CSV del año siguiente y tapaba la pantalla. */

@@ -1,4 +1,4 @@
-const {test,expect}=require('@playwright/test');
+const {test,expect}=require('./fixtures.cjs');
 /* «Dentro de…» (v621): ruedas de duración 0–24 h y 0–59 min en el mismo panel de alarma.
    Zona horaria fija: CI corre en UTC y las horas esperadas son de Madrid. */
 test.use({timezoneId:'Europe/Madrid'});

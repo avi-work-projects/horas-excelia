@@ -1,11 +1,12 @@
 // Comparación aislada de v502/v503, con horas solo en los trayectos del fixture.
 const fs=require('node:fs'),path=require('node:path'),{execFileSync}=require('node:child_process');
+const {launchBrowser}=require('../browser/edge-profile.cjs');
 const {chromium,expect}=require('@playwright/test'),{startServer}=require('./serve.cjs');
 const {setup,perform,measure}=require('./capture.cjs'),{scenes,edges}=require('./catalog.cjs');
 const root=path.resolve(__dirname,'../..'),out=path.join(root,'docs/visual-map/review/evidence');
 async function main(){
  fs.mkdirSync(out,{recursive:true});const server=await startServer(),url='http://127.0.0.1:'+server.address().port;
- const browser=await chromium.launch({channel:process.platform==='win32'?'msedge':undefined,headless:true});
+ const browser=await launchBrowser(chromium,{channel:process.platform==='win32'?'msedge':undefined,headless:true});
  try{
   for(const side of ['before','after']){
    // Interceptar antes de cargar la app, conservando preparación y fixture idénticos.

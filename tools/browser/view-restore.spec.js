@@ -1,4 +1,4 @@
-const {test,expect}=require('@playwright/test');
+const {test,expect}=require('./fixtures.cjs');
 /* Al recargar se vuelve a la ventana y pestaña abiertas; en Inicio, Inicio. */
 test.beforeEach(async({page})=>{
   await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));

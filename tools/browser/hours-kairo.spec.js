@@ -1,4 +1,4 @@
-const {test,expect}=require('@playwright/test');
+const {test,expect}=require('./fixtures.cjs');
 require('./vpn-confirmation-fixture.cjs').confirmedVpn(test,'https://synthetic-hours.test.ts.net');
 async function syncFromHome(page){
   await page.getByRole('button',{name:'Sync Kairo',exact:true}).click();

@@ -1,4 +1,4 @@
-const {test,expect}=require('@playwright/test');
+const {test,expect}=require('./fixtures.cjs');
 const {setup,perform,measure}=require('../visual-map/capture.cjs');
 const {scenes,edges}=require('../visual-map/catalog.cjs');
 /* Fecha fija por defecto: en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */

@@ -1,4 +1,4 @@
-const {test,expect}=require('@playwright/test');
+const {test,expect}=require('./fixtures.cjs');
 test.use({timezoneId:'Europe/Madrid'});
 async function setup(page,state='scheduled'){
   await page.clock.install({time:new Date('2027-02-01T12:00:00+01:00')});

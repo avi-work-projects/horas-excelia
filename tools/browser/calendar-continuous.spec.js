@@ -1,4 +1,4 @@
-const {test,expect}=require('@playwright/test');
+const {test,expect}=require('./fixtures.cjs');
 /* El mes debe caber entero: con scroll propio, el navegador desplaza la vista a la vez que el gesto
    (limitación conocida, ver DEVELOPMENT.md). En CI las fuentes hacen las filas más altas. */
 test.use({viewport:{width:400,height:1000}});

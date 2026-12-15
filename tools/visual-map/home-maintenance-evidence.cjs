@@ -1,5 +1,6 @@
 // Representative Home states. Isolated profile, synthetic data and blocked mail.
 const fs=require('node:fs'),path=require('node:path');
+const {launchBrowser}=require('../browser/edge-profile.cjs');
 const {chromium}=require('@playwright/test');
 const {startServer}=require('./serve.cjs');
 const fixture=require('./fixture.cjs');
@@ -7,7 +8,7 @@ async function main(){
   const version=(process.argv.find(arg=>arg.startsWith('--version='))||'--version=v516').slice(10);
   if(!/^v\d+$/.test(version))throw Error('Versión no válida');
   const server=await startServer(0),origin='http://127.0.0.1:'+server.address().port;
-  const browser=await chromium.launch({channel:process.env.GESTIFY_BROWSER_CHANNEL||'msedge',headless:true});
+  const browser=await launchBrowser(chromium,{channel:process.env.GESTIFY_BROWSER_CHANNEL||'msedge',headless:true});
   const context=await browser.newContext({viewport:{width:400,height:1100},isMobile:true,hasTouch:true,timezoneId:'Europe/Madrid',locale:'es-ES',serviceWorkers:'block'});
   const data=fixture(),base='https://home-map.test.ts.net',out=path.resolve(__dirname,'../../docs/visual-map/review/evidence');
   data['excelia-horas-v3'].days={'2027-02-01':{type:'vacaciones'},'2027-02-02':{type:'festivo'},'2027-02-03':{type:'normal',hours:7},'2027-02-04':{type:'ausencia'}};

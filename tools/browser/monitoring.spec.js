@@ -1,4 +1,4 @@
-const {test,expect}=require('@playwright/test');
+const {test,expect}=require('./fixtures.cjs');
 /* Monitoring (v586): semana laborable elegida en el calendario, barra fina que
    late mientras avisa y panel propio, el primero, en Recordatorios. */
 test.use({timezoneId:'Europe/Madrid'});

@@ -1,4 +1,4 @@
-const {test,expect}=require('@playwright/test');
+const {test,expect}=require('./fixtures.cjs');
 const fs=require('node:fs');
 const {verifyInvoiceExport}=require('../verify-invoice-export');
 const {exportFile}=require('./export-helper');
