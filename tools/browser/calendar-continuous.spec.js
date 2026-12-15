@@ -20,6 +20,8 @@ async function startY(page){
     const b=document.querySelector('#eventsOverlay .sy-body');b.scrollTop=0;
     /* Esperar a que el scroll programático llegue al compositor antes del toque CDP (v639). */
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    /* v654: a veces la ventana aún está entrando y el mes queda fuera de la pantalla; esperar a que esté en su sitio. */
+    for(let i=0;i<60;i++){const wr=b.getBoundingClientRect();if(wr.top>=0&&wr.bottom<=innerHeight+1)break;await new Promise(r=>requestAnimationFrame(r));}
     const r=b.getBoundingClientRect(),w=b.querySelector('.ev-month-wrap').getBoundingClientRect(),h=b.querySelector('.ev-week-hdr').getBoundingClientRect();
     return Math.round((Math.max(r.top,w.top,h.bottom)+Math.min(r.bottom,w.bottom))/2);
   });
