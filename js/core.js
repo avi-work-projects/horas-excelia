@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v659 — Alarma que vuelve a la ficha y Puentes con días';
+var APP_VERSION = 'v660 — Sync Kairo con la fecha real de Outlook';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

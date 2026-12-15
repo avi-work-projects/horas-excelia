@@ -196,12 +196,21 @@ async function openHoursReview(targetWeek,intent){
     else showToast('Revisa las semanas antes de confirmar.','info');
   }catch(e){HOURS_STATUS={period:'',phase:'error',rows:[],checkedAt:0};paintHoursStatus();showToast(e.message,'error');}
 }
+/* v660: la fecha del botón es la de la última LECTURA de Outlook en Kairo (la de los estados que se
+   ven), no la del último toque: si Kairo no puede entrar en Outlook, devuelve estados guardados viejos. */
+function hoursOutlookReadAt(){
+  if(HOURS_CACHE.url!==hoursKairoUrl())return 0;
+  /* La lectura más reciente de cualquier mes revisado (Kairo revisa varios a la vez). */
+  var periods=HOURS_CACHE.periods||{},latest=0;
+  Object.keys(periods).forEach(function(k){var t=periods[k]&&periods[k].checkedAt;if(t>latest)latest=t;});
+  return latest||HOURS_CACHE.lastMailSync||0;
+}
 function paintHomeSyncDate(){
   var label=document.getElementById('homeSyncDate');if(!label)return;
-  var stamp=HOURS_CACHE.url===hoursKairoUrl()&&HOURS_CACHE.lastMailSync;
+  var stamp=hoursOutlookReadAt();
   label.classList.toggle('home-sync-error',HOME_SYNC_ERROR);
   label.innerHTML=HOME_SYNC_ERROR?'<em>error</em>':stamp?escHtml(homeInvoiceCheckedAt(stamp)):'';
-  label.title=stamp?'Última sincronización correcta con Kairo':'';
+  label.title=stamp?'Última lectura de Outlook en Kairo':'';
 }
 function paintHoursStatus(){
   var container=document.getElementById('weeksContainer');if(!container)return;
@@ -260,7 +269,14 @@ async function refreshHomeStates(){
   var results=await Promise.all([syncHoursStatus(true,period),syncHomeInvoiceStatus(true)]);
   if(url!==hoursKairoUrl())return 'La conexión con Kairo ha cambiado.';
   if(results[0]&&results[1]){
-    HOME_SYNC_ERROR=false;HOURS_CACHE.lastMailSync=Date.now();hoursCacheSave();paintHomeSyncDate();return HOME_SYNC_OK;
+    HOURS_CACHE.lastMailSync=Date.now();hoursCacheSave();
+    /* v660: si Kairo no puede entrar en Outlook, lo recibido son estados guardados: avisarlo. Lectura
+       de estado sin abrir el buzón (auth-status). */
+    var phase=null;try{phase=typeof hoursAuthPhase==='function'?await hoursAuthPhase(url,false):null;}catch(e){}
+    var blocked=['rejected','mfa','unknown','browser_unavailable'].indexOf(phase)>=0;
+    HOME_SYNC_ERROR=!!blocked;paintHomeSyncDate();
+    if(blocked){var at=hoursOutlookReadAt();return 'Kairo no puede leer Outlook ahora. '+HOURS_AUTH_MESSAGES[phase]+(at?' Los estados que ves son del '+homeInvoiceCheckedAt(at)+'.':'');}
+    return HOME_SYNC_OK;
   }
   var last=HOURS_CACHE.checks&&HOURS_CACHE.checks[period];
   HOME_SYNC_ERROR=!(last&&last.phase==='running');paintHomeSyncDate();
