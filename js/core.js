@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v657 — Pruebas con Edge sin bloquear la cuenta de Windows';
+var APP_VERSION = 'v658 — Bombilla con rayos al encender';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

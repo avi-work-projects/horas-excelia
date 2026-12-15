@@ -53,6 +53,9 @@ function trashIconHtml(cls){
 /* Bombilla de «Resaltar eventos pasados»: equivalente a la campana de las alarmas. Apagada = contorno en
    el color del texto; encendida = rellena de amarillo con borde negro suave (mismo criterio que bell-on). */
 function bulbIconHtml(on){
+  /* v658: diseño B (cristal redondo, casquillo con rosca y punta); encendida, además, rayos alrededor. */
   return '<svg class="bulb-icon'+(on?' bulb-on':'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-    +'<path d="M9 16.5c-1.8-1.3-3-3.3-3-5.7a6 6 0 0 1 12 0c0 2.4-1.2 4.4-3 5.7v1.5H9Z"/><path d="M9.5 20.2h5M10.3 22.4h3.4"/></svg>';
+    +'<path class="bulb-glass" d="M12 3.6a6.1 6.1 0 0 0-3.8 10.9c.7.6 1.1 1.3 1.1 2.1h5.4c0-.8.4-1.5 1.1-2.1A6.1 6.1 0 0 0 12 3.6Z"/>'
+    +'<path d="M9.3 16.6h5.4v2H9.3ZM9.9 18.6h4.2M11 20.8h2"/>'
+    +'<path class="bulb-ray" d="M12 .6v1.4M4.2 3.6l1 1M19.8 3.6l-1 1M1.4 9.8h1.4M21.2 9.8h1.4"/></svg>';
 }

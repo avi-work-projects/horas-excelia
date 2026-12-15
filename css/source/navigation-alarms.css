@@ -165,7 +165,9 @@ svg.bell-icon.bell-on path:first-child{fill:#ffd21f;fill-opacity:1}
 .ev-detail-color-btn .app-symbol{width:22px;height:22px}
 .ev-bright-btn .bulb-icon{width:20px;height:20px;display:block;color:var(--text-muted)}
 .ev-bright-btn.on .bulb-icon{color:#2b2b2b;stroke-width:1.5}
-.ev-bright-btn.on .bulb-icon path:first-child{fill:#ffd21f}
+.ev-bright-btn.on .bulb-icon .bulb-glass{fill:#ffd21f}
+.ev-bright-btn .bulb-icon .bulb-ray{display:none}
+.ev-bright-btn.on .bulb-icon .bulb-ray{display:inline;stroke:#e8a400}
 .ev-wk-multi-trans .ev-transport-svg{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em}
 /* v657: Recuperar esta Clase con el mismo formato que Marcar como Hecha, en azul. */
 .ev-btn.rut-recover-action{background:color-mix(in srgb,var(--upcoming-text) 10%,var(--surface));color:var(--upcoming-text);border:1px solid color-mix(in srgb,var(--upcoming-text) 40%,var(--border))}

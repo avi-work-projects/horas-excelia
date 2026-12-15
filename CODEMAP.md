@@ -16,7 +16,7 @@
 
 **Funciones:** saveAlarms:18 · addAlarm:24 · removeAlarm:31 · isAlarmPast:36 · nextAlarmTime:44 · requestMacroAlarm:50 · settled:54
 
-### js/app-symbols.js  _(59 líneas)_
+### js/app-symbols.js  _(62 líneas)_
 **Estado global:** APP_SYMBOL_STROKE:3 · APP_SYMBOLS:4
 
 **Funciones:** appSymbolHtml:43 · weddingRingsHtml:48 · trashIconHtml:50 · bulbIconHtml:55
@@ -765,7 +765,7 @@
 **Rangos por prefijo de clase:**
 .color-row:140-144 · .dp-actions:266-267 · .dp-counter:253-254 · .dp-day:261-265 · .dp-days:260-260 · .dp-grid:255-255 · .dp-handle:248-248 · .dp-hdr:249-249 · .dp-mhdr:258-259 · .dp-mname:257-257 · .dp-month:256-256 · .dp-overlay:243-247 · .dp-sheet:245-246 · .dp-title:250-250 · .dp-yearnav:251-252 · .ev-ann:297-343 · .ev-annual:28-366 · .ev-bar:456-457 · .ev-barsize:216-225 · .ev-category:117-136 · .ev-chip:352-352 · .ev-color:130-160 · .ev-cont:491-492 · .ev-culture:400-408 · .ev-dates:238-240 · .ev-detail:162-375 · .ev-edit:288-294 · .ev-filter:346-367 · .ev-hora:32-32 · .ev-io:295-295 · .ev-management:206-424 · .ev-monitoring:465-470 · .ev-month:474-494 · .ev-otros:214-214 · .ev-picker:422-422 · .ev-plan:371-428 · .ev-quad:285-285 · .ev-quick:430-444 · .ev-romantic:384-389 · .ev-sep:65-65 · .ev-shape:226-233 · .ev-tax:437-449 · .ev-title:460-460 · .ev-transport:49-49 · .ev-type:109-448 · .ev-up:17-30 · .ev-upcoming:15-64 · .ev-vd:341-341 · .ev-viaje:34-48 · .ev-wk:52-107 · .monitoring-week:471-471 · .sy-body:70-326 · .sy-pe:7-11 · .sy-puente:2-13 · .sy-year:476-476
 
-### css/source/navigation-alarms.css  _(182 líneas)_
+### css/source/navigation-alarms.css  _(184 líneas)_
 
 **Secciones:**
 
@@ -789,13 +789,13 @@
 - El interruptor encendido en el color de la hoja (dentro de Calendario lo pisaba la regla general de casillas).:144
 - Sin configurar en listas: campana tachada tenue.:151
 - v654: símbolos de color y de línea que sustituyen a emojis.:160
-- v657: Recuperar esta Clase con el mismo formato que Marcar como Hecha, en azul.:170
-- v657: tinta de rutinas (negro en claro, gris claro en oscuro).:172
-- v657: el botón de la paleta, más pequeño.:175
-- v657: quién conduce, en una línea bajo la hora.:178
+- v657: Recuperar esta Clase con el mismo formato que Marcar como Hecha, en azul.:172
+- v657: tinta de rutinas (negro en claro, gris claro en oscuro).:174
+- v657: el botón de la paleta, más pequeño.:177
+- v657: quién conduce, en una línea bajo la hora.:180
 
 **Rangos por prefijo de clase:**
-.app-symbol:161-161 · .bd-alarm:26-95 · .bd-detail:114-121 · .bda-body:66-66 · .bda-card:67-71 · .bda-edit:141-142 · .bda-foot:85-132 · .bda-head:64-130 · .bda-ic:77-77 · .bda-info:125-140 · .bda-lbl:74-131 · .bda-lbl2:78-79 · .bda-row:72-73 · .bda-seg:82-84 · .bda-vip:76-76 · .bday-hdr:6-6 · .bday-upcoming:24-24 · .bday-vip:23-23 · .ev-alarm:49-55 · .ev-bright:166-168 · .ev-btn:171-171 · .ev-detail:155-177 · .ev-drow:179-181 · .ev-hdr:7-7 · .ev-upcoming:29-158 · .ev-wk:169-169 · .line-icon:163-164 · .macro-section:98-99 · .macro-url:100-102 · .nav-bar:3-112 · .overlay-nav:2-4 · .pick-field:61-61 · .ring-sym:162-162 · .sy-puente:14-21 · .sy-tab:9-12
+.app-symbol:161-161 · .bd-alarm:26-95 · .bd-detail:114-121 · .bda-body:66-66 · .bda-card:67-71 · .bda-edit:141-142 · .bda-foot:85-132 · .bda-head:64-130 · .bda-ic:77-77 · .bda-info:125-140 · .bda-lbl:74-131 · .bda-lbl2:78-79 · .bda-row:72-73 · .bda-seg:82-84 · .bda-vip:76-76 · .bday-hdr:6-6 · .bday-upcoming:24-24 · .bday-vip:23-23 · .ev-alarm:49-55 · .ev-bright:166-170 · .ev-btn:173-173 · .ev-detail:155-179 · .ev-drow:181-183 · .ev-hdr:7-7 · .ev-upcoming:29-158 · .ev-wk:171-171 · .line-icon:163-164 · .macro-section:98-99 · .macro-url:100-102 · .nav-bar:3-112 · .overlay-nav:2-4 · .pick-field:61-61 · .ring-sym:162-162 · .sy-puente:14-21 · .sy-tab:9-12
 
 ### css/source/event-panels.css  _(518 líneas)_
 
