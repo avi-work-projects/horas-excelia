@@ -78,6 +78,25 @@ def read_state(root):
         return {'phase':'unknown','paused':True}
 
 
+INCIDENTS = {'mfa', 'rejected', 'unknown', 'browser_unavailable'}
+
+
+def log_incident(root, phase, where=''):
+    """Keep a short local trail for later diagnosis: time, phase and page path only."""
+    path = Path(root)/'auth-incidents.jsonl'
+    try:
+        lines = path.read_text(encoding='utf-8').splitlines()[-199:] if path.exists() else []
+        previous = json.loads(lines[-1]) if lines else {}
+        if previous.get('phase') == phase and previous.get('where') == where:
+            return
+        lines.append(json.dumps(dict(at=datetime.now(timezone.utc).isoformat(), phase=phase, where=where)))
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        with os.fdopen(fd, 'w', encoding='utf-8') as stream:
+            stream.write(chr(10).join(lines)+chr(10))
+    except (OSError, ValueError):
+        pass
+
+
 def write_state(root, phase, paused=False):
     root = Path(root)
     value = dict(phase=phase, paused=paused,
@@ -104,8 +123,17 @@ def account_tile(page, sender):
     return found[0] if len(found) == 1 else None
 
 
+PASSWORD_CHOICE = re.compile(r'^(Use my password|Usar mi contraseña)$', re.I)
+
+
 def password_choice(page):
-    choices = page.get_by_text(re.compile(r'^(Use my password|Usar mi contraseña)$', re.I))
+    # Microsoft's «Choose a way to sign in» (/common/resume, since 12/2026) wraps
+    # each option in a list item AND a button with the same text: prefer the
+    # button, which is what a person taps.
+    buttons = page.get_by_role('button', name=PASSWORD_CHOICE)
+    if buttons.count() == 1 and buttons.is_visible():
+        return buttons
+    choices = page.get_by_text(PASSWORD_CHOICE)
     return choices if choices.count() == 1 and choices.is_visible() else None
 
 
@@ -150,6 +178,19 @@ def cancel_browser_passkey(page, sender):
         return False
 
 
+EXPIRED_TEXT = re.compile(r'timed out|sign in again|se ha agotado|tiempo de espera|vuelve a iniciar sesi', re.I)
+
+
+def sign_in_expired(page):
+    for selector in ('#passwordError', '#usernameError'):
+        try:
+            if visible(page, selector) and EXPIRED_TEXT.search(page.locator(selector).first.inner_text(timeout=2000) or ''):
+                return True
+        except Exception:
+            pass
+    return False
+
+
 def screen(page, sender):
     if outlook_page(page.url):
         if mailbox_matches(page, sender):
@@ -162,6 +203,10 @@ def screen(page, sender):
     if any(visible(page, selector) for selector in MFA_SELECTORS):
         return 'mfa'
     if any(visible(page, selector) for selector in ('#passwordError', '#usernameError')):
+        # Microsoft shows its sign-in timeout in the same place as a wrong
+        # password. A timed-out form was never judged: start a fresh sign-in.
+        if sign_in_expired(page):
+            return 'expired'
         return 'rejected'
     # The same first-factor picker may appear before the password is offered.
     if url.path in ('/common/bridge/fido', '/common/fido/get') and visible(page, '#idBtn_Back'):
@@ -185,6 +230,16 @@ def screen(page, sender):
 def recover(page, sender, password, root, sleep=time.sleep, requested=False, dismiss_passkey=None):
     previous = read_state(root)
     phase = screen(page, sender)
+    if phase == 'expired' and (requested or not previous.get('paused')):
+        # The form expired before Microsoft judged the password: no failed
+        # attempt to protect. A pause it caused (recorded as 'rejected' before
+        # this distinction existed) is released by an explicit check.
+        if page.locator('[contenteditable=true]:visible').count():
+            return previous
+        write_state(root, 'reauthenticating', paused=True)
+        page.goto('https://outlook.office.com/mail/', wait_until='domcontentloaded', timeout=15000)
+        previous = {}
+        phase = screen(page, sender)
     loading = phase == 'checking' and outlook_page(page.url)
     waited = (datetime.now(timezone.utc)-datetime.fromisoformat(previous['checkedAt'])).total_seconds() if previous.get('checkedAt') else 0
     restart_loading = loading and (previous.get('phase') == 'waiting' or previous.get('phase') == 'checking' and waited >= 30)
@@ -225,8 +280,9 @@ def recover(page, sender, password, root, sleep=time.sleep, requested=False, dis
             return write_state(root, 'ready')
         if phase == 'passkey_choice' and 'password' in used:
             return write_state(root, 'mfa', paused=True)
-        if phase in ('mfa', 'rejected', 'unknown'):
-            return write_state(root, phase, paused=True)
+        if phase in ('mfa', 'rejected', 'unknown', 'expired'):
+            # A form expiring again right after a fresh start needs a look.
+            return write_state(root, 'unknown' if phase == 'expired' else phase, paused=True)
         # Some tenants send Back from a preferred passkey straight to the
         # account picker. Enter the configured username explicitly once there.
         if (phase == 'account' and {'account', 'passkey_choice'} <= used and 'username' not in used
@@ -306,11 +362,14 @@ def probe(config, password):
                     if not read_state(root).get('paused'):
                         write_state(root, 'unknown', paused=True)
                     return
-                recover(page, config['sender'], password, root, requested=bool(check), dismiss_passkey=cancel_browser_passkey)
+                state = recover(page, config['sender'], password, root, requested=bool(check), dismiss_passkey=cancel_browser_passkey)
+                if state.get('phase') in INCIDENTS:
+                    log_incident(root, state['phase'], urlsplit(page.url).path)
                 # Stopping Playwright disconnects CDP; never close the user's browser.
         except Exception:
             if not read_state(root).get('paused'):
                 write_state(root, 'browser_unavailable')
+                log_incident(root, 'browser_unavailable')
             # Exceptions may include field values. Never print them or a traceback.
         finally:
             if check and pending_check(root) == check:
@@ -331,13 +390,32 @@ def main():
     # SIGALRM terminates this service process, releasing its flock. systemd
     # cleans its driver and restarts it; the external Chromium stays open.
     import signal
-    while True:
+    def guarded():
         signal.alarm(55)
         try:
             probe(config, password)
         finally:
             signal.alarm(0)
-        time.sleep(15)
+    watch(Path(config['state_dir']), guarded)
+
+
+# Outlook is used on demand (monthly hours, invoice mail). Observing the
+# session every few minutes is enough to re-enter an expired login before it
+# is needed; «Comprobar acceso» in Gestify still gets an answer within seconds
+# because a pending request is read from a local file between observations.
+OBSERVE_EVERY = 300
+REQUEST_POLL = 5
+
+
+def watch(root, observe, clock=time.monotonic, sleep=time.sleep, rounds=None):
+    last = None
+    while rounds is None or rounds > 0:
+        if last is None or pending_check(root) or clock()-last >= OBSERVE_EVERY:
+            observe()
+            last = clock()
+        sleep(REQUEST_POLL)
+        if rounds is not None:
+            rounds -= 1
 
 
 if __name__ == '__main__':

@@ -119,3 +119,10 @@ Fuentes: [credenciales systemd](https://www.freedesktop.org/software/systemd/man
 [sesiones y MFA de Microsoft](https://learn.microsoft.com/en-us/entra/identity/authentication/concepts-azure-multi-factor-authentication-prompts-session-lifetime).
 
 En v536 el menú Sync Kairo separa el histórico de correos y facturas de la recuperación de acceso. En el primer factor de Excelia, la flecha Atrás de la página puede devolver al selector de cuenta. El recuperador cierra el selector nativo de claves de paso con Escape en el visor privado local de Kairo, tras verificar el origen, la cuenta y la pestaña visible. Solo introduce la contraseña cuando Microsoft ofrece el formulario para la cuenta configurada. Las peticiones de MFA y los rechazos de contraseña detienen la recuperación.
+
+## Inicio de sesión caducado y «Choose a way to sign in» (17/12/2026)
+Microsoft muestra «Sorry, your sign-in timed out» en el mismo sitio que una contraseña
+incorrecta. El robot lo distingue (`expired`): no es un rechazo y, ante una comprobación
+explícita, abre un inicio de sesión nuevo. En la pantalla «Choose a way to sign in»
+(`/common/resume`) la opción «Use my password» aparece dos veces (lista y botón); se pulsa
+el botón. El segundo factor (Authenticator) lo aprueba siempre Ángel.

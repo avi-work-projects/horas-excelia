@@ -21,8 +21,13 @@ class Locator:
     def count(self): return int(self.is_visible())
     def is_visible(self):
         if self.name == 'other_account': return self.page.phase == 'account'
+        if self.name == 'rejected': return self.page.phase in ('rejected','expired')
         return self.name == self.page.phase or self.name == 'next' and self.page.phase in ('username','password','stay_signed_in')
     def nth(self, _): return self
+    @property
+    def first(self): return self
+    def inner_text(self, **_):
+        return 'Sorry, your sign-in timed out. Please sign in again.' if self.page.phase == 'expired' else 'Your account or password is incorrect.'
     def fill(self, value): self.page.fills.append((self.name,value))
     def click(self, **_):
         self.page.clicks += 1
@@ -48,6 +53,8 @@ class Page:
         if _.pattern.startswith('^(Use my password'):
             return Locator(self,'password_choice')
         return Locator(self,'password' if getattr(self,'correct_account',True) else 'absent')
+    def get_by_role(self, role, name=None):
+        return Locator(self,'password_choice' if role=='button' and getattr(self,'choice_button',False) else 'absent')
     def goto(self,*_,**__):self.phase='username'
 
 
@@ -143,6 +150,36 @@ class AuthTests(unittest.TestCase):
             self.run_auth(page,root);self.assertEqual(page.clicks,2)
             page.phase='ready';self.assertEqual(self.run_auth(page,root)['phase'],'ready')
             self.assertFalse(read_state(root)['paused'])
+
+    def run_check(self, page, root):
+        with patch('outlook_auth.mailbox_matches', side_effect=lambda p,s:p.phase=='ready'):
+            return recover(page,SENDER,SECRET,root,sleep=lambda _:None,requested=True)
+
+    def test_timed_out_form_is_not_a_rejected_password_and_restarts_on_check(self):
+        # Microsoft shows «sign-in timed out» under the password field; a pause
+        # recorded as 'rejected' for it is released by an explicit check.
+        with tempfile.TemporaryDirectory() as root:
+            write_state(root,'rejected',paused=True)
+            page=Page('expired',['password','ready'])
+            self.assertEqual(self.run_check(page,root)['phase'],'ready')
+            self.assertEqual([v for k,v in page.fills if k=='password'],[SECRET])
+
+    def test_timed_out_form_waits_for_a_check_while_paused(self):
+        with tempfile.TemporaryDirectory() as root:
+            write_state(root,'rejected',paused=True)
+            page=Page('expired',['password','ready'])
+            self.assertEqual(self.run_auth(page,root)['phase'],'rejected')
+            self.assertEqual(page.fills,[])
+
+    def test_choose_a_way_to_sign_in_uses_the_password_button(self):
+        # The new chooser repeats «Use my password» in a list item and a button.
+        with tempfile.TemporaryDirectory() as root:
+            page=Page('password_choice',['password','ready']);page.choice_button=True
+            many=type('Many',(),{'count':lambda self:2,'is_visible':lambda self:True})()
+            original=page.get_by_text
+            page.get_by_text=lambda p:many if p.pattern.startswith('^(Use my password') else original(p)
+            self.assertEqual(self.run_auth(page,root)['phase'],'ready')
+            self.assertEqual([v for k,v in page.fills if k=='password'],[SECRET])
 
     def test_rejected_password_latches_one_attempt(self):
         with tempfile.TemporaryDirectory() as root:

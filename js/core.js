@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v660 — Sync Kairo con la fecha real de Outlook';
+var APP_VERSION = 'v661 — Kairo recupera el acceso a Outlook';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){
