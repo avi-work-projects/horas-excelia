@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v661 — Kairo recupera el acceso a Outlook';
+var APP_VERSION = 'v662 — Kairo cierra la ventana de huella de Microsoft';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

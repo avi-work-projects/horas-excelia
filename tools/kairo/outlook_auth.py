@@ -145,7 +145,9 @@ def cancel_browser_passkey(page, sender):
     if not any(account.nth(i).is_visible() for i in range(account.count())):
         return False
     retry = page.get_by_role('button', name=re.compile(r'^(Try again|Reintentar|Intentarlo de nuevo)$', re.I))
-    if retry.count() == 1 and retry.is_visible():
+    # While the native window is open Microsoft disables «Try again»:
+    # clicking it then only waits and fails. Escape closes the window instead.
+    if retry.count() == 1 and retry.is_visible() and retry.is_enabled():
         retry.click(timeout=3000)
     page.wait_for_timeout(650)
     if (screen(page, sender) != 'passkey_choice' or len(page.context.pages) != 1
