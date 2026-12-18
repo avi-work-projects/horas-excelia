@@ -34,7 +34,11 @@ def public_state(root):
             raise ValueError()
         if pending_check(root):
             return {'phase': 'checking', 'checkedAt': value.get('checkedAt')}
-        return {key: value.get(key) for key in ('phase', 'checkedAt')}
+        public = {key: value.get(key) for key in ('phase', 'checkedAt')}
+        # The Authenticator number is shown only while Microsoft waits for it.
+        if value['phase'] == 'mfa' and approval_pending(value):
+            public['code'] = value['code']
+        return public
     except FileNotFoundError:
         return {'phase': 'disabled', 'checkedAt': None}
     except (OSError, ValueError, KeyError, TypeError):
@@ -71,7 +75,7 @@ def read_state(root):
             raise ValueError()
         if value.get('checkedAt') is not None and not datetime.fromisoformat(value['checkedAt']).tzinfo:
             raise ValueError()
-        return {key:value.get(key) for key in ('phase','paused','checkedAt')}
+        return {key:value.get(key) for key in ('phase','paused','checkedAt','code','codeAt') if key in value}
     except FileNotFoundError:
         return {}
     except (OSError, ValueError, KeyError, TypeError):
@@ -97,10 +101,21 @@ def log_incident(root, phase, where=''):
         pass
 
 
-def write_state(root, phase, paused=False):
+APPROVAL_WINDOW = 180
+
+
+def approval_pending(value):
+    code, at = value.get('code'), value.get('codeAt')
+    return (isinstance(code, str) and code.isdigit() and len(code) <= 3
+            and isinstance(at, (int, float)) and 0 <= time.time()-at < APPROVAL_WINDOW)
+
+
+def write_state(root, phase, paused=False, code=None):
     root = Path(root)
     value = dict(phase=phase, paused=paused,
                  checkedAt=datetime.now(timezone.utc).isoformat())
+    if code:
+        value.update(code=code, codeAt=time.time())
     target = root/'auth-status.json'
     temporary = root/'auth-status.tmp'
     fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
@@ -229,9 +244,66 @@ def screen(page, sender):
     return 'checking'
 
 
+def settle(page, sender, sleep, seconds=12):
+    """After opening Outlook, wait until it shows the mailbox or a Microsoft form."""
+    phase = screen(page, sender)
+    for _ in range(seconds):
+        if phase != 'checking':
+            break
+        sleep(1)
+        phase = screen(page, sender)
+    return phase
+
+
+def approval_number(page):
+    number = page.locator('#idRichContext_DisplaySign')
+    if number.count() and number.first.is_visible():
+        text = (number.first.inner_text(timeout=2000) or '').strip()
+        return text if text.isdigit() and len(text) <= 3 else None
+    return None
+
+
+def ask_approval(page, root, sleep):
+    """Start one Authenticator request and publish its number. Ángel approves it."""
+    remember = page.locator('#idChkBx_SAOTCAS_TD')
+    option = page.locator('[data-value="PhoneAppNotification"]')
+    if option.count() == 1 and option.is_visible():
+        option.click(timeout=5000)
+    for _ in range(15):
+        code = approval_number(page)
+        if code:
+            # «Don't ask again», when the tenant offers it, keeps future checks silent.
+            if remember.count() == 1 and remember.is_visible() and not remember.is_checked():
+                remember.check(timeout=3000)
+            return write_state(root, 'mfa', paused=True, code=code)
+        sleep(1)
+    return write_state(root, 'mfa', paused=True)
+
+
+def follow_approval(page, sender, root, previous, sleep):
+    """While Microsoft waits for the number, only observe; accept «Stay signed in»."""
+    for _ in range(40):
+        phase = screen(page, sender)
+        if phase == 'ready':
+            return write_state(root, 'ready')
+        if phase == 'stay_signed_in':
+            page.locator('#idSIButton9').click(timeout=5000)
+        elif phase == 'checking':
+            pass
+        elif not approval_number(page):
+            # Denied, expired or another screen: a new check starts a new request.
+            return write_state(root, 'mfa', paused=True)
+        sleep(1)
+    return previous
+
+
 def recover(page, sender, password, root, sleep=time.sleep, requested=False, dismiss_passkey=None):
     previous = read_state(root)
+    if approval_pending(previous):
+        return follow_approval(page, sender, root, previous, sleep)
     phase = screen(page, sender)
+    if phase == 'mfa' and requested:
+        return ask_approval(page, root, sleep)
     if phase == 'expired' and (requested or not previous.get('paused')):
         # The form expired before Microsoft judged the password: no failed
         # attempt to protect. A pause it caused (recorded as 'rejected' before
@@ -241,7 +313,7 @@ def recover(page, sender, password, root, sleep=time.sleep, requested=False, dis
         write_state(root, 'reauthenticating', paused=True)
         page.goto('https://outlook.office.com/mail/', wait_until='domcontentloaded', timeout=15000)
         previous = {}
-        phase = screen(page, sender)
+        phase = settle(page, sender, sleep)
     loading = phase == 'checking' and outlook_page(page.url)
     waited = (datetime.now(timezone.utc)-datetime.fromisoformat(previous['checkedAt'])).total_seconds() if previous.get('checkedAt') else 0
     restart_loading = loading and (previous.get('phase') == 'waiting' or previous.get('phase') == 'checking' and waited >= 30)
@@ -252,7 +324,7 @@ def recover(page, sender, password, root, sleep=time.sleep, requested=False, dis
             return previous
         write_state(root, 'reauthenticating', paused=True)
         page.goto('https://outlook.office.com/mail/', wait_until='domcontentloaded', timeout=15000)
-        phase = screen(page, sender)
+        phase = settle(page, sender, sleep)
     if phase == 'ready':
         return write_state(root, 'ready')
     # Observing a manual successful login releases a pause. A restart alone does not.
@@ -262,7 +334,7 @@ def recover(page, sender, password, root, sleep=time.sleep, requested=False, dis
         # Only an explicit request can release an old unknown-screen pause, and
         # only after recognizing the current Microsoft form. MFA/rejection and
         # interrupted password attempts are never released by this button.
-        if requested and previous.get('phase') == 'unknown' and phase in RETRYABLE:
+        if requested and previous.get('phase') in ('unknown', 'mfa') and phase in RETRYABLE:
             previous = {}
         else:
             if previous.get('phase') == 'reauthenticating':
@@ -282,6 +354,8 @@ def recover(page, sender, password, root, sleep=time.sleep, requested=False, dis
             return write_state(root, 'ready')
         if phase == 'passkey_choice' and 'password' in used:
             return write_state(root, 'mfa', paused=True)
+        if phase == 'mfa' and requested:
+            return ask_approval(page, root, sleep)
         if phase in ('mfa', 'rejected', 'unknown', 'expired'):
             # A form expiring again right after a fresh start needs a look.
             return write_state(root, 'unknown' if phase == 'expired' else phase, paused=True)
@@ -412,7 +486,8 @@ REQUEST_POLL = 5
 def watch(root, observe, clock=time.monotonic, sleep=time.sleep, rounds=None):
     last = None
     while rounds is None or rounds > 0:
-        if last is None or pending_check(root) or clock()-last >= OBSERVE_EVERY:
+        if (last is None or pending_check(root) or clock()-last >= OBSERVE_EVERY
+                or approval_pending(read_state(root))):
             observe()
             last = clock()
         sleep(REQUEST_POLL)

@@ -300,6 +300,12 @@ function initHoursKairo(){
     result.textContent=kind==='error'?text.split(/(?<=\.)\s/)[0]:text;
     if(kind==='error'&&text)result.title=text;else result.removeAttribute('title');
   }
+  /* Número de Authenticator: línea visible con el número destacado. */
+  function syncApproval(code){
+    result.className='is-approval';result.removeAttribute('title');
+    result.textContent='';var strong=document.createElement('strong');strong.textContent=code;
+    result.append('Abre Microsoft Authenticator y escribe ',strong);
+  }
   function syncReset(){clearTimeout(stateTimer);check.removeAttribute('data-state');access.removeAttribute('data-state');syncLine('');}
   document.getElementById('homeSyncBtn').addEventListener('click',function(){
     if(!hoursRemoteConfigured()){openInvoiceSettings({connection:true});return;}
@@ -319,7 +325,7 @@ function initHoursKairo(){
     var message='',state='';
     try{
       if(!await ensureKairoConnection()){HOME_SYNC_ERROR=true;paintHomeSyncDate();return;}
-      message=await (action===access?requestHoursSyncAccess():refreshHomeStates());
+      message=await (action===access?requestHoursSyncAccess(function(code){syncApproval(code);}):refreshHomeStates());
       state=message===(action===access?HOURS_AUTH_MESSAGES.ready:HOME_SYNC_OK)?'ok':message===(action===access?HOURS_AUTH_PENDING:HOME_SYNC_RUNNING)?'pending':'error';
       if(!message)message=action===access?'No se pudo comprobar el acceso a Outlook.':'No se pudo sincronizar con Kairo.';
     }

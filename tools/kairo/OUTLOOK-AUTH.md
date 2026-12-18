@@ -126,3 +126,13 @@ incorrecta. El robot lo distingue (`expired`): no es un rechazo y, ante una comp
 explícita, abre un inicio de sesión nuevo. En la pantalla «Choose a way to sign in»
 (`/common/resume`) la opción «Use my password» aparece dos veces (lista y botón); se pulsa
 el botón. El segundo factor (Authenticator) lo aprueba siempre Ángel.
+
+## Aprobación en un toque desde Gestify (v663, 18/12/2026)
+Microsoft vuelve a pedir el segundo factor cada pocas horas en la cuenta de Excelia.
+Solo al pulsar «Comprobar acceso a Outlook» en Gestify, si Microsoft pide el segundo
+factor, el robot elige «Approve a request on my Microsoft Authenticator app», marca
+«No volver a preguntar» si la pantalla lo ofrece y publica el número
+(`code`, válido 3 minutos) en `auth-status`. Gestify lo enseña en Sync Kairo y espera
+la aprobación; el robot acepta «Stay signed in». Sin la pulsación nunca se envían
+notificaciones. Las contraseñas rechazadas siguen bloqueadas hasta cambiar el secreto.
+No se automatiza el segundo factor: lo aprueba siempre Ángel.

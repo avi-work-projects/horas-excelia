@@ -354,8 +354,10 @@
 ### js/home-weeks.js  _(58 líneas)_
 **Funciones:** homePeriodMode:2 · homeDueSoon:6 · homeMailState:11 · homeWeekCovered:15 · homeStatusWeeks:16 · homeWeekUnlocked:17 · homeSubmissionWeeks:18 · homePreviousMailMonth:24 · homeSubmissionWarnings:34 · homeWeekSchedule:42
 
-### js/hours-auth.js  _(42 líneas)_
-**Estado global:** HOURS_AUTH_RUN:2 · HOURS_AUTH_PENDING:3 · HOURS_AUTH_MESSAGES:4
+### js/hours-auth.js  _(49 líneas)_
+**Estado global:** HOURS_AUTH_RUN:2 · HOURS_AUTH_PENDING:5 · HOURS_AUTH_MESSAGES:6
+
+**Funciones:** hoursAuthApprovalText:4
 
 ### js/hours-cache.js  _(88 líneas)_
 **Estado global:** HOURS_CACHE_KEY:3 · HOURS_ATTEMPTS:4 · HOURS_CACHE:39
@@ -367,10 +369,10 @@
 
 **Funciones:** hoursJobsRead:4 · hoursJobsSave:8 · hoursAcceptSnapshot:9 · hoursAcceptJobResult:17 · hoursTrackJob:24
 
-### js/hours-kairo.js  _(324 líneas)_
-**Estado global:** HOURS_STATUS:3 · HOURS_REQUEST:4 · HOURS_HISTORY_BEFORE:6 · HOURS_BADGE_ICONS:40 · HOME_SYNC_OK:257
+### js/hours-kairo.js  _(346 líneas)_
+**Estado global:** HOURS_STATUS:3 · HOURS_REQUEST:4 · HOURS_HISTORY_BEFORE:6 · HOURS_BADGE_ICONS:40 · HOME_SYNC_OK:266
 
-**Funciones:** hoursHistorySent:7 · hoursKairoUrl:8 · hoursWeekDays:12 · hoursCivilTime:16 · hoursWeekState:21 · hoursRemoteConfigured:32 · hoursCovered:33 · hoursHasConfirmedMail:34 · hoursWeekBadge:35 · hoursBadgeKind:47 · hoursBadgeHtml:48 · hoursWeekDate:52 · hoursJobRunning:57 · renderHoursAccess:60 · hoursMailSubject:64 · hoursCalendarDays:65 · hoursMailRequest:71 · validateHoursResult:81 · rememberHoursReview:94 · hoursKairoExchange:105 · leave:109 · closed:110 · verifySource:111 · stopWatch:126 · finish:128 · receive:129 · hoursReviewSurface:144 · close:154 · invalidateHoursReview:159 · paintHomeSyncDate:199 · paintHoursStatus:206 · initHoursKairo:273 · closeSync:277 · syncLine:282 · syncReset:287 · resume:319
+**Funciones:** hoursHistorySent:7 · hoursKairoUrl:8 · hoursWeekDays:12 · hoursCivilTime:16 · hoursWeekState:21 · hoursRemoteConfigured:32 · hoursCovered:33 · hoursHasConfirmedMail:34 · hoursWeekBadge:35 · hoursBadgeKind:47 · hoursBadgeHtml:48 · hoursWeekDate:52 · hoursJobRunning:57 · renderHoursAccess:60 · hoursMailSubject:64 · hoursCalendarDays:65 · hoursMailRequest:71 · validateHoursResult:81 · rememberHoursReview:94 · hoursKairoExchange:105 · leave:109 · closed:110 · verifySource:111 · stopWatch:126 · finish:128 · receive:129 · hoursReviewSurface:144 · close:154 · invalidateHoursReview:159 · hoursOutlookReadAt:201 · paintHomeSyncDate:208 · paintHoursStatus:215 · initHoursKairo:289 · closeSync:293 · syncLine:298 · syncApproval:304 · syncReset:309 · resume:341
 
 ### js/household-summary.js  _(111 líneas)_
 **Funciones:** householdMortgagePayment:2 · householdMortgagePeriod:5 · householdValue:18 · householdLoanPayments:19 · renderLoanPayments:29 · householdMortgageCard:38 · date:39 · householdUtilityPrices:54 · householdUtilityCard:86 · householdMortgageAnalysisButton:98 · renderHouseholdSummary:99
@@ -1102,15 +1104,15 @@
 **Rangos por prefijo de clase:**
 .home-alarm:50-54 · .home-birthday:64-79 · .home-monitoring:118-125 · .home-pending:21-97 · .home-popup:5-104 · .home-reminder:14-117 · .home-task:95-95 · .home-tasks:84-87 · .home-warn:101-111
 
-### css/source/invoices.css  _(143 líneas)_
+### css/source/invoices.css  _(145 líneas)_
 
 **Secciones:**
 
 - The two agenda links share their label, width and button style.:1
-- Revisar jornadas y cálculo antes de las acciones; caben juntos en móvil.:97
+- Revisar jornadas y cálculo antes de las acciones; caben juntos en móvil.:99
 
 **Rangos por prefijo de clase:**
-.dispatch-icon:142-142 · .home-invoice:6-9 · .home-schedule:8-8 · .home-sync:11-39 · .hours-control:3-40 · .hours-export:84-95 · .invoice-action:109-109 · .invoice-actions:55-55 · .invoice-body:44-44 · .invoice-calculation:111-123 · .invoice-card:46-48 · .invoice-config:53-128 · .invoice-confirm:60-60 · .invoice-day:59-59 · .invoice-days:132-138 · .invoice-document:68-68 · .invoice-equals:118-118 · .invoice-error:61-61 · .invoice-eye:80-81 · .invoice-field:50-50 · .invoice-fields:49-71 · .invoice-filename:62-62 · .invoice-kairo:102-141 · .invoice-line:114-117 · .invoice-mail:124-124 · .invoice-money:119-119 · .invoice-month:45-129 · .invoice-note:51-51 · .invoice-send:99-101 · .invoice-sheet:42-108 · .invoice-status:52-52 · .invoice-summary:78-79 · .invoice-tool:125-127 · .invoice-totals:54-131
+.dispatch-icon:144-144 · .home-invoice:6-9 · .home-schedule:8-8 · .home-sync:11-41 · .hours-control:3-42 · .hours-export:86-97 · .invoice-action:111-111 · .invoice-actions:57-57 · .invoice-body:46-46 · .invoice-calculation:113-125 · .invoice-card:48-50 · .invoice-config:55-130 · .invoice-confirm:62-62 · .invoice-day:61-61 · .invoice-days:134-140 · .invoice-document:70-70 · .invoice-equals:120-120 · .invoice-error:63-63 · .invoice-eye:82-83 · .invoice-field:52-52 · .invoice-fields:51-73 · .invoice-filename:64-64 · .invoice-kairo:104-143 · .invoice-line:116-119 · .invoice-mail:126-126 · .invoice-money:121-121 · .invoice-month:47-131 · .invoice-note:53-53 · .invoice-send:101-103 · .invoice-sheet:44-110 · .invoice-status:54-54 · .invoice-summary:80-81 · .invoice-tool:127-129 · .invoice-totals:56-133
 
 ### css/source/home-status.css  _(91 líneas)_
 

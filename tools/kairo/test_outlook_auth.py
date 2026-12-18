@@ -22,11 +22,16 @@ class Locator:
     def is_visible(self):
         if self.name == 'other_account': return self.page.phase == 'account'
         if self.name == 'rejected': return self.page.phase in ('rejected','expired')
+        if self.name == 'number': return bool(getattr(self.page,'number',None))
+        if self.name == 'remember': return self.page.phase == 'mfa'
         return self.name == self.page.phase or self.name == 'next' and self.page.phase in ('username','password','stay_signed_in')
     def nth(self, _): return self
     @property
     def first(self): return self
+    def is_checked(self): return getattr(self.page,'remembered',False)
+    def check(self, **_): self.page.remembered = True
     def inner_text(self, **_):
+        if self.name == 'number': return self.page.number
         return 'Sorry, your sign-in timed out. Please sign in again.' if self.page.phase == 'expired' else 'Your account or password is incorrect.'
     def fill(self, value): self.page.fills.append((self.name,value))
     def click(self, **_):
@@ -47,7 +52,8 @@ class Page:
                 '#i0116:not([aria-hidden="true"])':'username','#i0118:not([aria-hidden="true"])':'password',
                 '#idDiv_SAOTCAS_Title':'mfa','#passwordError':'rejected',
                 '#KmsiDescription':'stay_signed_in','#tilesHolder [data-test-id]':'account',
-                '#idBtn_Back':'passkey_choice'}.get(selector,'absent')
+                '#idBtn_Back':'passkey_choice','#idRichContext_DisplaySign':'number',
+                '#idChkBx_SAOTCAS_TD':'remember'}.get(selector,'absent')
         return Locator(self,name)
     def get_by_text(self, _):
         if _.pattern.startswith('^(Use my password'):
@@ -123,8 +129,37 @@ class AuthTests(unittest.TestCase):
             self.assertEqual(self.run_auth(page,root)['phase'],'ready')
             self.assertEqual(page.clicks,1)
 
-    def test_explicit_check_never_retries_mfa_rejection_or_unknown_host(self):
-        for phase in ('mfa','rejected','unknown'):
+    def test_explicit_check_retries_after_mfa_only_on_request(self):
+        with tempfile.TemporaryDirectory() as root:
+            write_state(root,'mfa',paused=True)
+            page=Page('password',['ready'])
+            self.run_auth(page,root)
+            self.assertEqual(page.fills,[])
+            self.assertEqual(self.run_check(page,root)['phase'],'ready')
+            self.assertEqual([v for k,v in page.fills if k=='password'],[SECRET])
+
+    def test_explicit_check_publishes_the_authenticator_number_until_approved(self):
+        with tempfile.TemporaryDirectory() as root:
+            page=Page('mfa');page.number='85'
+            self.assertEqual(self.run_auth(page,root)['phase'],'mfa')
+            self.assertNotIn('code',public_state(root))
+            self.assertEqual(self.run_check(page,root)['code'],'85')
+            self.assertEqual(public_state(root)['code'],'85')
+            self.assertTrue(page.remembered)
+            page.phase,page.number='ready',None
+            self.assertEqual(self.run_auth(page,root)['phase'],'ready')
+            self.assertNotIn('code',public_state(root))
+
+    def test_denied_request_clears_the_number(self):
+        with tempfile.TemporaryDirectory() as root:
+            page=Page('mfa');page.number='42'
+            self.run_check(page,root)
+            page.number=None
+            state=self.run_auth(page,root)
+            self.assertEqual((state['phase'],'code' in public_state(root)),('mfa',False))
+
+    def test_explicit_check_never_retries_rejection_or_unknown_host(self):
+        for phase in ('rejected','unknown'):
             with tempfile.TemporaryDirectory() as root:
                 write_state(root,phase,paused=True)
                 page=Page('password',['ready'],host='other.invalid' if phase=='unknown' else 'login.microsoftonline.com')

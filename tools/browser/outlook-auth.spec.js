@@ -26,7 +26,7 @@ test('MFA se avisa sin consultar el buzón y se retira tras recuperar acceso',as
   expect(Math.abs(title.x+title.width/2-dlg.x-dlg.width/2)).toBeLessThan(2);expect(x.x).toBeGreaterThan(title.x+title.width);expect(Math.abs(x.y+x.height/2-title.y-title.height/2)).toBeLessThan(3);expect(title.height).toBeLessThan(40);
   const access=page.getByRole('button',{name:'Comprobar Acceso a Outlook'}),result=page.locator('#homeSyncResult');
   // Error: una línea en rojo y el botón sin estado.
-  await access.click();await expect(result).toContainText('Microsoft pide MFA');await expect(result).toHaveClass('is-error');await expect(result).toBeVisible();expect(await result.evaluate(el=>el.getClientRects().length===1&&el.getBoundingClientRect().height<30)).toBe(true);await expect(access).not.toHaveAttribute('data-state');expect(reads).toBe(1);
+  await access.click();await expect(result).toContainText('Microsoft pide confirmar en Authenticator');await expect(result).toHaveClass('is-error');await expect(result).toBeVisible();expect(await result.evaluate(el=>el.getClientRects().length===1&&el.getBoundingClientRect().height<30)).toBe(true);await expect(access).not.toHaveAttribute('data-state');expect(reads).toBe(1);
   // Éxito: el botón acaba con ✓ y no queda texto visible (solo para lectores de pantalla).
   phase='ready';await access.click();await expect(access).toHaveAttribute('data-state','ok');await expect(result).toContainText('Acceso a Outlook confirmado');await expect(result).toHaveClass('is-quiet');
   expect(await result.evaluate(el=>el.getBoundingClientRect().height)).toBeLessThanOrEqual(1);
@@ -78,4 +78,26 @@ test('la comprobación explícita solicita recuperación y espera a que termine 
   await expect(page.locator('[data-hours-auth]')).toBeDisabled();
   await expect(page.locator('#homeSyncResult')).toContainText('Acceso a Outlook confirmado');
   await expect(page.locator('.hours-auth-alert')).toHaveCount(0);expect(posts).toBe(1);
+});
+test('v663: Comprobar acceso enseña el número de Authenticator y espera la aprobación',async({page,context},info)=>{
+  await page.setViewportSize({width:393,height:840});
+  await page.addInitScript(()=>{localStorage.setItem('excelia-theme-v1','light');sessionStorage.setItem('excelia-popup-dismissed','1');localStorage.setItem('excelia-invoices-v1',JSON.stringify({config:{kairoUrl:'https://auth-review.test.ts.net/facturas/'},months:{}}));});
+  let reads=0;
+  await context.route(base+'**',async route=>{
+    const url=new URL(route.request().url());let data;
+    if(url.pathname==='/horas/auth-check')data={phase:'checking'};
+    else if(url.pathname==='/horas/auth-status'){reads++;data=reads<3?{phase:'mfa',code:'85'}:{phase:'ready'};}
+    else if(url.pathname==='/horas/status')data={phase:'done',result:{periods:[]}};
+    else if(url.pathname.endsWith('gestify-status'))data={period:url.searchParams.get('period'),state:'none'};
+    else return route.abort();
+    return route.fulfill({json:data,headers:{'Access-Control-Allow-Origin':'http://127.0.0.1:8765'}});
+  });
+  await context.route('**/horas/reachable',r=>r.fulfill({json:{service:'kairo-hours'},headers:{'Access-Control-Allow-Origin':'*'}}));
+  await page.goto('/');
+  await page.locator('#homeSyncBtn').click();
+  const access=page.getByRole('button',{name:'Comprobar Acceso a Outlook'}),result=page.locator('#homeSyncResult');
+  await access.click();
+  await expect(result).toHaveClass('is-approval');await expect(result.locator('strong')).toHaveText('85');await expect(result).toBeVisible();
+  await page.locator('#homeSyncDialog').screenshot({path:info.outputPath('numero-authenticator.png'),animations:'disabled'});
+  await expect(access).toHaveAttribute('data-state','ok',{timeout:15000});await expect(result).toContainText('Acceso a Outlook confirmado');
 });

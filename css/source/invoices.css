@@ -36,6 +36,8 @@
 @media (prefers-reduced-motion:reduce){.home-sync-dialog .home-sync-options button[aria-busy="true"]::after{animation-duration:1.6s}}
 .home-sync-dialog #homeSyncResult{font-size:.74rem;line-height:1.45;margin-bottom:0}
 .home-sync-dialog #homeSyncResult.is-error{color:var(--c-red);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home-sync-dialog #homeSyncResult.is-approval{color:var(--text);font-weight:600}
+.home-sync-dialog #homeSyncResult.is-approval strong{display:inline-block;margin-left:4px;padding:0 8px;border-radius:8px;background:var(--sync-tone);color:#fff;font-size:1.05rem;letter-spacing:.04em}
 .home-sync-dialog #homeSyncResult.is-quiet{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .hours-control .default-hours-panel{flex-basis:100%}
 #csvExportBtn[hidden],#pdfExportBtn[hidden]{display:none!important}
