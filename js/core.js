@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v666 — Retransmisión, planes nuevos y desglose del mes';
+var APP_VERSION = 'v667 — Toasts nuevos y alarma semanal de rutinas';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){
@@ -442,6 +442,11 @@ function getWD(wkey){
 /* todoPulsable: el aviso entero responde al toque, no solo su boton. Es una
    opcion y no lo de siempre porque en un "Deshacer" un roce accidental
    desharia lo que se acaba de hacer; en un "Actualizar" no se pierde nada. */
+function _toastDuration(msg,undo){return undo?6000:Math.min(4500,Math.max(1800,1200+String(msg).length*35));}
+function _toastIcon(type){
+  var path={success:'m6 12.5 4 4 8-9',error:'M12 6v7M12 17.5v.1',info:'M12 11v6M12 7v.1'}[type];
+  return path?'<span class="toast-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="'+path+'"/></svg></span>':'';
+}
 function _toastReset(t){
   clearTimeout(t._timer);clearTimeout(t._swipeReadyTimer);clearTimeout(t._exitTimer);
   if(t._tap){t.removeEventListener('click',t._tap);t._tap=null;}
@@ -451,7 +456,7 @@ function _toastReset(t){
   t.className='toast';
 }
 /* Un arrastre aparta el aviso, nunca ejecuta su acción. Los listeners viven
-   una sola vez; cada aviso reinicia su segundo de protección y su gesto. */
+   una sola vez; cada aviso reinicia su gesto. Desde v667 se puede apartar desde el primer momento. */
 function _toastBindSwipe(t){
   if(t._swipeAdded)return;
   t._swipeAdded=true;
@@ -459,9 +464,9 @@ function _toastBindSwipe(t){
     if(t._ignoreClick&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();}
   },true);
   t.addEventListener('pointerdown',function(e){
-    if(!e.isPrimary||e.button!==0||!t.classList.contains('show')||!t.classList.contains('has-undo'))return;
+    if(!e.isPrimary||e.button!==0||!t.classList.contains('show'))return;
     t._ignoreClick=false;
-    t._gesture={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,axis:null,ready:t.classList.contains('swipe-ready')};
+    t._gesture={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,axis:null,ready:true};
   });
   t.addEventListener('pointermove',function(e){
     var g=t._gesture;if(!g||g.id!==e.pointerId)return;
@@ -499,8 +504,12 @@ function showToast(msg,type,undoFn,btnTxt,todoPulsable){
   if(STORAGE_ERROR){msg=STORAGE_ERROR;type='error';undoFn=null;STORAGE_ERROR=null;}
   var t=document.getElementById('toast');
   _toastReset(t);_toastBindSwipe(t);
+  /* v667 (opción B): símbolo del tipo, texto a la izquierda y barra con el tiempo que queda.
+     Duran según el texto (1,8–4,5 s; 6 s con Deshacer) y un toque o un deslizamiento los cierra. */
+  var wait=_toastDuration(msg,!!undoFn);
+  t.innerHTML=_toastIcon(type)+'<span class="toast-msg">'+escHtml(msg)+'</span>'+(undoFn?'<button class="toast-undo-btn" id="toastUndoBtn">'+(btnTxt||'Deshacer')+'</button>':'')+'<span class="toast-bar" aria-hidden="true" style="animation-duration:'+wait+'ms"></span>';
+  if(!todoPulsable){t._tap=function(e){if(!e.target.closest('.toast-undo-btn'))_toastReset(t);};t.addEventListener('click',t._tap);}
   if(undoFn){
-    t.innerHTML=escHtml(msg)+'<button class="toast-undo-btn" id="toastUndoBtn">'+(btnTxt||'Deshacer')+'</button>';
     t.className='toast show has-undo'+(type?' '+type:'')+(todoPulsable?' pulsable':'');
     document.getElementById('toastUndoBtn').addEventListener('click',function(){
       _toastReset(t);undoFn();
@@ -512,13 +521,10 @@ function showToast(msg,type,undoFn,btnTxt,todoPulsable){
       };
       t.addEventListener('click',t._tap);
     }
-    t._swipeReadyTimer=setTimeout(function(){t.classList.add('swipe-ready');},1000);
-    t._timer=setTimeout(function(){_toastReset(t);},8000);
   } else {
-    t.textContent=msg;
     t.className='toast show'+(type?' '+type:'');
-    t._timer=setTimeout(function(){_toastReset(t);},3500);
   }
+  t._timer=setTimeout(function(){_toastReset(t);},wait);
 }
 
 // ── Envío de email ───────────────────────────────────────────

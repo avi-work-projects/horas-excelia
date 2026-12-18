@@ -447,8 +447,11 @@ function openEvDetail(ev,container,car,occurrenceDs){
 function closeEvDetail(){cerrarPanel('evDWrap','evDetailOv');}
 
 /* ── Panel de alarma para eventos próximos ── */
+/* v667: una sesión fija de rutina tiene alarma semanal (v603): el panel lo dice en la marca, la hora y el botón. */
+function evAlarmWeekday(ev,date){return evAlarmRepeatKey(ev.id)?date.toLocaleDateString('es-ES',{weekday:'long'}):'';}
+function evAlarmWeekdayPlural(day){return /s$/.test(day)?day:day+'s';}
 function renderEvAlarmPanel(ev,firstDate){
-  var isSet=isEvAlarmSet(ev.id);
+  var isSet=isEvAlarmSet(ev.id),weekday=evAlarmWeekday(ev,firstDate);
   var fd2=function(d){return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');};
   var today=new Date();today.setHours(0,0,0,0);
   var diff=Math.round((firstDate-today)/86400000);
@@ -484,7 +487,7 @@ function renderEvAlarmPanel(ev,firstDate){
       +'<span class="ev-alarm-info-f">&#8250;</span></button>';
   h+='</div>';
   // Permanent 3-zone alarm marker
-  h+='<section class="bda-ficha"><label class="bda-row" for="evAlarmMark"><span class="bda-lbl"><span class="bd-alarm-marker-bell">'+bellIconHtml(isSet?'on':'off')+'</span> Marcar como Configurada</span>';
+  h+='<section class="bda-ficha"><label class="bda-row" for="evAlarmMark"><span class="bda-lbl"><span class="bd-alarm-marker-bell">'+bellIconHtml(isSet?'on':'off')+'</span> '+(weekday?'<span class="bda-lbl2"><span>Marcar como Configurada</span><small>Todos los '+evAlarmWeekdayPlural(weekday)+'</small></span>':'Marcar como Configurada')+'</span>';
   h+='<input type="checkbox" role="switch" class="boda-switch" id="evAlarmMark"'+(isSet?' checked':'')+'></label></section>';
   /* Atajos "1 h antes" / "30 min antes". Sirven para cualquier evento con
      hora: clases de boda, puntuales con hora de inicio y, en los eventos
@@ -509,12 +512,12 @@ function renderEvAlarmPanel(ev,firstDate){
   });
   h+='<section class="bda-ficha"><div class="bda-row ev-alarm-time">';
   var _monLeft=typeof isMonitoring==='function'&&isMonitoring(ev)?monitoringDays(ev).filter(function(day){return day>=evIsoDate(firstDate);}).length:0;
-  h+='<span class="bda-lbl">'+lineIconHtml('calendar','bda-ic')+'<span class="bda-lbl2"><span>Hora de la alarma</span><small>'+(_monLeft>1?'Cada día del turno desde el '+fd2(firstDate):firstDate.toLocaleDateString('es-ES',{weekday:'long'})+' '+fd2(firstDate))+'</small></span></span>';
+  h+='<span class="bda-lbl">'+lineIconHtml('calendar','bda-ic')+'<span class="bda-lbl2"><span>Hora de la alarma</span><small>'+(_monLeft>1?'Cada día del turno desde el '+fd2(firstDate):weekday?'Cada '+weekday:firstDate.toLocaleDateString('es-ES',{weekday:'long'})+' '+fd2(firstDate))+'</small></span></span>';
   /* v603: la hora se elige con el mismo campo y ruedas que el resto de la app. */
   h+=bdAlarmTimeField('evAlarmT',_evT);
   h+='</div></section></div>';
   h+='<footer class="bda-foot">';
-  h+='<button class="ev-btn primary bda-create" id="evAlarmCreate">'+bellIconHtml('plain')+(_monLeft>1?'Crear '+_monLeft+' Alarmas':'Crear Alarma')+'</button></footer>';
+  h+='<button class="ev-btn primary bda-create" id="evAlarmCreate">'+bellIconHtml('plain')+(_monLeft>1?'Crear '+_monLeft+' Alarmas':weekday?'Crear Alarma Semanal':'Crear Alarma')+'</button></footer>';
   h+='</div></div>';
   return h;
 }
@@ -559,7 +562,8 @@ function bindEvAlarmEvents(ev,firstDate){
   if(markSw)markSw.addEventListener('change',function(){
     var on=markSw.checked;
     setEvAlarmState(ev.id,on);
-    showToast(on?'✓ Alarma marcada como configurada':'Marca eliminada','success');
+    var weekday=evAlarmWeekday(ev,firstDate);
+    showToast(on?(weekday?'✓ Configurada para todos los '+evAlarmWeekdayPlural(weekday):'✓ Alarma marcada como configurada'):'Marca eliminada','success');
     var bellEl=document.querySelector('#evAlarmOv .bd-alarm-marker-bell');
     if(bellEl)bellEl.innerHTML=bellIconHtml(on?'on':'off');
     refreshEvents();
@@ -653,7 +657,8 @@ function bindEvAlarmEvents(ev,firstDate){
       var _unaVez=(_faltan>=5*60000&&_faltan<=24*3600000);
       /* Una sesión fija de rutina se repite cada semana: siempre con día, aunque sea mañana. */
       var _dow=_unaVez&&!(ev._rut&&!ev._rutExtra)?null:(_f.getDay()+1);
-      var msg='\uD83D\uDCC5 '+ev.title+' '+_fTxt+a.suf;
+      /* v667: la alarma semanal de rutina no lleva fecha: suena todas las semanas. */
+      var _weekday=evAlarmWeekday(ev,_f),msg='\uD83D\uDCC5 '+ev.title+' '+(_weekday?'(cada '+_weekday+')':_fTxt)+a.suf;
       var url=base+'/generar_alarma1?alarmH='+a.h+'&alarmM='+a.m
         +'&alarmMsg='+encodeURIComponent(msg)+'&alarmDays='+(_dow||'');
       return requestMacroAlarm(url).then(function(){addAlarm({type:'event',label:msg,hour:a.h,minute:a.m,days:_dow?[_dow]:null,targetDate:fmtD(_f)});});

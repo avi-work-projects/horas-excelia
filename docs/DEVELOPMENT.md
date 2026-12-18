@@ -1675,6 +1675,14 @@ v666: con el «+» abierto, cada línea (festivos, vacaciones, ausencias y
 trabajados) muestra también su cuenta por jornadas, p. ej. «(9×4)», con
 `homeHoursTerms`; cerrado no cambia nada.
 
+v667: los toasts siguen la opción B aprobada (símbolo en círculo del color del
+tipo, texto a la izquierda, barra del tiempo restante). Duran según el texto
+(`_toastDuration`: 1,8–4,5 s; 6 s con Deshacer) y se cierran al tocarlos o al
+deslizarlos desde el primer momento; el arrastre nunca ejecuta su acción. En una
+sesión fija de rutina el panel de alarma dice «Todos los viernes», «Cada viernes» y
+«Crear Alarma Semanal», y el texto de la alarma de MacroDroid va sin fecha
+(«(cada viernes)»): ya era semanal desde v603 (`evAlarmRepeatKey`).
+
 `invoices-home.js` separa el modelo y render puro de la consulta asíncrona.
 Usa la conexión Kairo ya configurada y distingue borrador, emitida pendiente
 de correo, programada, enviada, proceso, revisión y ausencia de factura. La

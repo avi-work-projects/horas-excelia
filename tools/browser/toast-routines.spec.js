@@ -10,16 +10,17 @@ async function swipeToast(page,dx,dy=0,fromButton=false){
   await page.mouse.move(x,y);await page.mouse.down();
   await page.mouse.move(x+dx,y+dy,{steps:10});await page.mouse.up();
 }
-test('Deshacer: un segundo de protección, deslizar a ambos lados y no activar la acción',async({page})=>{
+test('Deshacer: deslizar desde el primer momento a ambos lados y no activar la acción',async({page})=>{
   // Fecha fija: en diciembre Recordatorios se abre solo y tapa el aviso.
   await page.clock.install({time:new Date('2026-11-20T10:00:00')});await page.goto('/');await page.clock.pauseAt(new Date('2026-11-20T10:00:05'));
   await page.evaluate(()=>{window.undoCount=0;showToast('Cambio de prueba','success',()=>window.undoCount++);});
   await page.clock.runFor(350);
   await swipeToast(page,130);
-  await expect(page.locator('#toast')).toHaveClass(/show/);
-  await expect(page.locator('#toast')).not.toHaveClass(/swipe-away/);
+  await expect(page.locator('#toast')).toHaveClass(/swipe-away/);
+  await page.clock.runFor(260);
   expect(await page.evaluate(()=>window.undoCount)).toBe(0);
-  await page.clock.runFor(650);
+  await page.evaluate(()=>showToast('Cambio de prueba','success',()=>window.undoCount++));
+  await page.clock.runFor(100);await page.waitForTimeout(350); // la entrada (CSS) termina en tiempo real
   await swipeToast(page,-130,0,true);
   await expect(page.locator('#toast')).toHaveClass(/swipe-away/);
   await page.clock.runFor(260);
@@ -48,11 +49,20 @@ test('Deshacer conserva los toques, descarta gestos verticales y reinicia cada a
   await page.evaluate(()=>showToast('Anterior','info',()=>window.undoCount++));
   await page.clock.runFor(1100);await swipeToast(page,130);
   await page.evaluate(()=>showToast('Nuevo','success',()=>window.undoCount++));
-  await page.clock.runFor(350);await swipeToast(page,-130);
-  await expect(page.locator('#toast')).toContainText('Nuevo');
+  await page.clock.runFor(350);
+  await expect(page.locator('#toast')).toContainText('Nuevo');await expect(page.locator('#toast')).toHaveClass(/show/);
   await expect(page.locator('#toast')).not.toHaveClass(/swipe-away|swipe-ready/);
   expect(await page.evaluate(()=>window.undoCount)).toBe(1);
-  await page.clock.runFor(7650);await expect(page.locator('#toast')).not.toHaveClass(/show/);
+  await page.clock.runFor(5650);await expect(page.locator('#toast')).not.toHaveClass(/show/);
+});
+test('v667: un toque cierra el aviso, la duración depende del texto y lleva símbolo',async({page})=>{
+  await page.clock.install({time:new Date('2026-11-20T10:00:00')});await page.goto('/');await page.clock.pauseAt(new Date('2026-11-20T10:00:05'));
+  await page.evaluate(()=>showToast('Guardado','success'));
+  await expect(page.locator('#toast .toast-ic svg')).toHaveCount(1);await expect(page.locator('#toast .toast-bar')).toHaveCount(1);
+  await page.locator('#toast').click();await expect(page.locator('#toast')).not.toHaveClass(/show/);
+  await page.evaluate(()=>showToast('Guardado','success'));await page.clock.runFor(1900);await expect(page.locator('#toast')).not.toHaveClass(/show/);
+  await page.evaluate(()=>showToast('No se ha podido comprobar Outlook. Revisa la conexión de Kairo.','error'));await page.clock.runFor(3000);await expect(page.locator('#toast')).toHaveClass(/show/);
+  await page.clock.runFor(1600);await expect(page.locator('#toast')).not.toHaveClass(/show/);
 });
 test('Rutinas compactas: días, intervalos completos, planificación e histórico',async({page})=>{
   await page.clock.setFixedTime(new Date('2026-10-01T10:00:00'));
