@@ -275,10 +275,10 @@
 
 **Funciones:** renderEvPlanOrderButton:6 · evPlanOrderDefaults:7 · validateEvPlanOrder:11 · evPlanOrderData:20 · evPlanReferenceTime:28 · evCompareOrder:32 · evPlanOrderPosition:42 · minutes:43 · closeEvPlanOrder:53 · evPlanOrderReorder:54 · openEvPlanOrder:64 · renderEvPlanOrder:65
 
-### js/events-picker-color.js  _(493 líneas)_
+### js/events-picker-color.js  _(494 líneas)_
 **Estado global:** EV_COLOR_GRID:6 · EV_COLOR_TYPES:25 · EV_MANAGEMENT_SUBTYPES:42 · EV_PLAN_SUBTYPES:43 · EV_PLAN_FAMILIES:52 · EV_KINDS:66 · EV_TYPE_COLORS:71 · EV_FREE_COLOR:133 · EV_FREE_SHAPE:134 · EV_OTHER_FIXED_COLORS:136 · EV_FREE_DATES:140 · EV_BAR_SIZES:143 · EV_FREE_BARSIZE:144 · EV_DOT_SOLID:148 · EV_SHAPE_BW:177
 
-**Funciones:** evPlanType:45 · evIsManagement:46 · evIsPlan:47 · evIsRomantic:48 · evPlanFamily:56 · evPlanOption:58 · evPlanOptionShape:63 · evPlanOptionTitle:64 · evFixedSymbol:65 · evOtherShapeColor:137 · evBarSize:149 · evBarSizeCls:157 · evTypeKey:158 · evTypeColor:159 · getEvKind:162 · evPlanShapeInner:178 · evHeartShapeInner:233 · evCakeShapeInner:236 · evIsBirthdayPlan:243 · evIsDoubtPlan:245 · evBadge:248 · evBadgeParts:249 · evBadgeForType:251 · evBadgeTitle:252 · evPlanBadge:253 · evDoubtInner:254 · evDoubtBadgeSvg:260 · evPlanFlagSvg:261 · evBirthdayFlagInner:262 · evBirthdayBadgeSvg:263 · evRomanticFlagInner:266 · evRomanticBadgeSvg:267 · evShapeSvg:270 (!86) · evMorePlusSvg:356 · evTravelColor:365 · getEvType:371 · isEvBarAlways:383 · isEvMultiDayPlan:385 · getEvDisplayColor:387 · renderColorRow:412 · _renderColorPicker:418 · _bindColorPicker:441 · updatePreview:451
+**Funciones:** evPlanType:45 · evIsManagement:46 · evIsPlan:47 · evIsRomantic:48 · evPlanFamily:56 · evPlanOption:58 · evPlanOptionShape:63 · evPlanOptionTitle:64 · evFixedSymbol:65 · evOtherShapeColor:137 · evBarSize:149 · evBarSizeCls:157 · evTypeKey:158 · evTypeColor:159 · getEvKind:162 · evPlanShapeInner:178 · evHeartShapeInner:234 · evCakeShapeInner:237 · evIsBirthdayPlan:244 · evIsDoubtPlan:246 · evBadge:249 · evBadgeParts:250 · evBadgeForType:252 · evBadgeTitle:253 · evPlanBadge:254 · evDoubtInner:255 · evDoubtBadgeSvg:261 · evPlanFlagSvg:262 · evBirthdayFlagInner:263 · evBirthdayBadgeSvg:264 · evRomanticFlagInner:267 · evRomanticBadgeSvg:268 · evShapeSvg:271 (!86) · evMorePlusSvg:357 · evTravelColor:366 · getEvType:372 · isEvBarAlways:384 · isEvMultiDayPlan:386 · getEvDisplayColor:388 · renderColorRow:413 · _renderColorPicker:419 · _bindColorPicker:442 · updatePreview:452
 
 ### js/events-picker-date.js  _(103 líneas)_
 **Estado global:** MNS:12

@@ -204,12 +204,13 @@ function evPlanShapeInner(shape){
     'culture-other':'<g transform="rotate(-14)"><path d="M-7.8,-5 H7.8 V-1.7 A1.7,1.7 0 0 0 7.8,1.7 V5 H-7.8 V1.7 A1.7,1.7 0 0 0 -7.8,-1.7 Z" fill="currentColor"'+outline+'/>'
       +'<path d="M-3.5,-4 V4" stroke="#fff0c8" stroke-width="1.25" stroke-dasharray="1.5 1.2"/>'
       +'<path d="M2.1,-2.8 L3,-.9 L5.1,-.6 L3.6,.8 L4,2.9 L2.1,1.9 L.2,2.9 L.6,.8 L-.9,-.6 L1.2,-.9 Z" fill="#ffe091" stroke="#000" '+evSymbolStroke(1.05)+' stroke-linejoin="round"/></g>',
-    rings:'<g transform="rotate(-28 -3.4 .3)"><ellipse cx="-3.4" cy=".3" rx="3.8" ry="5" fill="none" stroke="#000" '+evSymbolStroke(5.1,'outline',3)+'/>'
-      +'<ellipse cx="-3.4" cy=".3" rx="3.8" ry="5" fill="none" stroke="currentColor" stroke-width="3"/></g>'
-      +'<g transform="rotate(26 3 2.4)"><ellipse cx="3" cy="2.4" rx="3.8" ry="4.6" fill="none" stroke="#000" '+evSymbolStroke(5.1,'outline',3)+'/>'
-      +'<ellipse cx="3" cy="2.4" rx="3.8" ry="4.6" fill="none" stroke="#ffde86" stroke-width="3"/></g>'
-      +'<path d="M1.5,-4.8 L3,-7.2 H6.7 L8.2,-4.8 L4.9,-1.3 Z" fill="#c9e8f4" stroke="#000" '+evSymbolStroke(1.5)+' stroke-linejoin="round"/>'
-      +'<path d="M2.2,-4.8 H7.5 L4.9,-2.1 Z" fill="#80bfd8"/>',
+    rings:'<g transform="rotate(-14 -3.6 .2)"><ellipse cx="-3.6" cy=".2" rx="3.6" ry="5.05" fill="none" stroke="#4c352b" '+evSymbolStroke(4.25,'outline',2.6)+'/>'
+      +'<ellipse cx="-3.6" cy=".2" rx="3.6" ry="5.05" fill="none" stroke="#dce6ee" stroke-width="2.6"/></g>'
+      +'<g transform="rotate(14 3.65 .85)"><ellipse cx="3.65" cy=".85" rx="3.6" ry="4.8" fill="none" stroke="#4c352b" '+evSymbolStroke(4.25,'outline',2.6)+'/>'
+      +'<ellipse cx="3.65" cy=".85" rx="3.6" ry="4.8" fill="none" stroke="#efbb50" stroke-width="2.6"/></g>'
+      +'<path d="M-5.8,-3.4q.6-.82 1.6-1.05" fill="none" stroke="#fff" stroke-width="1.05" stroke-linecap="round"/>'
+      +'<g transform="translate(3.65 -5.75) scale(1.03)"><path d="M-3.25,-1.15 -1.85,-3.15H1.85L3.25,-1.15 0,2.4Z" fill="#b9dfec" stroke="#4c352b" '+evSymbolStroke(1.15)+' stroke-linejoin="round"/>'
+      +'<path d="M-2.7,-1.15H2.7L0,1.95Z" fill="#79bbd3"/><path d="M-1.6,-2.62 -2.35,-1.1h1.7L0,-2.62Z" fill="#f1faff"/></g>',
     culture:'<path d="M-9,-6 Q-5,-3 0,-6 L-1,3 Q-6,9 -9,2 Z" fill="currentColor"'+outline+'/><path d="M0,-8 Q5,-5 9,-8 L8,1 Q4,7 0,0 Z" fill="#fff1d5"'+outline+'/><path d="M-7,-2 H-5 M-3,-2 H-1 M-7,2 Q-4,5 -2,2 M2,-4 H4 M6,-4 H8 M2,1 Q5,-2 7,1" fill="none" stroke="#000" stroke-width="1.3"/>',
     running:'<circle cx="3" cy="-7" r="2.3" fill="#f4cba6"'+outline+'/><path d="M-1,-3 L3,-2 L1,3 L-3,1 Z" fill="currentColor"'+outline+'/><path d="M-1,-3 L-5,-3 L-7,0 M3,-2 L5,1 H9 M1,3 L5,5 L3,9 M-3,1 L-5,6 H-9" fill="none"'+outline+' stroke-linecap="round"/>',
     snack:'<path d="M-2,-4 H6 V2 Q6,6 2,6 Q-2,6 -2,2 Z" fill="currentColor"'+outline+'/><path d="M6,-3 H8 Q11,1 6,2 M-3,8 H9" fill="none"'+outline+' stroke-linecap="round"/><path d="M0,-9 Q-2,-7 0,-6 M4,-9 Q2,-7 4,-6" fill="none" stroke="#000" stroke-width="1"/><path d="M-9,1 L-4,-1 L-3,6 H-9 Z" fill="#f5d08a"'+outline+'/><path d="M-8,3 H-5" stroke="#8b5e34" stroke-width="1.3"/>',
