@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v667 — Toasts nuevos y alarma semanal de rutinas';
+var APP_VERSION = 'v668 — Ficha bajo el lápiz y alarma con «+»';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

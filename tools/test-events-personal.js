@@ -17,7 +17,8 @@ a.EVENTS=[{id:'trip',kind:'grande',type:'Viaje',title:'Viaje prueba',start:'2026
 html=a.renderEvUpcoming();assert(html.includes('En curso'));assert.equal((html.match(/class="ev-upcoming-item[^>]*data-id="repeat"/g)||[]).length,1);
 for(const type of ['Plan/Quedada',...Object.keys(a.EV_PLAN_SUBTYPES)])assert.equal(a.evFilterGroup({kind:'puntual',type}),'Plan/Quedada');
 a.EV_ANNUAL_FILTER_HIDDEN=['Plan/Quedada'];a.evCycleFilters();assert.equal(a.EV_ANNUAL_FILTER_HIDDEN.length,7);a.evCycleFilters();a.evCycleFilters();assert.deepEqual(Array.from(a.EV_ANNUAL_FILTER_HIDDEN),['Plan/Quedada']);
-assert.equal(a.evDetailTitleColor(multiple),'var(--text)');assert.equal(a.evDetailTitleColor({kind:'puntual',type:'Cena'}),'var(--ev-detail-plan)');assert.equal(a.evDetailTitleColor({kind:'puntual',type:'Llamada'}),'var(--ev-detail-management)');
+// v668: el título de la ficha va en color neutro en todos los eventos; el color queda en el símbolo.
+assert.doesNotMatch(a.renderEvDetail?String(a.renderEvDetail):'',/evDetailTitleColor/);
 assert.equal(a.getEvDisplayColor({kind:'puntual',type:'Llamada',color:'#868e96'}),'#1e40af');
 assert(a.evShapeSvg('phone').includes('fill="currentColor"'));assert(!a.evShapeSvg('phone').includes('#868e96'));
 assert.match(a.renderEvDetail(multiple),/id="evDMarker"[^>]*>.*ev-shape-x-outline/);

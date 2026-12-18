@@ -37,20 +37,15 @@ function openEvDeleteSheet(ev){
 function closeEvDeleteSheet(){cerrarPanel('evDelWrap','evDelOv');}
 
 
-function evDetailTitleColor(ev){
-  var type=getEvType(ev);
-  if(getEvKind(ev)==='puntual'){
-    if(evIsManagement(type))return 'var(--ev-detail-management)';
-    if(evIsPlan(type))return 'var(--ev-detail-plan)';
-    if(type==='Ensayos boda'&&ev.boda&&ev.boda.coupleId)return getEvDisplayColor(ev);
-  }
-  return 'var(--text)';
+/* v668: cuadrado amarillo con «+» para crear la alarma; con alarma, el mismo cuadrado en blanco con ✓. */
+function evDetailAlarmAction(set){
+  return '<span class="ev-detail-alarm-action'+(set?' is-set':'')+'" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="'+(set?'m6 12.5 4 4 8-9':'M12 5v14M5 12h14')+'"/></svg></span>';
 }
 function renderEvDetailAlarm(ev,ds){
   if(!evDetailAlarmDate(ev,ds))return '';
   return '<button class="ev-detail-alarm" id="evDAlarm" aria-label="Configurar alarma"><span class="ev-detail-alarm-icon" aria-hidden="true">'+bellIconHtml(isEvAlarmSet(ev.id)?'on':'off')+'</span>'
     +'<span class="ev-detail-alarm-copy"><strong>Alarma</strong><small>'+(isEvAlarmSet(ev.id)?'Activada'+(evAlarmNote(ev.id)?' · '+escHtml(evAlarmNote(ev.id)):''):'Sin configurar')+'</small></span>'
-    +'<span class="ev-detail-alarm-action">Configurar</span></button>';
+    +evDetailAlarmAction(isEvAlarmSet(ev.id))+'</button>';
 }
 function evDetailDateText(ds){var d=new Date(ds+'T00:00:00');return d.getDate()+' '+MN_SHORT[d.getMonth()].toLowerCase()+' '+d.getFullYear();}
 function evDetailDayText(ds){var d=new Date(ds+'T00:00:00');return d.toLocaleDateString('es-ES',{weekday:'short'}).replace('.','')+' '+d.getDate()+' '+MN_SHORT[d.getMonth()].toLowerCase()+' '+d.getFullYear();}
@@ -140,7 +135,8 @@ function renderEvDetail(ev,fromSummary,car,occurrenceDs){
   var _nDays=_multiDay?Math.round((new Date(ev.end+'T00:00:00')-s)/864e5)+1:0;
   h+='<section class="ev-dcard" id="evDColorBar" style="--ec:'+_ddc+'"><div class="ev-dcard-hd">';
   h+='<span class="ev-detail-symbol" id="evDMarker" aria-hidden="true">'+(isBirthday?vipIconHtml(ev.id,''):getEvKind(ev)==='grande'?'<i class="ev-dcard-bar" style="background:'+_ddc+'"></i>':evUpcomingMarkHtml(ev))+'</span>';
-  h+='<div class="ev-detail-title" style="color:'+evDetailTitleColor(ev)+'" id="evDTitle">'+escHtml(displayTitle)+'</div>';
+  /* v668: título en color neutro en todos los eventos; el color va en el símbolo. */
+  h+='<div class="ev-detail-title" id="evDTitle">'+escHtml(displayTitle)+'</div>';
   if(_nDays)h+='<span class="ev-dcard-days">'+_nDays+' días</span>';
   /* Paleta de color sólo en tipos Viaje y Otros */
   if(_evType==='Viaje'||_evType==='Otros')h+='<button class="ev-detail-color-btn" id="evDColorBtn" aria-label="Cambiar color">'+appSymbolHtml('paleta','emo-sym')+'</button>';
@@ -224,7 +220,7 @@ function renderEvDetail(ev,fromSummary,car,occurrenceDs){
   var _bdAl=isBirthday&&_findBdayByEvId(ev.id);
   if(_bdAl&&bdayCanSetAlarm(_bdAl))h+='<button class="ev-detail-alarm" id="evDBdayAlarm" aria-label="Configurar alarma de cumpleaños"><span class="ev-detail-alarm-icon" aria-hidden="true">'+bellIconHtml(isBdayAlarmSet(_bdAl)?'on':'off')+'</span>'
     +'<span class="ev-detail-alarm-copy"><strong>Alarma de cumpleaños</strong><small>'+(isBdayAlarmSet(_bdAl)?'Activada':'Sin configurar')+'</small></span>'
-    +'<span class="ev-detail-alarm-action">Configurar</span></button>';
+    +evDetailAlarmAction(isBdayAlarmSet(_bdAl))+'</button>';
   if(car)h+='</div></div>';
   h+='<div class="ev-detail-actions">';
   var trash='<svg class="ev-delete-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -466,26 +462,20 @@ function renderEvAlarmPanel(ev,firstDate){
   /* v659: sin notas, no se muestra nada. */
   var note=ev.note&&ev.note.trim()?escHtml(ev.note):'';
   var _ac=getEvDisplayColor(ev);
-  /* El atajo a la ficha va PEGADO a la tarjeta del evento y con su mismo
-     alto: se lee como "mas sobre ESTE evento", que es lo que es. Al pie
-     pasaba desapercibido entre "Crear Alarma" y "Editar Evento".
-     Toma el color del propio evento, el mismo que la tarjeta usa ya para su
-     borde y su fondo: destaca sin salirse de la gama del panel.
-     Ensayos y rutinas conservan aquí el acceso a su ficha. */
+  /* Ensayos y rutinas conservan aquí el acceso a su ficha (v668: bajo el lápiz). */
   var _conFicha=(getEvType(ev)==='Ensayos boda'||!!ev._rut);
-  h+='<div class="bd-alarm-top'+(_conFicha?' con-ficha':'')+'">';
+  h+='<div class="bd-alarm-top">';
   h+='<div class="bd-alarm-info bda-info" style="border-color:'+_ac+'44;background:'+_ac+'11"><div class="bda-info-txt">';
   /* v659: el símbolo del evento delante del título, como en la ficha. */
-  h+='<div class="bd-alarm-name" style="color:'+_ac+'">'+(evPlanBadge(ev)?evUpcomingMarkHtml(ev):evAlarmSymbolHtml(ev))+escHtml(ev.title)+'</div>';
+  /* v668: nombre en color neutro; el color del evento queda en su símbolo (el de la rutina en las rutinas). */
+  h+='<div class="bd-alarm-name">'+(evPlanBadge(ev)||ev._rut?evUpcomingMarkHtml(ev):evAlarmSymbolHtml(ev))+escHtml(ev.title)+'</div>';
   h+='<div class="bd-alarm-date">'+fdLong(firstDate)+' \u00b7 '+diffLbl+'</div>';
   if(note)h+='<div class="ev-alarm-note">'+note+'</div>';
   h+='</div>';
-  h+='<button type="button" class="action-edit bda-edit" id="evAlarmEdit" aria-label="'+(ev._rut?'Editar rutina':'Editar evento')+'" title="Editar">'+editPencilHtml()+'</button></div>';
-  if(_conFicha)
-    h+='<button class="ev-alarm-info" id="evAlarmInfo" style="--event-tone:'+_ac+'">'
-      +'<span class="ev-alarm-info-t">Ver<br>ficha</span>'
-      +'<span class="ev-alarm-info-f">&#8250;</span></button>';
-  h+='</div>';
+  /* v668: la ficha es un botón con solo el documento, debajo del lápiz. */
+  h+='<div class="bda-side"><button type="button" class="action-edit bda-edit" id="evAlarmEdit" aria-label="'+(ev._rut?'Editar rutina':'Editar evento')+'" title="Editar">'+editPencilHtml()+'</button>';
+  if(_conFicha)h+='<button type="button" class="bda-card" id="evAlarmInfo" aria-label="Ver ficha" title="Ver ficha">'+lineIconHtml('document','bda-card-ic')+'</button>';
+  h+='</div></div></div>';
   // Permanent 3-zone alarm marker
   h+='<section class="bda-ficha"><label class="bda-row" for="evAlarmMark"><span class="bda-lbl"><span class="bd-alarm-marker-bell">'+bellIconHtml(isSet?'on':'off')+'</span> '+(weekday?'<span class="bda-lbl2"><span>Marcar como Configurada</span><small>Todos los '+evAlarmWeekdayPlural(weekday)+'</small></span>':'Marcar como Configurada')+'</span>';
   h+='<input type="checkbox" role="switch" class="boda-switch" id="evAlarmMark"'+(isSet?' checked':'')+'></label></section>';

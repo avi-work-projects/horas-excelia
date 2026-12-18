@@ -21,6 +21,7 @@ var NAV_ICON_PATHS={
 /* Símbolos de trazo para títulos y filas, en lugar de emojis. Mismo grosor que los iconos profesionales. */
 var LINE_ICON_PATHS={
  house:'<path d="m3 11 9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>',
+ document:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
  bank:'<path d="M3 9 12 4l9 5M4 9h16M6 9v8m4-8v8m4-8v8m4-8v8M3 20h18"/>',
  bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
  flame:'<path d="M12 21c-4 0-7-2.7-7-6.5 0-3 2-5 3.5-6.5.3 2 1.3 3 2.5 3.5C11 8 12 5 14 3c.5 3 5 5.5 5 11 0 4-3 7-7 7z"/>',

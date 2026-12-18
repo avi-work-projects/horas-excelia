@@ -37,21 +37,8 @@
 /* La tarjeta del evento y, a su derecha, el atajo a la ficha. Sin atajo la
    tarjeta ocupa el ancho ella sola. */
 .bd-alarm-top{margin-bottom:14px}
-.bd-alarm-top.con-ficha{display:flex;align-items:stretch;gap:10px}
 .bd-alarm-top .bd-alarm-info{margin-bottom:0;flex:1;min-width:0}
 .bd-alarm-info{padding:10px 14px;border-radius:var(--radius-sm);border:1px solid var(--border);margin-bottom:14px}
-/* Mismo alto que la tarjeta y el color del evento: destaca sin salirse de
-   la gama del panel. */
-/* Relleno y con letra blanca, como los dos botones del pie del panel: es lo
-   que lo hace leerse como un boton y no como otra tarjeta. El color lo pone
-   el evento; el relleno va por fakeTrans para que el blanco se lea tambien
-   sobre los colores claros. */
-.ev-alarm-info{flex:0 0 86px;display:flex;flex-direction:column;align-items:center;
-  justify-content:center;gap:1px;font-family:var(--font);font-size:.84rem;
-  font-weight:700;line-height:1.15;text-align:center;padding:8px 6px;color:#fff;
-  border-radius:var(--radius-sm);border:1.5px solid var(--border);cursor:pointer}
-.ev-alarm-info-f{font-size:1.05rem;line-height:1;opacity:.75;margin-top:1px}
-.ev-alarm-info:active{filter:brightness(1.2)}
 .ev-alarm-note{font-size:.75rem;color:var(--text-muted);margin-top:6px;line-height:1.4}
 .bd-alarm-name{font-size:1rem;font-weight:700;margin-bottom:3px}
 .bd-alarm-date{font:500 .78rem var(--font);color:var(--text-muted)}
@@ -140,6 +127,12 @@
 .bda-info-txt{flex:1;min-width:0}
 .bda-edit{display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border:1px solid;border-radius:10px;cursor:pointer}
 .bda-edit .edit-pencil{width:18px;height:18px}
+/* v668: lápiz y ficha apilados a la derecha de la tarjeta; la ficha, neutra y solo con el documento. */
+.bda-side{display:flex;flex-direction:column;gap:8px;flex:none}
+.bda-card{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);cursor:pointer}
+.bda-card-ic{width:19px;height:19px}
+.bda-card:active{background:var(--surface3)}
+#evAlarmOv .bda-info .bd-alarm-name{color:var(--text)}
 #bdAlarmOv .bda-edit,#evAlarmOv .bda-edit{background:var(--surface)!important}
 /* El interruptor encendido en el color de la hoja (dentro de Calendario lo pisaba la regla general de casillas). */
 #evAlarmOv input[type="checkbox"].boda-switch:checked{background:var(--bt)!important}

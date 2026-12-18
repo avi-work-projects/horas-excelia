@@ -761,8 +761,6 @@ body:has(#exportFolderOv.open) .tasks-fab{visibility:hidden}
 #bdDetailOv .bday-category-heading{margin-bottom:12px}
 #bdDetailOv .bd-panel-footer{margin-top:0;padding-top:6px}
 #bdDetailOv .bday-detail-alarm{margin-bottom:0}
-.ev-alarm-info{background:color-mix(in srgb,var(--event-tone) 8%,var(--surface));color:var(--text);border:1px solid color-mix(in srgb,var(--event-tone) 40%,var(--border));box-shadow:none}
-.ev-alarm-info-f{color:var(--event-tone)}
 .ev-btn.rut-skip-action{background:color-mix(in srgb,var(--c-red) 10%,var(--surface));color:var(--c-red);border:1px solid color-mix(in srgb,var(--c-red) 45%,var(--border))}
 .ev-btn.rut-done-action{background:color-mix(in srgb,var(--c-green) 10%,var(--surface));color:var(--c-green);border:1px solid color-mix(in srgb,var(--c-green) 40%,var(--border))}
 .rut-done-sheet{display:flex;flex-direction:column;gap:12px}

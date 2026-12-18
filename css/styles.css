@@ -1843,21 +1843,8 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 /* La tarjeta del evento y, a su derecha, el atajo a la ficha. Sin atajo la
    tarjeta ocupa el ancho ella sola. */
 .bd-alarm-top{margin-bottom:14px}
-.bd-alarm-top.con-ficha{display:flex;align-items:stretch;gap:10px}
 .bd-alarm-top .bd-alarm-info{margin-bottom:0;flex:1;min-width:0}
 .bd-alarm-info{padding:10px 14px;border-radius:var(--radius-sm);border:1px solid var(--border);margin-bottom:14px}
-/* Mismo alto que la tarjeta y el color del evento: destaca sin salirse de
-   la gama del panel. */
-/* Relleno y con letra blanca, como los dos botones del pie del panel: es lo
-   que lo hace leerse como un boton y no como otra tarjeta. El color lo pone
-   el evento; el relleno va por fakeTrans para que el blanco se lea tambien
-   sobre los colores claros. */
-.ev-alarm-info{flex:0 0 86px;display:flex;flex-direction:column;align-items:center;
-  justify-content:center;gap:1px;font-family:var(--font);font-size:.84rem;
-  font-weight:700;line-height:1.15;text-align:center;padding:8px 6px;color:#fff;
-  border-radius:var(--radius-sm);border:1.5px solid var(--border);cursor:pointer}
-.ev-alarm-info-f{font-size:1.05rem;line-height:1;opacity:.75;margin-top:1px}
-.ev-alarm-info:active{filter:brightness(1.2)}
 .ev-alarm-note{font-size:.75rem;color:var(--text-muted);margin-top:6px;line-height:1.4}
 .bd-alarm-name{font-size:1rem;font-weight:700;margin-bottom:3px}
 .bd-alarm-date{font:500 .78rem var(--font);color:var(--text-muted)}
@@ -1946,6 +1933,12 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .bda-info-txt{flex:1;min-width:0}
 .bda-edit{display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border:1px solid;border-radius:10px;cursor:pointer}
 .bda-edit .edit-pencil{width:18px;height:18px}
+/* v668: lápiz y ficha apilados a la derecha de la tarjeta; la ficha, neutra y solo con el documento. */
+.bda-side{display:flex;flex-direction:column;gap:8px;flex:none}
+.bda-card{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);cursor:pointer}
+.bda-card-ic{width:19px;height:19px}
+.bda-card:active{background:var(--surface3)}
+#evAlarmOv .bda-info .bd-alarm-name{color:var(--text)}
 #bdAlarmOv .bda-edit,#evAlarmOv .bda-edit{background:var(--surface)!important}
 /* El interruptor encendido en el color de la hoja (dentro de Calendario lo pisaba la regla general de casillas). */
 #evAlarmOv input[type="checkbox"].boda-switch:checked{background:var(--bt)!important}
@@ -2311,8 +2304,6 @@ svg.bell-icon.bell-on path:first-child{fill:#ffd21f;fill-opacity:1}
 .ev-detail-actions{display:flex;gap:8px;margin-top:20px}
 
 /* El color del título depende de la familia; el símbolo conserva su identidad. */
-.ev-detail-sheet{--ev-detail-management:#34d399;--ev-detail-plan:#fb923c}
-:is([data-theme="light"],[data-theme="grey"]) .ev-detail-sheet{--ev-detail-management:#15805e;--ev-detail-plan:#bd5a16}
 .ev-detail-symbol{flex:0 0 28px;width:28px;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .ev-detail-symbol .ev-marker-up{width:26px;height:26px}
 
@@ -2389,7 +2380,9 @@ svg.bell-icon.bell-on path:first-child{fill:#ffd21f;fill-opacity:1}
 .ev-detail-alarm-copy{flex:1;min-width:0}
 .ev-detail-alarm-copy strong{display:block;font-size:.85rem}
 .ev-detail-alarm-copy small{display:block;margin-top:3px;font-size:.72rem;color:var(--text-muted)}
-.ev-detail-alarm-action{display:flex;align-items:center;font-size:.78rem;font-weight:600;color:var(--text);padding:7px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+.ev-detail-alarm-action{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:10px;border:1.5px solid var(--alarm-accent);background:var(--alarm-accent);color:#fff}
+.ev-detail-alarm-action svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ev-detail-alarm-action.is-set{background:var(--surface);color:var(--alarm-accent)}
 .ev-car-sheet{touch-action:pan-y}
 #evDetailOv{overflow:hidden}
 #evDetailOv .ev-car-preview{position:absolute;bottom:0;margin:0;pointer-events:none}
@@ -4083,8 +4076,6 @@ body:has(#exportFolderOv.open) .tasks-fab{visibility:hidden}
 #bdDetailOv .bday-category-heading{margin-bottom:12px}
 #bdDetailOv .bd-panel-footer{margin-top:0;padding-top:6px}
 #bdDetailOv .bday-detail-alarm{margin-bottom:0}
-.ev-alarm-info{background:color-mix(in srgb,var(--event-tone) 8%,var(--surface));color:var(--text);border:1px solid color-mix(in srgb,var(--event-tone) 40%,var(--border));box-shadow:none}
-.ev-alarm-info-f{color:var(--event-tone)}
 .ev-btn.rut-skip-action{background:color-mix(in srgb,var(--c-red) 10%,var(--surface));color:var(--c-red);border:1px solid color-mix(in srgb,var(--c-red) 45%,var(--border))}
 .ev-btn.rut-done-action{background:color-mix(in srgb,var(--c-green) 10%,var(--surface));color:var(--c-green);border:1px solid color-mix(in srgb,var(--c-green) 40%,var(--border))}
 .rut-done-sheet{display:flex;flex-direction:column;gap:12px}

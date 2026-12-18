@@ -1683,6 +1683,14 @@ sesión fija de rutina el panel de alarma dice «Todos los viernes», «Cada vie
 «Crear Alarma Semanal», y el texto de la alarma de MacroDroid va sin fecha
 («(cada viernes)»): ya era semanal desde v603 (`evAlarmRepeatKey`).
 
+v668 (propuestas aprobadas, Ficha A y alarma B): en el panel de alarma, la ficha
+de rutinas y ensayos es un botón neutro con solo el documento, bajo el lápiz
+(`.bda-side`). El nombre del evento va en color neutro y el color queda en su
+símbolo (el icono de la rutina en las rutinas); lo mismo en el título de la ficha
+de cualquier evento. En la ficha, la fila de alarma termina en un cuadrado
+amarillo con «+» (`evDetailAlarmAction`), que pasa a blanco con ✓ cuando ya hay
+alarma.
+
 `invoices-home.js` separa el modelo y render puro de la consulta asíncrona.
 Usa la conexión Kairo ya configurada y distingue borrador, emitida pendiente
 de correo, programada, enviada, proceso, revisión y ausencia de factura. La
