@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v671 — Alianzas de oro y plata con diamante azul';
+var APP_VERSION = 'v672 — Símbolos elegidos con Codex y clases en círculos';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

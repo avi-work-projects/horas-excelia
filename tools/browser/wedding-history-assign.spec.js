@@ -84,7 +84,7 @@ test('Parejas: orden en desplegable, «faltan» rojo solo con boda cercana y Eli
 
 test('Calendario: pulsar un día lista sus clases y Configuración usa interruptores en filas',async({page})=>{
   await page.evaluate(()=>{BODA_SUBTAB='calendario';BODA_CAL_YEAR=2026;BODA_CAL_MONTH=10;refreshEvents(false);});
-  await expect(page.locator('.boda-cal-day[data-ds="2026-11-12"] .boda-cal-x svg')).toHaveCount(1);
+  await expect(page.locator('.boda-cal-day[data-ds="2026-11-12"] .boda-cal-dot')).toHaveCount(1);
   await page.locator('.boda-cal-day[data-ds="2026-11-12"]').click();
   const list=page.locator('.boda-cal-daylist');
   await expect(list.locator('.boda-class-ro')).toHaveCount(1);

@@ -264,9 +264,9 @@
 .boda-cal-day.wed{border-color:#e879a8;background:rgba(232,121,168,.12)}
 .boda-cal-num{font-size:.6rem;font-family:var(--mono);color:var(--text-dim);line-height:1}
 .boda-cal-cls{display:flex;align-items:center;gap:2px;font-size:.5rem;line-height:1.1;border-radius:3px;padding:1px 2px;overflow:hidden}
-.boda-cal-cls .boda-cal-x{width:10px;height:10px;flex-shrink:0;display:inline-block}
-@media(max-width:360px){.boda-cal-day{padding:2px 1px}.boda-cal-cls{gap:1px;padding:1px 0;letter-spacing:-.02em}.boda-cal-cls .boda-cal-x{width:8px;height:8px}}
-.boda-cal-x svg{display:block;width:100%;height:100%}
+.boda-cal-cls .boda-cal-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.boda-cal-cls .boda-cal-dot.no-couple{box-shadow:inset 0 0 0 1px var(--text-muted)}
+@media(max-width:360px){.boda-cal-day{padding:2px 1px}.boda-cal-cls{gap:1px;padding:1px 0;letter-spacing:-.02em}.boda-cal-cls .boda-cal-dot{width:7px;height:7px}}
 .boda-cal-cls span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* Leyenda: una pareja por linea y pulsable para resaltar sus dias */
 .boda-cal-legend{display:flex;flex-wrap:wrap;gap:6px;font-size:.68rem;color:var(--text-muted);margin-top:10px}

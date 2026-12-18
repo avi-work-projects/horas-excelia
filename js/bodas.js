@@ -393,7 +393,8 @@ function _renderBodaCalendario(){
     clsDia.forEach(function(ev){
       var c=bodaCouple(ev.boda&&ev.boda.coupleId);
       h+='<span class="boda-cal-cls" title="'+escHtml((c?c.name:'sin asignar'))+'">'
-        +'<i class="boda-cal-x">'+evBodaSvg(ev)+'</i>'
+        /* v671: en el calendario, un círculo del color de la pareja por clase (como antes de v562); sin pareja, blanco con borde. */
+        +'<i class="boda-cal-dot'+(c?'':' no-couple')+'" style="background:'+(c?c.color:BODA_NO_COUPLE_COLOR)+'"></i>'
         +'<span>'+((ev.boda&&ev.boda.time)?ev.boda.time:'--:--')+'</span></span>';
     });
     h+='</div>';

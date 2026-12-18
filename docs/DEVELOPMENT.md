@@ -1701,7 +1701,15 @@ un bloque de calendario (día de la semana, número, mes y, debajo, cuánto falt
 tintado con el color del evento; a la derecha, el nombre neutro con su símbolo, la
 hora y la descripción (tipo de rutina, nota o categoría). Fondo blanco con borde
 del evento; el lápiz blanco con borde naranja y la ficha blanca con borde e icono
-del color del evento.
+del color del evento.
+
+v672: se integran los símbolos que Ángel eligió el 18/12 en la revisión con Codex (rondas de
+propuestas fuera del repositorio; Codex solo publicó las alianzas, v671): Quedar con, Reunión
+con (dos ventanas), Retransmisión y Televisión (mismo televisor), Online sin base, Partido de
+fútbol con balón, Reunión vecinal (tres vecinos con bocadillo), Sala de la escuela, Sin sala
+y la cartera de Devolución y A pagar. Se mantienen candados, paleta, bombilla e Ir al hospital.
+En el calendario de Wedding Moves cada clase vuelve a ser un círculo del color de su pareja
+(blanco con borde si no tiene), como antes de v562.
 
 `invoices-home.js` separa el modelo y render puro de la consulta asíncrona.
 Usa la conexión Kairo ya configurada y distingue borrador, emitida pendiente

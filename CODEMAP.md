@@ -16,10 +16,10 @@
 
 **Funciones:** saveAlarms:18 · addAlarm:24 · removeAlarm:31 · isAlarmPast:36 · nextAlarmTime:44 · requestMacroAlarm:50 · settled:54
 
-### js/app-symbols.js  _(62 líneas)_
-**Estado global:** APP_SYMBOL_STROKE:3 · APP_SYMBOLS:4
+### js/app-symbols.js  _(57 líneas)_
+**Estado global:** APP_SYMBOL_STROKE:3 · APP_SYMBOLS:6
 
-**Funciones:** appSymbolHtml:43 · weddingRingsHtml:48 · trashIconHtml:50 · bulbIconHtml:55
+**Funciones:** appSymbolHtml:38 · weddingRingsHtml:43 · trashIconHtml:45 · bulbIconHtml:50
 
 ### js/birthdays-bind.js  _(357 líneas)_
 **Funciones:** bindBdayFormEvents:1 · openBday:49 · closeBday:53 · refreshBday:54 · applyBdaySearch:58 · bindBdayEvents:93 (!208) · updateListOffset:99 · _bdResetScroll:139 · _bdScrollToToday:141 · bindBdayUpcoming:301 · bdayPanelHost:341 · openBdayCalendarDay:348 · close:349
@@ -72,10 +72,10 @@
 
 **Funciones:** bodaStatsYears:6 · bodaStatsInYear:12 · bodaStatsCouples:13 · renderBodaYearPicker:18 · bodaComplianceStats:32 · bodaLeadStats:42 · bodaSumRow:55 · bodaSumPart:59 · renderBodaSummary:62 · n:65 · renderBodaSeason:82 · bodaHeatData:89 · renderBodaHeatmap:99
 
-### js/bodas.js  _(713 líneas)_
-**Estado global:** BODAS_SK:13 · BODA_COUPLES:14 · BODA_PLACE_LIST:25 · BODA_PLACE_DEFAULT:31 · BODA_PLACE_NONE:34 · BODA_PLACE_SHORT:35 · BODA_PLACE_DESC:36 · BODA_PLACE_EMOJI:39 · BODA_WHITE:56 · BODA_SLOTS:57 · BODA_NO_TIME_COLOR:63 · BODA_NO_COUPLE_COLOR:64 · BODA_DEFAULT_TIME:65 · BODA_PALETTE:68 · BODA_CLOSED_SK:236 · BODA_CLOSED:237 · BODA_PENDING:256 · BODA_SUBTAB:298 · BODA_CLASS_MODE:299 · BODA_CLASES_SEARCH:300 · BODA_HIDE_PAST:301 · BODA_HIDE_CLOSED:302 · BODA_CARD_OPEN:303 · BODA_PAREJAS_SEARCH:304 · BODA_PAREJAS_SORT:306 · BODA_PAREJAS_CLASSES:307 · BODA_PAREJAS_FILTER:308 · BODA_CAL_DAY:309 · BODA_CAL_HL:310 · BODA_CAL_YEAR:311 · BODA_CAL_MONTH:312 · BODA_PAREJAS_SORTS:473
+### js/bodas.js  _(714 líneas)_
+**Estado global:** BODAS_SK:13 · BODA_COUPLES:14 · BODA_PLACE_LIST:25 · BODA_PLACE_DEFAULT:31 · BODA_PLACE_NONE:34 · BODA_PLACE_SHORT:35 · BODA_PLACE_DESC:36 · BODA_PLACE_EMOJI:39 · BODA_WHITE:56 · BODA_SLOTS:57 · BODA_NO_TIME_COLOR:63 · BODA_NO_COUPLE_COLOR:64 · BODA_DEFAULT_TIME:65 · BODA_PALETTE:68 · BODA_CLOSED_SK:236 · BODA_CLOSED:237 · BODA_PENDING:256 · BODA_SUBTAB:298 · BODA_CLASS_MODE:299 · BODA_CLASES_SEARCH:300 · BODA_HIDE_PAST:301 · BODA_HIDE_CLOSED:302 · BODA_CARD_OPEN:303 · BODA_PAREJAS_SEARCH:304 · BODA_PAREJAS_SORT:306 · BODA_PAREJAS_CLASSES:307 · BODA_PAREJAS_FILTER:308 · BODA_CAL_DAY:309 · BODA_CAL_HL:310 · BODA_CAL_YEAR:311 · BODA_CAL_MONTH:312 · BODA_PAREJAS_SORTS:474
 
-**Funciones:** saveBodas:18 · bodaPlaceEmoji:40 · bodaPlaceOf:44 · bodaPlaceLabel:49 · bodaNextColor:70 · bodaCouple:78 · bodaSlot:82 · bodaSlotColors:92 · bodaMarkFor:97 · evBodaSvg:103 · bodaClasses:120 · bodaPrimeraClase:124 · bodaClassesOfCouple:128 · bodaEsUltimoEnsayo:132 · bodaUltimoEnsayoHtml:138 · bodaFreeClasses:141 · bodaClaseById:144 · bodaSortClasses:148 · bodaClassesOnDay:155 · bodaNewClass:158 · bodaNormalizeClasses:173 · bodaPlaceForNewOn:210 · bodaDayFull:215 · bodaBulkCreate:219 · bodaProgress:230 · saveBodaClosed:241 · bodaIsClosed:242 · bodaReopenDay:243 · bodaToggleClosed:247 · bodaPendingCount:257 · bodaEff:259 · bodaSetPending:268 · bodaPendingApply:272 · bodaPendingDiscard:295 · _bodaLegendHtml:315 · _renderBodaCalendario:326 (!108) · _renderBodasBody:434 · _bodaCmpFecha:464 · bodaSortOption:478 · openBodaSortPicker:480 · close:491 · bodaFaltaUrgente:496 · bodaFaltaHtml:501 · bodaUrgentCouples:505 · _renderBodaParejas:509 (!82) · _bodaFmt:591 · bodaClassRoHtml:593 · _bodaFmtCorto:607 · _renderBodaClases:614 (!99)
+**Funciones:** saveBodas:18 · bodaPlaceEmoji:40 · bodaPlaceOf:44 · bodaPlaceLabel:49 · bodaNextColor:70 · bodaCouple:78 · bodaSlot:82 · bodaSlotColors:92 · bodaMarkFor:97 · evBodaSvg:103 · bodaClasses:120 · bodaPrimeraClase:124 · bodaClassesOfCouple:128 · bodaEsUltimoEnsayo:132 · bodaUltimoEnsayoHtml:138 · bodaFreeClasses:141 · bodaClaseById:144 · bodaSortClasses:148 · bodaClassesOnDay:155 · bodaNewClass:158 · bodaNormalizeClasses:173 · bodaPlaceForNewOn:210 · bodaDayFull:215 · bodaBulkCreate:219 · bodaProgress:230 · saveBodaClosed:241 · bodaIsClosed:242 · bodaReopenDay:243 · bodaToggleClosed:247 · bodaPendingCount:257 · bodaEff:259 · bodaSetPending:268 · bodaPendingApply:272 · bodaPendingDiscard:295 · _bodaLegendHtml:315 · _renderBodaCalendario:326 (!109) · _renderBodasBody:435 · _bodaCmpFecha:465 · bodaSortOption:479 · openBodaSortPicker:481 · close:492 · bodaFaltaUrgente:497 · bodaFaltaHtml:502 · bodaUrgentCouples:506 · _renderBodaParejas:510 (!82) · _bodaFmt:592 · bodaClassRoHtml:594 · _bodaFmtCorto:608 · _renderBodaClases:615 (!99)
 
 ### js/core.js  _(892 líneas)_
 **Estado global:** APP_VERSION:6 · SWIPE_ACTIVE_STOP:22 · NAV_BACK:123 · THEME_STORAGE_KEY:126 · THEME:127 · THEME_LABELS:133 · THEME_META:134 · THEME_SEQUENCE:135 · ACTION_STYLE_KEY:151 · ACTION_STYLE:152 · ECON_YEAR_CONFIG:169 · MN_SHORT:171 · INK_DARK:226 · DN5:552 · FESTIVOS_ANIO:756 · HOURS_WEEK_UNLOCKED:766 · NAV_SWITCH_TIMER:873
@@ -275,10 +275,10 @@
 
 **Funciones:** renderEvPlanOrderButton:6 · evPlanOrderDefaults:7 · validateEvPlanOrder:11 · evPlanOrderData:20 · evPlanReferenceTime:28 · evCompareOrder:32 · evPlanOrderPosition:42 · minutes:43 · closeEvPlanOrder:53 · evPlanOrderReorder:54 · openEvPlanOrder:64 · renderEvPlanOrder:65
 
-### js/events-picker-color.js  _(494 líneas)_
+### js/events-picker-color.js  _(495 líneas)_
 **Estado global:** EV_COLOR_GRID:6 · EV_COLOR_TYPES:25 · EV_MANAGEMENT_SUBTYPES:42 · EV_PLAN_SUBTYPES:43 · EV_PLAN_FAMILIES:52 · EV_KINDS:66 · EV_TYPE_COLORS:71 · EV_FREE_COLOR:133 · EV_FREE_SHAPE:134 · EV_OTHER_FIXED_COLORS:136 · EV_FREE_DATES:140 · EV_BAR_SIZES:143 · EV_FREE_BARSIZE:144 · EV_DOT_SOLID:148 · EV_SHAPE_BW:177
 
-**Funciones:** evPlanType:45 · evIsManagement:46 · evIsPlan:47 · evIsRomantic:48 · evPlanFamily:56 · evPlanOption:58 · evPlanOptionShape:63 · evPlanOptionTitle:64 · evFixedSymbol:65 · evOtherShapeColor:137 · evBarSize:149 · evBarSizeCls:157 · evTypeKey:158 · evTypeColor:159 · getEvKind:162 · evPlanShapeInner:178 · evHeartShapeInner:234 · evCakeShapeInner:237 · evIsBirthdayPlan:244 · evIsDoubtPlan:246 · evBadge:249 · evBadgeParts:250 · evBadgeForType:252 · evBadgeTitle:253 · evPlanBadge:254 · evDoubtInner:255 · evDoubtBadgeSvg:261 · evPlanFlagSvg:262 · evBirthdayFlagInner:263 · evBirthdayBadgeSvg:264 · evRomanticFlagInner:267 · evRomanticBadgeSvg:268 · evShapeSvg:271 (!86) · evMorePlusSvg:357 · evTravelColor:366 · getEvType:372 · isEvBarAlways:384 · isEvMultiDayPlan:386 · getEvDisplayColor:388 · renderColorRow:413 · _renderColorPicker:419 · _bindColorPicker:442 · updatePreview:452
+**Funciones:** evPlanType:45 · evIsManagement:46 · evIsPlan:47 · evIsRomantic:48 · evPlanFamily:56 · evPlanOption:58 · evPlanOptionShape:63 · evPlanOptionTitle:64 · evFixedSymbol:65 · evOtherShapeColor:137 · evBarSize:149 · evBarSizeCls:157 · evTypeKey:158 · evTypeColor:159 · getEvKind:162 · evPlanShapeInner:178 · evHeartShapeInner:235 · evCakeShapeInner:238 · evIsBirthdayPlan:245 · evIsDoubtPlan:247 · evBadge:250 · evBadgeParts:251 · evBadgeForType:253 · evBadgeTitle:254 · evPlanBadge:255 · evDoubtInner:256 · evDoubtBadgeSvg:262 · evPlanFlagSvg:263 · evBirthdayFlagInner:264 · evBirthdayBadgeSvg:265 · evRomanticFlagInner:268 · evRomanticBadgeSvg:269 · evShapeSvg:272 (!86) · evMorePlusSvg:358 · evTravelColor:367 · getEvType:373 · isEvBarAlways:385 · isEvMultiDayPlan:387 · getEvDisplayColor:389 · renderColorRow:414 · _renderColorPicker:420 · _bindColorPicker:443 · updatePreview:453
 
 ### js/events-picker-date.js  _(103 líneas)_
 **Estado global:** MNS:12
