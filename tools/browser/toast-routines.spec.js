@@ -53,7 +53,7 @@ test('Deshacer conserva los toques, descarta gestos verticales y reinicia cada a
   await expect(page.locator('#toast')).toContainText('Nuevo');await expect(page.locator('#toast')).toHaveClass(/show/);
   await expect(page.locator('#toast')).not.toHaveClass(/swipe-away|swipe-ready/);
   expect(await page.evaluate(()=>window.undoCount)).toBe(1);
-  await page.clock.runFor(5650);await expect(page.locator('#toast')).not.toHaveClass(/show/);
+  await page.clock.runFor(2650);await expect(page.locator('#toast')).not.toHaveClass(/show/);
 });
 test('v667: un toque cierra el aviso, la duración depende del texto y lleva símbolo',async({page})=>{
   await page.clock.install({time:new Date('2026-11-20T10:00:00')});await page.goto('/');await page.clock.pauseAt(new Date('2026-11-20T10:00:05'));
@@ -61,8 +61,8 @@ test('v667: un toque cierra el aviso, la duración depende del texto y lleva sí
   await expect(page.locator('#toast .toast-ic svg')).toHaveCount(1);await expect(page.locator('#toast .toast-bar')).toHaveCount(1);
   await page.locator('#toast').click();await expect(page.locator('#toast')).not.toHaveClass(/show/);
   await page.evaluate(()=>showToast('Guardado','success'));await page.clock.runFor(1900);await expect(page.locator('#toast')).not.toHaveClass(/show/);
-  await page.evaluate(()=>showToast('No se ha podido comprobar Outlook. Revisa la conexión de Kairo.','error'));await page.clock.runFor(3000);await expect(page.locator('#toast')).toHaveClass(/show/);
-  await page.clock.runFor(1600);await expect(page.locator('#toast')).not.toHaveClass(/show/);
+  await page.evaluate(()=>showToast('No se ha podido comprobar Outlook. Revisa la conexión de Kairo.','error'));await page.clock.runFor(1000);await expect(page.locator('#toast')).toHaveClass(/show/);
+  await page.clock.runFor(800);await expect(page.locator('#toast')).not.toHaveClass(/show/);
 });
 test('Rutinas compactas: días, intervalos completos, planificación e histórico',async({page})=>{
   await page.clock.setFixedTime(new Date('2026-10-01T10:00:00'));

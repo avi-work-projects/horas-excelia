@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v672 — Símbolos elegidos con Codex y clases en círculos';
+var APP_VERSION = 'v673 — Toasts más breves y revisión de Kairo integrada';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){
@@ -442,7 +442,15 @@ function getWD(wkey){
 /* todoPulsable: el aviso entero responde al toque, no solo su boton. Es una
    opcion y no lo de siempre porque en un "Deshacer" un roce accidental
    desharia lo que se acaba de hacer; en un "Actualizar" no se pierde nada. */
-function _toastDuration(msg,undo){return undo?6000:Math.min(4500,Math.max(1800,1200+String(msg).length*35));}
+/* v673: la mitad que en v667 (Ángel): 0,9–2,25 s según el texto; 3 s con Deshacer. */
+function _toastDuration(msg,undo){return undo?3000:Math.min(2250,Math.max(900,600+String(msg).length*17.5));}
+/* El aviso va en la capa superior (popover) para verse por encima de un <dialog> modal abierto, como Sync Kairo;
+   se vuelve a abrir en cada aviso para quedar encima del último diálogo. */
+function _toastToTop(t){
+  if(typeof t.showPopover!=='function')return;
+  if(!t.hasAttribute('popover'))t.setAttribute('popover','manual');
+  try{if(t.matches(':popover-open'))t.hidePopover();t.showPopover();}catch(e){}
+}
 function _toastIcon(type){
   var path={success:'m6 12.5 4 4 8-9',error:'M12 6v7M12 17.5v.1',info:'M12 11v6M12 7v.1'}[type];
   return path?'<span class="toast-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="'+path+'"/></svg></span>':'';
@@ -505,8 +513,9 @@ function showToast(msg,type,undoFn,btnTxt,todoPulsable){
   var t=document.getElementById('toast');
   _toastReset(t);_toastBindSwipe(t);
   /* v667 (opción B): símbolo del tipo, texto a la izquierda y barra con el tiempo que queda.
-     Duran según el texto (1,8–4,5 s; 6 s con Deshacer) y un toque o un deslizamiento los cierra. */
+     Duran según el texto (v673: 0,9–2,25 s; 3 s con Deshacer) y un toque o un deslizamiento los cierra. */
   var wait=_toastDuration(msg,!!undoFn);
+  _toastToTop(t);
   t.innerHTML=_toastIcon(type)+'<span class="toast-msg">'+escHtml(msg)+'</span>'+(undoFn?'<button class="toast-undo-btn" id="toastUndoBtn">'+(btnTxt||'Deshacer')+'</button>':'')+'<span class="toast-bar" aria-hidden="true" style="animation-duration:'+wait+'ms"></span>';
   if(!todoPulsable){t._tap=function(e){if(!e.target.closest('.toast-undo-btn'))_toastReset(t);};t.addEventListener('click',t._tap);}
   if(undoFn){

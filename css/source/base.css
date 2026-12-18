@@ -193,6 +193,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .toast-msg{flex:1;min-width:0}
 .toast-bar{position:absolute;left:0;bottom:0;width:100%;height:3px;background:currentColor;opacity:.35;transform-origin:left;animation:toastBar linear forwards}
 @keyframes toastBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.toast[popover]{top:auto;right:auto;margin:0;inset-block-start:auto;inset-inline-end:auto}
 .toast.show{opacity:var(--toast-opacity,1);transform:translateX(calc(-50% + var(--toast-x,0px))) translateY(0)}
 .toast.show{pointer-events:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer}
 .toast.swiping{transition:none;cursor:grabbing}

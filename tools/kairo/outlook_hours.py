@@ -51,6 +51,23 @@ def folder_entry(page,folder):
     if not items.count():raise ValueError('Carpeta de Outlook no reconocida')
     return items.first
 
+def leave_item(page):
+    """Close the editor Outlook leaves on a draft Kairo opened while reading.
+
+    Outlook keeps the item in the URL (…/drafts/id/…) and shows a saved draft
+    in edit mode. Switching to the other folder closes that editor; the URL
+    may still carry an item id, so the editor itself is what is checked."""
+    match=re.match(r'/mail/(drafts|sentitems)/id/',urlsplit(page.url).path)
+    editor=page.locator('[contenteditable=true]:visible')
+    if not match or not editor.count():
+        return
+    folder_entry(page,'sentitems' if match[1]=='drafts' else 'drafts').click()
+    for _ in range(20):
+        if not editor.count():
+            return
+        page.wait_for_timeout(250)
+
+
 def week_from_label(label, keys):
     match = re.search(r'Semana del (\d{1,2})/(\d{1,2}) al (\d{1,2})/(\d{1,2})', label, re.I)
     if not match:
@@ -160,6 +177,10 @@ class OutlookReader:
                     result['problemCode'] = 'auth_required' if any(urlsplit(p.url).hostname in ('login.microsoftonline.com','login.microsoft.com') for p in contexts[0].pages) else 'browser_unavailable'
                     raise ValueError('Abre una única ventana de Outlook de horas')
                 page = pages[0]
+                # Kairo reads each scheduled draft by opening it, and Outlook
+                # leaves the last one in edit mode. That is Kairo's own view,
+                # not a message someone is writing: go back to the folder.
+                leave_item(page)
                 if page.locator('[contenteditable=true]:visible').count():
                     result['problemCode'] = 'compose_open'
                     raise ValueError('Cierra el borrador antes de conciliar')
@@ -174,6 +195,7 @@ class OutlookReader:
                 result['accountVerified'] = True
                 for folder in ('sentitems', 'drafts'):
                     self._folder(page, folder, wanted, result['records'])
+                leave_item(page)
                 result['complete'] = True
                 self.refresh_required = False
             except Exception as error:

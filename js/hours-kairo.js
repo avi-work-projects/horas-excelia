@@ -149,10 +149,11 @@ function hoursReviewSurface(url){
     return {window:popup,close:function(){popup.close();},isClosed:function(){return popup.closed;}};
   }
   var dialog=document.createElement('dialog'),header=document.createElement('header'),title=document.createElement('strong'),back=document.createElement('button'),frame=document.createElement('iframe'),previous=document.activeElement;
+  /* v673: cabecera como el resto de ventanas, ← a la izquierda y título centrado; Kairo oculta la suya dentro. */
   dialog.className='hours-review-dialog';title.id='hours-review-title';title.textContent='Correo de Horas';dialog.setAttribute('aria-labelledby',title.id);
-  back.type='button';back.textContent='Volver a Home';frame.title='Revisión de programación de horas';frame.referrerPolicy='no-referrer';frame.setAttribute('sandbox','allow-scripts allow-same-origin');frame.setAttribute('allow','local-network-access');
+  back.type='button';back.className='sy-back';back.innerHTML='&#8592;';back.setAttribute('aria-label','Volver a Home');frame.title='Revisión de programación de horas';frame.referrerPolicy='no-referrer';frame.setAttribute('sandbox','allow-scripts allow-same-origin');frame.setAttribute('allow','local-network-access');
   function close(){if(!dialog.isConnected)return;dialog.close();dialog.remove();if(previous&&previous.isConnected)previous.focus();}
-  header.append(title,back);dialog.append(header,frame);document.body.append(dialog);dialog.showModal();
+  header.append(back,title,document.createElement('span'));dialog.append(header,frame);document.body.append(dialog);dialog.showModal();
   back.onclick=close;dialog.addEventListener('cancel',function(event){event.preventDefault();close();});frame.src=url;
   return {window:frame.contentWindow,close:close,isClosed:function(){return !dialog.isConnected;}};
 }
