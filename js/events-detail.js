@@ -462,12 +462,18 @@ function renderEvAlarmPanel(ev,firstDate){
   /* Ensayos y rutinas conservan aquí el acceso a su ficha (v668: bajo el lápiz). */
   var _conFicha=(getEvType(ev)==='Ensayos boda'||!!ev._rut);
   h+='<div class="bd-alarm-top">';
-  h+='<div class="bd-alarm-info bda-info" style="border-color:'+_ac+'44;background:'+_ac+'11"><div class="bda-info-txt">';
-  /* v659: el símbolo del evento delante del título, como en la ficha. */
-  /* v668: nombre en color neutro; el color del evento queda en su símbolo (el de la rutina en las rutinas). */
+  /* v670 (propuesta C3): bloque de calendario a la izquierda con cuánto falta abajo; a la derecha el nombre
+     (neutro, con el símbolo en su color), la hora y la descripción. El color del evento tiñe el bloque del día,
+     el borde de la tarjeta y el botón de ficha. */
+  var _rutKind=ev._rut&&note?note.split(' \u00b7 ')[0]:'';
+  var _time=evTimeLabel(ev)||(ev._rut&&ev._rutTime?fmtTimeRange(ev._rutTime,rutFin(ev._rutTime,ev._rutDur)):'');
+  var _desc=_rutKind||note||escHtml(menuTitle(getEvType(ev)));
+  h+='<div class="bd-alarm-info bda-info ev-alarm-card" style="--event-tone:'+_ac+'">';
+  h+='<div class="ev-alarm-day" aria-label="'+escHtml(fdLong(firstDate)+' \u00b7 '+diffLbl)+'"><small>'+firstDate.toLocaleDateString('es-ES',{weekday:'short'}).replace('.','')+'</small><b>'+firstDate.getDate()+'</b><i>'+MN_SHORT[firstDate.getMonth()].toLowerCase()+'</i><em>'+diffLbl+'</em></div>';
+  h+='<div class="bda-info-txt">';
   h+='<div class="bd-alarm-name">'+(evPlanBadge(ev)||ev._rut?evUpcomingMarkHtml(ev):evAlarmSymbolHtml(ev))+escHtml(ev.title)+'</div>';
-  h+='<div class="bd-alarm-date">'+fdLong(firstDate)+' \u00b7 '+diffLbl+'</div>';
-  if(note)h+='<div class="ev-alarm-note">'+note+'</div>';
+  if(_time)h+='<div class="bd-alarm-date">'+_time+'</div>';
+  h+='<div class="bd-alarm-date ev-alarm-desc">'+_desc+'</div>';
   h+='</div>';
   /* v668: la ficha es un botón con solo el documento, debajo del lápiz. */
   h+='<div class="bda-side"><button type="button" class="action-edit bda-edit" id="evAlarmEdit" aria-label="'+(ev._rut?'Editar rutina':'Editar evento')+'" title="Editar">'+editPencilHtml()+'</button>';

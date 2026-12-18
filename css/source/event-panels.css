@@ -506,7 +506,7 @@
 #bodaAsgSheet .boda-asg-day{min-height:0;aspect-ratio:auto}
 
 .ev-alarm-pre-btn:disabled{opacity:.45;cursor:default}
-#evAlarmOv .bd-alarm-name>.ev-marker-up{margin-inline-end:6px;vertical-align:-.2em}
+#evAlarmOv .bd-alarm-name>.ev-marker-up{margin-inline-end:0;vertical-align:-.2em}
 /* Alarma evento: campanas dibujadas (bellIconHtml) en título, estado, hora y Crear alarma. */
 #evAlarmOv .bell-icon{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;margin-right:.35em}
 #evAlarmOv .bd-alarm-marker-bell .bell-icon{width:20px;height:20px;margin:0;color:var(--text-muted)}

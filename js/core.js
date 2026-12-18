@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v669 — Entrevista, Acompañar a e iconos neutros';
+var APP_VERSION = 'v670 — Tarjeta de alarma con el día a la izquierda';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

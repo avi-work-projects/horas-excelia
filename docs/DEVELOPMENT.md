@@ -1696,6 +1696,13 @@ mismas casillas de 72 px y cabecera que Elige tu Plan. Los iconos de Día, Horar
 Ida y Vuelta de la ficha van en gris neutro en todos los eventos, y el botón de
 ficha del panel de alarma iguala el grosor del lápiz.
 
+v670 (propuesta C3 aprobada): la tarjeta del panel de alarma lleva a la izquierda
+un bloque de calendario (día de la semana, número, mes y, debajo, cuánto falta)
+tintado con el color del evento; a la derecha, el nombre neutro con su símbolo, la
+hora y la descripción (tipo de rutina, nota o categoría). Fondo blanco con borde
+del evento; el lápiz blanco con borde naranja y la ficha blanca con borde e icono
+del color del evento.
+
 `invoices-home.js` separa el modelo y render puro de la consulta asíncrona.
 Usa la conexión Kairo ya configurada y distingue borrador, emitida pendiente
 de correo, programada, enviada, proceso, revisión y ausencia de factura. La

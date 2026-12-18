@@ -250,10 +250,10 @@
 ### js/events-carousel.js  _(60 líneas)_
 **Funciones:** bindEvCarouselDrag:2 · preview:6 · position:15 · clear:20 · finish:24
 
-### js/events-detail.js  _(668 líneas)_
-**Estado global:** EV_ALARM_RETURN:512
+### js/events-detail.js  _(674 líneas)_
+**Estado global:** EV_ALARM_RETURN:518
 
-**Funciones:** openEvDeleteSheet:7 · closeEvDeleteSheet:37 · evDetailAlarmAction:41 · renderEvDetailAlarm:44 · evDetailDateText:50 · evDetailDayText:51 · renderEvTripRows:54 · renderEvTripCard:71 · renderEvDetail:84 (!155) · fd2:88 · _dayTitle:110 · _row:146 · _fila:188 · evDayCarItems:239 · evCarGo:252 · _evCarShow:260 · openEvDayCarousel:268 · closeEvDayCarousel:276 · openEvDetail:283 (!157) · back:302 · repaintRoutine:319 · repintar:336 · closeEvDetail:440 · evAlarmWeekday:444 · evAlarmWeekdayPlural:445 · renderEvAlarmPanel:446 · fd2:448 · fdLong:454 · backFromEvAlarm:514 · evAlarmSymbolHtml:515 · openEvAlarm:519 · closeEvAlarm:531 · openBdayAlarmFromEvents:540 · bindEvAlarmEvents:545 (!123) · _syncPre:570 · fmtD:596
+**Funciones:** openEvDeleteSheet:7 · closeEvDeleteSheet:37 · evDetailAlarmAction:41 · renderEvDetailAlarm:44 · evDetailDateText:50 · evDetailDayText:51 · renderEvTripRows:54 · renderEvTripCard:71 · renderEvDetail:84 (!155) · fd2:88 · _dayTitle:110 · _row:146 · _fila:188 · evDayCarItems:239 · evCarGo:252 · _evCarShow:260 · openEvDayCarousel:268 · closeEvDayCarousel:276 · openEvDetail:283 (!157) · back:302 · repaintRoutine:319 · repintar:336 · closeEvDetail:440 · evAlarmWeekday:444 · evAlarmWeekdayPlural:445 · renderEvAlarmPanel:446 · fd2:448 · fdLong:454 · backFromEvAlarm:520 · evAlarmSymbolHtml:521 · openEvAlarm:525 · closeEvAlarm:537 · openBdayAlarmFromEvents:546 · bindEvAlarmEvents:551 (!123) · _syncPre:576 · fmtD:602
 
 ### js/events-form-controls.js  _(176 líneas)_
 **Funciones:** _evFormEl:2 · _evFormAll:3 · _evFormKind:4 · _evFormColor:5 · _evFormSuggestTitle:9 · _evFormTypeUI:14 · apply:21 · _evFormExtrasAnimate:32 · done:36 · _evFormClearType:49 · _bindEvFormTypes:54 · _bindEvFormCategories:76 · _evFormShapePreviews:95 · _bindEvFormAppearance:98 · _evFormTravelUI:115 · _bindEvFormDetails:121 · _evFormStaysOnCategory:139 · _evFormPickerGroup:143 · _evFormCategoryLabel:146 · _evFormPaintSummary:150 · _evFormStep:159 · _evFormAfterType:165 · _bindEvFormSteps:169
@@ -772,7 +772,7 @@
 **Rangos por prefijo de clase:**
 .color-row:140-144 · .dp-actions:266-267 · .dp-counter:253-254 · .dp-day:261-265 · .dp-days:260-260 · .dp-grid:255-255 · .dp-handle:248-248 · .dp-hdr:249-249 · .dp-mhdr:258-259 · .dp-mname:257-257 · .dp-month:256-256 · .dp-overlay:243-247 · .dp-sheet:245-246 · .dp-title:250-250 · .dp-yearnav:251-252 · .ev-ann:297-343 · .ev-annual:28-366 · .ev-bar:457-458 · .ev-barsize:216-225 · .ev-category:117-136 · .ev-chip:352-352 · .ev-color:130-160 · .ev-cont:492-493 · .ev-culture:401-409 · .ev-dates:238-240 · .ev-detail:162-375 · .ev-edit:288-294 · .ev-filter:346-367 · .ev-hora:32-32 · .ev-io:295-295 · .ev-management:206-425 · .ev-monitoring:466-471 · .ev-month:475-495 · .ev-otros:214-214 · .ev-picker:423-423 · .ev-plan:371-429 · .ev-quad:285-285 · .ev-quick:431-445 · .ev-romantic:385-390 · .ev-sep:65-65 · .ev-shape:226-233 · .ev-tax:438-450 · .ev-title:461-461 · .ev-transport:49-49 · .ev-type:109-449 · .ev-up:17-30 · .ev-upcoming:15-64 · .ev-vd:341-341 · .ev-viaje:34-48 · .ev-wk:52-107 · .monitoring-week:472-472 · .sy-body:70-326 · .sy-pe:7-11 · .sy-puente:2-13 · .sy-year:477-477
 
-### css/source/navigation-alarms.css  _(185 líneas)_
+### css/source/navigation-alarms.css  _(197 líneas)_
 
 **Secciones:**
 
@@ -794,18 +794,19 @@
 - v650: alarma de eventos con la misma hoja que la de cumpleaños, en el verde del calendario.:110
 - v650: lápiz naranja (sin texto) a la derecha de la ficha; Crear Alarma a todo el ancho.:125
 - v668: lápiz y ficha apilados a la derecha de la tarjeta; la ficha, neutra y solo con el documento.:130
-- El interruptor encendido en el color de la hoja (dentro de Calendario lo pisaba la regla general de casillas).:137
-- Sin configurar en listas: campana tachada tenue.:144
-- v654: símbolos de color y de línea que sustituyen a emojis.:153
-- v657: Recuperar esta Clase con el mismo formato que Marcar como Hecha, en azul.:165
-- v657: tinta de rutinas (negro en claro, gris claro en oscuro).:167
-- v657: el botón de la paleta, más pequeño.:170
-- v657: quién conduce, en una línea bajo la hora.:173
-- v659: transporte más pequeño en las filas de Ida y Vuelta.:177
-- v659: símbolo del evento en la ficha de la alarma.:180
+- v670 (C3): tarjeta blanca con borde del evento, bloque de calendario tintado y ficha a juego.:133
+- El interruptor encendido en el color de la hoja (dentro de Calendario lo pisaba la regla general de casillas).:149
+- Sin configurar en listas: campana tachada tenue.:156
+- v654: símbolos de color y de línea que sustituyen a emojis.:165
+- v657: Recuperar esta Clase con el mismo formato que Marcar como Hecha, en azul.:177
+- v657: tinta de rutinas (negro en claro, gris claro en oscuro).:179
+- v657: el botón de la paleta, más pequeño.:182
+- v657: quién conduce, en una línea bajo la hora.:185
+- v659: transporte más pequeño en las filas de Ida y Vuelta.:189
+- v659: símbolo del evento en la ficha de la alarma.:192
 
 **Rangos por prefijo de clase:**
-.app-symbol:154-154 · .bd-alarm:26-181 · .bd-detail:101-108 · .bda-body:53-53 · .bda-card:54-134 · .bda-edit:128-129 · .bda-foot:72-119 · .bda-head:51-117 · .bda-ic:64-64 · .bda-info:112-127 · .bda-lbl:61-118 · .bda-lbl2:65-66 · .bda-row:59-60 · .bda-seg:69-71 · .bda-side:131-131 · .bda-vip:63-63 · .bday-hdr:6-6 · .bday-upcoming:24-24 · .bday-vip:23-23 · .ev-alarm:42-184 · .ev-bright:159-163 · .ev-btn:166-166 · .ev-detail:148-172 · .ev-drow:174-179 · .ev-hdr:7-7 · .ev-upcoming:29-151 · .ev-wk:164-164 · .line-icon:156-157 · .macro-section:85-86 · .macro-url:87-89 · .nav-bar:3-99 · .overlay-nav:2-4 · .pick-field:48-48 · .ring-sym:155-155 · .sy-puente:14-21 · .sy-tab:9-12
+.app-symbol:166-166 · .bd-alarm:26-193 · .bd-detail:101-108 · .bda-body:53-53 · .bda-card:54-146 · .bda-edit:128-129 · .bda-foot:72-119 · .bda-head:51-117 · .bda-ic:64-64 · .bda-info:112-127 · .bda-lbl:61-118 · .bda-lbl2:65-66 · .bda-row:59-60 · .bda-seg:69-71 · .bda-side:131-131 · .bda-vip:63-63 · .bday-hdr:6-6 · .bday-upcoming:24-24 · .bday-vip:23-23 · .ev-alarm:42-196 · .ev-bright:171-175 · .ev-btn:178-178 · .ev-detail:160-184 · .ev-drow:186-191 · .ev-hdr:7-7 · .ev-upcoming:29-163 · .ev-wk:176-176 · .line-icon:168-169 · .macro-section:85-86 · .macro-url:87-89 · .nav-bar:3-99 · .overlay-nav:2-4 · .pick-field:48-48 · .ring-sym:167-167 · .sy-puente:14-21 · .sy-tab:9-12
 
 ### css/source/event-panels.css  _(518 líneas)_
 

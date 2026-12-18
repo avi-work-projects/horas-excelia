@@ -19,7 +19,7 @@ for(const mode of ['midnight','return'])test(`alarma ${mode}: fecha real del avi
  if(mode==='return'){
   await expect(page.locator('.ev-alarm-pre')).toHaveCount(1);
   await expect(page.locator('.ev-alarm-pre')).toContainText('Vuelta · 23 ago 2026');
-  await expect(page.locator('.bd-alarm-date')).toContainText('23 de agosto');
+  await expect(page.locator('.ev-alarm-day')).toHaveAttribute('aria-label',/23 de agosto/);
  }else await expect(page.locator('.ev-alarm-pre-btn.on')).toContainText('23:15 · 21/08');
  await page.locator('#evAlarmCreate').click();await expect.poll(()=>requests.length).toBe(1);
  await expect.poll(()=>page.evaluate(()=>ALARMS.length)).toBe(1);
