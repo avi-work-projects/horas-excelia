@@ -229,7 +229,9 @@ function paintHoursStatus(){
     renderHomeWeekActions(card,key);
   });
 }
-async function syncHoursStatus(force,requestedPeriod){
+/* fresh (v665): el botón Sincronizar pide a Kairo una lectura real de Outlook
+   (refresh=1) del mes y sus vecinos; las demás llamadas siguen leyendo lo guardado. */
+async function syncHoursStatus(force,requestedPeriod,fresh){
   var url;try{url=hoursKairoUrl();}catch(e){return;}
   if(!url)return;
   var period=requestedPeriod||mkey(CY,CM),keys=hoursScopeKeys(period),mode=homePeriodMode(+period.slice(0,4),+period.slice(5)-1),known=keys.every(function(key){return !!hoursCachedWeek(key);});
@@ -249,7 +251,8 @@ async function syncHoursStatus(force,requestedPeriod){
   if(force)hoursRecordCheck(period,'running');
   var controller=new AbortController(),timeout=setTimeout(function(){controller.abort();},10000);
   try{
-    var response=await fetch(url+'status?period='+target+'&background=1&audit='+(windowAudit?'1':'0')+'&refresh=0&stored=1',{method:'GET',mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',targetAddressSpace:'local',signal:controller.signal});
+    var query=fresh?'&audit='+(target===audit?'1':'0')+'&refresh=1':'&audit='+(windowAudit?'1':'0')+'&refresh=0&stored=1';
+    var response=await fetch(url+'status?period='+target+'&background=1'+query,{method:'GET',mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',targetAddressSpace:'local',signal:controller.signal});
     if(!response.ok)throw new Error('Outlook sin confirmar');
     var result=await response.json();
     if(url!==hoursKairoUrl())return;
@@ -266,7 +269,7 @@ async function syncHoursStatus(force,requestedPeriod){
 var HOME_SYNC_OK='Correos y factura actualizados.',HOME_SYNC_RUNNING='Kairo está comprobando los correos.';
 async function refreshHomeStates(){
   var url=hoursKairoUrl(),period=mkey(CY,CM);
-  var results=await Promise.all([syncHoursStatus(true,period),syncHomeInvoiceStatus(true)]);
+  var results=await Promise.all([syncHoursStatus(true,period,true),syncHomeInvoiceStatus(true)]);
   if(url!==hoursKairoUrl())return 'La conexión con Kairo ha cambiado.';
   if(results[0]&&results[1]){
     HOURS_CACHE.lastMailSync=Date.now();hoursCacheSave();

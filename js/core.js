@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v664 — Kairo pide un número nuevo tras una solicitud caducada';
+var APP_VERSION = 'v665 — Sincronizar lee Outlook de verdad';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

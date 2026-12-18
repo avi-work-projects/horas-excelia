@@ -140,3 +140,5 @@ Tras una solicitud denegada o caducada («Request denied», «We didn't hear fro
 la pantalla ya no puede pedir otra notificación: con la pulsación de Gestify el robot
 abre un inicio de sesión nuevo y lanza una notificación nueva (v664). Los errores del
 robot se registran en `auth-incidents.jsonl` solo con su tipo y líneas de código.
+Tras aprobar el número, mientras Outlook carga sus carpetas el robot espera al buzón
+en lugar de volver a «mfa» (v665).

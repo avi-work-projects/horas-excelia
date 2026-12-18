@@ -171,6 +171,20 @@ class AuthTests(unittest.TestCase):
             state=self.run_check(page,root)
             self.assertEqual((state['phase'],state.get('code')),('mfa','31'))
 
+    def test_approved_number_waits_for_the_mailbox_while_outlook_loads(self):
+        with tempfile.TemporaryDirectory() as root:
+            page=Page('mfa');page.number='25'
+            self.run_check(page,root)
+            page.phase,page.number='mail_loading',None
+            seen=[]
+            def later(_):
+                seen.append(1)
+                if len(seen)==3:page.phase='ready'
+            with patch('outlook_auth.mailbox_matches', side_effect=lambda p,s:p.phase=='ready'), \
+                 patch('outlook_auth.screen', side_effect=lambda p,s:'ready' if p.phase=='ready' else 'unknown'):
+                state=recover(page,SENDER,SECRET,root,sleep=later)
+            self.assertEqual(state['phase'],'ready')
+
     def test_denied_request_clears_the_number(self):
         with tempfile.TemporaryDirectory() as root:
             page=Page('mfa');page.number='42'

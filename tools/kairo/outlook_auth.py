@@ -306,7 +306,8 @@ def follow_approval(page, sender, root, previous, sleep):
             return write_state(root, 'ready')
         if phase == 'stay_signed_in':
             page.locator('#idSIButton9').click(timeout=5000)
-        elif phase == 'checking':
+        elif phase == 'checking' or outlook_page(page.url):
+            # Approved: Outlook is loading its folders. Keep waiting for the mailbox.
             pass
         elif not approval_number(page):
             # Denied, expired or another screen: a new check starts a new request.

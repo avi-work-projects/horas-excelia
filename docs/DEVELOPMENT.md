@@ -2032,6 +2032,11 @@ posterior de Kairo que acredita las siete semanas de su alcance como enviadas.
 El mes previo con un negativo antiguo recupera una vez la caché del servidor
 sin `refresh=1`; no inventa envíos ni repite el barrido del buzón.
 
+v665: el botón «Sincronizar Correos y Factura» de Sync Kairo pide una lectura real
+de Outlook (`refresh=1`, mes actual y vecinos, unos 25 s como trabajo de Kairo); antes
+solo bajaba los estados guardados y, sin otras acciones, no traía nada nuevo. Las
+lecturas automáticas al entrar o navegar siguen usando `stored=1`.
+
 Validación: transiciones de acceso y fronteras HTTP; Chromium separado con toda
 la red interceptada; cifrado/entrega de una credencial sintética real por systemd;
 secreto ausente, diario de semanas intacto y API de salud protegida en Kairo.
