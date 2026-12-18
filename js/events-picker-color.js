@@ -39,7 +39,7 @@ var EV_COLOR_TYPES = {
    la identidad de una categor\u00eda es el par (kind, type), no el nombre suelto.
    - puntual: se dibuja UN MARCADOR POR D\u00cdA (aunque abarque varios d\u00edas)
    - grande:  se dibuja como BARRA continua (formato actual de Viaje/Asturias) */
-var EV_MANAGEMENT_SUBTYPES={'Llamada':'phone','Peluquería':'scissors','Médico':'medical','Dentista':'tooth','Pago Hacienda':'tax','Pago':'payment','Contratar seguro':'insurance','Contratar gas/electricidad':'utilities','Enviar factura':'invoice','Cita':'appointment','Presentar Modelo':'tax-form','Contratar gas':'gas-home','Contratar electricidad':'electric-home','Ir al hospital':'hospital','Reunión vecinal':'neighbours'};
+var EV_MANAGEMENT_SUBTYPES={'Llamada':'phone','Peluquería':'scissors','Médico':'medical','Dentista':'tooth','Pago Hacienda':'tax','Pago':'payment','Contratar seguro':'insurance','Contratar gas/electricidad':'utilities','Enviar factura':'invoice','Cita':'appointment','Presentar Modelo':'tax-form','Contratar gas':'gas-home','Contratar electricidad':'electric-home','Ir al hospital':'hospital','Reunión vecinal':'neighbours','Entrevista de trabajo':'interview','Acompañar a':'accompany'};
 var EV_PLAN_SUBTYPES={'¡Sorpresa!':'surprise','Comida':'meal','Cena':'dinner','Salir de fiesta':'disco','Ir a casa de':'visit-home','Tomar algo':'beer','Montaña':'mountain','Barbacoa':'barbecue','Cumpleaños':'cake','Brunch':'brunch','Bolos':'bowling','Cine':'cinema','Ping pong':'pingpong','Retransmisión':'broadcast','Quedar con':'meet','Reunión con':'video-call','Juegos de mesa':'boardgames','Ponencia':'lecture','Carrera':'race','Merendar':'snack','Plan cultural':'culture-other','Desayunar':'breakfast','Salir a Correr':'running','Pádel':'plan-padel','Salir a bailar':'plan-dance','Boda':'rings','Fiesta':'celebration','Plan exterior':'outdoors','Navidad':'christmas','Torneo':'trophy','Fútbol':'football','Hacer deporte':'sport','En mi casa':'my-home'};
 // Alias de lectura: conserva eventos y preferencias anteriores sin reescribirlos.
 function evPlanType(type){return type==='Baile'?'Salir a bailar':type==='Plan romántico'?'¡Sorpresa!':type==='Copas'?'Ir a casa de':type==='Ver partido fútbol'?'Retransmisión':type;}
@@ -73,6 +73,8 @@ var EV_TYPE_COLORS = {
   'puntual|Médico'       :'#e03131',
   'puntual|Ir al hospital':'#c2413a',
   'puntual|Reunión vecinal':'#8a6fb3',
+  'puntual|Entrevista de trabajo':'#4f6d8f',
+  'puntual|Acompañar a':'#d0785a',
   'puntual|Llamada'      :'#1e40af',
   'puntual|Peluquería'   :'#8b5e34',
   'puntual|Dentista'     :'#16859b',

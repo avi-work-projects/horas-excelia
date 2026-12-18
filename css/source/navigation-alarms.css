@@ -129,8 +129,8 @@
 .bda-edit .edit-pencil{width:18px;height:18px}
 /* v668: lápiz y ficha apilados a la derecha de la tarjeta; la ficha, neutra y solo con el documento. */
 .bda-side{display:flex;flex-direction:column;gap:8px;flex:none}
-.bda-card{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);cursor:pointer}
-.bda-card-ic{width:19px;height:19px}
+.bda-card{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid color-mix(in srgb,var(--text) 45%,var(--surface));border-radius:10px;background:var(--surface);color:var(--text);cursor:pointer}
+#evAlarmOv .bda-card .bda-card-ic{width:20px;height:20px;margin:0;stroke-width:1.65}
 .bda-card:active{background:var(--surface3)}
 #evAlarmOv .bda-info .bd-alarm-name{color:var(--text)}
 #bdAlarmOv .bda-edit,#evAlarmOv .bda-edit{background:var(--surface)!important}

@@ -1691,6 +1691,11 @@ de cualquier evento. En la ficha, la fila de alarma termina en un cuadrado
 amarillo con «+» (`evDetailAlarmAction`), que pasa a blanco con ✓ cuando ya hay
 alarma.
 
+v669: Entrevista de trabajo y Acompañar a en gestiones; Elige tu Gestión usa las
+mismas casillas de 72 px y cabecera que Elige tu Plan. Los iconos de Día, Horario,
+Ida y Vuelta de la ficha van en gris neutro en todos los eventos, y el botón de
+ficha del panel de alarma iguala el grosor del lápiz.
+
 `invoices-home.js` separa el modelo y render puro de la consulta asíncrona.
 Usa la conexión Kairo ya configurada y distingue borrador, emitida pendiente
 de correo, programada, enviada, proceso, revisión y ausencia de factura. La

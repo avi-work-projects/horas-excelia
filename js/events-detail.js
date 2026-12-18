@@ -51,8 +51,8 @@ function evDetailDateText(ds){var d=new Date(ds+'T00:00:00');return d.getDate()+
 function evDetailDayText(ds){var d=new Date(ds+'T00:00:00');return d.toLocaleDateString('es-ES',{weekday:'short'}).replace('.','')+' '+d.getDate()+' '+MN_SHORT[d.getMonth()].toLowerCase()+' '+d.getFullYear();}
 /* v657: filas de Ida y Vuelta dentro de la ficha principal. Con tramos, su hora y transporte; sin tramos,
    la hora de inicio y de fin del evento. */
-function renderEvTripRows(ev,tone){
-  var tramos=evTramos(ev),ic=function(k){return lineIconHtml(k,'ev-drow-ic').replace('<svg ','<svg style="color:'+tone+'" ');};
+function renderEvTripRows(ev){
+  var tramos=evTramos(ev),ic=function(k){return lineIconHtml(k,'ev-drow-ic');};
   if(!tramos.length){
     var st=evStartTime(ev),en=typeof evEndTime==='function'?evEndTime(ev):null;if(!st&&!en)return '';
     return '<div class="ev-drow"><span class="ev-drow-lbl">'+ic('trip-out')+'Ida</span><span class="ev-drow-val">'+(st||'—')+'</span></div>'
@@ -142,11 +142,8 @@ function renderEvDetail(ev,fromSummary,car,occurrenceDs){
   if(_evType==='Viaje'||_evType==='Otros')h+='<button class="ev-detail-color-btn" id="evDColorBtn" aria-label="Cambiar color">'+appSymbolHtml('paleta','emo-sym')+'</button>';
   h+='</div>';
   /* v654: los iconos de las filas (día, horario…) toman el color del tipo de evento. */
-  /* v657: color de la CATEGORÍA: planes en naranja, gestiones en verde, rutinas en negro, Wedding Moves en
-     vino, cumpleaños en rosa; los demás (Otros, grandes) en su propio color. */
-  var _drTone=ev._rut?'var(--rut-ink)':isBirthday?'var(--birthday-tone)':_evType==='Ensayos boda'?'var(--wm-wine)'
-    :evIsPlan(_evType)?evTypeColor('puntual','Plan/Quedada'):evIsManagement(_evType)?evTypeColor('puntual','Rec. Gestiones'):getEvDisplayColor(ev);
-  var _row=function(icon,lbl,val,sub){return '<div class="ev-drow"><span class="ev-drow-lbl">'+lineIconHtml(icon,'ev-drow-ic').replace('<svg ','<svg style="color:'+_drTone+'" ')+lbl+'</span><span class="ev-drow-val">'+val+(sub?'<small>'+sub+'</small>':'')+'</span></div>';};
+  /* v668: iconos de las filas (Día, Horario, Ida, Vuelta) en color neutro en todos los eventos. */
+  var _row=function(icon,lbl,val,sub){return '<div class="ev-drow"><span class="ev-drow-lbl">'+lineIconHtml(icon,'ev-drow-ic')+lbl+'</span><span class="ev-drow-val">'+val+(sub?'<small>'+sub+'</small>':'')+'</span></div>';};
   var managementCheck=evManagementCheckHtml(ev,(car&&car.ds)||EV_EDIT_DS);
   if(_multiDay){
     h+=_row('calendar','Desde',evDetailDayText(ev.start));
@@ -155,7 +152,7 @@ function renderEvDetail(ev,fromSummary,car,occurrenceDs){
   /* En una clase de boda la hora sale abajo en su ficha, no aqui */
   var _dt=_evType==='Ensayos boda'?'':evTimeLabel(ev);
   /* v657: en los eventos grandes, Ida y Vuelta (hora y transporte) en lugar de «Horario». */
-  var _trips=getEvKind(ev)==='grande'?renderEvTripRows(ev,_drTone):'';
+  var _trips=getEvKind(ev)==='grande'?renderEvTripRows(ev):'';
   if(_trips)h+=_trips;
   else if(_dt)h+=_row('clock','Horario',_dt);
   if(ev.type==='Presentar Modelo'&&ev.taxModel)h+=_row('note','Modelo',escHtml(ev.taxModel));

@@ -1680,10 +1680,11 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .ev-detail-overlay.ev-plan-overlay{position:fixed;z-index:20000;justify-content:center}
 .ev-plan-sheet{display:flex;flex-direction:column;max-width:600px;max-height:85dvh;padding:0;overflow:hidden}
 .ev-plan-sheet[data-picker-kind="plans"]{height:min(680px,90dvh);max-height:90dvh}
-.ev-plan-sheet[data-picker-kind="plans"] .ev-plan-options{flex:1;grid-auto-rows:max-content;gap:6px;padding:4px 14px 14px}
-.ev-plan-sheet[data-picker-kind="plans"] .ev-plan-option{height:72px}
-.ev-plan-sheet[data-picker-kind="plans"] .ev-plan-option>.ev-color-swatch{min-height:0;padding:6px 2px;gap:5px}
-@media(max-width:360px){.ev-plan-sheet[data-picker-kind="plans"] .ev-type-name{font-size:.64rem;overflow-wrap:normal}}
+/* v669: Elige tu Gestión usa las mismas casillas, cabecera y separación que Elige tu Plan. */
+.ev-plan-sheet:is([data-picker-kind="plans"],[data-picker-kind="management"]) .ev-plan-options{flex:1;grid-auto-rows:max-content;gap:6px;padding:4px 14px 14px}
+.ev-plan-sheet:is([data-picker-kind="plans"],[data-picker-kind="management"]) .ev-plan-option{height:72px}
+.ev-plan-sheet:is([data-picker-kind="plans"],[data-picker-kind="management"]) .ev-plan-option>.ev-color-swatch{min-height:0;padding:6px 2px;gap:5px}
+@media(max-width:360px){.ev-plan-sheet:is([data-picker-kind="plans"],[data-picker-kind="management"]) .ev-type-name{font-size:.64rem;overflow-wrap:normal}}
 .ev-plan-header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;flex-shrink:0}
 .ev-plan-header h2{font-size:1.15rem;margin:0}
 .ev-romantic-toggle{display:flex;align-items:center;gap:10px;min-height:44px;padding:9px 11px;margin:10px 8px 8px;box-sizing:border-box;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-size:.72rem;font-weight:600;cursor:pointer}
@@ -1721,7 +1722,7 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .ev-plan-more>svg{width:26px;height:26px;fill:currentColor}
 .ev-plan-more.selected{background:color-mix(in srgb,var(--picker-accent) 18%,var(--surface));border-color:var(--picker-accent)}
 .ev-plan-header{gap:12px;flex-direction:row}
-.ev-plan-sheet[data-picker-kind="plans"] .ev-plan-header{padding:14px 16px}
+.ev-plan-sheet:is([data-picker-kind="plans"],[data-picker-kind="management"]) .ev-plan-header{padding:14px 16px}
 .ev-plan-header h2{flex:1}
 .ev-plan-header .ev-picker-generic{flex:none;width:38px;height:38px;padding:8px;border-radius:12px}
 .ev-picker-generic .ev-type-dot{width:22px;height:22px}
@@ -1935,8 +1936,8 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .bda-edit .edit-pencil{width:18px;height:18px}
 /* v668: lápiz y ficha apilados a la derecha de la tarjeta; la ficha, neutra y solo con el documento. */
 .bda-side{display:flex;flex-direction:column;gap:8px;flex:none}
-.bda-card{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);cursor:pointer}
-.bda-card-ic{width:19px;height:19px}
+.bda-card{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid color-mix(in srgb,var(--text) 45%,var(--surface));border-radius:10px;background:var(--surface);color:var(--text);cursor:pointer}
+#evAlarmOv .bda-card .bda-card-ic{width:20px;height:20px;margin:0;stroke-width:1.65}
 .bda-card:active{background:var(--surface3)}
 #evAlarmOv .bda-info .bd-alarm-name{color:var(--text)}
 #bdAlarmOv .bda-edit,#evAlarmOv .bda-edit{background:var(--surface)!important}
