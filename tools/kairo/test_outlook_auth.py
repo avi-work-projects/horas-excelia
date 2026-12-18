@@ -150,6 +150,27 @@ class AuthTests(unittest.TestCase):
             self.assertEqual(self.run_auth(page,root)['phase'],'ready')
             self.assertNotIn('code',public_state(root))
 
+    def test_check_after_a_denied_request_starts_a_fresh_sign_in(self):
+        # «Request denied» keeps the MFA title but cannot send another request.
+        with tempfile.TemporaryDirectory() as root:
+            write_state(root,'mfa',paused=True)
+            page=Page('mfa',['mfa'])
+            page.goto=lambda *a,**k:(setattr(page,'phase','password'),setattr(page,'number','77'))
+            state=self.run_check(page,root)
+            self.assertEqual((state['phase'],state.get('code')),('mfa','77'))
+            self.assertEqual([v for k,v in page.fills if k=='password'],[SECRET])
+
+    def test_check_on_an_unrecognized_denied_screen_starts_a_fresh_sign_in(self):
+        # Microsoft's «Request denied» matches no known form ('checking').
+        with tempfile.TemporaryDirectory() as root:
+            write_state(root,'mfa',paused=True)
+            page=Page('denied',['mfa'])
+            page.goto=lambda *a,**k:(setattr(page,'phase','password'),setattr(page,'number','31'))
+            self.assertEqual(self.run_auth(page,root)['phase'],'mfa')
+            self.assertEqual(page.fills,[])
+            state=self.run_check(page,root)
+            self.assertEqual((state['phase'],state.get('code')),('mfa','31'))
+
     def test_denied_request_clears_the_number(self):
         with tempfile.TemporaryDirectory() as root:
             page=Page('mfa');page.number='42'

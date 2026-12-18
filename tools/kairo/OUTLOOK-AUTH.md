@@ -136,3 +136,7 @@ factor, el robot elige «Approve a request on my Microsoft Authenticator app», 
 la aprobación; el robot acepta «Stay signed in». Sin la pulsación nunca se envían
 notificaciones. Las contraseñas rechazadas siguen bloqueadas hasta cambiar el secreto.
 No se automatiza el segundo factor: lo aprueba siempre Ángel.
+Tras una solicitud denegada o caducada («Request denied», «We didn't hear from you»),
+la pantalla ya no puede pedir otra notificación: con la pulsación de Gestify el robot
+abre un inicio de sesión nuevo y lanza una notificación nueva (v664). Los errores del
+robot se registran en `auth-incidents.jsonl` solo con su tipo y líneas de código.

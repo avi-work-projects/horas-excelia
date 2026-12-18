@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v663 — Número de Authenticator en Sync Kairo';
+var APP_VERSION = 'v664 — Kairo pide un número nuevo tras una solicitud caducada';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

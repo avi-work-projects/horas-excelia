@@ -85,6 +85,13 @@ def read_state(root):
 INCIDENTS = {'mfa', 'rejected', 'unknown', 'browser_unavailable'}
 
 
+def where_failed(error):
+    import traceback
+    frames = [f'{Path(frame.filename).stem}:{frame.lineno}' for frame in traceback.extract_tb(error.__traceback__)
+              if Path(frame.filename).stem in ('outlook_auth', 'outlook_hours')]
+    return type(error).__name__+' '+' '.join(frames[-4:])
+
+
 def log_incident(root, phase, where=''):
     """Keep a short local trail for later diagnosis: time, phase and page path only."""
     path = Path(root)/'auth-incidents.jsonl'
@@ -263,6 +270,17 @@ def approval_number(page):
     return None
 
 
+def on_login_host(page):
+    url = urlsplit(page.url)
+    return url.scheme == 'https' and url.hostname in LOGIN_HOSTS
+
+
+def approval_ready(page):
+    """The form can still request (or already shows) an Authenticator number."""
+    option = page.locator('[data-value="PhoneAppNotification"]')
+    return bool(approval_number(page) or option.count() == 1 and option.is_visible())
+
+
 def ask_approval(page, root, sleep):
     """Start one Authenticator request and publish its number. Ángel approves it."""
     remember = page.locator('#idChkBx_SAOTCAS_TD')
@@ -302,6 +320,14 @@ def recover(page, sender, password, root, sleep=time.sleep, requested=False, dis
     if approval_pending(previous):
         return follow_approval(page, sender, root, previous, sleep)
     phase = screen(page, sender)
+    stuck = phase == 'mfa' or phase == 'checking' and on_login_host(page) and previous.get('phase') in ('mfa', 'unknown')
+    if stuck and requested and not approval_ready(page):
+        # «Request denied», «We didn't hear from you»…: an old request ended and
+        # this form cannot send another one. Start a fresh sign-in instead.
+        write_state(root, 'reauthenticating', paused=True)
+        page.goto('https://outlook.office.com/mail/', wait_until='domcontentloaded', timeout=15000)
+        previous = {}
+        phase = settle(page, sender, sleep)
     if phase == 'mfa' and requested:
         return ask_approval(page, root, sleep)
     if phase == 'expired' and (requested or not previous.get('paused')):
@@ -442,11 +468,13 @@ def probe(config, password):
                 if state.get('phase') in INCIDENTS:
                     log_incident(root, state['phase'], urlsplit(page.url).path)
                 # Stopping Playwright disconnects CDP; never close the user's browser.
-        except Exception:
+        except Exception as error:
             if not read_state(root).get('paused'):
                 write_state(root, 'browser_unavailable')
                 log_incident(root, 'browser_unavailable')
-            # Exceptions may include field values. Never print them or a traceback.
+            # Exceptions may include field values. Never print them or a traceback:
+            # keep only the error type and the code lines it passed through.
+            log_incident(root, 'error', where_failed(error))
         finally:
             if check and pending_check(root) == check:
                 (root/'auth-check.json').unlink(missing_ok=True)
