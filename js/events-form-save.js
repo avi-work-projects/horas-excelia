@@ -17,7 +17,8 @@ function _evFormRead(form){
   var event={id:form.edit?form.edit.id:'ev-'+Date.now(),title:title,note:_evFormEl(form,'evFNote').value.trim(),color:EV_FREE_COLOR[key]?_evFormColor(form):evTypeColor(kind,type),kind:kind,type:type,start:start,end:end,repeat:repeat};
   if(taxModel!==null)event.taxModel=taxModel;
   if(kind==='puntual'&&evIsPlan(type)){if(form.birthday&&type!=='Cumpleaños')event.birthday=true;else if(form.romantic)event.romantic=true;if(form.doubt)event.doubt=true;}
-  if(type==='Plan cultural'){var culture=form.root.querySelector('[data-culture][aria-pressed="true"]');/* v646: Plan cultural vale sin opción. */if(culture)event.culturalPlan=culture.dataset.culture;}
+  /* v646/v666: un plan con opciones vale sin opción. */
+  var family=evPlanFamily(type),option=family&&form.root.querySelector('[data-plan-option][data-family="'+type+'"][aria-pressed="true"]');if(option)event[family.field]=option.dataset.planOption;
   if(legacy&&form.edit.dates)event.dates=form.edit.dates.slice();
   else if(EV_FREE_DATES[key]&&form.dates.length>1){event.dates=form.dates.slice();event.start=event.dates[0];event.end=event.start;}
   if(EV_FREE_SHAPE[key]&&form.shape)event.shape=form.shape;

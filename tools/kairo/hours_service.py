@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from hours_model import MADRID, inventory_signature, scope, validate_request, reconciliation_keys, user_confirmed
+from hours_model import MADRID, inventory_signature, scope, validate_request, reconciliation_keys, user_confirmed, vanished
 from hours_store import Store
 from mail_calendar import calendar_data, grid_periods, save_calendars, remember_review_days
 from hours_jobs import Jobs
@@ -72,7 +72,7 @@ def make_handler(config, store, reader, clock=lambda:datetime.now(MADRID)):
                 if user_confirmed(ledger.get(key,{})):
                     state='sent'
                 elif (state != 'sent' and ledger.get(key,{}).get('state') in ('reserved','uncertain')
-                        or state=='missing' and ledger.get(key,{}).get('state') in ('sent','scheduled')):
+                        or state=='missing' and vanished(ledger.get(key,{}),clock())):
                     state = 'uncertain'
                 row = dict(key=key, state=state)
                 if state == 'scheduled':
@@ -178,10 +178,13 @@ def make_handler(config, store, reader, clock=lambda:datetime.now(MADRID)):
         def do_GET(self):
             if not self.allowed(): return self.reply(403, {'error':'Acceso no permitido'})
             if self.route() == '/auth-status':
-                if self.headers.get('Origin') != app_origin:
+                # Gestify reads it cross-origin; Programación in Kairo reads it
+                # same-origin while it waits for an automatic reconnection.
+                origin = self.headers.get('Origin')
+                if origin not in (None, private_origin, app_origin):
                     return self.reply(403, {'error':'Origen no permitido'})
                 from outlook_auth import public_state
-                return self.reply(200, public_state(store.root), cors=True)
+                return self.reply(200, public_state(store.root), cors=origin == app_origin)
             if self.route().startswith('/jobs/'):
                 origin = self.headers.get('Origin')
                 if origin not in (None, private_origin, app_origin):
@@ -247,7 +250,7 @@ def make_handler(config, store, reader, clock=lambda:datetime.now(MADRID)):
                         if user_confirmed(ledger.get(key,{})):
                             state='sent'
                         elif (state != 'sent' and ledger.get(key,{}).get('state') in ('reserved','uncertain')
-                                or state=='missing' and ledger.get(key,{}).get('state') in ('sent','scheduled')):
+                                or state=='missing' and vanished(ledger.get(key,{}),clock())):
                             state = 'uncertain'
                         row=dict(key=key,state=state)
                         if state=='scheduled':row.update(days=found[0].get('days'),schedule=found[0].get('schedule'))

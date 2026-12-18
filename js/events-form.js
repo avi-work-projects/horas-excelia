@@ -38,7 +38,8 @@ function _renderEvTypeButton(kind,t,selType,romantic){
     h+=isMulti?'<div class="ev-type-dot ev-type-dot-multi"></div>'
       :kind==='puntual'?'<span class="ev-type-dot ev-type-symbol">'+evShapeSvg(t==='Ensayos boda'?'x-thick':evDefaultShape({type:t}),evIsPlan(t)?evBadgeForType(romantic,t):false)+'</span>'
       :'<div class="ev-type-dot" style="background:'+c+'"></div>';
-    h+='<span class="ev-type-name">'+escHtml(menuTitle(t==='Contratar electricidad'?'Contratar electric.':t))+'</span></button>';
+    /* v666: guion opcional para que «Retransmisión» parta en dos líneas en pantallas de 320 px. */
+    h+='<span class="ev-type-name">'+escHtml(menuTitle(t==='Contratar electricidad'?'Contratar electric.':t)).replace('Retransmisión','Retrans\u00admisión')+'</span></button>';
   return h;
 }
 
@@ -94,7 +95,7 @@ function renderEvForm(ev){
   h+=_renderEvTypeSwatches(curKind,curType,null,evPlanBadge(ev));
   h+='</div></div>';
   h+=renderEvTaxFields(ev);
-  h+=renderEvCultureFields(ev);
+  h+=renderEvPlanOptionFields(ev);
   h+='</div><div class="ev-form-extras">';
   /* Color picker section: visible para Viaje y Otros */
   var isOtros=!!EV_FREE_SHAPE[curKey];

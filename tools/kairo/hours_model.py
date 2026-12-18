@@ -69,6 +69,25 @@ def user_confirmed(row):
     return row.get('state') == 'sent' and row.get('plan','').startswith('user-confirmed:')
 
 
+# Outlook moves a scheduled message to Sent only at its send time. If one that
+# Kairo scheduled vanishes well before that, Ángel deleted or discarded it.
+WITHDRAWN_MARGIN = timedelta(minutes=15)
+
+
+def withdrawn(row, now):
+    if row.get('state') != 'scheduled' or not row.get('schedule'):
+        return False
+    try:
+        return datetime.fromisoformat(row['schedule'])-now > WITHDRAWN_MARGIN
+    except (TypeError, ValueError):
+        return False
+
+
+def vanished(row, now):
+    """A missing message Kairo wrote stays unconfirmed unless it was withdrawn."""
+    return row.get('state') in ('scheduled', 'sent') and not withdrawn(row, now)
+
+
 def validate_request(request):
     if not isinstance(request, dict) or request.get('schema') != 1:
         raise ValueError('Solicitud no válida')
@@ -189,7 +208,7 @@ def reconcile(request, inventory, now, ledger=None):
         elif items:
             row['state'] = 'draft' if items[0].get('state') == 'draft' else 'unverified'
             covered.discard(key)
-        elif ledger.get(key, {}).get('state') in ('scheduled', 'sent'):
+        elif vanished(ledger.get(key, {}), now):
             # A disappeared message is not permission to create a replacement.
             row['state'] = 'uncertain'
         elif issue:

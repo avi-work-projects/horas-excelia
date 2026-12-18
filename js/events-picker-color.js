@@ -39,16 +39,29 @@ var EV_COLOR_TYPES = {
    la identidad de una categor\u00eda es el par (kind, type), no el nombre suelto.
    - puntual: se dibuja UN MARCADOR POR D\u00cdA (aunque abarque varios d\u00edas)
    - grande:  se dibuja como BARRA continua (formato actual de Viaje/Asturias) */
-var EV_MANAGEMENT_SUBTYPES={'Llamada':'phone','Peluquería':'scissors','Médico':'medical','Dentista':'tooth','Pago Hacienda':'tax','Pago':'payment','Contratar seguro':'insurance','Contratar gas/electricidad':'utilities','Enviar factura':'invoice','Cita':'appointment','Presentar Modelo':'tax-form','Contratar gas':'gas-home','Contratar electricidad':'electric-home'};
-var EV_PLAN_SUBTYPES={'¡Sorpresa!':'surprise','Comida':'meal','Cena':'dinner','Salir de fiesta':'disco','Ir a casa de':'visit-home','Tomar algo':'beer','Montaña':'mountain','Barbacoa':'barbecue','Cumpleaños':'cake','Brunch':'brunch','Bolos':'bowling','Cine':'cinema','Ping pong':'pingpong','Ver partido fútbol':'football-tv','Juegos de mesa':'boardgames','Ponencia':'lecture','Carrera':'race','Merendar':'snack','Plan cultural':'culture','Desayunar':'breakfast','Salir a Correr':'running','Pádel':'plan-padel','Salir a bailar':'plan-dance','Boda':'rings','Fiesta':'celebration','Plan exterior':'outdoors','Navidad':'christmas','Torneo':'trophy','Fútbol':'football','Hacer deporte':'sport','En mi casa':'my-home'};
+var EV_MANAGEMENT_SUBTYPES={'Llamada':'phone','Peluquería':'scissors','Médico':'medical','Dentista':'tooth','Pago Hacienda':'tax','Pago':'payment','Contratar seguro':'insurance','Contratar gas/electricidad':'utilities','Enviar factura':'invoice','Cita':'appointment','Presentar Modelo':'tax-form','Contratar gas':'gas-home','Contratar electricidad':'electric-home','Ir al hospital':'hospital','Reunión vecinal':'neighbours'};
+var EV_PLAN_SUBTYPES={'¡Sorpresa!':'surprise','Comida':'meal','Cena':'dinner','Salir de fiesta':'disco','Ir a casa de':'visit-home','Tomar algo':'beer','Montaña':'mountain','Barbacoa':'barbecue','Cumpleaños':'cake','Brunch':'brunch','Bolos':'bowling','Cine':'cinema','Ping pong':'pingpong','Retransmisión':'broadcast','Quedar con':'meet','Reunión con':'video-call','Juegos de mesa':'boardgames','Ponencia':'lecture','Carrera':'race','Merendar':'snack','Plan cultural':'culture-other','Desayunar':'breakfast','Salir a Correr':'running','Pádel':'plan-padel','Salir a bailar':'plan-dance','Boda':'rings','Fiesta':'celebration','Plan exterior':'outdoors','Navidad':'christmas','Torneo':'trophy','Fútbol':'football','Hacer deporte':'sport','En mi casa':'my-home'};
 // Alias de lectura: conserva eventos y preferencias anteriores sin reescribirlos.
-function evPlanType(type){return type==='Baile'?'Salir a bailar':type==='Plan romántico'?'¡Sorpresa!':type==='Copas'?'Ir a casa de':type;}
+function evPlanType(type){return type==='Baile'?'Salir a bailar':type==='Plan romántico'?'¡Sorpresa!':type==='Copas'?'Ir a casa de':type==='Ver partido fútbol'?'Retransmisión':type;}
 function evIsManagement(type){return type==='Rec. Gestiones'||Object.prototype.hasOwnProperty.call(EV_MANAGEMENT_SUBTYPES,type);}
 function evIsPlan(type){return type==='Plan/Quedada'||Object.prototype.hasOwnProperty.call(EV_PLAN_SUBTYPES,evPlanType(type));}
 function evIsRomantic(ev){return !!ev&&getEvKind(ev)==='puntual'&&evIsPlan(getEvType(ev))&&(ev.romantic===true||(ev.type==='Plan romántico'&&ev.romantic!==false));}
-var EV_CULTURE_SHAPES={'Monólogo':'culture-standup','Teatro':'culture-theatre','Scape Room':'culture-escape','Otro':'culture-other'};
-/* v646: un Plan cultural con opción elegida usa el símbolo de esa opción. */
-function evCultureShape(ev){return ev&&getEvType(ev)==='Plan cultural'&&EV_CULTURE_SHAPES[ev.culturalPlan]||null;}
+/* v666: planes con opciones optativas. Sin opción, el plan usa su propio símbolo
+   (Plan cultural: la entrada que antes era «Otro»). Cada familia guarda su opción en su campo;
+   «legacy» son valores antiguos que se aceptan al leer y se muestran como el plan sin opción. */
+var EV_PLAN_FAMILIES={
+  'Plan cultural':{field:'culturalPlan',block:'evFCultureBlock',title:'Plan Cultural',label:'Tipo de plan cultural',options:{'Monólogo':'culture-standup','Teatro':'culture-theatre','Scape Room':'culture-escape'},titles:{},legacy:['Otro']},
+  'Retransmisión':{field:'broadcast',block:'evFBroadcastBlock',title:'Retransmisión',label:'Tipo de retransmisión',options:{'Online':'broadcast-online','Televisión':'broadcast-tv','Partido de fútbol':'football-tv'},titles:{'Online':'Retransmisión online','Televisión':'Retransmisión por TV','Partido de fútbol':'Ver partido de fútbol'},legacy:[]}
+};
+function evPlanFamily(type){return EV_PLAN_FAMILIES[evPlanType(type)]||null;}
+/* La opción elegida, si es válida. «Ver partido fútbol» (hasta v665) se lee como Retransmisión · Partido de fútbol. */
+function evPlanOption(ev){
+  var family=ev&&evPlanFamily(getEvType(ev));if(!family)return null;
+  var value=ev[family.field]||(ev.type==='Ver partido fútbol'?'Partido de fútbol':null);
+  return Object.prototype.hasOwnProperty.call(family.options,value)?value:null;
+}
+function evPlanOptionShape(ev){var option=evPlanOption(ev);return option?evPlanFamily(getEvType(ev)).options[option]:null;}
+function evPlanOptionTitle(type,option){var family=evPlanFamily(type);return family&&option?family.titles[option]||option:type;}
 function evFixedSymbol(type){return EV_MANAGEMENT_SUBTYPES[type]||EV_PLAN_SUBTYPES[evPlanType(type)]||null;}
 var EV_KINDS = {
   puntual:{label:'Puntual', types:['Rec. Gestiones'].concat(Object.keys(EV_MANAGEMENT_SUBTYPES),['Plan/Quedada'],Object.keys(EV_PLAN_SUBTYPES),['Ensayos boda','Otros'])},
@@ -58,6 +71,8 @@ var EV_KINDS = {
 var EV_TYPE_COLORS = {
   'puntual|Rec. Gestiones':'#34d399',
   'puntual|Médico'       :'#e03131',
+  'puntual|Ir al hospital':'#c2413a',
+  'puntual|Reunión vecinal':'#8a6fb3',
   'puntual|Llamada'      :'#1e40af',
   'puntual|Peluquería'   :'#8b5e34',
   'puntual|Dentista'     :'#16859b',
@@ -85,7 +100,9 @@ var EV_TYPE_COLORS = {
   'puntual|Bolos'         :'#895ac4',
   'puntual|Cine'          :'#d95365',
   'puntual|Ping pong'     :'#e96836',
-  'puntual|Ver partido fútbol':'#429867',
+  'puntual|Retransmisión':'#429867',
+  'puntual|Quedar con':'#e2774f',
+  'puntual|Reunión con':'#4f86c6',
   'puntual|Juegos de mesa':'#398fbb',
   'puntual|Ponencia'      :'#7c6bb0',
   'puntual|Carrera'       :'#319b79',
@@ -199,6 +216,12 @@ function evPlanShapeInner(shape){
     bowling:'<path d="M3,-9 C-1,-9 0,-5 1,-3 C2,0 -2,3 0,8 H7 C9,3 5,0 6,-3 C7,-5 7,-9 3,-9 Z" fill="#fff5e3"'+outline+'/><path d="M1,-3 H6 M1,-1 H6" stroke="#d74756" stroke-width="1.5"/><circle cx="-4" cy="4" r="5" fill="currentColor"'+outline+'/><circle cx="-5" cy="2" r=".9"/><circle cx="-2.5" cy="2.5" r=".9"/><circle cx="-4" cy="4.5" r=".9"/>',
     cinema:'<g transform="scale(.86)"><rect x="-9" y="-3" width="18" height="12" rx="1.5" fill="#202124"'+outline+'/><path d="M-9,-3 L-10,-7 L7,-10 L8,-6 Z" fill="#e9edf3"'+outline+'/><path d="M-5,-8 L-2,-5 M1,-9 L4,-6" stroke="#000" stroke-width="2"/><path d="M-5,1 H5 M-5,5 H2" stroke="#fff2da" stroke-width="1.6" stroke-linecap="round"/></g>',
     pingpong:'<g transform="rotate(-35)"><path d="M-1.5,2 H1.5 V9 H-1.5 Z" fill="#d6a365" stroke="#000" stroke-width="1.4"/><ellipse cy="-3" rx="5.5" ry="6.5" fill="currentColor"'+outline+'/></g><circle cx="7" cy="-5" r="2.5" fill="#fff" stroke="#000" stroke-width="1.4"/>',
+    /* v666: Retransmisión (antena), sus opciones online y televisión, Quedar con y Reunión con (videollamada). */
+    broadcast:'<path d="M0,-1 L-5,9 H5 Z" fill="currentColor"'+outline+'/><path d="M-2.5,5 H2.5" stroke="#000" stroke-width="1.2"/><circle cy="-3" r="2.3" fill="#ff6b5c" stroke="#000" stroke-width="1.2"/><path d="M-4,-7 A5.5,5.5 0 0 0 -4,1 M4,-7 A5.5,5.5 0 0 1 4,1 M-7,-9.5 A9,9 0 0 0 -7,3.5 M7,-9.5 A9,9 0 0 1 7,3.5" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round"/>',
+    'broadcast-online':'<rect x="-8" y="-8" width="16" height="11" rx="1.5" fill="currentColor"'+outline+'/><path d="M-10,5 H10 L8,8.5 H-8 Z" fill="#e7edf5"'+outline+'/><path d="M-2,-5.6 L3.2,-2.5 L-2,.6 Z" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/>',
+    'broadcast-tv':'<path d="M-4,-10 L0,-5.5 L4,-10" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="-9.5" y="-5.5" width="19" height="13.5" rx="2.2" fill="currentColor"'+outline+'/><rect x="-7.5" y="-3.5" width="11" height="9.5" rx="1.6" fill="#c9edf4" stroke="#000" stroke-width="1.2"/><circle cx="6.3" cy="-1" r="1" fill="#000"/><circle cx="6.3" cy="3" r="1" fill="#000"/><path d="M-7,10 H-4 M4,10 H7" stroke="#000" stroke-width="1.6" stroke-linecap="round"/>',
+    meet:'<circle cx="4" cy="-4.5" r="3" fill="#f4cba6" stroke="#000" stroke-width="1.3"/><path d="M-1,9 Q-1,.5 4,.5 Q9,.5 9,9 Z" fill="#ffe6bf"'+outline+'/><circle cx="-4" cy="-3.5" r="3" fill="#f4cba6" stroke="#000" stroke-width="1.3"/><path d="M-9.5,9.5 Q-9.5,1.5 -4,1.5 Q1.5,1.5 1.5,9.5 Z" fill="currentColor"'+outline+'/>',
+    'video-call':'<rect x="-9.5" y="-6.5" width="13" height="13" rx="2.2" fill="currentColor"'+outline+'/><path d="M3.5,-2 L9.5,-6 V6 L3.5,2 Z" fill="currentColor"'+outline+'/><circle cx="-3" cy="-1.6" r="2.2" fill="#f4cba6" stroke="#000" stroke-width="1.1"/><path d="M-7,5 Q-7,1.6 -3,1.6 Q1,1.6 1,5" fill="#fff" stroke="#000" stroke-width="1.1"/>',
     'football-tv':'<rect x="-9" y="-7" width="18" height="13" rx="2" fill="currentColor"'+outline+'/><path d="M0,6 V9 M-5,9 H5" stroke="#000" stroke-width="2" stroke-linecap="round"/><circle cy="-.5" r="5" fill="#fff" stroke="#000" stroke-width="1.1"/><path d="M0,-3 L2,-1.5 L1,1 H-1 L-2,-1.5 Z M-4,-3 L-2.5,-4.5 L-2,-3 M4,-3 L2.5,-4.5 L2,-3 M-4,2 L-2.5,3.5 L-2,2 M4,2 L2.5,3.5 L2,2" fill="#000"/>',
     boardgames:'<rect x="-9" y="-5" width="11" height="12" rx="2" transform="rotate(-12)" fill="currentColor"'+outline+'/><rect x="-1" y="-7" width="10" height="12" rx="2" transform="rotate(12)" fill="#f9d375"'+outline+'/><g fill="#000"><circle cx="-6" cy="-1" r="1"/><circle cx="-3" cy="3" r="1"/><circle cx="3" cy="-4" r="1"/><circle cx="6" cy="0" r="1"/></g>',
     lecture:'<rect x="-9" y="-9" width="18" height="11" rx="1" fill="#e7edf5"'+outline+'/><path d="M1,-6 H6 M1,-3 H5" stroke="currentColor" stroke-width="1.6"/><circle cx="-4" cy="-4" r="2.5" fill="#f4cba6" stroke="#000" stroke-width="1.3"/><path d="M-8,3 Q-8,-1 -4,-1 Q0,-1 0,3" fill="currentColor"'+outline+'/><path d="M-7,2 H6 L4,9 H-5 Z" fill="currentColor"'+outline+'/><path d="M2,2 V-1 L4,-2" fill="none" stroke="#000" stroke-width="1.3"/>'

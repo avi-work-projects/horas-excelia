@@ -35,10 +35,10 @@ test('nuevos planes: símbolos y selección en móvil',async({page},info)=>{
   await page.setViewportSize({width,height:880});await page.locator('[data-picker=plans]').click();
   for(const type of ['Carrera','Merendar','Plan cultural'])await expect(page.locator('#evPlanPickerOv [data-type="'+type+'"] svg')).toBeVisible();
   await page.locator('#evPlanPickerOv [data-type="Plan cultural"]').click();
-  const culture=page.locator('.ev-culture-pick');
-  const cards=culture.locator('[data-culture-pick]');
-  await expect(cards).toHaveText(['Monólogo','Teatro','Scape Room','Otro']);
-  await expect(cards.locator('svg')).toHaveCount(4);
+  const culture=page.locator('[data-family-pick="Plan cultural"]');
+  const cards=culture.locator('[data-plan-option-pick]');
+  await expect(cards).toHaveText(['Monólogo','Teatro','Scape Room']);
+  await expect(cards.locator('svg')).toHaveCount(3);
   await culture.scrollIntoViewIfNeeded();
   const layout=await culture.evaluate(row=>({
    cardHeights:[...row.querySelectorAll('button')].map(button=>button.offsetHeight),
@@ -53,9 +53,17 @@ test('nuevos planes: símbolos y selección en móvil',async({page},info)=>{
  for(const type of ['Carrera','Merendar']){
   await page.locator('[data-picker=plans]').click();await page.locator('#evPlanPickerOv [data-type="'+type+'"]').click();await page.locator('#evPlanConfirm').click();await expect(page.locator('#evFTitle')).toHaveValue(type);
  }
- await page.locator('[data-picker=plans]').click();await page.locator('#evPlanPickerOv [data-type="Plan cultural"]').click();await page.locator('[data-culture-pick=Otro]').click();await page.locator('#evPlanConfirm').click();await expect(page.locator('#evFTitle')).toHaveValue('Plan cultural');await toCategory(page);await expect(page.locator('[data-culture=Otro]')).toHaveAttribute('aria-pressed','true');
+ await page.locator('[data-picker=plans]').click();await page.locator('#evPlanPickerOv [data-type="Plan cultural"]').click();await page.locator('#evPlanConfirm').click();await expect(page.locator('#evFTitle')).toHaveValue('Plan cultural');await toCategory(page);await expect(page.locator('#evFCultureBlock [aria-pressed=true]')).toHaveCount(0);
  await toDetails(page);await page.locator('#evFTitle').fill('Visita al museo');await toDetails(page);await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);
  expect(await page.evaluate(()=>({type:EVENTS[0].type,title:EVENTS[0].title}))).toEqual({type:'Plan cultural',title:'Visita al museo'});
  await page.evaluate(()=>openEvForm(EVENTS[0]));await expect(page.locator('#evFTitle')).toHaveValue('Visita al museo');
+ // v666: Retransmisión despliega sus tres opciones; al cambiar de plan la opción se olvida.
+ await page.evaluate(()=>closeEvForm());await expect(page.locator('#evFWrap')).toHaveCount(0);await page.locator('#evAdd').click();await page.locator('[data-picker=plans]').click();
+ await page.locator('#evPlanPickerOv [data-type="Retransmisión"]').click();
+ const broadcast=page.locator('[data-family-pick="Retransmisión"]');await expect(broadcast).toHaveClass(/open/);await expect(page.locator('[data-family-pick="Plan cultural"]')).not.toHaveClass(/open/);
+ await expect(broadcast.locator('[data-plan-option-pick]')).toHaveText(['Online','Televisión','Partido de fútbol']);
+ await broadcast.locator('[data-plan-option-pick="Online"]').click();await page.screenshot({path:info.outputPath('retransmision.png')});
+ await page.locator('#evPlanConfirm').click();await expect(page.locator('#evFTitle')).toHaveValue('Retransmisión online');
+ await toCategory(page);await expect(page.locator('#evFBroadcastBlock [data-plan-option="Online"]')).toHaveAttribute('aria-pressed','true');await expect(page.locator('#evFCultureBlock')).toBeHidden();
 
 });

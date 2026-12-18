@@ -4372,6 +4372,8 @@ body:has(#personalNotesOv.open) .tasks-fab{visibility:hidden}
 .home-hours-terms{font-size:.6rem;line-height:1.6;min-width:0}
 .home-equation-result{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap}
 .home-hours-term{display:inline-block;white-space:nowrap}
+/* v666: con el desglose abierto, cada línea (festivos, vacaciones, trabajados) muestra su cuenta. */
+.home-line-terms{margin-left:3px;color:var(--text-muted);font-variant-numeric:tabular-nums;white-space:normal}
 .home-hours-equals{font-family:var(--mono);font-size:.68rem}
 @media(pointer:coarse){.home-formula-toggle::before{content:'';position:absolute;inset:-15px -7px -15px -23px}}
 @media(max-width:360px){.home-summary-compact .worked .ms-num{font-size:1.05rem}}
@@ -5050,9 +5052,9 @@ body:has(#evDetailOv.open .ev-car-sheet #evDRutSes) .toast{bottom:calc(56dvh + 1
 .home-sync-dialog header{padding-bottom:14px;border-bottom:1px solid var(--border)}
 .home-sync-dialog h2{grid-column:2;color:var(--sync-tone)}
 /* Cabecera de tres columnas del diálogo de conexión: título en el centro y la
-   X dibujada a la derecha (antes el título caía en la columna estrecha). */
-.home-sync-dialog [data-close-sync]{grid-column:3;justify-self:end;display:grid;place-items:center;width:42px;height:42px;min-height:0;padding:0;border:0;background:transparent;color:var(--text-muted)}
-.home-sync-dialog [data-close-sync] svg{width:20px;height:20px}
+   X común (.sy-back) a la derecha, como en el resto de ventanas; anula el estilo
+   genérico de botón de .mobile-connection-dialog. */
+.home-sync-dialog [data-close-sync]{grid-column:3;justify-self:end;min-height:0;padding:0;border-radius:9px;background:var(--surface);font:400 1rem var(--font)}
 .home-sync-options{display:grid;gap:10px;margin-top:16px}
 .home-sync-dialog .home-sync-options button{display:flex;align-items:center;gap:12px;padding:14px;text-align:left;background:var(--surface);border-color:color-mix(in srgb,var(--sync-tone) 35%,var(--border));font-weight:600}
 .home-sync-dialog .home-sync-options svg{width:23px;height:23px;flex:none;color:var(--sync-tone)}

@@ -5,7 +5,11 @@ const plain=value=>JSON.parse(JSON.stringify(value));
 a.ST={'2026-10-12':{type:'festivo'},'2026-10-13':{type:'vacaciones'},'2026-10-14':{type:'ausencia'}};
 a.MONTH_H={'2026-10':9};
 let data=a.homeMonthHours(2026,9);
-assert.deepEqual(plain(data),{days:22,hours:185.5,workedDays:19,workedHours:158.5,adjustment:0,off:[{type:'festivo',label:'Festivos',days:1,hours:9},{type:'vacaciones',label:'Vacaciones',days:1,hours:9},{type:'ausencia',label:'Ausencias',days:1,hours:9}],buckets:{9:17,6.5:5}});
+assert.deepEqual(plain(data),{days:22,hours:185.5,workedDays:19,workedHours:158.5,adjustment:0,off:[{type:'festivo',label:'Festivos',days:1,hours:9,buckets:{9:1}},{type:'vacaciones',label:'Vacaciones',days:1,hours:9,buckets:{9:1}},{type:'ausencia',label:'Ausencias',days:1,hours:9,buckets:{9:1}}],buckets:{9:17,6.5:5},workedBuckets:{9:14,6.5:5}});
+// v666: con el desglose abierto, cada línea muestra su cuenta; cerrado, solo los totales.
+a.HOME_FORMULA_OPEN=true;const open=a.renderHomeMonthSummary(data).replace(/<[^>]+>/g,'');a.HOME_FORMULA_OPEN=false;
+assert.match(open,/− 1 vacaciones \(9×1\)/);assert.match(open,/19 días trabajados \(9×14 \+ 6,5×5\)/);assert.match(open,/\(9×17 \+ 6,5×5\)/);
+assert.doesNotMatch(a.renderHomeMonthSummary(data).replace(/<[^>]+>/g,''),/×/);
 a.ST['2026-10-15']={hours:4};data=a.homeMonthHours(2026,9);
 assert.equal(data.hours,180.5);assert.equal(data.adjustment,0);assert.equal(data.workedHours,153.5);
 assert.equal(data.hours-data.off.reduce((sum,row)=>sum+row.hours,0)+data.adjustment,data.workedHours);

@@ -16,7 +16,8 @@ function _evFormTypeUI(form,kind,type){
   if(picker){picker.dataset.curKind=kind;picker.dataset.curType=type;}
   var freeColor=EV_FREE_COLOR[key]&&!(kind==='puntual'&&type==='Otros'&&evOtherShapeColor(form.shape));
   var sheet=form.root.querySelector('.ev-event-form-sheet'),wasFirst=!!(sheet&&sheet.hasAttribute('data-extras-first')),nowFirst=key==='puntual|Otros';
-  var blocks={evFCultureBlock:kind==='puntual'&&type==='Plan cultural',evFTaxBlock:kind==='puntual'&&type==='Presentar Modelo',evFColorSection:freeColor,evFOtrosExtras:EV_FREE_SHAPE[key]||EV_FREE_BARSIZE[key],evFBarBlock:EV_FREE_BARSIZE[key],evFShapeBlock:EV_FREE_SHAPE[key],evFViajeBox:kind==='grande'&&type!=='Monitoring',evFMonBox:kind==='grande'&&type==='Monitoring'};
+  var blocks={evFTaxBlock:kind==='puntual'&&type==='Presentar Modelo',evFColorSection:freeColor,evFOtrosExtras:EV_FREE_SHAPE[key]||EV_FREE_BARSIZE[key],evFBarBlock:EV_FREE_BARSIZE[key],evFShapeBlock:EV_FREE_SHAPE[key],evFViajeBox:kind==='grande'&&type!=='Monitoring',evFMonBox:kind==='grande'&&type==='Monitoring'};
+  Object.keys(EV_PLAN_FAMILIES).forEach(function(t){blocks[EV_PLAN_FAMILIES[t].block]=kind==='puntual'&&type===t;});
   function apply(){
     Object.keys(blocks).forEach(function(id){var el=_evFormEl(form,id);if(el)el.style.display=blocks[id]?'block':'none';});
     /* v610: «Otros» puntual se queda en el paso 1 (Multidía); color y forma salen ahí (y solo ahí, v611). */
@@ -52,7 +53,7 @@ function _evFormClearType(form){
 }
 function _bindEvFormTypes(form){
   bindEvFormMultiday(form);
-  bindEvCultureFields(form);
+  bindEvPlanOptionFields(form);
   bindEvRomanticField(form);
   if(form.edit){var routines=form.root.querySelector('.ev-routines-active');if(routines)routines.remove();}
   else bindEvRoutineChoices(form);
@@ -134,7 +135,7 @@ function _bindEvFormDetails(form){
 
 /* ── Dos pasos: categoría y datos (v594) ───────────────────── */
 /* Categorías que aún tienen opciones en el paso 1 (distintivo del plan, Multidía,
-   modelo fiscal o tipo de plan cultural): se sigue con «Continuar». */
+   modelo fiscal u opción de un plan con opciones): se sigue con «Continuar». */
 function _evFormStaysOnCategory(kind,type){
   return kind==='puntual'&&(evPickerHas(EV_PICKER_GROUPS.plans,type)||type==='Presentar Modelo'||!!EV_FREE_DATES[evTypeKey(kind,type)]);
 }
@@ -169,6 +170,6 @@ function _bindEvFormSteps(form){
   form.seenDetails=!!form.edit;_evFormPaintSummary(form);
   _evFormEl(form,'evFCatSummary').onclick=function(){_evFormStep(form,'category');};
   _evFormEl(form,'evFNext').onclick=function(){if(!this.disabled)_evFormStep(form,'details');};
-  /* Modelo fiscal y plan cultural son la última elección del paso 1. */
-  form.root.addEventListener('click',function(e){if(e.target.closest('[data-tax]:not([data-tax="other"]),[data-culture]'))_evFormStep(form,'details');});
+  /* Modelo fiscal y opción del plan son la última elección del paso 1. */
+  form.root.addEventListener('click',function(e){if(e.target.closest('[data-tax]:not([data-tax="other"]),[data-plan-option]'))_evFormStep(form,'details');});
 }

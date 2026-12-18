@@ -43,6 +43,18 @@ class ModelTests(unittest.TestCase):
         inv['records'].append(dict(id='recovered',week=missing,state='scheduled'))
         self.assertGreater(reconcile(req,inv,NOW)['ready'],0)
 
+    def test_deleted_scheduled_mail_is_missing_but_sent_or_due_stays_unconfirmed(self):
+        req=request('week','2027-02-01');inv=inventory(req)
+        key=req['weeks'][0]['key']
+        def state(row):
+            return reconcile(req,inv,NOW,{key:dict(week=key,**row)})['rows'][0]['state']
+        self.assertEqual(state(dict(state='scheduled',schedule=(NOW+timedelta(days=3)).isoformat())),'ready')
+        self.assertEqual(state(dict(state='scheduled',schedule=(NOW+timedelta(minutes=5)).isoformat())),'uncertain')
+        self.assertEqual(state(dict(state='scheduled',schedule=(NOW-timedelta(days=1)).isoformat())),'uncertain')
+        self.assertEqual(state(dict(state='sent',schedule=None)),'uncertain')
+        inv['records'].append(dict(id='unscheduled',week=key,state='draft'))
+        self.assertEqual(state(dict(state='scheduled',schedule=(NOW+timedelta(days=3)).isoformat())),'draft')
+
     def test_individual_route_keeps_its_previous_week_rule(self):
         req=request('week','2027-02-01');inv=inventory(req)
         self.assertEqual(prerequisite_weeks(req),[])

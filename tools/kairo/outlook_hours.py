@@ -102,10 +102,20 @@ def scheduled_time(text, key, now):
     else:
         days = {'lun':0, 'mar':1, 'mié':2, 'mie':2, 'jue':3, 'vie':4, 'sáb':5, 'sab':5, 'dom':6}
         day = next((n for name, n in days.items() if re.search(r'\b'+name, text, re.I)), None)
-        this_week = now.astimezone(MADRID).date()-timedelta(days=now.astimezone(MADRID).weekday())
-        if day is None or start != this_week or not re.search(r'este|esta', text, re.I):
+        today = now.astimezone(MADRID).date()
+        # Outlook writes «este Vie» for the next seven days, which on a weekend
+        # already belongs to the following week: take the next such weekday
+        # and accept it only inside the week of this message.
+        if re.search(r'\bhoy\b', text, re.I):
+            date = today
+        elif re.search(r'\bmañana\b', text, re.I):
+            date = today+timedelta(days=1)
+        elif day is not None and re.search(r'\b(este|esta)\b', text, re.I):
+            date = today+timedelta(days=(day-today.weekday()) % 7)
+        else:
             raise ValueError('Fecha relativa no confirmada')
-        date = start+timedelta(days=day)
+        if not start <= date <= start+timedelta(days=6):
+            raise ValueError('Fecha relativa no confirmada')
     return datetime(date.year, date.month, date.day, *map(int, clock.groups()), tzinfo=MADRID).isoformat()
 
 

@@ -1028,7 +1028,7 @@ Guardar copia desde Exportar Horas cierra ambos paneles y devuelve a Home.
 - Una extra sin `recoveryOf` se puede editar o eliminar, pero no cancelar ni recuperar, también al actuar por lote. Las recuperaciones mantienen su vínculo y los controles correspondientes.
 - Rutinas separa hechas habituales, canceladas, recuperadas y extras pasadas. Cumplimiento = (hechas + recuperadas + extras) / sesiones habituales previstas hasta ayer. Puede superar el 100 %; sin sesiones de referencia se muestra un guion.
 - `js/events-order.js` guarda las preferencias en `excelia-plan-order-v1`, campo `planOrder` del backup. Las horas de referencia no se escriben en los eventos ni producen alarmas. Las horas ordenan primero; las flechas desempatan planes sin hora con la misma referencia. Próximos, recordatorios, agenda y marcadores usan la misma comparación. La prioridad histórica de gestiones se conserva como desempate, no por encima de una hora real.
-- Plan cultural sustituye al alias Actividad cultural sin perder eventos antiguos; `culturalPlan` conserva Monólogo, Teatro, Scape Room u Otro. Ponencia sigue independiente. Desayunar se añade; las actividades pasan a Plan/Quedada y Carrera usa una bandera diferenciada de Salir a Correr. Las rutinas comparten el marco blanco de los símbolos de actividad.
+- Plan cultural sustituye al alias Actividad cultural sin perder eventos antiguos; `culturalPlan` conserva Monólogo, Teatro y Scape Room (v666: «Otro» desaparece como opción; se acepta al leer y se ve como Plan cultural, cuyo símbolo pasa a ser la entrada). Los planes con opciones comparten `EV_PLAN_FAMILIES` (Plan cultural y Retransmisión: Online, Televisión y Partido de fútbol en `broadcast`); «Ver partido fútbol» se lee como Retransmisión · Partido de fútbol con el mismo color, también en el orden de planes. v666 añade Quedar con y Reunión con a los planes, e Ir al hospital y Reunión vecinal a las gestiones. Ponencia sigue independiente. Desayunar se añade; las actividades pasan a Plan/Quedada y Carrera usa una bandera diferenciada de Salir a Correr. Las rutinas comparten el marco blanco de los símbolos de actividad.
 - El histórico mantiene esquinas opacas al fijar el mes. Mis Datos usa tres atajos iguales y copia nombre, teléfono y correo sin prefijo; los documentos de identidad y campos bancarios conservan la etiqueta, incluso al copiar un campo individual.
 - Verificación: `tools/test-routines-plans.js` y `tools/browser/routines-plans-adjustments.spec.js`, además de las pruebas existentes. Capturas en Edge oculto con tema claro, iconos profesionales y tamaños móviles.
 
@@ -1671,6 +1671,9 @@ El resumen conserva los cálculos existentes: total mensual primero, días no
 trabajados y su desglose después, y días/horas trabajados al final. Las horas
 son el dato más grande y en negrita. El mismo HTML se usa en el pie y en la
 copia compacta de «Todo enviado».
+v666: con el «+» abierto, cada línea (festivos, vacaciones, ausencias y
+trabajados) muestra también su cuenta por jornadas, p. ej. «(9×4)», con
+`homeHoursTerms`; cerrado no cambia nada.
 
 `invoices-home.js` separa el modelo y render puro de la consulta asíncrona.
 Usa la conexión Kairo ya configurada y distingue borrador, emitida pendiente
@@ -2036,6 +2039,14 @@ v665: el botón «Sincronizar Correos y Factura» de Sync Kairo pide una lectura
 de Outlook (`refresh=1`, mes actual y vecinos, unos 25 s como trabajo de Kairo); antes
 solo bajaba los estados guardados y, sin otras acciones, no traía nada nuevo. Las
 lecturas automáticas al entrar o navegar siguen usando `stored=1`.
+
+v666: un correo que Kairo programó y desaparece de Outlook más de 15 minutos antes
+de su hora de envío se da por borrado (`withdrawn`/`vanished` en `hours_model.py`):
+la semana vuelve a «missing» en vez de quedarse «Sin confirmar». Si ya pasó su hora
+o constaba como enviado, sigue sin confirmarse. Un correo desprogramado queda en
+Borradores sin la etiqueta «Programado» y cuenta como pendiente (`draft`), nunca como
+programado. La revisión de Kairo (proyecto Kairo, `casa/ui-horas`) quita los textos
+explicativos y deja una indicación corta por estado.
 
 Validación: transiciones de acceso y fronteras HTTP; Chromium separado con toda
 la red interceptada; cifrado/entrega de una credencial sintética real por systemd;

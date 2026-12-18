@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v665 — Sincronizar lee Outlook de verdad';
+var APP_VERSION = 'v666 — Retransmisión, planes nuevos y desglose del mes';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

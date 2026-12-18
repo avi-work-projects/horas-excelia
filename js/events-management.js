@@ -10,12 +10,15 @@ function evManagementShapeInner(shape){
     appointment:'<rect x="-8" y="-7" width="16" height="15" rx="2" fill="currentColor"'+edge+'/><path d="M-4,-9 V-5 M4,-9 V-5 M-7,-2 H7" stroke="#000" stroke-width="1.6" stroke-linecap="round"/><circle cx="3" cy="4" r="4.8" fill="#fff8e9" stroke="#000" stroke-width="1.3"/><path d="M3,1 V4 L5,5" fill="none" stroke="#000" stroke-width="1.2" stroke-linecap="round"/>',
     'gas-home':evUtilityHomeSvg(edge).replace('currentColor','#65ad83')+'<path d="M1,-4 C0,0 -4,1 -3,4 C-2,8 4,8 4,3 C4,1 2,0 1,-4 Z" fill="#e2572f" stroke="#000" stroke-width="1.1"/><path d="M1,2 C-2,5 1,7 2,5 Z" fill="#ffd27a"/>',
     'electric-home':evUtilityHomeSvg(edge).replace('currentColor','#65ad83')+'<path d="M1,-4 L-3,2 H0 L-1,6 L4,0 H1 Z" fill="#e0a400" stroke="#000" stroke-width="1"/>',
+    /* v666: Ir al hospital (edificio con H) y Reunión vecinal (bloque de pisos y vecino). */
+    hospital:'<path d="M-9,-3 H-4 V-9 H4 V-3 H9 V9 H-9 Z" fill="#f6faf8"'+edge+'/><path d="M-2.2,-7 V-1 M2.2,-7 V-1 M-2.2,-4 H2.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M-7,1 H-4 M-7,4.5 H-4 M4,1 H7 M4,4.5 H7" stroke="#000" stroke-width="1.4"/><path d="M-2,9 V3.5 H2 V9" fill="#c9edf4" stroke="#000" stroke-width="1.2"/>',
+    neighbours:'<rect x="-9" y="-9" width="11" height="18" rx="1" fill="currentColor"'+edge+'/><path d="M-6.5,-6 H-4.8 M-2.2,-6 H-.5 M-6.5,-2.5 H-4.8 M-2.2,-2.5 H-.5 M-6.5,1 H-4.8 M-2.2,1 H-.5" stroke="#fff6dd" stroke-width="2"/><circle cx="5.2" cy="-.5" r="2.5" fill="#f4cba6" stroke="#000" stroke-width="1.2"/><path d="M1,9.5 Q1,3 5.2,3 Q9.5,3 9.5,9.5 Z" fill="#ffe6bf"'+edge+'/>',
     insurance:'<path d="M0,-9 L8,-6 V0 Q8,6 0,9 Q-8,6 -8,0 V-6 Z" fill="currentColor"'+edge+'/><path d="M-4,0 L-1,3 L4,-3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
     utilities:'<path d="M-8,-1 L0,-8 L8,-1 V8 H-8 Z" fill="currentColor"'+edge+'/><path d="M1,-4 L-3,2 H0 L-1,6 L4,0 H1 Z" fill="#e0a400" stroke="#000" stroke-width="1"/>',
     invoice:'<path d="M-7,-9 H3 L7,-5 V9 H-7 Z" fill="#f6faf8"'+edge+'/><path d="M3,-9 V-5 H7 M-4,-3 H1 M-4,0 H0" fill="none" stroke="#000" stroke-width="1.2"/><path d="M-3,5 H8 M4,1 L8,5 L4,9" fill="none" stroke="var(--home-tone)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
   };return shapes[shape]||null;
 }
-function evManagementCheckable(ev){return getEvKind(ev)==='puntual'&&evIsManagement(getEvType(ev))&&['Peluquería','Médico','Dentista'].indexOf(getEvType(ev))<0;}
+function evManagementCheckable(ev){return getEvKind(ev)==='puntual'&&evIsManagement(getEvType(ev))&&['Peluquería','Médico','Ir al hospital','Dentista'].indexOf(getEvType(ev))<0;}
 function evManagementDate(ev,ds){return ds&&eventOccursOn(ev,ds)?ds:(ev.end||ev.start);}
 function evManagementDone(ev,ds){return tasksData().items.some(function(t){return tasksEventMatches(t,ev,ds)&&t.completedAt!==null;});}
 function evManagementCheckHtml(ev,ds){

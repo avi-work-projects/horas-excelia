@@ -255,40 +255,40 @@
 
 **Funciones:** openEvDeleteSheet:7 · closeEvDeleteSheet:37 · evDetailTitleColor:40 · renderEvDetailAlarm:49 · evDetailDateText:55 · evDetailDayText:56 · renderEvTripRows:59 · renderEvTripCard:76 · renderEvDetail:89 (!157) · fd2:93 · _dayTitle:115 · _row:153 · _fila:195 · evDayCarItems:246 · evCarGo:259 · _evCarShow:267 · openEvDayCarousel:275 · closeEvDayCarousel:283 · openEvDetail:290 (!157) · back:309 · repaintRoutine:326 · repintar:343 · closeEvDetail:447 · renderEvAlarmPanel:450 · fd2:452 · fdLong:458 · backFromEvAlarm:524 · evAlarmSymbolHtml:525 · openEvAlarm:529 · closeEvAlarm:541 · openBdayAlarmFromEvents:550 · bindEvAlarmEvents:555 (!121) · _syncPre:579 · fmtD:605
 
-### js/events-form-controls.js  _(175 líneas)_
-**Funciones:** _evFormEl:2 · _evFormAll:3 · _evFormKind:4 · _evFormColor:5 · _evFormSuggestTitle:9 · _evFormTypeUI:14 · apply:20 · _evFormExtrasAnimate:31 · done:35 · _evFormClearType:48 · _bindEvFormTypes:53 · _bindEvFormCategories:75 · _evFormShapePreviews:94 · _bindEvFormAppearance:97 · _evFormTravelUI:114 · _bindEvFormDetails:120 · _evFormStaysOnCategory:138 · _evFormPickerGroup:142 · _evFormCategoryLabel:145 · _evFormPaintSummary:149 · _evFormStep:158 · _evFormAfterType:164 · _bindEvFormSteps:168
+### js/events-form-controls.js  _(176 líneas)_
+**Funciones:** _evFormEl:2 · _evFormAll:3 · _evFormKind:4 · _evFormColor:5 · _evFormSuggestTitle:9 · _evFormTypeUI:14 · apply:21 · _evFormExtrasAnimate:32 · done:36 · _evFormClearType:49 · _bindEvFormTypes:54 · _bindEvFormCategories:76 · _evFormShapePreviews:95 · _bindEvFormAppearance:98 · _evFormTravelUI:115 · _bindEvFormDetails:121 · _evFormStaysOnCategory:139 · _evFormPickerGroup:143 · _evFormCategoryLabel:146 · _evFormPaintSummary:150 · _evFormStep:159 · _evFormAfterType:165 · _bindEvFormSteps:169
 
-### js/events-form-save.js  _(129 líneas)_
-**Funciones:** _evFormRead:2 · _evFormReadDetails:39 · _evFormSaveBodas:63 · _evFormCommit:91 · _evFormDelete:107 · _bindEvFormActions:118
+### js/events-form-save.js  _(130 líneas)_
+**Funciones:** _evFormRead:2 · _evFormReadDetails:40 · _evFormSaveBodas:64 · _evFormCommit:92 · _evFormDelete:108 · _bindEvFormActions:119
 
 ### js/events-form-schedule.js  _(93 líneas)_
 **Funciones:** evFormLegacyDays:2 · evFormDateLabel:5 · evFormScheduleControl:6 · renderEvFormLead:9 · renderEvKindSymbols:23 · _evFormUpdateHeading:33 · _evFormScheduleState:37 · syncEvFormTravelTimes:60 · bindEvFormSchedule:67 · bindEvFormTravelTimes:75 · fromTravel:79 · bindEvFormMultiday:84
 
-### js/events-form.js  _(227 líneas)_
-**Funciones:** evPuntualDays:6 · _renderEvTypeSwatches:15 · _renderEvTypeButton:29 · evAdmiteRepeticion:47 · renderEvForm:48 (!129) · openEvForm:177 · closeEvForm:204 · evSuggestedTitle:212 · bindEvFormEvents:216
+### js/events-form.js  _(228 líneas)_
+**Funciones:** evPuntualDays:6 · _renderEvTypeSwatches:15 · _renderEvTypeButton:29 · evAdmiteRepeticion:48 · renderEvForm:49 (!129) · openEvForm:178 · closeEvForm:205 · evSuggestedTitle:213 · bindEvFormEvents:217
 
-### js/events-management.js  _(33 líneas)_
-**Funciones:** evPaymentCoinsSvg:1 · evTaxBuildingSvg:2 · evUtilityHomeSvg:3 · evManagementShapeInner:5 · evManagementCheckable:18 · evManagementDate:19 · evManagementDone:20 · evManagementCheckHtml:21 · bindEvManagementCheck:26
+### js/events-management.js  _(36 líneas)_
+**Funciones:** evPaymentCoinsSvg:1 · evTaxBuildingSvg:2 · evUtilityHomeSvg:3 · evManagementShapeInner:5 · evManagementCheckable:21 · evManagementDate:22 · evManagementDone:23 · evManagementCheckHtml:24 · bindEvManagementCheck:29
 
 ### js/events-order.js  _(85 líneas)_
 **Estado global:** EV_PLAN_ORDER_KEY:2 · EV_PLAN_ORDER_DRAFT:3 · EV_PLAN_ORDER_CACHE:4 · EV_PLAN_ORDER_STOP:5
 
 **Funciones:** renderEvPlanOrderButton:6 · evPlanOrderDefaults:7 · validateEvPlanOrder:11 · evPlanOrderData:20 · evPlanReferenceTime:28 · evCompareOrder:32 · evPlanOrderPosition:42 · minutes:43 · closeEvPlanOrder:53 · evPlanOrderReorder:54 · openEvPlanOrder:64 · renderEvPlanOrder:65
 
-### js/events-picker-color.js  _(468 líneas)_
-**Estado global:** EV_COLOR_GRID:6 · EV_COLOR_TYPES:25 · EV_MANAGEMENT_SUBTYPES:42 · EV_PLAN_SUBTYPES:43 · EV_CULTURE_SHAPES:49 · EV_KINDS:53 · EV_TYPE_COLORS:58 · EV_FREE_COLOR:114 · EV_FREE_SHAPE:115 · EV_OTHER_FIXED_COLORS:117 · EV_FREE_DATES:121 · EV_BAR_SIZES:124 · EV_FREE_BARSIZE:125 · EV_DOT_SOLID:129 · EV_SHAPE_BW:158
+### js/events-picker-color.js  _(491 líneas)_
+**Estado global:** EV_COLOR_GRID:6 · EV_COLOR_TYPES:25 · EV_MANAGEMENT_SUBTYPES:42 · EV_PLAN_SUBTYPES:43 · EV_PLAN_FAMILIES:52 · EV_KINDS:66 · EV_TYPE_COLORS:71 · EV_FREE_COLOR:131 · EV_FREE_SHAPE:132 · EV_OTHER_FIXED_COLORS:134 · EV_FREE_DATES:138 · EV_BAR_SIZES:141 · EV_FREE_BARSIZE:142 · EV_DOT_SOLID:146 · EV_SHAPE_BW:175
 
-**Funciones:** evPlanType:45 · evIsManagement:46 · evIsPlan:47 · evIsRomantic:48 · evCultureShape:51 · evFixedSymbol:52 · evOtherShapeColor:118 · evBarSize:130 · evBarSizeCls:138 · evTypeKey:139 · evTypeColor:140 · getEvKind:143 · evPlanShapeInner:159 · evHeartShapeInner:208 · evCakeShapeInner:211 · evIsBirthdayPlan:218 · evIsDoubtPlan:220 · evBadge:223 · evBadgeParts:224 · evBadgeForType:226 · evBadgeTitle:227 · evPlanBadge:228 · evDoubtInner:229 · evDoubtBadgeSvg:235 · evPlanFlagSvg:236 · evBirthdayFlagInner:237 · evBirthdayBadgeSvg:238 · evRomanticFlagInner:241 · evRomanticBadgeSvg:242 · evShapeSvg:245 (!86) · evMorePlusSvg:331 · evTravelColor:340 · getEvType:346 · isEvBarAlways:358 · isEvMultiDayPlan:360 · getEvDisplayColor:362 · renderColorRow:387 · _renderColorPicker:393 · _bindColorPicker:416 · updatePreview:426
+**Funciones:** evPlanType:45 · evIsManagement:46 · evIsPlan:47 · evIsRomantic:48 · evPlanFamily:56 · evPlanOption:58 · evPlanOptionShape:63 · evPlanOptionTitle:64 · evFixedSymbol:65 · evOtherShapeColor:135 · evBarSize:147 · evBarSizeCls:155 · evTypeKey:156 · evTypeColor:157 · getEvKind:160 · evPlanShapeInner:176 · evHeartShapeInner:231 · evCakeShapeInner:234 · evIsBirthdayPlan:241 · evIsDoubtPlan:243 · evBadge:246 · evBadgeParts:247 · evBadgeForType:249 · evBadgeTitle:250 · evPlanBadge:251 · evDoubtInner:252 · evDoubtBadgeSvg:258 · evPlanFlagSvg:259 · evBirthdayFlagInner:260 · evBirthdayBadgeSvg:261 · evRomanticFlagInner:264 · evRomanticBadgeSvg:265 · evShapeSvg:268 (!86) · evMorePlusSvg:354 · evTravelColor:363 · getEvType:369 · isEvBarAlways:381 · isEvMultiDayPlan:383 · getEvDisplayColor:385 · renderColorRow:410 · _renderColorPicker:416 · _bindColorPicker:439 · updatePreview:449
 
 ### js/events-picker-date.js  _(103 líneas)_
 **Estado global:** MNS:12
 
 **Funciones:** openOtrosDatePicker:7 (!96) · _evDk:13 · _count:14 · _render:15 · _attach:56 · _rerender:87 · _close:93
 
-### js/events-plan-picker.js  _(174 líneas)_
-**Estado global:** EV_PLAN_PICK:2 · EV_QUICK_PLANS:3 · EV_PICKER_GROUPS:4 · EV_CULTURE_OPTIONS:122
+### js/events-plan-picker.js  _(185 líneas)_
+**Estado global:** EV_PLAN_PICK:2 · EV_QUICK_PLANS:3 · EV_PICKER_GROUPS:4
 
-**Funciones:** evPickerHas:8 · evPickerMoreIcon:9 · evQuickSelection:10 · renderEvQuickPlans:13 · evFormBadge:21 · renderEvPlanFlags:22 · flag:25 · paintEvRomanticSymbols:34 · bindEvPlanFlags:42 · sync:44 · bindEvRomanticField:52 · updateEvQuickPlan:57 · evFormRenderTypes:62 · renderEvPlanOptions:69 · closeEvPlanPicker:76 · evPlanPickerKey:82 · openEvPlanPicker:85 · renderEvCultureFields:123 · bindEvCultureFields:127 · renderEvCulturePick:140 · evCulturePickSync:145 · bindEvCulturePick:151 · evCultureChipSync:167
+**Funciones:** evPickerHas:8 · evPickerMoreIcon:9 · evQuickSelection:10 · renderEvQuickPlans:13 · evFormBadge:21 · renderEvPlanFlags:22 · flag:25 · paintEvRomanticSymbols:34 · bindEvPlanFlags:42 · sync:44 · bindEvRomanticField:52 · updateEvQuickPlan:57 · evFormRenderTypes:62 · renderEvPlanOptions:69 · closeEvPlanPicker:76 · evPlanPickerKey:82 · openEvPlanPicker:85 · renderEvPlanOptionFields:125 · bindEvPlanOptionFields:131 · renderEvPlanOptionPick:144 · evPlanOptionPickSync:150 · bindEvPlanOptionPick:157 · evPlanOptionChipSync:176
 
 ### js/events-render.js  _(656 líneas)_
 **Estado global:** EV_LIST_TYPES:225
@@ -328,10 +328,10 @@
 
 **Funciones:** backVisible:11 · backTopDialog:12 · backTopBackdrop:14 · backTopFullOverlay:22 · backCloseTop:28 · backOnPop:51 · initHistoryBack:57
 
-### js/home-hours.js  _(51 líneas)_
+### js/home-hours.js  _(57 líneas)_
 **Estado global:** HOME_FORMULA_OPEN:3
 
-**Funciones:** homeHourClass:4 · homeMonthHours:5 · renderHomeMonthHours:20 · hours:21 · row:22 · renderHomeMonthSummary:31 · hours:32
+**Funciones:** homeHourClass:4 · homeMonthHours:5 · renderHomeMonthHours:20 · hours:21 · row:22 · homeHoursTerms:32 · renderHomeMonthSummary:36 · hours:37 · lineTerms:40
 
 ### js/home-popup.js  _(293 líneas)_
 **Estado global:** HOME_BIRTHDAYS_OPEN:2 · HOME_REMINDER_EDITING:3 · HOME_WARN_ICONS:6 · HOME_POPUP_AUTO_KEY:209 · HOME_POPUP_AUTO_GAP:210 · HOME_POPUP_KEYS:211
@@ -369,10 +369,10 @@
 
 **Funciones:** hoursJobsRead:4 · hoursJobsSave:8 · hoursAcceptSnapshot:9 · hoursAcceptJobResult:17 · hoursTrackJob:24
 
-### js/hours-kairo.js  _(346 líneas)_
-**Estado global:** HOURS_STATUS:3 · HOURS_REQUEST:4 · HOURS_HISTORY_BEFORE:6 · HOURS_BADGE_ICONS:40 · HOME_SYNC_OK:266
+### js/hours-kairo.js  _(349 líneas)_
+**Estado global:** HOURS_STATUS:3 · HOURS_REQUEST:4 · HOURS_HISTORY_BEFORE:6 · HOURS_BADGE_ICONS:40 · HOME_SYNC_OK:269
 
-**Funciones:** hoursHistorySent:7 · hoursKairoUrl:8 · hoursWeekDays:12 · hoursCivilTime:16 · hoursWeekState:21 · hoursRemoteConfigured:32 · hoursCovered:33 · hoursHasConfirmedMail:34 · hoursWeekBadge:35 · hoursBadgeKind:47 · hoursBadgeHtml:48 · hoursWeekDate:52 · hoursJobRunning:57 · renderHoursAccess:60 · hoursMailSubject:64 · hoursCalendarDays:65 · hoursMailRequest:71 · validateHoursResult:81 · rememberHoursReview:94 · hoursKairoExchange:105 · leave:109 · closed:110 · verifySource:111 · stopWatch:126 · finish:128 · receive:129 · hoursReviewSurface:144 · close:154 · invalidateHoursReview:159 · hoursOutlookReadAt:201 · paintHomeSyncDate:208 · paintHoursStatus:215 · initHoursKairo:289 · closeSync:293 · syncLine:298 · syncApproval:304 · syncReset:309 · resume:341
+**Funciones:** hoursHistorySent:7 · hoursKairoUrl:8 · hoursWeekDays:12 · hoursCivilTime:16 · hoursWeekState:21 · hoursRemoteConfigured:32 · hoursCovered:33 · hoursHasConfirmedMail:34 · hoursWeekBadge:35 · hoursBadgeKind:47 · hoursBadgeHtml:48 · hoursWeekDate:52 · hoursJobRunning:57 · renderHoursAccess:60 · hoursMailSubject:64 · hoursCalendarDays:65 · hoursMailRequest:71 · validateHoursResult:81 · rememberHoursReview:94 · hoursKairoExchange:105 · leave:109 · closed:110 · verifySource:111 · stopWatch:126 · finish:128 · receive:129 · hoursReviewSurface:144 · close:154 · invalidateHoursReview:159 · hoursOutlookReadAt:201 · paintHomeSyncDate:208 · paintHoursStatus:215 · initHoursKairo:292 · closeSync:296 · syncLine:301 · syncApproval:307 · syncReset:312 · resume:344
 
 ### js/household-summary.js  _(111 líneas)_
 **Funciones:** householdMortgagePayment:2 · householdMortgagePeriod:5 · householdValue:18 · householdLoanPayments:19 · renderLoanPayments:29 · householdMortgageCard:38 · date:39 · householdUtilityPrices:54 · householdUtilityCard:86 · householdMortgageAnalysisButton:98 · renderHouseholdSummary:99
@@ -1025,23 +1025,24 @@
 **Rangos por prefijo de clase:**
 .alarm-now:1016-1016 · .alarm-panel:1013-1015 · .app-update:692-694 · .bd-detail:614-615 · .bd-panel:568-862 · .bday-alarm:829-833 · .bday-category:540-709 · .bday-date:649-743 · .bday-detail:582-832 · .bday-edit:814-814 · .bday-filter:531-606 · .bday-first:552-552 · .bday-form:687-688 · .bday-group:528-691 · .bday-hdr:163-164 · .bday-header:158-481 · .bday-label:558-558 · .bday-list:537-736 · .bday-month:179-748 · .bday-name:616-696 · .bday-next:100-101 · .bday-no:588-588 · .bday-person:535-581 · .bday-show:539-643 · .bday-sub:289-290 · .bday-today:521-735 · .bday-upcoming:58-506 · .bday-vip:507-855 · .boda-catalog:81-86 · .boda-cfg:127-150 · .boda-config:77-124 · .boda-date:152-169 · .boda-day:114-114 · .boda-field:115-120 · .boda-mini:67-67 · .boda-pfilters:61-62 · .boda-stat:1017-1017 · .boda-sticky:78-147 · .boda-teachers:102-102 · .contact-add:924-924 · .contact-entry:917-922 · .contact-group:914-916 · .contact-remove:923-923 · .data-actions:353-353 · .data-btn:354-368 · .econ-equiv:475-475 · .econ-tab:331-335 · .econ-tariff:420-477 · .energy-tariff:466-468 · .est-nav:333-334 · .ev-alarm:764-765 · .ev-annual:54-510 · .ev-bar:52-53 · .ev-bday:291-544 · .ev-bright:456-456 · .ev-btn:766-767 · .ev-calendar:990-1005 · .ev-current:1007-1007 · .ev-del:13-14 · .ev-filter:785-975 · .ev-hairdresser:1011-1012 · .ev-list:2-979 · .ev-month:492-1025 · .ev-multi:55-72 · .ev-rut:248-315 · .ev-search:3-7 · .ev-sort:8-57 · .ev-stat:945-981 · .ev-type:441-443 · .ev-types:440-800 · .ev-up:275-942 · .ev-upcoming:943-967 · .ev-view:66-66 · .ev-wk:230-455 · .export-choice:770-952 · .export-folder:750-782 · .fiscal-hdr:514-514 · .fiscal-hip:417-418 · .fiscal-tab:332-332 · .hip-rate:483-487 · .hip-ro:511-512 · .imp-mode:17-27 · .invoice-field:965-965 · .invoice-sheet:885-885 · .line-icon:361-362 · .macro-url:70-70 · .nav-icon:376-384 · .nav-pro:342-359 · .nav-style:374-374 · .panel-header:863-864 · .personal-copy:901-901 · .personal-data:900-907 · .personal-note:925-957 · .personal-notes:958-962 · .rate-input:46-46 · .rut-addition:210-227 · .rut-agenda:224-225 · .rut-cancelled:251-310 · .rut-done:768-769 · .rut-history:195-245 · .rut-hpd:193-193 · .rut-icon:177-178 · .rut-recovery:219-228 · .rut-session:229-229 · .rut-skipped:311-312 · .rut-week:194-194 · .selected:382-382 · .settings-copy:893-896 · .settings-details:103-105 · .settings-edit:71-913 · .settings-editor:870-908 · .settings-field:891-910 · .settings-is:880-987 · .settings-menu:452-452 · .study-workspace:348-348 · .sw-upd:903-903 · .sy-back:37-37 · .sy-body:35-547 · .sy-card:41-41 · .sy-header:36-482 · .sy-lbl:40-40 · .sy-period:426-433 · .sy-table:42-42 · .sy-tr:43-43 · .sy-val:39-39 · .sy-year:38-38 · .week-action:857-858 · .week-card:402-402 · .weeks-container:984-984 · .wm-logo:89-255
 
-### css/source/home-sharing.css  _(177 líneas)_
+### css/source/home-sharing.css  _(179 líneas)_
 
 **Secciones:**
 
 - Cabecera de Home opaca, incluso sobre los botones oscuros de las semanas.:1
-- Selector de eventos para compartir por iCalendar:36
-- Selector de exportación: controles compactos y lista con espacio propio.:37
-- Colores por tramo, compartidos entre las dos vistas de próximos cumpleaños.:71
-- Compartir: cabecera centrada, categorías completas y lista compacta.:87
-- Próximos comparte identidad celeste en sus cuatro subpestañas.:120
-- Mis Datos: atajos, registros plegables y contenido multilínea completo.:134
-- Próximos: contraste, alternancia y año centrado.:148
-- Año de Estadísticas centrado sin desplazar las pestañas ni cambiar las flechas.:164
-- Agenda y consultas anuales: cabecera estable y flechas neutras compartidas.:166
+- v666: con el desglose abierto, cada línea (festivos, vacaciones, trabajados) muestra su cuenta.:32
+- Selector de eventos para compartir por iCalendar:38
+- Selector de exportación: controles compactos y lista con espacio propio.:39
+- Colores por tramo, compartidos entre las dos vistas de próximos cumpleaños.:73
+- Compartir: cabecera centrada, categorías completas y lista compacta.:89
+- Próximos comparte identidad celeste en sus cuatro subpestañas.:122
+- Mis Datos: atajos, registros plegables y contenido multilínea completo.:136
+- Próximos: contraste, alternancia y año centrado.:150
+- Año de Estadísticas centrado sin desplazar las pestañas ni cambiar las flechas.:166
+- Agenda y consultas anuales: cabecera estable y flechas neutras compartidas.:168
 
 **Rangos por prefijo de clase:**
-.contact-address:130-142 · .contact-entry:129-129 · .contact-primary:140-146 · .contact-shortcuts:135-158 · .energy-contract:111-112 · .energy-field:114-115 · .energy-history:109-110 · .energy-price:113-118 · .energy-sheet:108-108 · .energy-tax:116-116 · .ev-cal:40-107 · .ev-list:124-153 · .ev-period:167-170 · .ev-share:38-39 · .ev-stat:122-123 · .ev-stats:154-159 · .ev-up:150-174 · .ev-week:72-85 · .ev-wk:3-3 · .header:2-2 · .home-equation:30-30 · .home-formula:25-25 · .home-hours:29-32 · .home-summary:9-26 · .home-total:27-27 · .home-worked:17-17 · .month-summary:10-28 · .ms-caption:24-24
+.contact-address:132-144 · .contact-entry:131-131 · .contact-primary:142-148 · .contact-shortcuts:137-160 · .energy-contract:113-114 · .energy-field:116-117 · .energy-history:111-112 · .energy-price:115-120 · .energy-sheet:110-110 · .energy-tax:118-118 · .ev-cal:42-109 · .ev-list:126-155 · .ev-period:169-172 · .ev-share:40-41 · .ev-stat:124-125 · .ev-stats:156-161 · .ev-up:152-176 · .ev-week:74-87 · .ev-wk:3-3 · .header:2-2 · .home-equation:30-30 · .home-formula:25-25 · .home-hours:29-34 · .home-line:33-33 · .home-summary:9-26 · .home-total:27-27 · .home-worked:17-17 · .month-summary:10-28 · .ms-caption:24-24
 
 ### css/source/hours-kairo.css  _(74 líneas)_
 

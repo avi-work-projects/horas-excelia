@@ -27,7 +27,19 @@ const backup={events:[oldEvent],planOrder:oldRows};assert.doesNotThrow(()=>a.val
 assert.deepEqual(JSON.parse(JSON.stringify(a.validateEvPlanOrder(oldRows))).map(({type,time})=>({type,time})),expected);
 assert.throws(()=>a.validateEvPlanOrder([{type:'Baile',time:'10:00'},{type:'Salir a bailar',time:'11:00'}]),/horas/);
 assert.throws(()=>a.validateEvPlanOrder([{type:'Cena',time:'12:00'},{type:'Comida',time:'11:00'}]),/horas/);
-assert.notEqual(a.evFixedSymbol('Fiesta'),a.evFixedSymbol('Salir de fiesta'));assert.notEqual(a.evFixedSymbol('Fútbol'),a.evFixedSymbol('Ver partido fútbol'));
+assert.notEqual(a.evFixedSymbol('Fiesta'),a.evFixedSymbol('Salir de fiesta'));assert.notEqual(a.evFixedSymbol('Fútbol'),a.evFixedSymbol('Retransmisión'));
+// v666: «Ver partido fútbol» pasa a ser Retransmisión · Partido de fútbol sin reescribir el evento.
+const oldMatch={id:'m',kind:'puntual',type:'Ver partido fútbol',title:'Clásico',start:'2026-11-02',color:'#429867'},matchBefore=JSON.stringify(oldMatch);
+assert.equal(a.getEvType(oldMatch),'Retransmisión');assert.equal(a.evPlanOption(oldMatch),'Partido de fútbol');assert.equal(a.evDefaultShape(oldMatch),'football-tv');
+assert.equal(a.evTypeColor('puntual','Ver partido fútbol'),'#429867');assert.match(a.renderEvForm(oldMatch),/data-plan-option="Partido de fútbol" aria-pressed="true"/);
+assert.doesNotThrow(()=>a.validateImport({events:[oldMatch]}));assert.equal(JSON.stringify(oldMatch),matchBefore);
+assert.deepEqual(JSON.parse(JSON.stringify(a.validateEvPlanOrder([{type:'Ver partido fútbol',time:'21:00'}]))).map(r=>r.type),['Retransmisión']);
+assert.equal(a.evDefaultShape({kind:'puntual',type:'Retransmisión',broadcast:'Online'}),'broadcast-online');
+assert.throws(()=>a.validateImport({events:[{...oldMatch,type:'Retransmisión',broadcast:'Radio'}]}),/retransmisión/);
+// Plan cultural sin opción usa la entrada; el antiguo «Otro» se acepta y se ve igual.
+assert.equal(a.evDefaultShape({kind:'puntual',type:'Plan cultural'}),'culture-other');assert.equal(a.evDefaultShape({kind:'puntual',type:'Plan cultural',culturalPlan:'Otro'}),'culture-other');
+assert.doesNotThrow(()=>a.validateImport({events:[{...oldMatch,type:'Plan cultural',culturalPlan:'Otro'}]}));
+assert.equal(a.evDefaultShape({kind:'puntual',type:'Plan cultural',culturalPlan:'Teatro'}),'culture-theatre');
 const oldVisit={...oldEvent,type:'Copas',romantic:true};
 assert.equal(a.getEvType(oldVisit),'Ir a casa de');assert.equal(a.evFixedSymbol('Copas'),'visit-home');
 assert.equal(a.evTypeColor('puntual','Copas'),'#9f62bc');assert(a.evIsRomantic(oldVisit));

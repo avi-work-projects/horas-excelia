@@ -29,6 +29,8 @@
 .home-hours-terms{font-size:.6rem;line-height:1.6;min-width:0}
 .home-equation-result{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap}
 .home-hours-term{display:inline-block;white-space:nowrap}
+/* v666: con el desglose abierto, cada línea (festivos, vacaciones, trabajados) muestra su cuenta. */
+.home-line-terms{margin-left:3px;color:var(--text-muted);font-variant-numeric:tabular-nums;white-space:normal}
 .home-hours-equals{font-family:var(--mono);font-size:.68rem}
 @media(pointer:coarse){.home-formula-toggle::before{content:'';position:absolute;inset:-15px -7px -15px -23px}}
 @media(max-width:360px){.home-summary-compact .worked .ms-num{font-size:1.05rem}}
