@@ -1720,7 +1720,15 @@ con (dos ventanas), Retransmisión y Televisión (mismo televisor), Online sin b
 fútbol con balón, Reunión vecinal (tres vecinos con bocadillo), Sala de la escuela, Sin sala
 y la cartera de Devolución y A pagar. Se mantienen candados, paleta, bombilla e Ir al hospital.
 En el calendario de Wedding Moves cada clase vuelve a ser un círculo del color de su pareja
-(blanco con borde si no tiene), como antes de v562.
+(blanco con borde si no tiene), como antes de v562.
+
+v675–v676 (19/12, sesión con Kairo atascado): el robot de acceso (`tools/kairo/outlook_auth.py`)
+trata «Please enter your password» como formulario no juzgado (no como rechazo), comprueba la longitud
+del campo antes de enviar, espera a que Outlook muestre la cuenta antes de juzgar el buzón y reintenta
+solo una pausa «unknown» (cada 15 min, 4 al día, sin pedir Authenticator). Un intento de programación
+fallido que una lectura completa demuestra sin rastro vuelve a quedar pendiente (`pending_attempt`).
+En Gestify, `ensureKairoConnection` comprueba primero si Kairo responde (`/reachable`, 2,5 s) y solo
+pregunta por la VPN si no llega.
 
 `invoices-home.js` separa el modelo y render puro de la consulta asíncrona.
 Usa la conexión Kairo ya configurada y distingue borrador, emitida pendiente

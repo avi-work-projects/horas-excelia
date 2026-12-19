@@ -21,17 +21,22 @@ function rememberKairoVpn(){
 function forgetKairoVpn(){
   KAIRO_VPN_MEMORY=null;try{sessionStorage.removeItem(KAIRO_VPN_CACHE_KEY);}catch(e){}
 }
+/* Una sola comprobación de que Kairo responde (sin cookies ni datos), con su propio límite de tiempo. */
+async function kairoReachable(signal,ms){
+  var base=hoursKairoUrl();if(!base)return false;
+  var controller=new AbortController(),abort=function(){controller.abort();};
+  if(signal)signal.addEventListener('abort',abort,{once:true});
+  var timeout=setTimeout(abort,ms||3000);
+  try{
+    var response=await fetch(base+'reachable',{mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',targetAddressSpace:'local',signal:controller.signal});
+    return response.ok&&(await response.json()).service==='kairo-hours';
+  }catch(e){return false;}finally{clearTimeout(timeout);if(signal)signal.removeEventListener('abort',abort);}
+}
 async function waitForKairoVpn(signal){
   var base=hoursKairoUrl(),deadline=Date.now()+25000;
   if(!base)return false;
   while(!signal.aborted){
-    var controller=new AbortController(),abort=function(){controller.abort();};
-    signal.addEventListener('abort',abort,{once:true});
-    var timeout=setTimeout(abort,3000),available=false;
-    try{
-      var response=await fetch(base+'reachable',{mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',targetAddressSpace:'local',signal:controller.signal});
-      available=response.ok&&(await response.json()).service==='kairo-hours';
-    }catch(e){}finally{clearTimeout(timeout);signal.removeEventListener('abort',abort);}
+    var available=await kairoReachable(signal,3000);
     if(signal.aborted)return false;
     if(available)return true;
     if(Date.now()>=deadline)return false;
@@ -44,10 +49,18 @@ async function waitForKairoVpn(signal){
   }
   return false;
 }
+/* v675: si Kairo ya responde (VPN activa), se sigue sin preguntar; el aviso de VPN solo sale cuando no llega. */
 function ensureKairoConnection(){
   if(kairoVpnConfirmed())return Promise.resolve(true);
   if(kairoConnectionRequest)return kairoConnectionRequest;
-  kairoConnectionRequest=new Promise(function(resolve){
+  kairoConnectionRequest=kairoReachable(null,2500).then(function(ok){
+    if(ok){rememberKairoVpn();return true;}
+    return askKairoVpn();
+  }).finally(function(){kairoConnectionRequest=null;});
+  return kairoConnectionRequest;
+}
+function askKairoVpn(){
+  return new Promise(function(resolve){
     var dialog=document.createElement('dialog'),previous=NAV_BACK,confirmed=false,activation=new AbortController();
     dialog.className='mobile-connection-dialog kairo-vpn-prompt';dialog.setAttribute('aria-labelledby','kairoVpnTitle');
     dialog.innerHTML='<h2 id="kairoVpnTitle">VPN de Kairo</h2><p>Para realizar esta operación es necesario que la VPN esté activada.</p><p class="invoice-note"><em>La confirmación se recordará durante 20 minutos.</em></p><p data-vpn-result role="status" hidden></p><div class="kairo-vpn-actions"><button type="button" data-activate>Activar VPN</button><button type="button" data-ready>Ya está activada</button><button type="button" data-cancel>Cancelar</button></div>';
@@ -72,8 +85,7 @@ function ensureKairoConnection(){
       if(confirmed)rememberKairoVpn();resolve(confirmed);
     },{once:true});
     document.body.append(dialog);dialog.showModal();NAV_BACK=cancel;
-  }).finally(function(){kairoConnectionRequest=null;});
-  return kairoConnectionRequest;
+  });
 }
 
 function mobileWebhookBase(value){

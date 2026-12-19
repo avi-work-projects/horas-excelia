@@ -431,10 +431,10 @@
 
 **Funciones:** openMailCalendar:25 · showMailCalendar:33 · receive:45 · close:82
 
-### js/mobile-connection.js  _(203 líneas)_
+### js/mobile-connection.js  _(215 líneas)_
 **Estado global:** MOBILE_CONNECTION_MODES:2 · KAIRO_VPN_CACHE_KEY:10
 
-**Funciones:** kairoVpnConfirmed:11 · rememberKairoVpn:17 · forgetKairoVpn:21 · done:40 · ensureKairoConnection:47 · cancel:54 · ready:55 · mobileWebhookBase:79 · requestMobileMode:89 · mobileModesHtml:107 · initSettingsConnection:112 · linkedBase:115 · paint:116 · say:117 · openMobileConnection:129 · notify:141 · buttons:147 · schedule:151 · foreground:182 · back:190
+**Funciones:** kairoVpnConfirmed:11 · rememberKairoVpn:17 · forgetKairoVpn:21 · done:45 · ensureKairoConnection:53 · askKairoVpn:62 · cancel:67 · ready:68 · mobileWebhookBase:91 · requestMobileMode:101 · mobileModesHtml:119 · initSettingsConnection:124 · linkedBase:127 · paint:128 · say:129 · openMobileConnection:141 · notify:153 · buttons:159 · schedule:163 · foreground:194 · back:202
 
 ### js/money-align.js  _(65 líneas)_
 **Estado global:** MONEY_TEXT_RE:6

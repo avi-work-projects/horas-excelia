@@ -109,6 +109,31 @@ def log_incident(root, phase, where=''):
 
 
 APPROVAL_WINDOW = 180
+# An unknown-screen pause retries on its own (19/12): a fresh sign-in at most
+# every 15 minutes and 4 times a day. Never after a rejected password, and an
+# automatic retry never sends an Authenticator request by itself.
+AUTO_RETRY_EVERY = 15*60
+AUTO_RETRY_DAILY = 4
+
+
+def auto_retry_due(root, now=None):
+    state = read_state(root)
+    if not (state.get('paused') and state.get('phase') == 'unknown'):
+        return False
+    now = time.time() if now is None else now
+    path = Path(root)/'auto-retries.json'
+    try:
+        times = [t for t in json.loads(path.read_text()) if isinstance(t, (int, float))]
+    except (OSError, ValueError, TypeError):
+        times = []
+    times = [t for t in times if 0 <= now-t < 86400]
+    if len(times) >= AUTO_RETRY_DAILY or times and now-max(times) < AUTO_RETRY_EVERY:
+        return False
+    times.append(now)
+    temporary = path.with_suffix('.tmp')
+    temporary.write_text(json.dumps(times))
+    os.replace(temporary, path)
+    return True
 
 
 def approval_pending(value):
@@ -324,11 +349,18 @@ def follow_approval(page, sender, root, previous, sleep):
     return previous
 
 
-def recover(page, sender, password, root, sleep=time.sleep, requested=False, dismiss_passkey=None):
+def recover(page, sender, password, root, sleep=time.sleep, requested=False, dismiss_passkey=None, auto=False):
     previous = read_state(root)
     if approval_pending(previous):
         return follow_approval(page, sender, root, previous, sleep)
     phase = screen(page, sender)
+    if auto and phase != 'ready':
+        # Automatic retry of an unknown pause: always from a fresh Outlook sign-in.
+        write_state(root, 'reauthenticating', paused=True)
+        page.goto('https://outlook.office.com/mail/', wait_until='domcontentloaded', timeout=15000)
+        previous = {}
+        phase = settle(page, sender, sleep)
+        requested = True
     stuck = phase == 'mfa' or phase == 'checking' and on_login_host(page) and previous.get('phase') in ('mfa', 'unknown')
     if stuck and requested and not approval_ready(page):
         # «Request denied», «We didn't hear from you»…: an old request ended and
@@ -337,7 +369,7 @@ def recover(page, sender, password, root, sleep=time.sleep, requested=False, dis
         page.goto('https://outlook.office.com/mail/', wait_until='domcontentloaded', timeout=15000)
         previous = {}
         phase = settle(page, sender, sleep)
-    if phase == 'mfa' and requested:
+    if phase == 'mfa' and requested and not auto:
         return ask_approval(page, root, sleep)
     if phase == 'expired' and (requested or not previous.get('paused')):
         # The form expired before Microsoft judged the password: no failed
@@ -389,7 +421,7 @@ def recover(page, sender, password, root, sleep=time.sleep, requested=False, dis
             return write_state(root, 'ready')
         if phase == 'passkey_choice' and 'password' in used:
             return write_state(root, 'mfa', paused=True)
-        if phase == 'mfa' and requested:
+        if phase == 'mfa' and requested and not auto:
             return ask_approval(page, root, sleep)
         if phase in ('mfa', 'rejected', 'unknown', 'expired'):
             # A form expiring again right after a fresh start needs a look.
@@ -482,7 +514,8 @@ def probe(config, password):
                     if not read_state(root).get('paused'):
                         write_state(root, 'unknown', paused=True)
                     return
-                state = recover(page, config['sender'], password, root, requested=bool(check), dismiss_passkey=cancel_browser_passkey)
+                auto = not check and auto_retry_due(root)
+                state = recover(page, config['sender'], password, root, requested=bool(check), dismiss_passkey=cancel_browser_passkey, auto=auto)
                 if state.get('phase') in INCIDENTS:
                     log_incident(root, state['phase'], urlsplit(page.url).path)
                 # Stopping Playwright disconnects CDP; never close the user's browser.

@@ -129,7 +129,16 @@ test('Activar VPN manda una sola orden; DNS invalida la confirmación y no se co
   await page.clock.fastForward(9000);
   await page.evaluate(()=>requestMobileMode('dns',mobileWebhookBase(appStorage.getItem('excelia-alarm-url'))));
   expect(await page.evaluate(()=>kairoVpnConfirmed())).toBe(false);expect(local).toEqual([]);
-  await page.locator('#hoursCalendarBtn').click();await expect(prompt).toBeVisible();await prompt.getByRole('button',{name:'Cancelar',exact:true}).click();
+  // v675: con la VPN apagada Kairo deja de responder; solo entonces se pregunta.
+  state.reachable=false;await page.locator('#hoursCalendarBtn').click();await expect(prompt).toBeVisible();await prompt.getByRole('button',{name:'Cancelar',exact:true}).click();
+});
+
+test('v675: con Kairo accesible no se pregunta por la VPN y se recuerda la confirmación',async({page})=>{
+  const state=await setup(page);state.reachable=true;
+  await page.locator('#hoursCalendarBtn').click();
+  await expect.poll(()=>page.evaluate(()=>kairoVpnConfirmed())).toBe(true);
+  await expect(page.getByRole('dialog',{name:'VPN de Kairo'})).toHaveCount(0);expect(state.checks).toBeGreaterThan(0);
+  await closeAgenda(page);
 });
 
 test('confirmar no oculta errores de activación ni sirve para otra conexión',async({page})=>{

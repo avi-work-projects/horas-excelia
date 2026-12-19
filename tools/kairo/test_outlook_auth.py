@@ -268,6 +268,33 @@ class AuthTests(unittest.TestCase):
             page.tree=['otra.persona@example.invalid']
             self.assertEqual(screen(page,SENDER),'unknown')
 
+    def test_unknown_pause_retries_on_its_own_without_requesting_approval(self):
+        from outlook_auth import auto_retry_due
+        with tempfile.TemporaryDirectory() as root:
+            write_state(root,'unknown',paused=True)
+            page=Page('ready');page.goto=lambda *a,**k:setattr(page,'phase','password');page.transitions=['ready']
+            page.phase='absent'
+            with patch('outlook_auth.mailbox_matches', side_effect=lambda p,s:p.phase=='ready'):
+                state=recover(page,SENDER,SECRET,root,sleep=lambda _:None,auto=True)
+            self.assertEqual(state['phase'],'ready')
+            self.assertEqual([v for k,v in page.fills if k=='password'],[SECRET])
+        with tempfile.TemporaryDirectory() as root:
+            write_state(root,'unknown',paused=True)
+            page=Page('absent');page.goto=lambda *a,**k:setattr(page,'phase','mfa')
+            with patch('outlook_auth.mailbox_matches', return_value=False), patch('outlook_auth.ask_approval') as ask:
+                state=recover(page,SENDER,SECRET,root,sleep=lambda _:None,auto=True)
+            ask.assert_not_called();self.assertEqual(state['phase'],'mfa')
+        with tempfile.TemporaryDirectory() as root:
+            write_state(root,'unknown',paused=True)
+            self.assertTrue(auto_retry_due(root,now=1000))
+            self.assertFalse(auto_retry_due(root,now=1000+60))
+            self.assertTrue(auto_retry_due(root,now=1000+16*60))
+            self.assertTrue(auto_retry_due(root,now=1000+32*60))
+            self.assertTrue(auto_retry_due(root,now=1000+48*60))
+            self.assertFalse(auto_retry_due(root,now=1000+64*60))
+            write_state(root,'rejected',paused=True)
+            self.assertFalse(auto_retry_due(root,now=1000+86400*2))
+
     def test_timed_out_form_waits_for_a_check_while_paused(self):
         with tempfile.TemporaryDirectory() as root:
             write_state(root,'rejected',paused=True)
