@@ -46,27 +46,33 @@ for(const mode of ['mouse','touch'])test('orden por arrastre '+mode+': ajusta la
 test('arrastre cancelado y teclado mantienen el borrador y Guardar explícito',async({page})=>{
  await page.locator('#evUpcomingOrder').click();const grip=page.locator('[data-order-type="Desayunar"] [data-order-drag]');await expect(grip).toBeVisible();const original=await page.evaluate(()=>JSON.stringify(EV_PLAN_ORDER_DRAFT)),box=await grip.boundingBox();
  await page.mouse.move(box.x+10,box.y+10);await page.mouse.down();await page.mouse.move(box.x+10,box.y+130,{steps:8});await page.keyboard.press('Escape');await page.mouse.up();await expect(page.locator('.task-drag-ghost')).toHaveCount(0);expect(await page.evaluate(()=>JSON.stringify(EV_PLAN_ORDER_DRAFT))).toBe(original);
- await grip.focus();await page.keyboard.press('ArrowUp');expect(await page.locator('.ev-order-row').first().getAttribute('data-order-type')).toBe('Desayunar');expect(await page.evaluate(()=>appStorage.getItem(EV_PLAN_ORDER_KEY))).toBeNull();
- await page.locator('#evOrderClose').click();await expect(page.locator('#evPlanOrderWrap')).toHaveCount(0);await page.locator('#evUpcomingOrder').click();expect(await page.locator('.ev-order-row').first().getAttribute('data-order-type')).toBe('Montaña');
+ const second=page.locator('[data-order-type="Salir a Correr"] [data-order-drag]');await second.focus();await page.keyboard.press('ArrowUp');expect(await page.locator('.ev-order-row').first().getAttribute('data-order-type')).toBe('Salir a Correr');expect(await page.evaluate(()=>appStorage.getItem(EV_PLAN_ORDER_KEY))).toBeNull();
+ await page.locator('#evOrderClose').click();await expect(page.locator('#evPlanOrderWrap')).toHaveCount(0);await page.locator('#evUpcomingOrder').click();expect(await page.locator('.ev-order-row').first().getAttribute('data-order-type')).toBe('Desayunar');
 });
 test('planes compactos: grupos contiguos, scroll interior y actividades sin marco',async({page},info)=>{
  await page.locator('#evAdd').click();
  for(const width of [320,400,440]){
   await page.setViewportSize({width,height:800});await page.locator('[data-picker="plans"]').click();
-  expect((await page.locator('.ev-plan-options [data-type]').evaluateAll(els=>els.map(el=>el.dataset.type))).slice(0,8)).toEqual(['Comida','Tomar algo','Cena','Barbacoa','Desayunar','Brunch','Merendar','Cumpleaños']);
-  const types=await page.locator('.ev-plan-options [data-type]').evaluateAll(es=>es.map(el=>el.dataset.type));
-  expect(types.slice(8,12)).toEqual(['En mi casa','Ir a casa de','Quedar con','Reunión con']);
-  expect(types[17]).toBe('¡Sorpresa!');
-  expect(types.at(-1)).toBe('Retransmisión');
-  for(const group of [['Navidad','Fiesta','Boda'],['Juegos de mesa','Torneo'],['Montaña','Plan exterior','Salir a Correr','Carrera','Pádel','Ping pong','Fútbol','Hacer deporte']])expect(types.slice(types.indexOf(group[0]),types.indexOf(group[0])+group.length)).toEqual(group);
+  // v674: primera vista agrupada: cuatro favoritos, seis grupos y tres planes con opciones.
+  const groups={comer:['Comida','Tomar algo','Cena','Barbacoa','Desayunar','Brunch','Merendar'],quedada:['En mi casa','Ir a casa de','Quedar con','Videollamada con'],deporte:['Salir a Correr','Carrera','Pádel','Ping pong','Fútbol','Hacer deporte'],celebrar:['Cumpleaños','Navidad','Fiesta','Boda','¡Sorpresa!'],ocio:['Cine','Bolos','Juegos de mesa','Torneo'],noche:['Salir de fiesta','Salir a bailar','Copas']};
+  const cells=await page.locator('.ev-plan-options>.ev-plan-option>button').evaluateAll(els=>els.map(el=>el.dataset.type||el.dataset.planGroup));
+  expect(cells.length).toBe(13);expect(cells.slice(4)).toEqual([...Object.keys(groups),'Plan cultural','Plan exterior','Retransmisión']);
+  for(const [id,types] of Object.entries(groups))expect(await page.locator('[data-group-pick="'+id+'"] [data-type]').evaluateAll(els=>els.map(el=>el.dataset.type))).toEqual(types);
   await expect(page.locator('#evPlanPickerOv')).toHaveClass(/open/);await expect(page.locator('.ev-plan-sheet')).toBeVisible();
   await page.locator('.ev-plan-sheet').evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished)));
   const frame=await page.locator('.ev-plan-sheet').boundingBox(),footer=await page.locator('.ev-plan-footer').boundingBox();
   const layout=await page.locator('.ev-plan-options').evaluate(el=>{const r=el.getBoundingClientRect();return {visible:[...el.querySelectorAll('button')].filter(b=>{const box=b.getBoundingClientRect();return box.top>=r.top&&box.bottom<=r.bottom;}).length,overflow:el.scrollWidth-el.clientWidth,clipped:[...el.querySelectorAll('.ev-type-name')].some(label=>label.scrollWidth>label.clientWidth+1||label.scrollHeight>label.clientHeight+1)};});
-  expect(layout.visible).toBeGreaterThanOrEqual(20);expect(layout.overflow).toBe(0);expect(layout.clipped).toBe(false);
-  for(const type of ['Salir a Correr','Pádel','Salir a bailar']){const option=page.locator('#evPlanPickerOv [data-type="'+type+'"]');await option.scrollIntoViewIfNeeded();await expect(option).toBeInViewport();expect((await option.boundingBox()).height).toBeGreaterThanOrEqual(72);expect((await option.boundingBox()).height).toBeLessThan(80);}
-  expect(await page.locator('.ev-plan-options').evaluate(el=>el.scrollHeight-el.clientHeight)).toBeGreaterThan(1);await expect(page.locator('#evPlanConfirm')).toBeInViewport();expect(await page.locator('.ev-plan-sheet').boundingBox()).toEqual(frame);expect(await page.locator('.ev-plan-footer').boundingBox()).toEqual(footer);
+  expect(layout.visible).toBe(13);expect(layout.overflow).toBe(0);expect(layout.clipped).toBe(false);
+  for(const cell of await page.locator('.ev-plan-options>.ev-plan-option>button').all()){const h=(await cell.boundingBox()).height;expect(h).toBeGreaterThanOrEqual(72);expect(h).toBeLessThan(80);}
+  // Cada grupo abierto: sus planes caben sin recortes, más bajos que las casillas principales.
+  for(const id of Object.keys(groups)){
+   await page.locator('[data-plan-group="'+id+'"]').click();const pick=page.locator('[data-group-pick="'+id+'"]');await expect(pick).toBeVisible();
+   const inner=await pick.evaluate(el=>({clipped:[...el.querySelectorAll('.ev-type-name')].filter(l=>l.scrollWidth>l.clientWidth+1||l.scrollHeight>l.clientHeight+1).map(l=>l.textContent),heights:[...el.querySelectorAll('button')].map(b=>b.offsetHeight),overflow:el.parentElement.scrollWidth-el.parentElement.clientWidth}));
+   expect(inner.clipped).toEqual([]);expect(inner.overflow).toBe(0);/* A 320 px «Videollamada con» parte en tres líneas: su fila puede crecer hasta 80 px. */expect(Math.max(...inner.heights),id).toBeLessThanOrEqual(80);expect(Math.min(...inner.heights),id).toBeGreaterThanOrEqual(56);
+  }
+  await page.locator('[data-plan-group="comer"]').click();await expect(page.locator('[data-group-pick="comer"]')).toBeVisible();await expect(page.locator('#evPlanConfirm')).toBeInViewport();expect(await page.locator('.ev-plan-sheet').boundingBox()).toEqual(frame);expect(await page.locator('.ev-plan-footer').boundingBox()).toEqual(footer);
   for(const type of ['Pádel','Salir a bailar'])await expect(page.locator('#evPlanPickerOv [data-type="'+type+'"] svg>rect[fill="#fff"]')).toHaveCount(0);
+  await page.locator('[data-plan-group="comer"]').click();
   await page.screenshot({path:info.outputPath('planes-'+width+'.png'),animations:'disabled'});await page.locator('#evPlanCancel').click();await expect(page.locator('#evPlanPickerWrap')).toHaveCount(0);
  }
  const group=page.locator('.ev-routines-active');await group.scrollIntoViewIfNeeded();expect((await group.boundingBox()).height).toBeLessThan(120);await page.screenshot({path:info.outputPath('rutinas-compactas.png'),animations:'disabled'});

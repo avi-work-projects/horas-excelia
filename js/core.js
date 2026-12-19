@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v673 — Toasts más breves y revisión de Kairo integrada';
+var APP_VERSION = 'v674 — Elige tu Plan agrupado con favoritos';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

@@ -1,5 +1,5 @@
 const {test,expect}=require('./fixtures.cjs');
-const {toCategory,toDetails,pickKind,pickCategory}=require('./event-form-steps-helper');
+const {toCategory,toDetails,pickKind,pickCategory,planOption,choosePlan}=require('./event-form-steps-helper');
 /* Fecha fija por defecto (cada prueba puede fijar otra): en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
 test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 test.beforeEach(async({page})=>{
@@ -20,7 +20,7 @@ for(const width of [320,400,440])test('Formulario a '+width+': etiquetas centrad
 });
 test('Boda pasa a Plan/Quedada y guarda las alianzas; Otros conserva las antiguas',async({page},info)=>{
  await page.locator('[data-picker="plans"]').click();
- await page.locator('#evPlanPickerOv [data-type="Boda"]').scrollIntoViewIfNeeded();
+ await (await planOption(page,'Boda')).scrollIntoViewIfNeeded();
  await expect(page.locator('#evPlanPickerOv [data-type="Boda"]')).toBeInViewport();await page.screenshot({path:info.outputPath('planes-con-boda.png'),animations:'disabled'});await page.locator('#evPlanPickerOv [data-type="Boda"]').click();await page.locator('#evPlanConfirm').click();await expect(page.locator('#evFTitle')).toHaveValue('Boda');await expect(page.locator('#evFShapeBlock')).toBeHidden();await toDetails(page);await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);expect(await page.evaluate(()=>EVENTS[0])).toMatchObject({type:'Boda',kind:'puntual',color:'#d6a335'});await page.reload();expect(await page.evaluate(()=>[EVENTS[0].type,evFixedSymbol(EVENTS[0].type),evIsPlan(EVENTS[0].type)])).toEqual(['Boda','rings',true]);
  await page.evaluate(()=>{openEvents();EVENTS.push({id:'old-rings',type:'Otros',kind:'puntual',title:'Alianzas anteriores',shape:'rings',color:'#123456',start:'2026-10-15',end:'2026-10-15'});openEvForm(EVENTS[EVENTS.length-1]);});await expect(page.locator('[data-shape="rings"]')).toHaveCount(0);expect(await page.evaluate(()=>evShapeSvg('rings'))).toContain('<ellipse');await toDetails(page);await page.locator('#evFNote').fill('Conservar símbolo');await toDetails(page);await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);expect(await page.evaluate(()=>EVENTS.find(e=>e.id==='old-rings').shape)).toBe('rings');
 });

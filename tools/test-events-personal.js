@@ -56,7 +56,7 @@ assert.deepEqual(Array.from(a.homeReminderEvents(new a.Date(2026,7,21)),it=>it.e
 html=a.renderEvUpcoming();ordered.forEach((id,i)=>{if(i)assert(html.indexOf('data-id="'+ordered[i-1]+'"')<html.indexOf('data-id="'+id+'"'));});
 for(const [type,time] of Object.entries({Brunch:'11:00',Bolos:'19:00',Cine:'20:00'}))assert.equal(a.evPlanReferenceTime(type),time);
 for(const type of ['Cumpleaños','Ping pong','Retransmisión','Juegos de mesa','Ponencia'])assert.equal(a.evPlanReferenceTime(type),'18:00');
-for(const type of ['Carrera','Merendar','Plan cultural','Cumpleaños','Brunch','Bolos','Cine','Ping pong','Retransmisión','Quedar con','Reunión con','Juegos de mesa','Ponencia']){
+for(const type of ['Carrera','Merendar','Plan cultural','Cumpleaños','Brunch','Bolos','Cine','Ping pong','Retransmisión','Quedar con','Videollamada con','Juegos de mesa','Copas']){
   assert(a.evIsPlan(type));assert(a.EV_TYPE_COLORS['puntual|'+type]);
   assert(a.evShapeSvg(a.evFixedSymbol(type)).includes(type==='Cine'?'fill="#202124"':type==='Carrera'?'fill="#fff"':'fill="currentColor"'));
 }

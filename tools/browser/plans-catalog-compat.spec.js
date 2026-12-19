@@ -1,5 +1,5 @@
 const {test,expect}=require('./fixtures.cjs');
-const {toCategory,toDetails,pickKind,pickCategory}=require('./event-form-steps-helper');
+const {toCategory,toDetails,pickKind,pickCategory,planOption,choosePlan}=require('./event-form-steps-helper');
 /* Fecha fija por defecto (cada prueba puede fijar otra): en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
 test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 const prefs=[{type:'Cena',time:'07:20'},{type:'Baile',time:'10:35'},{type:'Comida',time:null},{type:'Montaña',time:'19:45'}];
@@ -9,19 +9,19 @@ test.beforeEach(async({page})=>{
 });
 for(const width of [320,400,440])test('Cinco planes nuevos, bailar renombrado y creación persistida '+width,async({page},info)=>{
  await page.setViewportSize({width,height:880});await page.locator('#evAdd').click();await page.locator('[data-picker="plans"]').click();
- await expect(page.locator('#evPlanPickerOv [data-type="Salir a bailar"]')).toHaveCount(1);await expect(page.locator('#evPlanPickerOv [data-type="Baile"]')).toHaveCount(0);
+ await expect(page.locator('#evPlanPickerOv [data-group-pick="noche"] [data-type="Salir a bailar"]')).toHaveCount(1);await expect(page.locator('#evPlanPickerOv [data-type="Baile"]')).toHaveCount(0);
  for(const type of ['Fiesta','Plan exterior','Navidad','Torneo','Fútbol']){
-  const option=page.locator('#evPlanPickerOv [data-type="'+type+'"]');await option.scrollIntoViewIfNeeded();await expect(option).toBeInViewport();await expect(option.locator('svg')).toHaveCount(1);expect((await option.boundingBox()).height).toBeGreaterThanOrEqual(72);await option.click();await page.locator('#evPlanConfirm').click();
+  const option=await planOption(page,type);await option.scrollIntoViewIfNeeded();await expect(option).toBeInViewport();await expect(option.locator('svg')).toHaveCount(1);expect((await option.boundingBox()).height).toBeGreaterThanOrEqual(56);await option.click();await page.locator('#evPlanConfirm').click();
   await expect(page.locator('#evFTitle')).toHaveValue(type);await expect(page.locator('.ev-kind-picker')).toHaveAttribute('data-cur-type',type);await page.locator('[data-picker="plans"]').click();
  }
- await page.locator('#evPlanPickerOv [data-type="Fútbol"]').scrollIntoViewIfNeeded();await page.screenshot({path:info.outputPath('planes-nuevos-'+width+'.png'),animations:'disabled'});
+ await (await planOption(page,'Fútbol')).scrollIntoViewIfNeeded();await page.screenshot({path:info.outputPath('planes-nuevos-'+width+'.png'),animations:'disabled'});
  const frame=await page.locator('.ev-plan-sheet').evaluate(el=>el.scrollWidth<=el.clientWidth);expect(frame).toBe(true);await expect(page.locator('#evPlanConfirm')).toBeInViewport();
- await page.locator('#evPlanPickerOv [data-type="Navidad"]').click();await page.locator('#evPlanConfirm').click();await toDetails(page);await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);await page.reload();
+ await choosePlan(page,'Navidad');await page.locator('#evPlanConfirm').click();await toDetails(page);await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);await page.reload();
  const created=await page.evaluate(()=>EVENTS.find(ev=>ev.type==='Navidad'));expect(created).toMatchObject({kind:'puntual',title:'Navidad'});expect(created.time).toBeUndefined();
  expect(await page.evaluate(()=>appStorage.getItem(EV_PLAN_ORDER_KEY))).toBe(JSON.stringify(prefs));
 });
 test('El orden previo, Baile y su hora sobreviven a guardar, recargar e importar',async({page})=>{
- const check=async()=>{const rows=await page.evaluate(()=>evPlanOrderData().map(({type,time})=>({type,time})));expect(rows.slice(0,prefs.length)).toEqual(prefs.map(row=>({...row,type:row.type==='Baile'?'Salir a bailar':row.type})));for(const type of ['Fiesta','Plan exterior','Navidad','Torneo','Fútbol'])expect(rows.find(row=>row.type===type).time).toBeNull();};
+ const check=async()=>{const rows=await page.evaluate(()=>evPlanOrderData().map(({type,time})=>({type,time})));/* v674: Montaña se lee como Plan exterior (opción Montaña) y conserva su hora. */expect(rows.slice(0,prefs.length)).toEqual(prefs.map(row=>({...row,type:row.type==='Baile'?'Salir a bailar':row.type==='Montaña'?'Plan exterior':row.type})));for(const type of ['Fiesta','Navidad','Torneo','Fútbol','Copas'])expect(rows.find(row=>row.type===type).time).toBeNull();};
  await check();await page.locator('#evUpcomingOrder').click();await expect(page.locator('[data-order-type="Salir a bailar"] input')).toHaveValue('10:35');await page.locator('#evOrderSave').click();await page.reload();await check();
  await page.evaluate(()=>{openEvents();openEvForm(EVENTS.find(ev=>ev.id==='dance-old'));});await expect(page.locator('.ev-kind-picker')).toHaveAttribute('data-cur-type','Salir a bailar');await expect(page.locator('#evFTitle')).toHaveValue('Mi plan anterior');await toDetails(page);await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);
  expect(await page.evaluate(()=>EVENTS.find(ev=>ev.id==='dance-old'))).toMatchObject({id:'dance-old',title:'Mi plan anterior',note:'Nota anterior',type:'Salir a bailar',start:'2026-08-22'});
@@ -39,7 +39,7 @@ for(const width of [320,400,440])test('Plan romántico desde calendario: vista p
  await expect(picker.locator('[data-type="¡Sorpresa!"]')).toHaveCount(1);
  await expect(picker.locator('[data-type="Plan romántico"]')).toHaveCount(0);
  await expect(picker.locator('.ev-romantic-badge')).toHaveCount(0);
- await picker.locator('[data-type="Comida"]').click();
+ await choosePlan(page,'Comida');
  const box=await sheet.boundingBox();
  if(width===400)await page.screenshot({path:'test-results/planes-sin-corazon-400.png',animations:'disabled'});
  await picker.locator('#evPlanRomantic').check();
@@ -49,14 +49,14 @@ for(const width of [320,400,440])test('Plan romántico desde calendario: vista p
  expect(await sheet.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
  await expect(picker.locator('#evPlanConfirm')).toBeInViewport();
  await page.screenshot({path:'test-results/planes-romanticos-'+width+'.png',animations:'disabled'});
- await picker.locator('[data-type="Fútbol"]').scrollIntoViewIfNeeded();
+ await (await planOption(page,'Fútbol')).scrollIntoViewIfNeeded();
  await page.screenshot({path:'test-results/planes-simbolos-'+width+'.png',animations:'disabled'});
  await picker.locator('#evPlanCancel').click();
  await expect(page.locator('#evFRomantic')).not.toBeChecked();
  await page.locator('[data-picker="plans"]').click();
  await expect(picker.locator('#evPlanRomantic')).not.toBeChecked();
  await picker.locator('#evPlanRomantic').check();
- await picker.locator('[data-type="Fútbol"]').click();await picker.locator('#evPlanConfirm').click();
+ await choosePlan(page,'Fútbol');await picker.locator('#evPlanConfirm').click();
  await expect(page.locator('#evFRomantic')).toBeChecked();
  await expect(page.locator('.ev-quick-selection [data-type="Fútbol"] .ev-romantic-badge')).toHaveCount(1);
  await toDetails(page);await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);
@@ -104,25 +104,25 @@ for(const width of [320,400,440])test('Interrogación, Ir a casa de y Hacer depo
  await page.setViewportSize({width,height:880});await page.locator('#evAdd').click();
  await page.locator('[data-picker="plans"]').click();
  const picker=page.locator('#evPlanPickerOv');
- await expect(picker.locator('[data-type="Copas"]')).toHaveCount(0);
+ await expect(picker.locator('[data-group-pick="noche"] [data-type="Copas"]')).toHaveCount(1);
  await expect(picker.locator('[data-type="Ir a casa de"]')).toHaveCount(1);
- await picker.locator('[data-type="¡Sorpresa!"]').click();
+ await choosePlan(page,'¡Sorpresa!');
  await page.screenshot({path:'test-results/planes-interrogacion-casa-'+width+'.png',animations:'disabled'});
  await picker.locator('#evPlanRomantic').check();
  await expect(picker.locator('[data-type="Ir a casa de"] .ev-romantic-badge')).toHaveCount(1);
- await picker.locator('[data-type="Hacer deporte"]').scrollIntoViewIfNeeded();
+ await (await planOption(page,'Hacer deporte')).scrollIntoViewIfNeeded();
  await expect(picker.locator('[data-type="Hacer deporte"] .ev-romantic-badge')).toHaveCount(1);
  await page.screenshot({path:'test-results/planes-deporte-'+width+'.png',animations:'disabled'});
  await expect(picker.locator('#evPlanConfirm')).toBeInViewport();
- await picker.locator('[data-type="Hacer deporte"]').click();await picker.locator('#evPlanConfirm').click();
+ await choosePlan(page,'Hacer deporte');await picker.locator('#evPlanConfirm').click();
  await expect(page.locator('#evFTitle')).toHaveValue('Hacer deporte');
  await toDetails(page);await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);
  await page.reload();expect(await page.evaluate(()=>EVENTS.find(ev=>ev.type==='Hacer deporte'))).toMatchObject({title:'Hacer deporte',romantic:true});
 });
 test('los símbolos corregidos caben completos dentro del marco del marcador',async({page})=>{
  await page.locator('#evAdd').click();await page.locator('[data-picker="plans"]').click();
- for(const type of ['Desayunar','¡Sorpresa!','Cine','Boda','Fiesta','Hacer deporte']){
-  const pixels=await page.locator('#evPlanPickerOv [data-type="'+type+'"] svg').evaluate(async original=>{
+ for(const type of ['Desayunar','¡Sorpresa!','Cine','Boda','Fiesta','Hacer deporte','Copas']){
+  const pixels=await page.locator('#evPlanPickerOv [data-type="'+type+'"] svg').first().evaluate(async original=>{
    const svg=original.cloneNode(true),nodes=[original,...original.querySelectorAll('*')],copies=[svg,...svg.querySelectorAll('*')];
    nodes.forEach((node,i)=>{const style=getComputedStyle(node);for(const key of ['fill','stroke','stroke-width','color'])copies[i].style.setProperty(key,style.getPropertyValue(key));});
    // Ampliar el marco revela cualquier trazo que el SVG habitual recortaría.
@@ -139,17 +139,18 @@ test('los símbolos corregidos caben completos dentro del marco del marcador',as
  }
 });
 
-test('Copas antiguo conserva datos, corazón y orden al convertirse en Ir a casa de',async({page})=>{
+/* v674 (opción A de Ángel): Copas vuelve a ser un plan propio y sus eventos antiguos se leen como Copas. */
+test('Copas antiguo conserva datos, corazón y orden como plan propio de Noche',async({page})=>{
  const legacy={id:'old-copas',kind:'puntual',type:'Copas',title:'Visita a una amiga',note:'Conservar',start:'2026-08-22',end:'2026-08-22',time:'22:30',color:'#9f62bc',romantic:true};
  const order=[{type:'Copas',time:'21:45'},{type:'Cena',time:'23:00'}];
  await page.evaluate(({legacy,order})=>{EVENTS.push(legacy);saveEvents();appStorage.setItem(EV_PLAN_ORDER_KEY,JSON.stringify(order));openEvForm(EVENTS.find(ev=>ev.id===legacy.id));},{legacy,order});
- await expect(page.locator('.ev-kind-picker')).toHaveAttribute('data-cur-type','Ir a casa de');
+ await expect(page.locator('.ev-kind-picker')).toHaveAttribute('data-cur-type','Copas');
  await expect(page.locator('#evFRomantic')).toBeChecked();
  await toDetails(page);await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);await page.reload();
- expect(await page.evaluate(()=>EVENTS.find(ev=>ev.id==='old-copas'))).toMatchObject({...legacy,type:'Ir a casa de'});
- expect(await page.evaluate(()=>evPlanOrderData().slice(0,2).map(({type,time})=>({type,time})))).toEqual([{type:'Ir a casa de',time:'21:45'},{type:'Cena',time:'23:00'}]);
+ expect(await page.evaluate(()=>EVENTS.find(ev=>ev.id==='old-copas'))).toMatchObject({...legacy,type:'Copas',color:'#2f9fb3'});
+ expect(await page.evaluate(()=>evPlanOrderData().slice(0,2).map(({type,time})=>({type,time})))).toEqual([{type:'Copas',time:'21:45'},{type:'Cena',time:'23:00'}]);
  expect(await page.evaluate(()=>appStorage.getItem(EV_PLAN_ORDER_KEY))).toBe(JSON.stringify(order));
  expect(await page.evaluate(()=>evPlanOrderData().find(row=>row.type==='Hacer deporte').time)).toBeNull();
  await page.evaluate(ev=>{EVENTS=[];saveEvents();applyFullImport({version:7,events:[ev]},'merge');},legacy);
- await page.reload();expect(await page.evaluate(()=>[getEvType(EVENTS[0]),evIsRomantic(EVENTS[0])])).toEqual(['Ir a casa de',true]);
+ await page.reload();expect(await page.evaluate(()=>[getEvType(EVENTS[0]),evIsRomantic(EVENTS[0])])).toEqual(['Copas',true]);
 });

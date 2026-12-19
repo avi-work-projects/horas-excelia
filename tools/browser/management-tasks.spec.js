@@ -1,5 +1,5 @@
 const {test,expect}=require('./fixtures.cjs');
-const {toCategory,toDetails,pickKind,pickCategory}=require('./event-form-steps-helper');
+const {toCategory,toDetails,pickKind,pickCategory,planOption,choosePlan}=require('./event-form-steps-helper');
 /* Fecha fija por defecto (cada prueba puede fijar otra): en diciembre Recordatorios se abre solo (CSV del año siguiente) y tapa la pantalla. */
 test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'));});
 test.beforeEach(async({page})=>{
@@ -58,8 +58,8 @@ test('selección compartida: genéricos, acentos y nombre elegido fuera de acces
  const mg=page.locator('[data-group=management]'),pl=page.locator('[data-group=plans]');
  await expect(mg.locator('[data-type="Rec. Gestiones"]')).toBeVisible();await expect(pl.locator('[data-type="Plan/Quedada"]')).toBeVisible();
  for(const [key,type,color] of [['management','Pago','rgb(39, 132, 92)'],['plans','Cine','rgb(189, 97, 25)']]){
-   await page.locator('[data-picker='+key+']').click();await page.locator('#evPlanPickerOv [data-type="'+type+'"]').click();
-   await expect(page.locator('#evPlanPickerOv .ev-plan-options .selected')).toHaveCSS('border-top-color',color);await expect(page.locator('#evPlanConfirm')).toHaveCSS('background-color',color);await expect(page.locator('#evPlanConfirm')).toHaveCSS('color','rgb(255, 255, 255)');
+   await page.locator('[data-picker='+key+']').click();await choosePlan(page,type);
+   await expect(page.locator('#evPlanPickerOv .ev-plan-options .selected').first()).toHaveCSS('border-top-color',color);await expect(page.locator('#evPlanConfirm')).toHaveCSS('background-color',color);await expect(page.locator('#evPlanConfirm')).toHaveCSS('color','rgb(255, 255, 255)');
    await page.locator('#evPlanConfirm').click();await expect(page.locator('#evPlanPickerWrap')).toHaveCount(0);
    await expect(page.locator('[data-group='+key+'] .ev-quick-selection')).toContainText(type);await expect(page.locator('[data-picker='+key+'] .ev-type-name')).toHaveText('Otros');await expect(page.locator('[data-picker='+key+'] .ev-type-name')).toHaveCSS('font-weight','400');
    await expect(page.locator('[data-picker='+key+'] .ev-type-name')).toHaveCSS('text-align','center');
@@ -77,7 +77,7 @@ test('último extra: se puede reelegir, sustituye al anterior y se olvida al cer
  await expect(mg.locator('#evFTaxBlock')).toBeVisible();await expect(mg.locator('select')).toHaveCount(0);
  await toCategory(page);await page.locator('#evFTaxTrigger').click();await page.locator('[data-tax="390"]').click();
  await toCategory(page);await mg.locator('[data-type="Llamada"]').click();await toCategory(page);await expect(mg.locator('#evFTaxBlock')).toBeHidden();await mg.locator('.ev-quick-selection button').click();await expect(mg.locator('#evFTaxBlock')).toBeVisible();await expect(page.locator('#evFTaxModel')).toHaveValue('390');
- await page.locator('[data-picker=plans]').click();await page.locator('#evPlanPickerOv [data-type="Brunch"]').click();await page.locator('#evPlanConfirm').click();await expect(page.locator('#evPlanPickerWrap')).toHaveCount(0);
+ await page.locator('[data-picker=plans]').click();await choosePlan(page,'Brunch');await page.locator('#evPlanConfirm').click();await expect(page.locator('#evPlanPickerWrap')).toHaveCount(0);
  await mg.locator('.ev-quick-selection button').click();await expect(page.locator('#evFTaxModel')).toHaveValue('390');
  await page.locator('[data-picker=management]').click();await page.locator('#evPlanPickerOv [data-type="Pago"]').click();await page.locator('#evPlanConfirm').click();await expect(page.locator('#evPlanPickerWrap')).toHaveCount(0);
  await expect(mg.locator('.ev-quick-selection button')).toHaveCount(1);await expect(mg.locator('.ev-quick-selection button')).toHaveText('Pago');

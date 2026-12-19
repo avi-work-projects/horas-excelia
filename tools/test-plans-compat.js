@@ -1,15 +1,17 @@
 const assert=require('node:assert/strict'),{cargarApp}=require('./entorno');
-const a=cargarApp({}),added=['Fiesta','Plan exterior','Navidad','Torneo','Fútbol','Hacer deporte','En mi casa'];
-const oldTypes=['Cena','Baile','Comida',...Object.keys(a.EV_PLAN_SUBTYPES).filter(t=>!added.includes(t)&&!['Cena','Salir a bailar','Comida'].includes(t))].map(type=>type==='Ir a casa de'?'Copas':type);
+/* Orden guardado antes de v674: «Reunión con», Montaña y Ponencia con su nombre antiguo; Copas es nuevo. */
+const a=cargarApp({}),added=['Fiesta','Navidad','Torneo','Fútbol','Hacer deporte','En mi casa','Copas'];
+const oldTypes=['Cena','Baile','Comida',...Object.keys(a.EV_PLAN_SUBTYPES).filter(t=>!added.includes(t)&&!['Cena','Salir a bailar','Comida','Plan exterior'].includes(t)).map(t=>t==='Videollamada con'?'Reunión con':t),'Montaña','Ponencia'];
 const oldRows=oldTypes.map((type,i)=>({type,time:i===0?'07:20':i===1?'10:35':i===2?null:'19:45'}));
 const raw=JSON.stringify(oldRows);a.appStorage.setItem(a.EV_PLAN_ORDER_KEY,raw);
-const expected=oldRows.map(row=>({...row,type:a.evPlanType(row.type)}));
+// Ponencia cede su fila a Plan cultural (ya tiene la suya); Montaña pasa a Plan exterior con su hora.
+const expected=oldRows.filter(row=>row.type!=='Ponencia').map(row=>({...row,type:a.evPlanType(row.type)}));
 const data=JSON.parse(JSON.stringify(a.evPlanOrderData()));
-assert.deepEqual(data.slice(0,oldRows.length).map(({type,time})=>({type,time})),expected);
-assert.deepEqual(data.slice(oldRows.length).map(({type,time})=>({type,time})),added.map(type=>({type,time:null})));
+assert.deepEqual(data.slice(0,expected.length).map(({type,time})=>({type,time})),expected);
+assert.deepEqual(data.slice(expected.length).map(({type,time})=>({type,time})),added.map(type=>({type,time:null})));
 assert.equal(a.appStorage.getItem(a.EV_PLAN_ORDER_KEY),raw);
 assert.equal(a.evPlanReferenceTime('Baile'),'10:35');assert.equal(a.evPlanReferenceTime('Salir a bailar'),'10:35');
-assert.equal(a.evPlanReferenceTime('Copas'),a.evPlanReferenceTime('Ir a casa de'));
+assert.equal(a.evPlanReferenceTime('Montaña'),'19:45');assert.equal(a.evPlanReferenceTime('Ponencia'),a.evPlanReferenceTime('Plan cultural'));assert.equal(a.evPlanReferenceTime('Reunión con'),'19:45');
 assert(a.evCompareOrder({type:'Baile'},{type:'Comida'})<0);
 a.evPlanOrderData()[0].time='00:01';assert.equal(a.evPlanOrderData()[0].time,'07:20');
 for(const type of added){
@@ -40,12 +42,26 @@ assert.throws(()=>a.validateImport({events:[{...oldMatch,type:'Retransmisión',b
 assert.equal(a.evDefaultShape({kind:'puntual',type:'Plan cultural'}),'culture-other');assert.equal(a.evDefaultShape({kind:'puntual',type:'Plan cultural',culturalPlan:'Otro'}),'culture-other');
 assert.doesNotThrow(()=>a.validateImport({events:[{...oldMatch,type:'Plan cultural',culturalPlan:'Otro'}]}));
 assert.equal(a.evDefaultShape({kind:'puntual',type:'Plan cultural',culturalPlan:'Teatro'}),'culture-theatre');
+// v674 (opción A de Ángel): «Copas» vuelve a ser un plan propio del grupo Noche; sus eventos antiguos se leen como Copas.
 const oldVisit={...oldEvent,type:'Copas',romantic:true};
-assert.equal(a.getEvType(oldVisit),'Ir a casa de');assert.equal(a.evFixedSymbol('Copas'),'visit-home');
-assert.equal(a.evTypeColor('puntual','Copas'),'#9f62bc');assert(a.evIsRomantic(oldVisit));
-assert.equal(a.evSignature(oldVisit),a.evSignature({...oldVisit,type:'Ir a casa de'}));
-assert.match(a.renderEvForm(oldVisit),/data-cur-type="Ir a casa de"/);
-assert(!a.EV_PICKER_GROUPS.plans.types.includes('Copas'));
+assert.equal(a.getEvType(oldVisit),'Copas');assert.equal(a.evFixedSymbol('Copas'),'cocktail');assert.notEqual(a.evFixedSymbol('Copas'),a.evFixedSymbol('Ir a casa de'));
+assert.equal(a.evTypeColor('puntual','Copas'),'#2f9fb3');assert(a.evIsRomantic(oldVisit));
+assert.match(a.renderEvForm(oldVisit),/data-cur-type="Copas"/);
+assert(a.EV_PICKER_GROUPS.plans.types.includes('Copas'));
+// v674: Ponencia y Montaña se leen como opción de su plan y «Reunión con» como «Videollamada con», sin reescribirlos.
+const oldTalk={...oldMatch,id:'p',type:'Ponencia'},oldHike={...oldMatch,id:'h',type:'Montaña'},oldCall={...oldMatch,id:'r',type:'Reunión con'},rawOld=JSON.stringify([oldTalk,oldHike,oldCall]);
+assert.equal(a.getEvType(oldTalk),'Plan cultural');assert.equal(a.evPlanOption(oldTalk),'Ponencia');assert.equal(a.evDefaultShape(oldTalk),'lecture');
+assert.equal(a.getEvType(oldHike),'Plan exterior');assert.equal(a.evPlanOption(oldHike),'Montaña');assert.equal(a.evDefaultShape(oldHike),'mountain');
+assert.equal(a.getEvType(oldCall),'Videollamada con');assert.equal(a.evDefaultShape(oldCall),'video-call');
+assert.match(a.renderEvForm(oldTalk),/data-plan-option="Ponencia" aria-pressed="true"/);assert.match(a.renderEvForm(oldHike),/data-plan-option="Montaña" aria-pressed="true"/);
+assert.doesNotThrow(()=>a.validateImport({events:[oldTalk,oldHike,oldCall,{...oldHike,id:'h2',type:'Plan exterior',outdoorPlan:'Montaña'}]}));assert.equal(JSON.stringify([oldTalk,oldHike,oldCall]),rawOld);
+assert.throws(()=>a.validateImport({events:[{...oldHike,type:'Plan exterior',outdoorPlan:'Playa'}]}),/exterior/);
+assert.deepEqual(JSON.parse(JSON.stringify(a.validateEvPlanOrder([{type:'Plan cultural',time:'10:00'},{type:'Ponencia',time:'11:00'},{type:'Montaña',time:'12:00'}]))).map(r=>r.type),['Plan cultural','Plan exterior']);
+// Selector: seis grupos con nombre y símbolo propios, sin plan del catálogo fuera del selector.
+const pickerHtml=a.renderEvPlanOptions(null);
+assert.equal((pickerHtml.match(/data-plan-group=/g)||[]).length,6);
+for(const type of Object.keys(a.EV_PLAN_SUBTYPES))assert(pickerHtml.includes('data-type="'+type+'"'),type);
+assert.match(a.renderEvPlanOptions('Cena',undefined,null,null,'comer'),/class="ev-color-swatch ev-plan-group has open" data-plan-group="comer"[^]*?>Comer y Beber</);
 const atHome={...oldVisit,type:'En mi casa'};
 assert.notEqual(a.evFixedSymbol(atHome.type),a.evFixedSymbol('Ir a casa de'));
 assert.match(a.evMarkerHtml(atHome),/ev-shape-my-home/);
@@ -83,4 +99,8 @@ assert.equal(a.evShapeSvg('circle','birthday'),a.evShapeSvg('circle',a.evBadge('
 assert.deepEqual(JSON.parse(JSON.stringify(a.evBadgeForType(a.evBadge('birthday',true),'Cumpleaños'))),{mark:null,doubt:true});
 assert.notEqual(a.evSignature(doubtful),a.evSignature({...doubtful,doubt:undefined}));
 assert.doesNotThrow(()=>a.validateImport({events:[doubtful]}));assert.throws(()=>a.validateImport({events:[{...doubtful,doubt:'sí'}]}),/duda/);
+// Favoritos: los cuatro planes de grupo más usados; sin datos, Comida, Tomar algo, Cena y Barbacoa.
+a.EVENTS=[];assert.deepEqual([...a.evPlanFavorites(a.EV_PICKER_GROUPS.plans)],['Comida','Tomar algo','Cena','Barbacoa']);
+a.EVENTS=[{type:'Copas'},{type:'Copas'},{type:'Cine'},{type:'Plan cultural'},{type:'Viaje',kind:'grande'},{type:'Reunión con'}].map((e,i)=>({kind:'puntual',start:'2026-12-01',id:'f'+i,...e}));
+assert.deepEqual([...a.evPlanFavorites(a.EV_PICKER_GROUPS.plans)],['Copas','Videollamada con','Cine','Comida']);
 console.log('Planes: catálogo, alias Baile, preferencias intactas, altas al final sin hora y backup anterior OK');

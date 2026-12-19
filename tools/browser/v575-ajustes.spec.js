@@ -24,14 +24,14 @@ test('Elige tu Plan: Cumpleaños excluye a Romántico, pinta la tarta salvo en C
   await picker.locator('#evPlanBirthday').check();
   await expect(picker.locator('#evPlanRomantic')).not.toBeChecked();
   await expect(picker.locator('.ev-romantic-badge')).toHaveCount(0);
-  await expect(picker.locator('[data-type="Cena"] .ev-birthday-badge')).toHaveCount(1);
+  await expect(picker.locator('[data-group-pick] [data-type="Cena"] .ev-birthday-badge')).toHaveCount(1);
   await expect(picker.locator('[data-type="Cumpleaños"] .ev-birthday-badge')).toHaveCount(0);
   const flagCake=picker.locator('label[for="evPlanBirthday"] svg rect');
   const cakeColor=await flagCake.evaluate(node=>getComputedStyle(node).fill);
   const planCakes=picker.locator('.ev-plan-options .ev-birthday-badge rect');
   expect(new Set(await planCakes.evaluateAll(nodes=>nodes.map(node=>getComputedStyle(node).fill)))).toEqual(new Set([cakeColor]));
   await expect(picker.locator('[data-type="Cumpleaños"] svg rect')).toHaveCSS('fill',cakeColor);
-  await picker.locator('[data-type="Cena"]').click();await picker.locator('#evPlanConfirm').click();
+  await picker.locator('[data-type="Cena"]').first().click();await picker.locator('#evPlanConfirm').click();
   await expect(page.locator('#evFBirthday')).toBeChecked();await expect(page.locator('#evFRomantic')).not.toBeChecked();
   await toDetails(page);await page.locator('#evFTitle').fill('Cena de cumpleaños');
   await toDetails(page);await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);
@@ -98,7 +98,7 @@ test('Plan en duda: casilla independiente, «?» en los símbolos y se guarda',a
     await expect(picker.locator('.ev-plan-flags')).toBeInViewport();
   }
   await page.setViewportSize({width:400,height:880});
-  await picker.locator('[data-type="Cena"]').click();await picker.locator('#evPlanConfirm').click();
+  await picker.locator('[data-type="Cena"]').first().click();await picker.locator('#evPlanConfirm').click();
   await expect(page.locator('#evFDoubt')).toBeChecked();await expect(page.locator('#evFBirthday')).toBeChecked();
   await expect(page.locator('#evFRomantic')).toHaveCSS('border-top-color',orange);
   await expect(page.locator('#evFBirthday')).toHaveCSS('background-color',orange);

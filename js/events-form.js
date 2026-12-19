@@ -39,7 +39,7 @@ function _renderEvTypeButton(kind,t,selType,romantic){
       :kind==='puntual'?'<span class="ev-type-dot ev-type-symbol">'+evShapeSvg(t==='Ensayos boda'?'x-thick':evDefaultShape({type:t}),evIsPlan(t)?evBadgeForType(romantic,t):false)+'</span>'
       :'<div class="ev-type-dot" style="background:'+c+'"></div>';
     /* v666: guion opcional para que «Retransmisión» parta en dos líneas en pantallas de 320 px. */
-    h+='<span class="ev-type-name">'+escHtml(menuTitle(t==='Contratar electricidad'?'Contratar electric.':t)).replace('Retransmisión','Retrans\u00admisión')+'</span></button>';
+    h+='<span class="ev-type-name">'+escHtml(menuTitle(t==='Contratar electricidad'?'Contratar electric.':t)).replace('Retransmisión','Retrans\u00admisión').replace('Videollamada','Video\u00adllamada')+'</span></button>';
   return h;
 }
 

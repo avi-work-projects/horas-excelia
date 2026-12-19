@@ -5,12 +5,14 @@ var EV_PLAN_ORDER_CACHE=null;
 var EV_PLAN_ORDER_STOP=null;
 function renderEvPlanOrderButton(){return '<button class="ev-up-order-button" id="evUpcomingOrder" aria-label="Configurar orden de planes" title="Configurar orden de planes">⚙</button>';}
 function evPlanOrderDefaults(){
-  var hours={'Desayunar':'09:00','Brunch':'11:00','Comida':'14:00','Barbacoa':'14:00','¡Sorpresa!':'18:00','Tomar algo':'18:00','Montaña':'09:00','Salir a Correr':'09:00','Carrera':'10:00','Bolos':'19:00','Cine':'20:00','Cena':'21:00','Ir a casa de':'22:00','Salir de fiesta':'23:50'};
+  var hours={'Desayunar':'09:00','Brunch':'11:00','Comida':'14:00','Barbacoa':'14:00','¡Sorpresa!':'18:00','Tomar algo':'18:00','Salir a Correr':'09:00','Carrera':'10:00','Bolos':'19:00','Cine':'20:00','Cena':'21:00','Ir a casa de':'22:00','Copas':'22:00','Salir de fiesta':'23:50'};
   return Object.keys(EV_PLAN_SUBTYPES).map(function(type,i){return {type:type,time:hours[type]||'18:00',order:i};}).sort(function(a,b){return a.time.localeCompare(b.time)||a.order-b.order;});
 }
 function validateEvPlanOrder(value){
   if(!Array.isArray(value)||value.length>100)throw new Error('Orden de planes no válido.');
-  var seen={},last='';return value.map(function(row,i){
+  /* v674: un tipo antiguo que ahora es opción de un plan (Ponencia, Montaña) cede su sitio al plan si este ya tiene fila. */
+  var own={};value.forEach(function(row){if(row&&typeof row.type==='string'&&evPlanType(row.type)===row.type)own[row.type]=true;});
+  var seen={},last='';return value.filter(function(row){var f=row&&typeof row.type==='string'&&evPlanFamily(row.type);return !(f&&Object.prototype.hasOwnProperty.call(f.aliases,row.type)&&own[evPlanType(row.type)]);}).map(function(row,i){
     var type=row&&typeof row.type==='string'?evPlanType(row.type):null;
     if(!type||!Object.prototype.hasOwnProperty.call(EV_PLAN_SUBTYPES,type)||seen[type]||(row.time!=null&&row.time!==''&&(!/^([01]\d|2[0-3]):[0-5]\d$/.test(row.time)||row.time<last)))throw new Error('Revisa los tipos y las horas de referencia.');
     seen[type]=true;if(row.time)last=row.time;

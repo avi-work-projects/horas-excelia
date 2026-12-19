@@ -235,8 +235,19 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
 - Puentes: los días conservan su fila de casillas; la lista de eventos usa la barra de color (grandes) o el
   marcador real (puntuales), grandes primero y por categoría, con «Ver N eventos más» (`summary-puentes.js`).
   Sin PDF en Vacaciones y Festivos ni en Puentes. Botón del calendario en verde.
-- Plan Cultural: sus opciones (Monólogo, Teatro, Scape Room, Otro) se despliegan en Elige tu Plan; son
-  optativas y se deseleccionan. `evCultureShape` da el símbolo de la opción en todos los marcadores.
+- Plan Cultural: sus opciones (Monólogo, Teatro, Scape Room, Ponencia) se despliegan en Elige tu Plan; son
+  optativas y se deseleccionan. `evPlanOptionShape` da el símbolo de la opción en todos los marcadores.
+- Elige tu Plan agrupado (v674, decisión de Ángel del 19/12/2026): `EV_PLAN_PICKER_LAYOUT`
+  (`events-plan-picker.js`) es la única fuente de la primera vista. Arriba, cuatro favoritos (los planes de
+  grupo con más eventos; sin datos, Comida, Tomar algo, Cena y Barbacoa) y un separador. Debajo, seis grupos
+  (Comer y Beber, Quedada, Hacer Deporte, Celebrar, Ocio y Noche) y los planes con opciones (Plan cultural,
+  Plan exterior y Retransmisión, con tres puntos). Un grupo solo despliega sus planes, uno cada vez, y nunca
+  se elige. Su nombre y su símbolo (`shape`/`color`) son propios y no cambian al elegir un plan de dentro;
+  ese grupo solo gana ✓ y borde naranja y se abre al reabrir el selector. Los grupos no se guardan: el orden
+  de Próximos sigue siendo por plan. Compatibilidad de lectura sin reescribir: Ponencia → Plan cultural ·
+  Ponencia; Montaña → Plan exterior · Montaña (`outdoorPlan`); «Reunión con» → «Videollamada con»; Copas
+  vuelve a ser un plan propio (grupo Noche, símbolo `cocktail`). En el orden guardado, una fila antigua de
+  Ponencia o Montaña cede su sitio al plan si este ya tiene la suya.
 - Formulario de eventos abierto desde la ventana de Calendario: siempre en su verde (`ev-form-cal`).
 - Estudio: el título es el conmutador Gas / Electricidad (llama roja anaranjada, rayo amarillo); Importar y
   el conmutador en el teal de Gastos del Hogar (`--hogar-accent`).

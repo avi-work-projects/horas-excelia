@@ -40,24 +40,29 @@ var EV_COLOR_TYPES = {
    - puntual: se dibuja UN MARCADOR POR D\u00cdA (aunque abarque varios d\u00edas)
    - grande:  se dibuja como BARRA continua (formato actual de Viaje/Asturias) */
 var EV_MANAGEMENT_SUBTYPES={'Llamada':'phone','Peluquería':'scissors','Médico':'medical','Dentista':'tooth','Pago Hacienda':'tax','Pago':'payment','Contratar seguro':'insurance','Contratar gas/electricidad':'utilities','Enviar factura':'invoice','Cita':'appointment','Presentar Modelo':'tax-form','Contratar gas':'gas-home','Contratar electricidad':'electric-home','Ir al hospital':'hospital','Reunión vecinal':'neighbours','Entrevista de trabajo':'interview','Acompañar a':'accompany'};
-var EV_PLAN_SUBTYPES={'¡Sorpresa!':'surprise','Comida':'meal','Cena':'dinner','Salir de fiesta':'disco','Ir a casa de':'visit-home','Tomar algo':'beer','Montaña':'mountain','Barbacoa':'barbecue','Cumpleaños':'cake','Brunch':'brunch','Bolos':'bowling','Cine':'cinema','Ping pong':'pingpong','Retransmisión':'broadcast','Quedar con':'meet','Reunión con':'video-call','Juegos de mesa':'boardgames','Ponencia':'lecture','Carrera':'race','Merendar':'snack','Plan cultural':'culture-other','Desayunar':'breakfast','Salir a Correr':'running','Pádel':'plan-padel','Salir a bailar':'plan-dance','Boda':'rings','Fiesta':'celebration','Plan exterior':'outdoors','Navidad':'christmas','Torneo':'trophy','Fútbol':'football','Hacer deporte':'sport','En mi casa':'my-home'};
+var EV_PLAN_SUBTYPES={'¡Sorpresa!':'surprise','Comida':'meal','Cena':'dinner','Salir de fiesta':'disco','Copas':'cocktail','Ir a casa de':'visit-home','Tomar algo':'beer','Barbacoa':'barbecue','Cumpleaños':'cake','Brunch':'brunch','Bolos':'bowling','Cine':'cinema','Ping pong':'pingpong','Retransmisión':'broadcast','Quedar con':'meet','Videollamada con':'video-call','Juegos de mesa':'boardgames','Carrera':'race','Merendar':'snack','Plan cultural':'culture-other','Desayunar':'breakfast','Salir a Correr':'running','Pádel':'plan-padel','Salir a bailar':'plan-dance','Boda':'rings','Fiesta':'celebration','Plan exterior':'outdoors','Navidad':'christmas','Torneo':'trophy','Fútbol':'football','Hacer deporte':'sport','En mi casa':'my-home'};
 // Alias de lectura: conserva eventos y preferencias anteriores sin reescribirlos.
-function evPlanType(type){return type==='Baile'?'Salir a bailar':type==='Plan romántico'?'¡Sorpresa!':type==='Copas'?'Ir a casa de':type==='Ver partido fútbol'?'Retransmisión':type;}
+/* v674: Ponencia y Montaña pasan a ser opciones de su plan; «Reunión con» se llama «Videollamada con».
+   Copas vuelve a ser un plan propio (antes se leía como «Ir a casa de»). */
+var EV_PLAN_ALIASES={'Baile':'Salir a bailar','Plan romántico':'¡Sorpresa!','Ver partido fútbol':'Retransmisión','Reunión con':'Videollamada con','Ponencia':'Plan cultural','Montaña':'Plan exterior'};
+function evPlanType(type){return Object.prototype.hasOwnProperty.call(EV_PLAN_ALIASES,type)?EV_PLAN_ALIASES[type]:type;}
 function evIsManagement(type){return type==='Rec. Gestiones'||Object.prototype.hasOwnProperty.call(EV_MANAGEMENT_SUBTYPES,type);}
 function evIsPlan(type){return type==='Plan/Quedada'||Object.prototype.hasOwnProperty.call(EV_PLAN_SUBTYPES,evPlanType(type));}
 function evIsRomantic(ev){return !!ev&&getEvKind(ev)==='puntual'&&evIsPlan(getEvType(ev))&&(ev.romantic===true||(ev.type==='Plan romántico'&&ev.romantic!==false));}
 /* v666: planes con opciones optativas. Sin opción, el plan usa su propio símbolo
    (Plan cultural: la entrada que antes era «Otro»). Cada familia guarda su opción en su campo;
-   «legacy» son valores antiguos que se aceptan al leer y se muestran como el plan sin opción. */
+   «legacy» son valores antiguos que se aceptan al leer y se muestran como el plan sin opción;
+   «aliases» son tipos antiguos que se leen como el plan con esa opción. */
 var EV_PLAN_FAMILIES={
-  'Plan cultural':{field:'culturalPlan',block:'evFCultureBlock',title:'Plan Cultural',label:'Tipo de plan cultural',options:{'Monólogo':'culture-standup','Teatro':'culture-theatre','Scape Room':'culture-escape'},titles:{},legacy:['Otro']},
-  'Retransmisión':{field:'broadcast',block:'evFBroadcastBlock',title:'Retransmisión',label:'Tipo de retransmisión',options:{'Online':'broadcast-online','Televisión':'broadcast-tv','Partido de fútbol':'football-tv'},titles:{'Online':'Retransmisión online','Televisión':'Retransmisión por TV','Partido de fútbol':'Ver partido de fútbol'},legacy:[]}
+  'Plan cultural':{field:'culturalPlan',block:'evFCultureBlock',title:'Plan Cultural',label:'Tipo de plan cultural',options:{'Monólogo':'culture-standup','Teatro':'culture-theatre','Scape Room':'culture-escape','Ponencia':'lecture'},titles:{},legacy:['Otro'],aliases:{'Ponencia':'Ponencia'}},
+  'Plan exterior':{field:'outdoorPlan',block:'evFOutdoorBlock',title:'Plan Exterior',label:'Tipo de plan exterior',options:{'Montaña':'mountain'},titles:{},legacy:[],aliases:{'Montaña':'Montaña'}},
+  'Retransmisión':{field:'broadcast',block:'evFBroadcastBlock',title:'Retransmisión',label:'Tipo de retransmisión',options:{'Online':'broadcast-online','Televisión':'broadcast-tv','Partido de fútbol':'football-tv'},titles:{'Online':'Retransmisión online','Televisión':'Retransmisión por TV','Partido de fútbol':'Ver partido de fútbol'},legacy:[],aliases:{'Ver partido fútbol':'Partido de fútbol'}}
 };
 function evPlanFamily(type){return EV_PLAN_FAMILIES[evPlanType(type)]||null;}
-/* La opción elegida, si es válida. «Ver partido fútbol» (hasta v665) se lee como Retransmisión · Partido de fútbol. */
+/* La opción elegida, si es válida. Los tipos antiguos de «aliases» (Ver partido fútbol, Ponencia, Montaña) se leen como su opción. */
 function evPlanOption(ev){
   var family=ev&&evPlanFamily(getEvType(ev));if(!family)return null;
-  var value=ev[family.field]||(ev.type==='Ver partido fútbol'?'Partido de fútbol':null);
+  var value=ev[family.field]||(Object.prototype.hasOwnProperty.call(family.aliases,ev.type)?family.aliases[ev.type]:null);
   return Object.prototype.hasOwnProperty.call(family.options,value)?value:null;
 }
 function evPlanOptionShape(ev){var option=evPlanOption(ev);return option?evPlanFamily(getEvType(ev)).options[option]:null;}
@@ -95,7 +100,6 @@ var EV_TYPE_COLORS = {
   'puntual|Ir a casa de' :'#9f62bc',
   'puntual|En mi casa'    :'#c7724d',
   'puntual|Tomar algo'    :'#f5c232',
-  'puntual|Montaña'       :'#8b5e34',
   'puntual|Barbacoa'      :'#d46535',
   'puntual|Cumpleaños'    :'#c0507a',
   'puntual|Brunch'        :'#efb34c',
@@ -104,9 +108,9 @@ var EV_TYPE_COLORS = {
   'puntual|Ping pong'     :'#e96836',
   'puntual|Retransmisión':'#429867',
   'puntual|Quedar con':'#e2774f',
-  'puntual|Reunión con':'#4f86c6',
+  'puntual|Videollamada con':'#4f86c6',
+  'puntual|Copas'         :'#2f9fb3',
   'puntual|Juegos de mesa':'#398fbb',
-  'puntual|Ponencia'      :'#7c6bb0',
   'puntual|Carrera'       :'#319b79',
   'puntual|Merendar'      :'#c98a46',
   'puntual|Plan cultural':'#9964b3',
@@ -220,13 +224,15 @@ function evPlanShapeInner(shape){
     cinema:'<g transform="scale(.86)"><rect x="-9" y="-3" width="18" height="12" rx="1.5" fill="#202124"'+outline+'/><path d="M-9,-3 L-10,-7 L7,-10 L8,-6 Z" fill="#e9edf3"'+outline+'/><path d="M-5,-8 L-2,-5 M1,-9 L4,-6" stroke="#000" stroke-width="2"/><path d="M-5,1 H5 M-5,5 H2" stroke="#fff2da" stroke-width="1.6" stroke-linecap="round"/></g>',
     pingpong:'<g transform="rotate(-35)"><path d="M-1.5,2 H1.5 V9 H-1.5 Z" fill="#d6a365" stroke="#000" stroke-width="1.4"/><ellipse cy="-3" rx="5.5" ry="6.5" fill="currentColor"'+outline+'/></g><circle cx="7" cy="-5" r="2.5" fill="#fff" stroke="#000" stroke-width="1.4"/>',
     /* v666, redibujados en v671 con las elecciones de Ángel (revisión con Codex, 18/12): Retransmisión y Televisión
-       con el mismo televisor, Online sin base, Partido de fútbol con balón, Quedar con y Reunión con (dos ventanas). */
+       con el mismo televisor, Online sin base, Partido de fútbol con balón, Quedar con y Videollamada con (antes «Reunión con»). */
     broadcast:'<path d="M-3.5,-8.6 0,-5.3 3.5,-8.6 M-5,6.3l-1.6,2.2 M5,6.3l1.6,2.2" fill="none" stroke="#292329" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><rect x="-8.6" y="-5.3" width="17.2" height="12" rx="2" fill="currentColor" stroke="#292329" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="-6.9" y="-3.9" width="13.8" height="9.3" rx="1.25" fill="#d7efe5" stroke="#292329" stroke-width=".85" stroke-linecap="round" stroke-linejoin="round"/>',
     'broadcast-online':'<rect x="-7.65" y="-5.75" width="15.3" height="11.55" rx="1.5" fill="currentColor" stroke="#292329" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="-6" y="-4.2" width="12" height="8.4" rx="1" fill="#d7efe5"/><path d="M-2.2,-3.05 3.2,0 -2.2,3.05Z" fill="#2e7055" stroke="#292329" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>',
     'broadcast-tv':'<path d="M-3.5,-8.6 0,-5.3 3.5,-8.6 M-5,6.3l-1.6,2.2 M5,6.3l1.6,2.2" fill="none" stroke="#292329" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><rect x="-8.6" y="-5.3" width="17.2" height="12" rx="2" fill="currentColor" stroke="#292329" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="-6.9" y="-3.9" width="13.8" height="9.3" rx="1.25" fill="#d7efe5" stroke="#292329" stroke-width=".85" stroke-linecap="round" stroke-linejoin="round"/>',
     meet:'<path d="M-8.55,7.6V5.65a4.55,4.55 0 0 1 9.1,0V7.6Z" fill="currentColor" stroke="#292329" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-.55,7.6V5.65a4.55,4.55 0 0 1 9.1,0V7.6Z" fill="#ffdeaa" stroke="#292329" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-4" cy="-2.25" r="2.65" fill="#f2bc94" stroke="#292329" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4" cy="-2.25" r="2.65" fill="#d89a74" stroke="#292329" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>',
     'video-call':'<rect x="-8.6" y="-7" width="17.2" height="12.8" rx="2" fill="currentColor" stroke="#292329" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="-6.9" y="-5.15" width="13.8" height="9.1" rx="1.15" fill="#e9f5fc" stroke="#292329" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/><path d="M0,-5v8.7 M0,6v2.55 M-3.5,8.55h7" fill="none" stroke="#292329" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-3.45" cy="-2.05" r="1.38" fill="#f2bc94" stroke="#292329" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="3.45" cy="-2.05" r="1.38" fill="#d89a74" stroke="#292329" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-5.5,2.6a2.05,2.05 0 0 1 4.1,0Z M1.4,2.6a2.05,2.05 0 0 1 4.1,0Z" fill="#83b1e2" stroke="#292329" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>',
     'football-tv':'<path d="M-3.5,-8.6 0,-5.3 3.5,-8.6 M-5,6.3l-1.6,2.2 M5,6.3l1.6,2.2" fill="none" stroke="#292329" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><rect x="-8.6" y="-5.3" width="17.2" height="12" rx="2" fill="currentColor" stroke="#292329" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="-6.9" y="-3.9" width="13.8" height="9.3" rx="1.25" fill="#d7efe5" stroke="#292329" stroke-width=".85" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="0.75" r="3.85" fill="#fffefa" stroke="#292329" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/><path d="M0,-.95 1.7,.1 1.05,2.1H-1.05L-1.7,.1Z" fill="#292329" stroke="#292329" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M0,-.95V-2.95 M1.7,.1l1.9,-.9 M1.05,2.1l1.3,1.55 M-1.05,2.1l-1.3,1.55 M-1.7,.1l-1.9,-.9" fill="none" stroke="#292329" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>',
+    /* v674: Copas vuelve como plan propio del grupo Noche: copa de cóctel con aceituna. */
+    cocktail:'<path d="M0,1.5 V7.5 M-4.5,8.4 H4.5" fill="none"'+outline+' stroke-linecap="round"/><path d="M-8,-6.6 H8 L0,1.8 Z" fill="currentColor"'+outline+'/><path d="M-5.2,-3.8 H5.2" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".75"/><path d="M2.5,-3 L6.6,-8.4" stroke="#000" stroke-width="1.2" stroke-linecap="round"/><circle cx="4.4" cy="-5.6" r="1.9" fill="#9bc25a" stroke="#000" stroke-width="1.1"/>',
     boardgames:'<rect x="-9" y="-5" width="11" height="12" rx="2" transform="rotate(-12)" fill="currentColor"'+outline+'/><rect x="-1" y="-7" width="10" height="12" rx="2" transform="rotate(12)" fill="#f9d375"'+outline+'/><g fill="#000"><circle cx="-6" cy="-1" r="1"/><circle cx="-3" cy="3" r="1"/><circle cx="3" cy="-4" r="1"/><circle cx="6" cy="0" r="1"/></g>',
     lecture:'<rect x="-9" y="-9" width="18" height="11" rx="1" fill="#e7edf5"'+outline+'/><path d="M1,-6 H6 M1,-3 H5" stroke="currentColor" stroke-width="1.6"/><circle cx="-4" cy="-4" r="2.5" fill="#f4cba6" stroke="#000" stroke-width="1.3"/><path d="M-8,3 Q-8,-1 -4,-1 Q0,-1 0,3" fill="currentColor"'+outline+'/><path d="M-7,2 H6 L4,9 H-5 Z" fill="currentColor"'+outline+'/><path d="M2,2 V-1 L4,-2" fill="none" stroke="#000" stroke-width="1.3"/>'
   };
