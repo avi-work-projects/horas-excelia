@@ -33,54 +33,49 @@ test('nuevos planes: símbolos y selección en móvil',async({page},info)=>{
  await page.goto('/');await page.locator('#eventsBtn').click();await page.locator('#evViewUpcoming').click();await page.locator('#evAdd').click();
  for(const width of [320,400]){
   await page.setViewportSize({width,height:880});await page.locator('[data-picker=plans]').click();
-  for(const type of ['Plan cultural','Plan exterior','Retransmisión'])await expect(page.locator('#evPlanPickerOv [data-type="'+type+'"] svg')).toBeVisible();
-  await expect(page.locator('#evPlanPickerOv [data-plan-group] svg.ev-plan-chevron')).toHaveCount(6);
-  await page.locator('#evPlanPickerOv [data-type="Plan cultural"]').click();
-  const culture=page.locator('[data-family-pick="Plan cultural"]');
-  const cards=culture.locator('[data-plan-option-pick]');
-  await expect(cards).toHaveText(['Monólogo','Teatro','Scape Room','Ponencia']);
-  await expect(cards.locator('svg')).toHaveCount(4);
-  await culture.scrollIntoViewIfNeeded();
-  const layout=await culture.evaluate(row=>({
-   cardHeights:[...row.querySelectorAll('button')].map(button=>button.offsetHeight),
-   planHeight:document.querySelector('#evPlanPickerOv .ev-plan-option [data-type="Plan cultural"]').offsetHeight,
-   /* Los desplegables plegados no ocupan sitio: la siguiente fila visible es la de Retransmisión. */
-   gap:document.querySelector('#evPlanPickerOv .ev-plan-option [data-type="Retransmisión"]').parentElement.offsetTop-row.offsetTop-row.offsetHeight
-  }));
-  expect(layout.cardHeights.every(height=>height<layout.planHeight)).toBe(true);
-  expect(layout.gap).toBe(6);
+  // v678: Plan cultural, Plan exterior y Retransmisión son casillas padre como los demás grupos.
+  for(const id of ['cultural','exterior','retransmision'])await expect(page.locator('#evPlanPickerOv [data-plan-group="'+id+'"] .ev-type-dot svg')).toBeVisible();
+  await expect(page.locator('#evPlanPickerOv [data-plan-group] svg.ev-plan-chevron')).toHaveCount(9);
+  const tile=page.locator('[data-plan-group="cultural"]');await tile.click();
+  const cards=page.locator('[data-group-pick="cultural"] [data-option]');
+  await expect(cards).toHaveText(['Monólogo','Teatro','Scape Room','Ponencia','Otro']);
+  await expect(cards.locator('svg')).toHaveCount(5);
+  const heights=await cards.evaluateAll(els=>els.map(b=>b.offsetHeight)),tileHeight=await tile.evaluate(el=>el.offsetHeight);
+  expect(heights.every(h=>h<tileHeight)).toBe(true);
   await page.screenshot({path:info.outputPath('planes-'+width+'.png')});await expect(page.locator('#evPlanConfirm')).toBeInViewport();
   await page.locator('#evPlanCancel').click();await expect(page.locator('#evPlanPickerWrap')).toHaveCount(0);
  }
  for(const type of ['Carrera','Merendar']){
   await page.locator('[data-picker=plans]').click();await choosePlan(page,type);await page.locator('#evPlanConfirm').click();await expect(page.locator('#evFTitle')).toHaveValue(type);
  }
- await page.locator('[data-picker=plans]').click();await page.locator('#evPlanPickerOv [data-type="Plan cultural"]').click();await page.locator('#evPlanConfirm').click();await expect(page.locator('#evFTitle')).toHaveValue('Plan cultural');await toCategory(page);await expect(page.locator('#evFCultureBlock [aria-pressed=true]')).toHaveCount(0);
+ // «Otro» es Plan cultural sin opción, con el símbolo del plan.
+ await page.locator('[data-picker=plans]').click();await choosePlan(page,'Plan cultural');await page.locator('#evPlanConfirm').click();await expect(page.locator('#evFTitle')).toHaveValue('Plan cultural');await toCategory(page);await expect(page.locator('#evFCultureBlock [aria-pressed=true]')).toHaveCount(0);
  await toDetails(page);await page.locator('#evFTitle').fill('Visita al museo');await toDetails(page);await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);
  expect(await page.evaluate(()=>({type:EVENTS[0].type,title:EVENTS[0].title}))).toEqual({type:'Plan cultural',title:'Visita al museo'});
  await page.evaluate(()=>openEvForm(EVENTS[0]));await expect(page.locator('#evFTitle')).toHaveValue('Visita al museo');
- // v666: Retransmisión despliega sus tres opciones; al cambiar de plan la opción se olvida.
+ // Retransmisión: tres opciones y sin «Otro».
  await page.evaluate(()=>closeEvForm());await expect(page.locator('#evFWrap')).toHaveCount(0);await page.locator('#evAdd').click();await page.locator('[data-picker=plans]').click();
- await page.locator('#evPlanPickerOv [data-type="Retransmisión"]').click();
- const broadcast=page.locator('[data-family-pick="Retransmisión"]');await expect(broadcast).toHaveClass(/open/);await expect(page.locator('[data-family-pick="Plan cultural"]')).not.toHaveClass(/open/);
- await expect(broadcast.locator('[data-plan-option-pick]')).toHaveText(['Online','Televisión','Partido de fútbol']);
- await broadcast.locator('[data-plan-option-pick="Online"]').click();await page.screenshot({path:info.outputPath('retransmision.png')});
+ await page.locator('[data-plan-group="retransmision"]').click();
+ const broadcast=page.locator('[data-group-pick="retransmision"]');await expect(broadcast).toHaveClass(/open/);await expect(page.locator('[data-group-pick="cultural"]')).not.toHaveClass(/open/);
+ await expect(broadcast.locator('[data-option]')).toHaveText(['Online','Televisión','Partido de fútbol']);
+ await broadcast.locator('[data-option="Online"]').click();await page.screenshot({path:info.outputPath('retransmision.png')});
  await page.locator('#evPlanConfirm').click();await expect(page.locator('#evFTitle')).toHaveValue('Retransmisión online');
  await toCategory(page);await expect(page.locator('#evFBroadcastBlock [data-plan-option="Online"]')).toHaveAttribute('aria-pressed','true');await expect(page.locator('#evFCultureBlock')).toBeHidden();
-
 });
 
-/* v674: grupos que solo se despliegan, favoritos y planes con opciones (Plan exterior · Montaña). */
+/* v674/v678: casillas padre que solo se despliegan, panel de favoritos y opciones como casillas del grupo. */
 test('Elige tu Plan agrupado: grupos, favoritos y opciones',async({page},info)=>{
  await page.addInitScript(()=>{sessionStorage.setItem('excelia-popup-dismissed','1');localStorage.setItem('excelia-theme-v1','light');localStorage.setItem('excelia-nav-icons-v1','professional');});
  await page.goto('/');await page.locator('#eventsBtn').click();await page.locator('#evViewUpcoming').click();await page.locator('#evAdd').click();
  await page.locator('[data-picker=plans]').click();const picker=page.locator('#evPlanPickerOv');
- // Sin eventos, los favoritos son Comida, Tomar algo, Cena y Barbacoa, antes del separador.
- expect(await picker.locator('.ev-plan-options>.ev-plan-option [data-type]').evaluateAll(els=>els.slice(0,4).map(e=>e.dataset.type))).toEqual(['Comida','Tomar algo','Cena','Barbacoa']);
- await expect(picker.locator('.ev-plan-group .ev-type-name')).toHaveText(['Comer y Beber','Quedada','Hacer Deporte','Celebrar','Ocio','Noche']);
+ // Sin eventos, los favoritos son Comida, Tomar algo, Cena y Barbacoa, en su panel con título.
+ await expect(picker.locator('.ev-plan-favorites .ev-culture-pick-title')).toHaveText('Favoritos');
+ expect(await picker.locator('.ev-plan-favorites [data-type]').evaluateAll(els=>els.map(e=>e.dataset.type))).toEqual(['Comida','Tomar algo','Cena','Barbacoa']);
+ await expect(picker.locator('.ev-plan-group .ev-type-name')).toHaveText(['Comer y Beber','Quedada','Hacer Deporte','Celebrar','Ocio','Noche','Plan Cultural','Plan Exterior','Retrans\u00admisión']);
  await expect(picker.locator('[data-group-pick="noche"] [data-type]')).toHaveText(['Salir de Fiesta','Salir a Bailar','Copas']);
  await expect(picker.locator('[data-group-pick="quedada"] [data-type="Videollamada con"]')).toHaveCount(1);
  await expect(picker.locator('[data-type="Ponencia"],[data-type="Montaña"],[data-type="Reunión con"]')).toHaveCount(0);
+ await expect(picker.locator('.ev-plan-dots')).toHaveCount(0);
  // Un grupo se abre y se cierra, uno cada vez, y nunca queda elegido.
  const food=picker.locator('[data-plan-group="comer"]'),sport=picker.locator('[data-plan-group="deporte"]');
  await food.click();await expect(food).toHaveAttribute('aria-expanded','true');await expect(picker.locator('[data-group-pick="comer"]')).toBeVisible();
@@ -93,14 +88,13 @@ test('Elige tu Plan agrupado: grupos, favoritos y opciones',async({page},info)=>
  await expect(picker.locator('#evPlanConfirm')).toBeEnabled();
  await choosePlan(page,'Pádel');await expect(sport).not.toHaveClass(/has/);await expect(picker.locator('#evPlanConfirm')).toBeDisabled();
  // Un favorito y su casilla del grupo se marcan a la vez.
- await picker.locator('.ev-plan-options>.ev-plan-option [data-type="Cena"]').click();await expect(picker.locator('[data-type="Cena"].selected')).toHaveCount(2);await expect(food).toHaveClass(/has/);
+ await picker.locator('.ev-plan-favorites [data-type="Cena"]').click();await expect(picker.locator('[data-type="Cena"].selected')).toHaveCount(2);await expect(food).toHaveClass(/has/);
  await page.screenshot({path:info.outputPath('agrupado-cena.png'),animations:'disabled'});
- // Plan con opciones: tres puntos, se elige, pliega el grupo abierto y despliega sus opciones.
- await food.click();await expect(food).toHaveAttribute('aria-expanded','true');
- const outdoor=picker.locator('.ev-plan-options [data-type="Plan exterior"]');await expect(outdoor.locator('.ev-plan-dots i')).toHaveCount(3);
- await outdoor.click();await expect(food).toHaveAttribute('aria-expanded','false');await expect(food).not.toHaveClass(/has/);
- const options=picker.locator('[data-family-pick="Plan exterior"]');await expect(options).toHaveClass(/open/);await expect(options.locator('[data-plan-option-pick]')).toHaveText(['Montaña']);
- await options.locator('[data-plan-option-pick="Montaña"]').click();await page.screenshot({path:info.outputPath('agrupado-exterior.png'),animations:'disabled'});
+ // Plan exterior: Montaña y «Otro»; elegir una opción quita la anterior y marca el grupo.
+ const outdoor=picker.locator('[data-plan-group="exterior"]');await outdoor.click();await expect(food).toHaveAttribute('aria-expanded','false');
+ const options=picker.locator('[data-group-pick="exterior"] [data-option]');await expect(options).toHaveText(['Montaña','Otro']);
+ await options.first().click();await expect(food).not.toHaveClass(/has/);await expect(outdoor).toHaveClass(/has/);await expect(picker.locator('[data-type].selected')).toHaveCount(1);
+ await page.screenshot({path:info.outputPath('agrupado-exterior.png'),animations:'disabled'});
  await picker.locator('#evPlanConfirm').click();await expect(page.locator('#evFTitle')).toHaveValue('Montaña');
  await toDetails(page);await page.locator('#evFSave').click();await expect(page.locator('#evFWrap')).toHaveCount(0);
  expect(await page.evaluate(()=>({type:EVENTS[0].type,outdoorPlan:EVENTS[0].outdoorPlan}))).toEqual({type:'Plan exterior',outdoorPlan:'Montaña'});
@@ -108,5 +102,28 @@ test('Elige tu Plan agrupado: grupos, favoritos y opciones',async({page},info)=>
  await page.evaluate(()=>{EVENTS.push(...['Copas','Copas','Copas'].map((type,i)=>({id:'fav'+i,kind:'puntual',type,title:type,start:'2026-11-2'+i})));});
  await page.locator('#evAdd').click();await page.locator('#evFTypePicker [data-type="Cena"]').click();await page.locator('[data-picker=plans]').click();
  await expect(food).toHaveAttribute('aria-expanded','true');await expect(food).toHaveClass(/has/);
- await expect(picker.locator('.ev-plan-options>.ev-plan-option [data-type]').first()).toHaveAttribute('data-type','Copas');
+ await expect(picker.locator('.ev-plan-favorites [data-type]').first()).toHaveAttribute('data-type','Copas');
+});
+
+/* Comparación temporal (20/12/2026): «Antes» vuelve a la cuadrícula plana; «Agrupado», a los grupos. */
+test('Elige tu Plan: conmutador Antes / Agrupado en Plan / Quedada',async({page},info)=>{
+ await page.addInitScript(()=>{sessionStorage.setItem('excelia-popup-dismissed','1');localStorage.setItem('excelia-theme-v1','light');localStorage.setItem('excelia-nav-icons-v1','professional');});
+ await page.setViewportSize({width:320,height:760});
+ await page.goto('/');await page.locator('#eventsBtn').click();await page.locator('#evViewUpcoming').click();await page.locator('#evAdd').click();
+ const modes=page.locator('[data-group=plans] [data-plan-mode]');await expect(modes).toHaveText(['Antes','Agrupado']);await expect(page.locator('[data-plan-mode=grupos]')).toHaveAttribute('aria-pressed','true');
+ expect(await page.locator('[data-group=plans]').evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
+ await page.locator('[data-plan-mode=antes]').click();await expect(page.locator('[data-plan-mode=antes]')).toHaveAttribute('aria-pressed','true');
+ await page.locator('[data-picker=plans]').click();const picker=page.locator('#evPlanPickerOv');
+ await expect(picker.locator('[data-plan-group]')).toHaveCount(0);await expect(picker.locator('.ev-plan-favorites')).toHaveCount(0);
+ await expect(picker.locator('.ev-plan-options>.ev-plan-option [data-type]')).toHaveCount(32);
+ // Plan cultural se elige y despliega sus opciones; quitar la opción conserva el plan.
+ const culture=picker.locator('.ev-plan-option [data-type="Plan cultural"]');await culture.click();await expect(culture).toHaveClass(/selected/);
+ const pick=picker.locator('[data-family-pick="Plan cultural"]');await expect(pick).toBeVisible();await expect(pick.locator('[data-option]')).toHaveText(['Monólogo','Teatro','Scape Room','Ponencia']);
+ await pick.locator('[data-option="Teatro"]').click();await expect(culture).toHaveClass(/selected/);await expect(pick.locator('[data-option="Teatro"]')).toHaveClass(/selected/);
+ await pick.locator('[data-option="Teatro"]').click();await expect(culture).toHaveClass(/selected/);await expect(pick.locator('[data-option="Teatro"]')).not.toHaveClass(/selected/);
+ await pick.locator('[data-option="Teatro"]').click();await page.screenshot({path:info.outputPath('antes-teatro.png'),animations:'disabled'});
+ await picker.locator('#evPlanConfirm').click();await expect(page.locator('#evFTitle')).toHaveValue('Teatro');
+ // Al volver a «Agrupado», el mismo plan aparece en su grupo desplegado.
+ await page.locator('[data-plan-mode=grupos]').click();await page.locator('[data-picker=plans]').click();
+ await expect(picker.locator('[data-plan-group="cultural"]')).toHaveAttribute('aria-expanded','true');await expect(picker.locator('[data-group-pick="cultural"] [data-option="Teatro"]')).toHaveClass(/selected/);
 });

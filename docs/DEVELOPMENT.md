@@ -248,6 +248,12 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   Ponencia; Montaña → Plan exterior · Montaña (`outdoorPlan`); «Reunión con» → «Videollamada con»; Copas
   vuelve a ser un plan propio (grupo Noche, símbolo `cocktail`). En el orden guardado, una fila antigua de
   Ponencia o Montaña cede su sitio al plan si este ya tiene la suya.
+  v678 (petición de Ángel del 20/12/2026): Plan cultural, Plan exterior y Retransmisión son casillas padre
+  como las demás, todas con la misma flecha y sin efecto de montón. Sus opciones son casillas del grupo
+  (`data-option`); Plan cultural y Plan exterior añaden «Otro» (el plan sin opción, con su símbolo) y
+  Retransmisión no. Los favoritos van en un panel con el título «Favoritos». Comparación temporal: el
+  conmutador «Antes / Agrupado» de la cabecera Plan / Quedada (`EV_PLAN_PICKER_MODE`, solo en memoria)
+  muestra la cuadrícula plana anterior (`EV_PLAN_FLAT_TYPES`) o la agrupada, hasta que Ángel decida.
 - Formulario de eventos abierto desde la ventana de Calendario: siempre en su verde (`ev-form-cal`).
 - Estudio: el título es el conmutador Gas / Electricidad (llama roja anaranjada, rayo amarillo); Importar y
   el conmutador en el teal de Gastos del Hogar (`--hogar-accent`).

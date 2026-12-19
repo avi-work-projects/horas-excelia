@@ -57,9 +57,13 @@ assert.match(a.renderEvForm(oldTalk),/data-plan-option="Ponencia" aria-pressed="
 assert.doesNotThrow(()=>a.validateImport({events:[oldTalk,oldHike,oldCall,{...oldHike,id:'h2',type:'Plan exterior',outdoorPlan:'Montaña'}]}));assert.equal(JSON.stringify([oldTalk,oldHike,oldCall]),rawOld);
 assert.throws(()=>a.validateImport({events:[{...oldHike,type:'Plan exterior',outdoorPlan:'Playa'}]}),/exterior/);
 assert.deepEqual(JSON.parse(JSON.stringify(a.validateEvPlanOrder([{type:'Plan cultural',time:'10:00'},{type:'Ponencia',time:'11:00'},{type:'Montaña',time:'12:00'}]))).map(r=>r.type),['Plan cultural','Plan exterior']);
-// Selector: seis grupos con nombre y símbolo propios, sin plan del catálogo fuera del selector.
+// Selector: nueve casillas padre con nombre y símbolo propios, sin plan del catálogo fuera del selector.
 const pickerHtml=a.renderEvPlanOptions(null);
-assert.equal((pickerHtml.match(/data-plan-group=/g)||[]).length,6);
+assert.equal((pickerHtml.match(/data-plan-group=/g)||[]).length,9);
+assert.match(pickerHtml,/data-type="Plan cultural" data-option=""/);assert.match(pickerHtml,/data-type="Plan exterior" data-option=""/);assert.doesNotMatch(pickerHtml,/data-type="Retransmisión" data-option=""/);
+// Vista «Antes»: cuadrícula plana sin grupos (comparación temporal).
+a.EV_PLAN_PICKER_MODE='antes';const flatHtml=a.renderEvPlanOptions(null);a.EV_PLAN_PICKER_MODE='grupos';
+assert.equal((flatHtml.match(/data-plan-group=/g)||[]).length,0);assert.equal((flatHtml.match(/class="ev-plan-option"/g)||[]).length,32);
 for(const type of Object.keys(a.EV_PLAN_SUBTYPES))assert(pickerHtml.includes('data-type="'+type+'"'),type);
 assert.match(a.renderEvPlanOptions('Cena',undefined,null,null,'comer'),/class="ev-color-swatch ev-plan-group has open" data-plan-group="comer"[^]*?>Comer y Beber</);
 const atHome={...oldVisit,type:'En mi casa'};

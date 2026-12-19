@@ -16,12 +16,13 @@ async function pickCategory(page,type,kind,opts){
   if(!(opts&&opts.stay))await toDetails(page);
 }
 /* v674: Elige tu Plan agrupado. Devuelve la casilla de un plan; si está dentro de un grupo,
-   abre antes el grupo (un plan puede estar también en la fila de favoritos). */
+   abre antes el grupo (un plan puede estar también en la fila de favoritos). Un plan con
+   opciones se elige sin opción con «Otro» (data-option=""). */
 async function planOption(page,type){
   const picker=page.locator('#evPlanPickerOv'),inner=picker.locator('[data-group-pick]').filter({has:page.locator('[data-type="'+type+'"]')});
   if(!await inner.count())return picker.locator('.ev-plan-options [data-type="'+type+'"]').first();
   if(!await inner.evaluate(el=>el.classList.contains('open')))await picker.locator('[data-plan-group="'+await inner.getAttribute('data-group-pick')+'"]').click();
-  return inner.locator('[data-type="'+type+'"]');
+  return inner.locator('[data-type="'+type+'"]:not([data-option]), [data-type="'+type+'"][data-option=""]');
 }
 async function choosePlan(page,type){const option=await planOption(page,type);await option.scrollIntoViewIfNeeded();await option.click();}
 module.exports={formStep,toCategory,toDetails,pickKind,pickCategory,planOption,choosePlan};

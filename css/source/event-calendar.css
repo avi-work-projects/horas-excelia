@@ -409,24 +409,21 @@
 .ev-culture-pick-grid>.ev-color-swatch{gap:4px;min-height:64px;padding:4px 2px}
 .ev-plan-options .ev-type-dot{width:28px;height:28px}
 .ev-plan-options .ev-type-name{font-size:.7rem;line-height:1.2;max-width:100%;overflow-wrap:anywhere}
-/* v674: Elige tu Plan agrupado. Los grupos llevan una tarjeta detrás (montón) y una flecha;
-   nunca quedan elegidos: con un plan suyo elegido, ✓ y borde naranja. Tres puntos: plan con opciones. */
+/* v674/v678: Elige tu Plan agrupado. Todas las casillas padre llevan la misma flecha y nunca
+   quedan elegidas: con un plan suyo elegido, ✓ y borde naranja. */
 .ev-plan-option>.ev-color-swatch{position:relative}
-.ev-plan-sheet .ev-plan-options .ev-plan-group{box-shadow:3px 3px 0 -1px var(--surface),3px 3px 0 0 var(--border)}
-.ev-plan-sheet .ev-plan-options .ev-plan-group.has{border-color:var(--picker-accent);box-shadow:3px 3px 0 -1px var(--surface),3px 3px 0 0 var(--picker-accent)}
+.ev-plan-sheet .ev-plan-options .ev-plan-group.has{border-color:var(--picker-accent)}
 .ev-plan-group.open{background:color-mix(in srgb,var(--text) 5%,var(--surface))}
 /* Arriba, donde la casilla está libre: abajo pisarían los nombres de dos líneas. */
 .ev-plan-chevron{position:absolute;right:3px;top:4px;width:10px;height:10px;fill:none;stroke:var(--text-muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 .ev-plan-group.open .ev-plan-chevron{transform:rotate(180deg)}
 .ev-plan-group-check{display:none;position:absolute;top:4px;left:6px;font-size:.62rem;font-weight:700;line-height:1;color:var(--picker-accent)}
 .ev-plan-group.has .ev-plan-group-check{display:block}
-.ev-plan-dots{position:absolute;right:5px;top:6px;display:flex;flex-direction:column;gap:2px}
-.ev-plan-dots i{width:3px;height:3px;border-radius:50%;background:var(--text-muted)}
-.ev-color-swatch.selected .ev-plan-dots i{background:var(--picker-accent)}
 /* Los planes de un grupo aprovechan el ancho: «Desayunar» cabe entero a 320 px. */
 .ev-plan-group-pick .ev-culture-pick-inner{padding:6px 5px 8px}
 .ev-plan-group-pick .ev-culture-pick-grid>.ev-color-swatch{padding:4px 1px}
-.ev-plan-divider{grid-column:1 / -1;width:100%;margin:2px 0;border:0;border-top:1px solid var(--border)}
+/* Favoritos: panel con título, como los desplegables, separado de los grupos. */
+.ev-plan-favorites{grid-column:1 / -1;margin-bottom:4px}
 @media(prefers-reduced-motion:reduce){.ev-plan-chevron{transition:none}}
 .ev-plan-footer{padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -1px 0 var(--border);flex-shrink:0;background:var(--surface)}
 .ev-plan-confirm{width:100%;background:var(--picker-accent);color:#fff;font-weight:750;border-color:var(--picker-accent)}
@@ -448,6 +445,16 @@
 .ev-plan-sheet .ev-type-picker .ev-color-swatch.selected{border-color:var(--picker-accent);background:color-mix(in srgb,var(--picker-accent) 14%,var(--surface))}
 .ev-type-picker .ev-plan-more .ev-type-name{font-weight:400;text-align:center}
 .ev-quick-header{display:flex;align-items:center;gap:8px;min-width:0}
+/* Comparación temporal Antes / Agrupado de Elige tu Plan, a la derecha de Plan / Quedada. */
+.ev-plan-mode{display:flex;flex:none;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.ev-plan-mode button{border:0;background:var(--surface);color:var(--text-muted);font:inherit;font-size:.66rem;font-weight:600;padding:6px 8px;min-height:32px;cursor:pointer}
+.ev-plan-mode button+button{border-left:1px solid var(--border)}
+.ev-plan-mode button[aria-pressed="true"]{background:color-mix(in srgb,var(--picker-accent) 14%,var(--surface));color:var(--picker-accent)}
+/* Con el conmutador, el plan elegido pasa a una segunda línea con su ancho natural. */
+.ev-quick-header:has(.ev-plan-mode){flex-wrap:wrap}
+.ev-quick-header .ev-plan-mode{order:1}
+.ev-quick-header:has(.ev-plan-mode) .ev-quick-selection{order:2;flex:0 0 100%;max-width:none;display:flex}
+.ev-type-picker .ev-quick-header:has(.ev-plan-mode) .ev-quick-selection .ev-color-swatch{width:auto;max-width:100%}
 .ev-type-picker .ev-quick-header>.ev-color-swatch{flex:1;min-width:0;background:transparent;border-color:transparent;font-weight:600;padding:7px 4px}
 .ev-quick-selection{flex:0 1 auto;max-width:48%;min-width:0}
 .ev-type-picker .ev-quick-selection .ev-color-swatch{width:100%;padding:6px;gap:5px;min-height:34px}

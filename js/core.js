@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v677 — Sin preguntar por la VPN si Kairo ya responde';
+var APP_VERSION = 'v678 — Elige tu Plan: comparar Antes y Agrupado';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

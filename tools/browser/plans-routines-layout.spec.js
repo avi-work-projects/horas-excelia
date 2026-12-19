@@ -55,8 +55,9 @@ test('planes compactos: grupos contiguos, scroll interior y actividades sin marc
   await page.setViewportSize({width,height:800});await page.locator('[data-picker="plans"]').click();
   // v674: primera vista agrupada: cuatro favoritos, seis grupos y tres planes con opciones.
   const groups={comer:['Comida','Tomar algo','Cena','Barbacoa','Desayunar','Brunch','Merendar'],quedada:['En mi casa','Ir a casa de','Quedar con','Videollamada con'],deporte:['Salir a Correr','Carrera','Pádel','Ping pong','Fútbol','Hacer deporte'],celebrar:['Cumpleaños','Navidad','Fiesta','Boda','¡Sorpresa!'],ocio:['Cine','Bolos','Juegos de mesa','Torneo'],noche:['Salir de fiesta','Salir a bailar','Copas']};
-  const cells=await page.locator('.ev-plan-options>.ev-plan-option>button').evaluateAll(els=>els.map(el=>el.dataset.type||el.dataset.planGroup));
-  expect(cells.length).toBe(13);expect(cells.slice(4)).toEqual([...Object.keys(groups),'Plan cultural','Plan exterior','Retransmisión']);
+  const cells=await page.locator('.ev-plan-options>.ev-plan-option>button').evaluateAll(els=>els.map(el=>el.dataset.planGroup));
+  expect(cells).toEqual([...Object.keys(groups),'cultural','exterior','retransmision']);
+  expect(await page.locator('.ev-plan-favorites [data-type]').count()).toBe(4);
   for(const [id,types] of Object.entries(groups))expect(await page.locator('[data-group-pick="'+id+'"] [data-type]').evaluateAll(els=>els.map(el=>el.dataset.type))).toEqual(types);
   await expect(page.locator('#evPlanPickerOv')).toHaveClass(/open/);await expect(page.locator('.ev-plan-sheet')).toBeVisible();
   await page.locator('.ev-plan-sheet').evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished)));
@@ -65,7 +66,7 @@ test('planes compactos: grupos contiguos, scroll interior y actividades sin marc
   expect(layout.visible).toBe(13);expect(layout.overflow).toBe(0);expect(layout.clipped).toBe(false);
   for(const cell of await page.locator('.ev-plan-options>.ev-plan-option>button').all()){const h=(await cell.boundingBox()).height;expect(h).toBeGreaterThanOrEqual(72);expect(h).toBeLessThan(80);}
   // Cada grupo abierto: sus planes caben sin recortes, más bajos que las casillas principales.
-  for(const id of Object.keys(groups)){
+  for(const id of [...Object.keys(groups),'cultural','exterior','retransmision']){
    await page.locator('[data-plan-group="'+id+'"]').click();const pick=page.locator('[data-group-pick="'+id+'"]');await expect(pick).toBeVisible();
    const inner=await pick.evaluate(el=>({clipped:[...el.querySelectorAll('.ev-type-name')].filter(l=>l.scrollWidth>l.clientWidth+1||l.scrollHeight>l.clientHeight+1).map(l=>l.textContent),heights:[...el.querySelectorAll('button')].map(b=>b.offsetHeight),overflow:el.parentElement.scrollWidth-el.parentElement.clientWidth}));
    expect(inner.clipped).toEqual([]);expect(inner.overflow).toBe(0);/* A 320 px «Videollamada con» parte en tres líneas: su fila puede crecer hasta 80 px. */expect(Math.max(...inner.heights),id).toBeLessThanOrEqual(80);expect(Math.min(...inner.heights),id).toBeGreaterThanOrEqual(56);

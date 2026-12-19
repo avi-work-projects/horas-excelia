@@ -54,7 +54,7 @@ function _evFormClearType(form){
 function _bindEvFormTypes(form){
   bindEvFormMultiday(form);
   bindEvPlanOptionFields(form);
-  bindEvRomanticField(form);
+  bindEvRomanticField(form);bindEvPlanModeSwitch(form);
   if(form.edit){var routines=form.root.querySelector('.ev-routines-active');if(routines)routines.remove();}
   else bindEvRoutineChoices(form);
   form.root.querySelectorAll('.ev-plan-more').forEach(function(more){more.onclick=function(){openEvPlanPicker(form,more.dataset.picker);};});
