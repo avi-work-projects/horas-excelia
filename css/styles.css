@@ -5102,7 +5102,9 @@ body:has(#evDetailOv.open .ev-car-sheet #evDRutSes) .toast{bottom:calc(56dvh + 1
 @keyframes homeSyncSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.home-sync-dialog .home-sync-options button[aria-busy="true"]::after{animation-duration:1.6s}}
 .home-sync-dialog #homeSyncResult{font-size:.74rem;line-height:1.45;margin-bottom:0}
-.home-sync-dialog #homeSyncResult.is-error{color:var(--c-red);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* v674: el error es una tarjeta con símbolo, como los avisos de Home, no una línea de texto rojo. */
+.home-sync-dialog #homeSyncResult.is-error{display:flex;align-items:center;gap:10px;margin-top:14px;padding:11px 12px;border:1px solid color-mix(in srgb,var(--c-red) 35%,var(--border));border-radius:12px;background:color-mix(in srgb,var(--c-red) 7%,var(--surface));color:var(--text);font-weight:500;line-height:1.35}
+.home-sync-dialog #homeSyncResult.is-error::before{content:'!';flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c-red);color:#fff;font:800 .85rem/1 var(--font)}
 .home-sync-dialog #homeSyncResult.is-approval{color:var(--text);font-weight:600}
 .home-sync-dialog #homeSyncResult.is-approval strong{display:inline-block;margin-left:4px;padding:0 8px;border-radius:8px;background:var(--sync-tone);color:#fff;font-size:1.05rem;letter-spacing:.04em}
 .home-sync-dialog #homeSyncResult.is-quiet{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

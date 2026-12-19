@@ -250,6 +250,22 @@ class StoreTests(unittest.TestCase):
         next_plan = self.store.preview(self.req, self.inv, NOW)
         self.assertEqual(next_plan['rows'][0]['state'], 'uncertain')
 
+    def test_failed_write_that_left_nothing_can_be_scheduled_again(self):
+        # 19/12: a write stopped before creating anything; a complete read shows no
+        # message of that week, so it is pending again instead of blocked forever.
+        plan = self.store.preview(self.req, self.inv, NOW)
+        def broken(req, row):
+            raise RuntimeError('Outlook did not open the scheduler')
+        result = self.store.commit(plan['planId'], self.reader, broken, NOW, allow_writes=True, updates=[])
+        key = self.req['weeks'][0]['key']
+        self.assertEqual(self.store.ledger()[key]['state'], 'uncertain')
+        self.assertEqual(result['results'][0]['where']['type'], 'RuntimeError')
+        self.assertNotIn('Outlook did not', str(result))
+        retry = self.store.preview(self.req, self.inv, NOW)
+        self.assertEqual(retry['rows'][0]['state'], 'ready')
+        self.store.commit(retry['planId'], self.reader, self.writer, NOW, allow_writes=True, updates=[])
+        self.assertEqual(self.store.ledger()[key]['state'], 'scheduled')
+
     def test_time_is_rechecked_after_a_slow_browser_read(self):
         target=datetime.fromisoformat(schedule(self.req['weeks'][0],NOW)[0])
         before=target-timedelta(minutes=2)

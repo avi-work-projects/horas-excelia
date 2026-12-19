@@ -1,7 +1,7 @@
 """Monthly view of Kairo's confirmed weekly facts and Gestify's civil calendar."""
 import json
 from datetime import date, datetime, timedelta
-from hours_model import MADRID, delivery_day, scope, user_confirmed
+from hours_model import MADRID, delivery_day, scope, user_confirmed, pending_attempt
 
 
 def validated_days(period, days):
@@ -86,7 +86,7 @@ def calendar_data(store, sender, period, now=None):
         when=fact.get('schedule')
         if user_confirmed(journal):
             state,when='sent',None
-        elif state!='sent' and journal.get('state') in ('reserved','uncertain'):
+        elif state!='sent' and pending_attempt(journal,[] if fact.get('state')=='missing' else [fact or True],datetime.now(MADRID)):
             state,when='uncertain',None
         elif not fact and journal.get('state')=='scheduled':
             state,when='scheduled',journal.get('schedule')

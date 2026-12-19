@@ -21,7 +21,7 @@ class Locator:
     def count(self): return int(self.is_visible())
     def is_visible(self):
         if self.name == 'other_account': return self.page.phase == 'account'
-        if self.name == 'rejected': return self.page.phase in ('rejected','expired')
+        if self.name == 'rejected': return self.page.phase in ('rejected','expired','empty')
         if self.name == 'number': return bool(getattr(self.page,'number',None))
         if self.name == 'remember': return self.page.phase == 'mfa'
         return self.name == self.page.phase or self.name == 'next' and self.page.phase in ('username','password','stay_signed_in')
@@ -32,12 +32,18 @@ class Locator:
     def check(self, **_): self.page.remembered = True
     def inner_text(self, **_):
         if self.name == 'number': return self.page.number
+        if self.page.phase == 'empty': return 'Please enter your password.'
         return 'Sorry, your sign-in timed out. Please sign in again.' if self.page.phase == 'expired' else 'Your account or password is incorrect.'
     def fill(self, value): self.page.fills.append((self.name,value))
+    def input_value(self, **_):
+        if getattr(self.page,'drops_fill',0):
+            self.page.drops_fill-=1;return ''
+        return next((v for k,v in reversed(self.page.fills) if k==self.name),'')
     def click(self, **_):
         self.page.clicks += 1
         self.page.phase = self.page.transitions.pop(0)
     def get_attribute(self, _): return SENDER
+    def evaluate_all(self, _): return getattr(self.page,'tree',[])
     def evaluate(self, _): self.click()
 
 
@@ -233,6 +239,34 @@ class AuthTests(unittest.TestCase):
             page=Page('expired',['password','ready'])
             self.assertEqual(self.run_check(page,root)['phase'],'ready')
             self.assertEqual([v for k,v in page.fills if k=='password'],[SECRET])
+
+    def test_empty_password_message_restarts_sign_in_instead_of_rejecting(self):
+        # 19/12: Microsoft answered «Please enter your password» (the form was redrawn
+        # after filling). That is not a wrong password and must not latch forever.
+        with tempfile.TemporaryDirectory() as root:
+            write_state(root,'rejected',paused=True)
+            page=Page('empty',['password','ready'])
+            self.assertEqual(self.run_check(page,root)['phase'],'ready')
+            self.assertEqual([v for k,v in page.fills if k=='password'],[SECRET])
+
+    def test_password_field_that_loses_the_secret_is_filled_again_then_pauses(self):
+        with tempfile.TemporaryDirectory() as root:
+            page=Page('password',['ready']);page.drops_fill=1
+            self.assertEqual(self.run_auth(page,root)['phase'],'ready')
+            self.assertEqual([v for k,v in page.fills if k=='password'],[SECRET,SECRET])
+        with tempfile.TemporaryDirectory() as root:
+            page=Page('password',['ready']);page.drops_fill=5
+            self.assertEqual(self.run_auth(page,root)['phase'],'unknown')
+            self.assertEqual(page.clicks,0)
+
+    def test_outlook_folders_before_the_account_are_still_loading(self):
+        from outlook_auth import screen
+        page=Page('mail_loading')
+        with patch('outlook_auth.mailbox_matches',return_value=False):
+            page.tree=['Favoritos','Bandeja de entrada  bandeja de entrada']
+            self.assertEqual(screen(page,SENDER),'checking')
+            page.tree=['otra.persona@example.invalid']
+            self.assertEqual(screen(page,SENDER),'unknown')
 
     def test_timed_out_form_waits_for_a_check_while_paused(self):
         with tempfile.TemporaryDirectory() as root:

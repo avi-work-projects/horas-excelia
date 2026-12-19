@@ -1111,15 +1111,16 @@
 **Rangos por prefijo de clase:**
 .home-alarm:50-54 · .home-birthday:64-79 · .home-monitoring:118-125 · .home-pending:21-97 · .home-popup:5-104 · .home-reminder:14-117 · .home-task:95-95 · .home-tasks:84-87 · .home-warn:101-111
 
-### css/source/invoices.css  _(145 líneas)_
+### css/source/invoices.css  _(147 líneas)_
 
 **Secciones:**
 
 - The two agenda links share their label, width and button style.:1
-- Revisar jornadas y cálculo antes de las acciones; caben juntos en móvil.:99
+- v674: el error es una tarjeta con símbolo, como los avisos de Home, no una línea de texto rojo.:38
+- Revisar jornadas y cálculo antes de las acciones; caben juntos en móvil.:101
 
 **Rangos por prefijo de clase:**
-.dispatch-icon:144-144 · .home-invoice:6-9 · .home-schedule:8-8 · .home-sync:11-41 · .hours-control:3-42 · .hours-export:86-97 · .invoice-action:111-111 · .invoice-actions:57-57 · .invoice-body:46-46 · .invoice-calculation:113-125 · .invoice-card:48-50 · .invoice-config:55-130 · .invoice-confirm:62-62 · .invoice-day:61-61 · .invoice-days:134-140 · .invoice-document:70-70 · .invoice-equals:120-120 · .invoice-error:63-63 · .invoice-eye:82-83 · .invoice-field:52-52 · .invoice-fields:51-73 · .invoice-filename:64-64 · .invoice-kairo:104-143 · .invoice-line:116-119 · .invoice-mail:126-126 · .invoice-money:121-121 · .invoice-month:47-131 · .invoice-note:53-53 · .invoice-send:101-103 · .invoice-sheet:44-110 · .invoice-status:54-54 · .invoice-summary:80-81 · .invoice-tool:127-129 · .invoice-totals:56-133
+.dispatch-icon:146-146 · .home-invoice:6-9 · .home-schedule:8-8 · .home-sync:11-43 · .hours-control:3-44 · .hours-export:88-99 · .invoice-action:113-113 · .invoice-actions:59-59 · .invoice-body:48-48 · .invoice-calculation:115-127 · .invoice-card:50-52 · .invoice-config:57-132 · .invoice-confirm:64-64 · .invoice-day:63-63 · .invoice-days:136-142 · .invoice-document:72-72 · .invoice-equals:122-122 · .invoice-error:65-65 · .invoice-eye:84-85 · .invoice-field:54-54 · .invoice-fields:53-75 · .invoice-filename:66-66 · .invoice-kairo:106-145 · .invoice-line:118-121 · .invoice-mail:128-128 · .invoice-money:123-123 · .invoice-month:49-133 · .invoice-note:55-55 · .invoice-send:103-105 · .invoice-sheet:46-112 · .invoice-status:56-56 · .invoice-summary:82-83 · .invoice-tool:129-131 · .invoice-totals:58-135
 
 ### css/source/home-status.css  _(91 líneas)_
 

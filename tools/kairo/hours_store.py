@@ -141,7 +141,9 @@ class Store:
                 with self.db() as db:
                     db.execute('BEGIN IMMEDIATE')
                     old = db.execute('SELECT state FROM weeks WHERE week=?', (row['key'],)).fetchone()
-                    if old and old['state'] in ('reserved', 'uncertain'):
+                    # An uncertain week the live read showed to be empty comes back as
+                    # a plain create (hours_model.pending_attempt); any other attempt waits.
+                    if old and (old['state'] == 'reserved' or old['state'] == 'uncertain' and current['action'] != 'create'):
                         raise StalePlan('Hay un intento pendiente de comprobar')
                     db.execute('INSERT OR REPLACE INTO weeks VALUES (?,?,?,?,?,?)',
                                (row['key'], 'reserved', plan_id, row.get('recordId'),
@@ -162,10 +164,14 @@ class Store:
                         db.execute('UPDATE weeks SET state=?,record_id=? WHERE week=?',
                                    ('scheduled', record['id'], row['key']))
                     results.append({'key': row['key'], 'state': 'scheduled'})
-                except Exception:
+                except Exception as error:
                     with self.db() as db:
                         db.execute('UPDATE weeks SET state=? WHERE week=?', ('uncertain', row['key']))
-                    results.append({'key': row['key'], 'state': 'uncertain'})
+                    # Where it stopped (function, line, type) without any mail content.
+                    import traceback
+                    frames = [f for f in traceback.extract_tb(error.__traceback__) if f.filename.endswith(('outlook_hours_writer.py','outlook_hours.py','hours_store.py'))]
+                    where = dict(function=frames[-1].name, line=frames[-1].lineno, type=type(error).__name__) if frames else dict(type=type(error).__name__)
+                    results.append({'key': row['key'], 'state': 'uncertain', 'where': where})
                     break
             result = {'planId': plan_id, 'results': results}
             with self.db() as db:

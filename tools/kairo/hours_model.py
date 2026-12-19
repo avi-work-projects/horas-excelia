@@ -83,6 +83,21 @@ def withdrawn(row, now):
         return False
 
 
+def pending_attempt(row, found, now):
+    """A write still to be checked: one in progress, or an interrupted one that
+    a complete read has not yet shown to have left nothing behind.
+
+    After an interrupted write (uncertain), a verified read with no message of
+    that week in Sent Items or Drafts, well before its send time, proves nothing
+    was created: the week can be scheduled again without risking a duplicate."""
+    state = row.get('state')
+    if state == 'reserved':
+        return True
+    if state != 'uncertain':
+        return False
+    return bool(found) or not withdrawn(dict(row, state='scheduled'), now)
+
+
 def vanished(row, now):
     """A missing message Kairo wrote stays unconfirmed unless it was withdrawn."""
     return row.get('state') in ('scheduled', 'sent') and not withdrawn(row, now)
@@ -187,7 +202,7 @@ def reconcile(request, inventory, now, ledger=None):
         elif items and items[0].get('state') == 'sent':
             row['state'] = 'sent'
             row['recordId'] = items[0]['id']
-        elif ledger.get(key, {}).get('state') in ('reserved', 'uncertain'):
+        elif pending_attempt(ledger.get(key, {}), items, now):
             row['state'] = 'uncertain'
             covered.discard(key)
         elif items and items[0].get('state') == 'scheduled':

@@ -202,7 +202,11 @@ def cancel_browser_passkey(page, sender):
         return False
 
 
-EXPIRED_TEXT = re.compile(r'timed out|sign in again|se ha agotado|tiempo de espera|vuelve a iniciar sesi', re.I)
+# «Sign-in timed out» and «Please enter your password» (the field was sent
+# empty, e.g. Microsoft redrew the form right after filling) were never judged
+# as a wrong password: both restart the sign-in instead of latching a rejection.
+EXPIRED_TEXT = re.compile(r'timed out|sign in again|se ha agotado|tiempo de espera|vuelve a iniciar sesi'
+                          r'|enter your password|introduce (?:tu|la) contrase|escribe (?:tu|la) contrase', re.I)
 
 
 def sign_in_expired(page):
@@ -219,7 +223,11 @@ def screen(page, sender):
     if outlook_page(page.url):
         if mailbox_matches(page, sender):
             return 'ready'
-        return 'unknown' if page.locator('[role=treeitem]').count() else 'checking'
+        # Outlook draws its folders before the account node. Only another
+        # account's address in the folder tree means a different mailbox;
+        # folders without any address are still loading (19/12 false pause).
+        labels = page.locator('[role=treeitem]').evaluate_all('(es)=>es.map(e=>[e.textContent,e.getAttribute("title"),e.getAttribute("data-folder-name")].join(" "))')
+        return 'unknown' if any('@' in (label or '') for label in labels) else 'checking'
     url = urlsplit(page.url)
     if (url.scheme != 'https' or url.hostname not in LOGIN_HOSTS
             or url.port not in (None, 443) or url.username or url.password):
@@ -410,7 +418,16 @@ def recover(page, sender, password, root, sleep=time.sleep, requested=False, dis
             elif phase == 'username':
                 page.locator('#i0116').fill(sender)
             elif phase == 'password':
-                page.locator('#i0118').fill(password)
+                # Confirm the field kept the whole secret before submitting; only its
+                # length is compared (an <input> drops line breaks), never its value.
+                field, wanted = page.locator('#i0118'), len(password.replace('\r', '').replace('\n', ''))
+                for _attempt in range(2):
+                    field.fill(password)
+                    if len(field.input_value(timeout=2000)) == wanted:
+                        break
+                    sleep(0.5)
+                else:
+                    return write_state(root, 'unknown', paused=True)
             if phase not in ('account', 'password_choice', 'passkey_choice'):
                 page.locator('#idSIButton9').click(timeout=5000)
         sleep(1)

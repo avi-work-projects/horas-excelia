@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from hours_model import MADRID, inventory_signature, scope, validate_request, reconciliation_keys, user_confirmed, vanished
+from hours_model import MADRID, inventory_signature, scope, validate_request, reconciliation_keys, user_confirmed, vanished, pending_attempt
 from hours_store import Store
 from mail_calendar import calendar_data, grid_periods, save_calendars, remember_review_days
 from hours_jobs import Jobs
@@ -71,7 +71,7 @@ def make_handler(config, store, reader, clock=lambda:datetime.now(MADRID)):
                 state = 'missing' if not found else 'duplicate' if len(found)>1 else found[0]['state']
                 if user_confirmed(ledger.get(key,{})):
                     state='sent'
-                elif (state != 'sent' and ledger.get(key,{}).get('state') in ('reserved','uncertain')
+                elif (state != 'sent' and pending_attempt(ledger.get(key,{}),found,clock())
                         or state=='missing' and vanished(ledger.get(key,{}),clock())):
                     state = 'uncertain'
                 row = dict(key=key, state=state)
@@ -249,7 +249,7 @@ def make_handler(config, store, reader, clock=lambda:datetime.now(MADRID)):
                         state = 'missing' if not found else 'duplicate' if len(found)>1 else found[0]['state']
                         if user_confirmed(ledger.get(key,{})):
                             state='sent'
-                        elif (state != 'sent' and ledger.get(key,{}).get('state') in ('reserved','uncertain')
+                        elif (state != 'sent' and pending_attempt(ledger.get(key,{}),found,clock())
                                 or state=='missing' and vanished(ledger.get(key,{}),clock())):
                             state = 'uncertain'
                         row=dict(key=key,state=state)

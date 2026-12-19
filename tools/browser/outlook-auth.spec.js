@@ -25,8 +25,8 @@ test('MFA se avisa sin consultar el buzón y se retira tras recuperar acceso',as
   const dlg=await page.locator('#homeSyncDialog').boundingBox(),title=await page.locator('#homeSyncTitle').boundingBox(),x=await page.locator('[data-close-sync]').boundingBox();
   expect(Math.abs(title.x+title.width/2-dlg.x-dlg.width/2)).toBeLessThan(2);expect(x.x).toBeGreaterThan(title.x+title.width);expect(Math.abs(x.y+x.height/2-title.y-title.height/2)).toBeLessThan(3);expect(title.height).toBeLessThan(40);
   const access=page.getByRole('button',{name:'Comprobar Acceso a Outlook'}),result=page.locator('#homeSyncResult');
-  // Error: una línea en rojo y el botón sin estado.
-  await access.click();await expect(result).toContainText('Microsoft pide confirmar en Authenticator');await expect(result).toHaveClass('is-error');await expect(result).toBeVisible();expect(await result.evaluate(el=>el.getClientRects().length===1&&el.getBoundingClientRect().height<30)).toBe(true);await expect(access).not.toHaveAttribute('data-state');expect(reads).toBe(1);
+  // Error (v674): una tarjeta con símbolo y el botón sin estado.
+  await access.click();await expect(result).toContainText('Microsoft pide confirmar en Authenticator');await expect(result).toHaveClass('is-error');await expect(result).toBeVisible();expect(await result.evaluate(el=>getComputedStyle(el,'::before').content.includes('!')&&el.getBoundingClientRect().height<90)).toBe(true);await expect(access).not.toHaveAttribute('data-state');expect(reads).toBe(1);
   // Éxito: el botón acaba con ✓ y no queda texto visible (solo para lectores de pantalla).
   phase='ready';await access.click();await expect(access).toHaveAttribute('data-state','ok');await expect(result).toContainText('Acceso a Outlook confirmado');await expect(result).toHaveClass('is-quiet');
   expect(await result.evaluate(el=>el.getBoundingClientRect().height)).toBeLessThanOrEqual(1);
