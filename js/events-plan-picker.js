@@ -18,18 +18,12 @@ var EV_PLAN_PICKER_LAYOUT=[
   {group:'retransmision',name:'Retransmisión',shape:'broadcast',color:'#429867',family:'Retransmisión',types:['Retransmisión']}
 ];
 /* Comparación temporal (Ángel, 20/12/2026): «Antes» muestra la cuadrícula plana anterior a
-   agrupar y «Agrupado» la nueva. Solo en memoria, sin guardar: se elige en la cabecera
-   Plan / Quedada del formulario. Ponencia y Montaña siguen siendo opciones de su plan. */
+   agrupar y «Agrupado» la nueva. Solo en memoria, sin guardar: se elige dentro de
+   Elige tu Plan, bajo las casillas. Ponencia y Montaña siguen siendo opciones de su plan. */
 var EV_PLAN_PICKER_MODE='grupos';
 var EV_PLAN_FLAT_TYPES=['Comida','Tomar algo','Cena','Barbacoa','Desayunar','Brunch','Merendar','Cumpleaños','En mi casa','Ir a casa de','Quedar con','Videollamada con','Salir de fiesta','Salir a bailar','Copas','Navidad','Fiesta','Boda','¡Sorpresa!','Plan cultural','Cine','Bolos','Juegos de mesa','Torneo','Plan exterior','Salir a Correr','Carrera','Pádel','Ping pong','Fútbol','Hacer deporte','Retransmisión'];
 function renderEvPlanModeSwitch(){
   return '<div class="ev-plan-mode" role="group" aria-label="Vista de Elige tu Plan">'+[['antes','Antes'],['grupos','Agrupado']].map(function(m){return '<button type="button" data-plan-mode="'+m[0]+'" aria-pressed="'+(EV_PLAN_PICKER_MODE===m[0])+'">'+m[1]+'</button>';}).join('')+'</div>';
-}
-function bindEvPlanModeSwitch(form){
-  form.root.querySelectorAll('[data-plan-mode]').forEach(function(b){b.onclick=function(){
-    EV_PLAN_PICKER_MODE=b.dataset.planMode;
-    form.root.querySelectorAll('[data-plan-mode]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
-  };});
 }
 /* Fila de favoritos: los planes de grupo más usados; sin eventos, estos. */
 var EV_PLAN_FAVORITE_DEFAULTS=['Comida','Tomar algo','Cena','Barbacoa'];
@@ -46,7 +40,7 @@ function evQuickSelection(type,group){
 function renderEvQuickPlans(type,key,extra,romantic){
   key=key||'plans';var group=EV_PICKER_GROUPS[key],selection=evQuickSelection(type,group),remembered=extra||(selection?type:null);
   return '<section class="ev-category-group ev-quick-group'+(evPickerHas(group,type)?' chosen':'')+'" data-group="'+key+'" style="--category-tone:'+evTypeColor('puntual',group.generic)+';--picker-accent:'+group.accent+'" aria-label="'+group.generic+'"><div class="ev-quick-header">'+_renderEvTypeButton('puntual',group.generic,type,romantic)
-    +(remembered?'<div class="ev-quick-selection">'+_renderEvTypeButton('puntual',remembered,type,romantic)+'</div>':'')+(key==='plans'?renderEvPlanModeSwitch():'')+'</div><div class="ev-category-children ev-plan-quick" data-quick="'+key+'">'
+    +(remembered?'<div class="ev-quick-selection">'+_renderEvTypeButton('puntual',remembered,type,romantic)+'</div>':'')+'</div><div class="ev-category-children ev-plan-quick" data-quick="'+key+'">'
     +group.quick.map(function(t){return _renderEvTypeButton('puntual',t,type,romantic);}).join('')
     +'<button type="button" data-picker="'+key+'" class="ev-plan-more'+(selection?' selected':'')+'" aria-label="'+(key==='plans'?'Otros planes':'Otras gestiones')+'" aria-haspopup="dialog">'+evPickerMoreIcon()+'<span class="ev-type-name">Otros</span></button></div>'+(key==='plans'?renderEvPlanFlags('evF',romantic):'')+'</section>';
 }
@@ -188,13 +182,12 @@ function openEvPlanPicker(form,key){
   EV_PLAN_PICK={form:form,option:curOption?curOption.dataset.planOption:null,type:evPickerHas(group,current)?current:null,romantic:key==='plans'&&form.romantic,birthday:key==='plans'&&!!form.birthday,doubt:key==='plans'&&!!form.doubt,back:NAV_BACK};
   /* Al reabrir, el grupo del plan elegido aparece desplegado. */
   var openGroup=evPlanGroupOf(group,EV_PLAN_PICK.type);EV_PLAN_PICK.group=openGroup?openGroup.group:null;
-  var h='<div class="ev-detail-overlay ev-plan-overlay" id="evPlanPickerOv"><section class="ev-detail-sheet ev-plan-sheet" style="--picker-accent:'+group.accent+'" role="dialog" aria-modal="true" aria-labelledby="evPlanTitle"><header class="ev-plan-header ev-type-picker"><button type="button" class="ev-color-swatch ev-picker-generic'+(current===group.generic?' selected':'')+'" data-type="'+group.generic+'" aria-label="'+group.generic+'" title="'+group.generic+'" style="color:'+evTypeColor('puntual',group.generic)+'"><span class="ev-type-dot">'+evShapeSvg(evDefaultShape({type:group.generic}),evFormBadge(EV_PLAN_PICK))+'</span></button><h2 id="evPlanTitle">'+group.title+'</h2><button class="sy-back" id="evPlanCancel" aria-label="Cerrar selector">×</button></header>'+(key==='plans'?renderEvPlanFlags('evPlan',evFormBadge(EV_PLAN_PICK)):'')+'<div class="ev-plan-options ev-type-picker">'+renderEvPlanOptions(EV_PLAN_PICK.type,key,evFormBadge(EV_PLAN_PICK),EV_PLAN_PICK.option,EV_PLAN_PICK.group)+'</div><footer class="ev-plan-footer"><button class="ev-btn ev-plan-confirm" id="evPlanConfirm"'+(!EV_PLAN_PICK.type?' disabled':'')+'>Confirmar</button></footer></section></div>';
+  var h='<div class="ev-detail-overlay ev-plan-overlay" id="evPlanPickerOv"><section class="ev-detail-sheet ev-plan-sheet" style="--picker-accent:'+group.accent+'" role="dialog" aria-modal="true" aria-labelledby="evPlanTitle"><header class="ev-plan-header ev-type-picker"><button type="button" class="ev-color-swatch ev-picker-generic'+(current===group.generic?' selected':'')+'" data-type="'+group.generic+'" aria-label="'+group.generic+'" title="'+group.generic+'" style="color:'+evTypeColor('puntual',group.generic)+'"><span class="ev-type-dot">'+evShapeSvg(evDefaultShape({type:group.generic}),evFormBadge(EV_PLAN_PICK))+'</span></button><h2 id="evPlanTitle">'+group.title+'</h2><button class="sy-back" id="evPlanCancel" aria-label="Cerrar selector">×</button></header>'+(key==='plans'?renderEvPlanFlags('evPlan',evFormBadge(EV_PLAN_PICK))+renderEvPlanModeSwitch():'')+'<div class="ev-plan-options ev-type-picker">'+renderEvPlanOptions(EV_PLAN_PICK.type,key,evFormBadge(EV_PLAN_PICK),EV_PLAN_PICK.option,EV_PLAN_PICK.group)+'</div><footer class="ev-plan-footer"><button class="ev-btn ev-plan-confirm" id="evPlanConfirm"'+(!EV_PLAN_PICK.type?' disabled':'')+'>Confirmar</button></footer></section></div>';
   var wrap=abrirPanel('evPlanPickerWrap',h,{contenedor:document.body,overlay:'evPlanPickerOv',alCerrar:closeEvPlanPicker});
   wrap.querySelector('.ev-plan-sheet').dataset.pickerKind=key;
   NAV_BACK=closeEvPlanPicker;document.addEventListener('keydown',evPlanPickerKey);
   wrap.querySelector('#evPlanCancel').onclick=closeEvPlanPicker;
   bindEvPlanFlags(wrap,'evPlan',EV_PLAN_PICK,function(){return wrap;});
-  if(key==='plans')bindEvPlanGroups(wrap);
   /* Cada casilla elige un plan y, en los grupos con opciones, también su opción («» = sin opción). */
   /* Una casilla sin data-option marca su plan; con data-option, el plan con esa opción
      («» = «Otro»). En «Antes», el plan queda marcado junto a su opción. */
@@ -203,6 +196,8 @@ function openEvPlanPicker(form,key){
     return b.dataset.type===EV_PLAN_PICK.type&&(!b.hasAttribute('data-option')||b.dataset.option===option);
   }
   function paint(){wrap.querySelectorAll('[data-type]').forEach(function(b){var on=!!EV_PLAN_PICK.type&&isOn(b);b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on));});}
+  function bindOptions(){
+  if(key==='plans')bindEvPlanGroups(wrap);
   paint();
   wrap.querySelectorAll('[data-type]').forEach(function(button){
     button.onclick=function(){
@@ -216,6 +211,16 @@ function openEvPlanPicker(form,key){
       if(key==='plans')evPlanGroupSync(wrap);
     };
   });
+  }
+  bindOptions();
+  /* Comparación temporal: cambiar de vista vuelve a pintar las casillas con la elección actual. */
+  wrap.querySelectorAll('[data-plan-mode]').forEach(function(b){b.onclick=function(){
+    EV_PLAN_PICKER_MODE=b.dataset.planMode;
+    wrap.querySelectorAll('[data-plan-mode]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+    var g=evPlanGroupOf(group,EV_PLAN_PICK.type);EV_PLAN_PICK.group=g?g.group:null;
+    wrap.querySelector('.ev-plan-options').innerHTML=renderEvPlanOptions(EV_PLAN_PICK.type,key,evFormBadge(EV_PLAN_PICK),EV_PLAN_PICK.option,EV_PLAN_PICK.group);
+    bindOptions();
+  };});
   wrap.querySelector('#evPlanConfirm').onclick=function(){
     var type=EV_PLAN_PICK.type;if(!type)return;
     if(key==='plans'){form.romantic=EV_PLAN_PICK.romantic;form.birthday=EV_PLAN_PICK.birthday;form.doubt=EV_PLAN_PICK.doubt;}
@@ -230,11 +235,12 @@ function openEvPlanPicker(form,key){
   };
 }
 
-/* v666: campos del formulario para cada plan con opciones (Plan cultural, Retransmisión). */
+/* v666: campos del formulario para cada plan con opciones. Desde v679 siempre ocultos: la opción
+   se elige en Elige tu Plan y estos botones solo guardan la elección para el guardado y el título. */
 function renderEvPlanOptionFields(ev){
   var type=ev&&getEvType(ev),value=evPlanOption(ev);
   return Object.keys(EV_PLAN_FAMILIES).map(function(t){var f=EV_PLAN_FAMILIES[t];
-    return '<div class="ev-tax-model" id="'+f.block+'" style="display:'+(type===t?'block':'none')+'"><label>'+f.label+'</label><div class="ev-tax-menu">'+Object.keys(f.options).map(function(option){return '<button type="button" data-family="'+t+'" data-plan-option="'+option+'" aria-pressed="'+(type===t&&value===option)+'">'+option+'</button>';}).join('')+'</div></div>';
+    return '<div class="ev-tax-model" id="'+f.block+'" hidden><label>'+f.label+'</label><div class="ev-tax-menu">'+Object.keys(f.options).map(function(option){return '<button type="button" data-family="'+t+'" data-plan-option="'+option+'" aria-pressed="'+(type===t&&value===option)+'">'+option+'</button>';}).join('')+'</div></div>';
   }).join('');
 }
 function bindEvPlanOptionFields(form){

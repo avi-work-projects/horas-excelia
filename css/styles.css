@@ -1751,16 +1751,12 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .ev-plan-sheet .ev-type-picker .ev-color-swatch.selected{border-color:var(--picker-accent);background:color-mix(in srgb,var(--picker-accent) 14%,var(--surface))}
 .ev-type-picker .ev-plan-more .ev-type-name{font-weight:400;text-align:center}
 .ev-quick-header{display:flex;align-items:center;gap:8px;min-width:0}
-/* Comparación temporal Antes / Agrupado de Elige tu Plan, a la derecha de Plan / Quedada. */
+/* Comparación temporal Antes / Agrupado, dentro de Elige tu Plan bajo las casillas. */
 .ev-plan-mode{display:flex;flex:none;border:1px solid var(--border);border-radius:9px;overflow:hidden}
 .ev-plan-mode button{border:0;background:var(--surface);color:var(--text-muted);font:inherit;font-size:.66rem;font-weight:600;padding:6px 8px;min-height:32px;cursor:pointer}
 .ev-plan-mode button+button{border-left:1px solid var(--border)}
 .ev-plan-mode button[aria-pressed="true"]{background:color-mix(in srgb,var(--picker-accent) 14%,var(--surface));color:var(--picker-accent)}
-/* Con el conmutador, el plan elegido pasa a una segunda línea con su ancho natural. */
-.ev-quick-header:has(.ev-plan-mode){flex-wrap:wrap}
-.ev-quick-header .ev-plan-mode{order:1}
-.ev-quick-header:has(.ev-plan-mode) .ev-quick-selection{order:2;flex:0 0 100%;max-width:none;display:flex}
-.ev-type-picker .ev-quick-header:has(.ev-plan-mode) .ev-quick-selection .ev-color-swatch{width:auto;max-width:100%}
+.ev-plan-sheet>.ev-plan-mode{align-self:center;margin:0 16px 10px;flex-shrink:0}
 .ev-type-picker .ev-quick-header>.ev-color-swatch{flex:1;min-width:0;background:transparent;border-color:transparent;font-weight:600;padding:7px 4px}
 .ev-quick-selection{flex:0 1 auto;max-width:48%;min-width:0}
 .ev-type-picker .ev-quick-selection .ev-color-swatch{width:100%;padding:6px;gap:5px;min-height:34px}

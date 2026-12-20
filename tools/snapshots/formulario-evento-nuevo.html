@@ -191,10 +191,6 @@
 </span>
 <span class="ev-type-name">Plan/Quedada</span>
 </button>
-<div class="ev-plan-mode" role="group" aria-label="Vista de Elige tu Plan">
-<button type="button" data-plan-mode="antes" aria-pressed="false">Antes</button>
-<button type="button" data-plan-mode="grupos" aria-pressed="true">Agrupado</button>
-</div>
 </div>
 <div class="ev-category-children ev-plan-quick" data-quick="plans">
 <button type="button" class="ev-color-swatch" data-hex="#e99a31" data-type="Comida" data-kind="puntual" style="color:#e99a31">
@@ -415,7 +411,7 @@
 <label id="evFTaxOtherLabel" for="evFTaxOther" hidden>Número de modelo<input class="ev-input" id="evFTaxOther" inputmode="numeric" maxlength="3" placeholder="Ej.: 130" value="">
 </label>
 </div>
-<div class="ev-tax-model" id="evFCultureBlock" style="display:none">
+<div class="ev-tax-model" id="evFCultureBlock" hidden>
 <label>Tipo de plan cultural</label>
 <div class="ev-tax-menu">
 <button type="button" data-family="Plan cultural" data-plan-option="Monólogo" aria-pressed="false">Monólogo</button>
@@ -424,13 +420,13 @@
 <button type="button" data-family="Plan cultural" data-plan-option="Ponencia" aria-pressed="false">Ponencia</button>
 </div>
 </div>
-<div class="ev-tax-model" id="evFOutdoorBlock" style="display:none">
+<div class="ev-tax-model" id="evFOutdoorBlock" hidden>
 <label>Tipo de plan exterior</label>
 <div class="ev-tax-menu">
 <button type="button" data-family="Plan exterior" data-plan-option="Montaña" aria-pressed="false">Montaña</button>
 </div>
 </div>
-<div class="ev-tax-model" id="evFBroadcastBlock" style="display:none">
+<div class="ev-tax-model" id="evFBroadcastBlock" hidden>
 <label>Tipo de retransmisión</label>
 <div class="ev-tax-menu">
 <button type="button" data-family="Retransmisión" data-plan-option="Online" aria-pressed="false">Online</button>

@@ -106,14 +106,14 @@ test('Elige tu Plan agrupado: grupos, favoritos y opciones',async({page},info)=>
 });
 
 /* Comparación temporal (20/12/2026): «Antes» vuelve a la cuadrícula plana; «Agrupado», a los grupos. */
-test('Elige tu Plan: conmutador Antes / Agrupado en Plan / Quedada',async({page},info)=>{
+test('Elige tu Plan: conmutador Antes / Agrupado dentro del selector',async({page},info)=>{
  await page.addInitScript(()=>{sessionStorage.setItem('excelia-popup-dismissed','1');localStorage.setItem('excelia-theme-v1','light');localStorage.setItem('excelia-nav-icons-v1','professional');});
  await page.setViewportSize({width:320,height:760});
  await page.goto('/');await page.locator('#eventsBtn').click();await page.locator('#evViewUpcoming').click();await page.locator('#evAdd').click();
- const modes=page.locator('[data-group=plans] [data-plan-mode]');await expect(modes).toHaveText(['Antes','Agrupado']);await expect(page.locator('[data-plan-mode=grupos]')).toHaveAttribute('aria-pressed','true');
- expect(await page.locator('[data-group=plans]').evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
- await page.locator('[data-plan-mode=antes]').click();await expect(page.locator('[data-plan-mode=antes]')).toHaveAttribute('aria-pressed','true');
+ await expect(page.locator('[data-group=plans] [data-plan-mode]')).toHaveCount(0);
  await page.locator('[data-picker=plans]').click();const picker=page.locator('#evPlanPickerOv');
+ const modes=picker.locator('[data-plan-mode]');await expect(modes).toHaveText(['Antes','Agrupado']);await expect(picker.locator('[data-plan-mode=grupos]')).toHaveAttribute('aria-pressed','true');
+ await picker.locator('[data-plan-mode=antes]').click();await expect(picker.locator('[data-plan-mode=antes]')).toHaveAttribute('aria-pressed','true');
  await expect(picker.locator('[data-plan-group]')).toHaveCount(0);await expect(picker.locator('.ev-plan-favorites')).toHaveCount(0);
  await expect(picker.locator('.ev-plan-options>.ev-plan-option [data-type]')).toHaveCount(32);
  // Plan cultural se elige y despliega sus opciones; quitar la opción conserva el plan.
@@ -122,8 +122,12 @@ test('Elige tu Plan: conmutador Antes / Agrupado en Plan / Quedada',async({page}
  await pick.locator('[data-option="Teatro"]').click();await expect(culture).toHaveClass(/selected/);await expect(pick.locator('[data-option="Teatro"]')).toHaveClass(/selected/);
  await pick.locator('[data-option="Teatro"]').click();await expect(culture).toHaveClass(/selected/);await expect(pick.locator('[data-option="Teatro"]')).not.toHaveClass(/selected/);
  await pick.locator('[data-option="Teatro"]').click();await page.screenshot({path:info.outputPath('antes-teatro.png'),animations:'disabled'});
- await picker.locator('#evPlanConfirm').click();await expect(page.locator('#evFTitle')).toHaveValue('Teatro');
- // Al volver a «Agrupado», el mismo plan aparece en su grupo desplegado.
- await page.locator('[data-plan-mode=grupos]').click();await page.locator('[data-picker=plans]').click();
+ // Al volver a «Agrupado» sin cerrar, el mismo plan aparece en su grupo desplegado.
+ await picker.locator('[data-plan-mode=grupos]').click();
  await expect(picker.locator('[data-plan-group="cultural"]')).toHaveAttribute('aria-expanded','true');await expect(picker.locator('[data-group-pick="cultural"] [data-option="Teatro"]')).toHaveClass(/selected/);
+ await page.screenshot({path:info.outputPath('agrupado-teatro.png'),animations:'disabled'});
+ // Confirmar no vuelve a preguntar el tipo en el formulario: la opción queda guardada y oculta.
+ await picker.locator('#evPlanConfirm').click();await expect(page.locator('#evFTitle')).toHaveValue('Teatro');
+ await expect(page.locator('#evFCultureBlock')).toBeHidden();await expect(page.locator('#evFCultureBlock [data-plan-option=Teatro]')).toHaveAttribute('aria-pressed','true');
+ await page.screenshot({path:info.outputPath('formulario.png'),animations:'disabled'});
 });

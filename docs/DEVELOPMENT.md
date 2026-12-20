@@ -252,8 +252,11 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   como las demás, todas con la misma flecha y sin efecto de montón. Sus opciones son casillas del grupo
   (`data-option`); Plan cultural y Plan exterior añaden «Otro» (el plan sin opción, con su símbolo) y
   Retransmisión no. Los favoritos van en un panel con el título «Favoritos». Comparación temporal: el
-  conmutador «Antes / Agrupado» de la cabecera Plan / Quedada (`EV_PLAN_PICKER_MODE`, solo en memoria)
-  muestra la cuadrícula plana anterior (`EV_PLAN_FLAT_TYPES`) o la agrupada, hasta que Ángel decida.
+  conmutador «Antes / Agrupado» (`EV_PLAN_PICKER_MODE`, solo en memoria) muestra la cuadrícula plana
+  anterior (`EV_PLAN_FLAT_TYPES`) o la agrupada, hasta que Ángel decida. v679: el conmutador vive dentro
+  de Elige tu Plan, bajo las casillas, y repinta las opciones conservando la elección. El formulario ya no
+  vuelve a preguntar el tipo (cultural, exterior, retransmisión): sus botones quedan ocultos (`hidden`) y
+  solo guardan la opción elegida en el selector para el guardado y el título.
 - Formulario de eventos abierto desde la ventana de Calendario: siempre en su verde (`ev-form-cal`).
 - Estudio: el título es el conmutador Gas / Electricidad (llama roja anaranjada, rayo amarillo); Importar y
   el conmutador en el teal de Gastos del Hogar (`--hogar-accent`).

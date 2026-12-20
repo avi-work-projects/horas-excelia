@@ -17,7 +17,6 @@ function _evFormTypeUI(form,kind,type){
   var freeColor=EV_FREE_COLOR[key]&&!(kind==='puntual'&&type==='Otros'&&evOtherShapeColor(form.shape));
   var sheet=form.root.querySelector('.ev-event-form-sheet'),wasFirst=!!(sheet&&sheet.hasAttribute('data-extras-first')),nowFirst=key==='puntual|Otros';
   var blocks={evFTaxBlock:kind==='puntual'&&type==='Presentar Modelo',evFColorSection:freeColor,evFOtrosExtras:EV_FREE_SHAPE[key]||EV_FREE_BARSIZE[key],evFBarBlock:EV_FREE_BARSIZE[key],evFShapeBlock:EV_FREE_SHAPE[key],evFViajeBox:kind==='grande'&&type!=='Monitoring',evFMonBox:kind==='grande'&&type==='Monitoring'};
-  Object.keys(EV_PLAN_FAMILIES).forEach(function(t){blocks[EV_PLAN_FAMILIES[t].block]=kind==='puntual'&&type===t;});
   function apply(){
     Object.keys(blocks).forEach(function(id){var el=_evFormEl(form,id);if(el)el.style.display=blocks[id]?'block':'none';});
     /* v610: «Otros» puntual se queda en el paso 1 (Multidía); color y forma salen ahí (y solo ahí, v611). */
@@ -54,7 +53,7 @@ function _evFormClearType(form){
 function _bindEvFormTypes(form){
   bindEvFormMultiday(form);
   bindEvPlanOptionFields(form);
-  bindEvRomanticField(form);bindEvPlanModeSwitch(form);
+  bindEvRomanticField(form);
   if(form.edit){var routines=form.root.querySelector('.ev-routines-active');if(routines)routines.remove();}
   else bindEvRoutineChoices(form);
   form.root.querySelectorAll('.ev-plan-more').forEach(function(more){more.onclick=function(){openEvPlanPicker(form,more.dataset.picker);};});
