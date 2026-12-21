@@ -25,8 +25,10 @@ var EV_PLAN_FLAT_TYPES=['Comida','Tomar algo','Cena','Barbacoa','Desayunar','Bru
 function renderEvPlanModeSwitch(){
   return '<div class="ev-plan-mode" role="group" aria-label="Vista de Elige tu Plan">'+[['antes','Antes'],['grupos','Agrupado']].map(function(m){return '<button type="button" data-plan-mode="'+m[0]+'" aria-pressed="'+(EV_PLAN_PICKER_MODE===m[0])+'">'+m[1]+'</button>';}).join('')+'</div>';
 }
-/* Fila de favoritos: los planes de grupo más usados; sin eventos, estos. */
-var EV_PLAN_FAVORITE_DEFAULTS=['Comida','Tomar algo','Cena','Barbacoa'];
+/* Favoritos: los planes de grupo más usados; sin eventos, estos. Una fila y, al desplegar
+   (v682), una segunda; desplegado o no se recuerda mientras la app sigue abierta. */
+var EV_PLAN_FAVORITE_DEFAULTS=['Comida','Tomar algo','Cena','Barbacoa','Quedar con','En mi casa','Cine','Salir de fiesta'];
+var EV_PLAN_FAV_OPEN=false;
 function evPlanLayoutTypes(layout){return [].concat.apply([],layout.map(function(it){return typeof it==='string'?[it]:it.types;}));}
 var EV_PICKER_GROUPS={
   plans:{accent:'#bd6119',generic:'Plan/Quedada',title:'Elige tu Plan',label:'Plan / Quedada',quick:EV_QUICK_PLANS,layout:EV_PLAN_PICKER_LAYOUT,types:evPlanLayoutTypes(EV_PLAN_PICKER_LAYOUT)},
@@ -94,11 +96,11 @@ function evFormRenderTypes(form,kind,type){
   options.forEach(function(el){if(el)(form.root.querySelector('[data-group="plans"]')||form.root).appendChild(el);});
 }
 /* Cuatro favoritos: los planes de grupo con más eventos (empate: orden del selector). Solo lectura. */
-function evPlanFavorites(group){
+function evPlanFavorites(group,n){
   var types=evPlanLayoutTypes(group.layout.filter(function(it){return typeof it!=='string'&&!it.family;})),count={};
   (typeof EVENTS!=='undefined'&&EVENTS||[]).forEach(function(ev){var t=getEvKind(ev)==='puntual'&&getEvType(ev);if(t&&types.indexOf(t)>=0)count[t]=(count[t]||0)+1;});
   var ranked=types.filter(function(t){return count[t];}).sort(function(a,b){return count[b]-count[a]||types.indexOf(a)-types.indexOf(b);});
-  return ranked.concat(EV_PLAN_FAVORITE_DEFAULTS.filter(function(t){return ranked.indexOf(t)<0;})).slice(0,4);
+  return ranked.concat(EV_PLAN_FAVORITE_DEFAULTS.filter(function(t){return ranked.indexOf(t)<0;})).slice(0,n||4);
 }
 function evPlanGroupOf(group,type){return (group.layout||[]).filter(function(it){return typeof it!=='string'&&it.types.indexOf(type)>=0;})[0]||null;}
 function evPlanPickButton(t,selected,romantic){
@@ -128,7 +130,7 @@ function renderEvPlanGroupPanel(g,selected,romantic,open,option){
 function renderEvPlanOptions(selected,key,romantic,option,openGroup){
   if((key||'plans')==='plans'&&EV_PLAN_PICKER_MODE==='antes')return renderEvPlanFlatOptions(selected,romantic,option);
   var group=EV_PICKER_GROUPS[key||'plans'],items=group.layout||group.types,remainder=items.length%4,start=items.length-remainder;
-  var out=group.layout?'<div class="ev-plan-favorites"><div class="ev-culture-pick-inner"><p class="ev-culture-pick-title">Favoritos</p><div class="ev-culture-pick-grid">'+evPlanFavorites(group).map(function(t){return evPlanPickButton(t,selected,romantic);}).join('')+'</div></div></div>':'';
+  var out=group.layout?renderEvPlanFavorites(group,selected,romantic):'';
   items.forEach(function(it,i){
     out+=evPlanCell(typeof it==='string'?evPlanPickButton(it,selected,romantic):renderEvPlanGroupTile(it,selected,openGroup===it.group),remainder&&i===start?5-remainder:null);
     if(i%4===3||i===items.length-1)out+=items.slice(i-i%4,i+1).map(function(x){
@@ -136,6 +138,13 @@ function renderEvPlanOptions(selected,key,romantic,option,openGroup){
     }).join('');
   });
   return out;
+}
+function renderEvPlanFavorites(group,selected,romantic){
+  var favs=evPlanFavorites(group,8);
+  function grid(list,extra){return '<div class="ev-culture-pick-grid'+(extra?' ev-plan-fav-extra" id="evPlanFavExtra"'+(EV_PLAN_FAV_OPEN?'':' hidden'):'"')+'>'+list.map(function(t){return evPlanPickButton(t,selected,romantic);}).join('')+'</div>';}
+  return '<div class="ev-plan-favorites"><div class="ev-culture-pick-inner"><div class="ev-plan-fav-head"><p class="ev-culture-pick-title"><span aria-hidden="true">★</span> Favoritos</p>'
+    +'<button type="button" class="ev-plan-fav-toggle" data-fav-toggle aria-expanded="'+EV_PLAN_FAV_OPEN+'" aria-controls="evPlanFavExtra">'+(EV_PLAN_FAV_OPEN?'Ver menos':'Ver más')+' <span class="ev-tax-chevron" aria-hidden="true"></span></button></div>'
+    +grid(favs.slice(0,4))+grid(favs.slice(4),true)+'</div></div><p class="ev-plan-all-title">Todos los planes</p>';
 }
 /* Vista «Antes»: todos los planes en cuatro columnas; un plan con opciones se elige y, mientras
    está elegido, despliega debajo de su fila sus opciones optativas. */
@@ -160,9 +169,24 @@ function evPlanGroupSync(wrap){
     pick.classList.toggle('open',open);pick.setAttribute('aria-hidden',String(!open));
   });
 }
+/* v682: abrir o cerrar paneles cambia el alto de la lista; la casilla pulsada se queda en su sitio
+   en pantalla. Si la lista encoge al final, un relleno inferior absorbe la diferencia. */
+function evPlanKeepInPlace(wrap,el,change){
+  var box=wrap.querySelector('.ev-plan-options'),before=el.getBoundingClientRect().top;change();
+  if(!box||!el.isConnected||!el.getClientRects().length)return;
+  box.style.paddingBottom='';
+  var target=box.scrollTop+el.getBoundingClientRect().top-before,max=box.scrollHeight-box.clientHeight;
+  if(target>max)box.style.paddingBottom=(parseFloat(getComputedStyle(box).paddingBottom)+target-max)+'px';
+  box.scrollTop=target;
+}
 function bindEvPlanGroups(wrap){
+  var fav=wrap.querySelector('[data-fav-toggle]');
+  if(fav)fav.onclick=function(){
+    EV_PLAN_FAV_OPEN=!EV_PLAN_FAV_OPEN;wrap.querySelector('#evPlanFavExtra').hidden=!EV_PLAN_FAV_OPEN;
+    fav.setAttribute('aria-expanded',String(EV_PLAN_FAV_OPEN));fav.firstChild.nodeValue=(EV_PLAN_FAV_OPEN?'Ver menos':'Ver más')+' ';
+  };
   wrap.querySelectorAll('[data-plan-group]').forEach(function(tile){tile.onclick=function(){
-    EV_PLAN_PICK.group=EV_PLAN_PICK.group===tile.dataset.planGroup?null:tile.dataset.planGroup;evPlanGroupSync(wrap);
+    evPlanKeepInPlace(wrap,tile,function(){EV_PLAN_PICK.group=EV_PLAN_PICK.group===tile.dataset.planGroup?null:tile.dataset.planGroup;evPlanGroupSync(wrap);});
   };});
   evPlanGroupSync(wrap);
 }
@@ -200,7 +224,7 @@ function openEvPlanPicker(form,key){
   if(key==='plans')bindEvPlanGroups(wrap);
   paint();
   wrap.querySelectorAll('[data-type]').forEach(function(button){
-    button.onclick=function(){
+    button.onclick=function(){evPlanKeepInPlace(wrap,button,function(){
       /* v645: pulsar la opción ya elegida la deselecciona (norma para todo lo deseleccionable). */
       var again=isOn(button)&&(!button.hasAttribute('data-option')||EV_PLAN_PICK.option===(button.dataset.option||null));
       if(again&&button.dataset.option&&EV_PLAN_PICKER_MODE==='antes')EV_PLAN_PICK.option=null; /* «Antes»: quitar la opción conserva el plan. */
@@ -209,7 +233,7 @@ function openEvPlanPicker(form,key){
       paint();
       wrap.querySelector('#evPlanConfirm').disabled=!EV_PLAN_PICK.type;
       if(key==='plans')evPlanGroupSync(wrap);
-    };
+    });};
   });
   }
   bindOptions();

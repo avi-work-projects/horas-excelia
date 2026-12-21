@@ -57,13 +57,13 @@ test('planes compactos: grupos contiguos, scroll interior y actividades sin marc
   const groups={comer:['Comida','Tomar algo','Cena','Barbacoa','Desayunar','Brunch','Merendar'],quedada:['En mi casa','Ir a casa de','Quedar con','Videollamada con'],deporte:['Salir a Correr','Carrera','Pádel','Ping pong','Fútbol','Hacer deporte'],celebrar:['Cumpleaños','Navidad','Fiesta','Boda','¡Sorpresa!'],ocio:['Cine','Bolos','Juegos de mesa','Torneo'],noche:['Salir de fiesta','Salir a bailar','Copas']};
   const cells=await page.locator('.ev-plan-options>.ev-plan-option>button').evaluateAll(els=>els.map(el=>el.dataset.planGroup));
   expect(cells).toEqual([...Object.keys(groups),'cultural','exterior','retransmision']);
-  expect(await page.locator('.ev-plan-favorites [data-type]').count()).toBe(4);
+  await expect(page.locator('.ev-plan-favorites [data-type]:visible')).toHaveCount(4);
   for(const [id,types] of Object.entries(groups))expect(await page.locator('[data-group-pick="'+id+'"] [data-type]').evaluateAll(els=>els.map(el=>el.dataset.type))).toEqual(types);
   await expect(page.locator('#evPlanPickerOv')).toHaveClass(/open/);await expect(page.locator('.ev-plan-sheet')).toBeVisible();
   await page.locator('.ev-plan-sheet').evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished)));
   const frame=await page.locator('.ev-plan-sheet').boundingBox(),footer=await page.locator('.ev-plan-footer').boundingBox();
   const layout=await page.locator('.ev-plan-options').evaluate(el=>{const r=el.getBoundingClientRect();return {visible:[...el.querySelectorAll('button')].filter(b=>{const box=b.getBoundingClientRect();return box.top>=r.top&&box.bottom<=r.bottom;}).length,overflow:el.scrollWidth-el.clientWidth,clipped:[...el.querySelectorAll('.ev-type-name')].some(label=>label.scrollWidth>label.clientWidth+1||label.scrollHeight>label.clientHeight+1)};});
-  expect(layout.visible).toBe(13);expect(layout.overflow).toBe(0);expect(layout.clipped).toBe(false);
+  expect(layout.visible).toBe(14); /* 4 favoritos + Ver más + 9 grupos */expect(layout.overflow).toBe(0);expect(layout.clipped).toBe(false);
   for(const cell of await page.locator('.ev-plan-options>.ev-plan-option>button').all()){const h=(await cell.boundingBox()).height;expect(h).toBeGreaterThanOrEqual(72);expect(h).toBeLessThan(80);}
   // Cada grupo abierto: sus planes caben sin recortes, más bajos que las casillas principales.
   for(const id of [...Object.keys(groups),'cultural','exterior','retransmision']){

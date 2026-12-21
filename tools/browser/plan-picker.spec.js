@@ -69,7 +69,16 @@ test('Elige tu Plan agrupado: grupos, favoritos y opciones',async({page},info)=>
  await page.goto('/');await page.locator('#eventsBtn').click();await page.locator('#evViewUpcoming').click();await page.locator('#evAdd').click();
  await page.locator('[data-picker=plans]').click();const picker=page.locator('#evPlanPickerOv');
  // Sin eventos, los favoritos son Comida, Tomar algo, Cena y Barbacoa, en su panel con título.
- await expect(picker.locator('.ev-plan-favorites .ev-culture-pick-title')).toHaveText('Favoritos');
+ await expect(picker.locator('.ev-plan-favorites .ev-culture-pick-title')).toHaveText('★ Favoritos');await expect(picker.locator('.ev-plan-all-title')).toHaveText('Todos los planes');
+ // v682: Ver más despliega una segunda fila de favoritos y se recuerda al reabrir.
+ {const tog=picker.locator('[data-fav-toggle]');await expect(tog).toHaveText('Ver más');await expect(picker.locator('#evPlanFavExtra')).toBeHidden();
+  await tog.click();await expect(tog).toHaveAttribute('aria-expanded','true');await expect(tog).toHaveText('Ver menos');await expect(picker.locator('#evPlanFavExtra [data-type]')).toHaveCount(4);
+  await page.screenshot({path:info.outputPath('favoritos-abiertos.png'),animations:'disabled'});
+  await tog.click();await expect(picker.locator('#evPlanFavExtra')).toBeHidden();}
+ // v682: cerrar un panel de arriba no desplaza la casilla pulsada (antes saltaba ~100 px).
+ {const box=picker.locator('.ev-plan-options');await picker.locator('[data-plan-group=comer]').click();await box.evaluate(e=>e.scrollTop=e.scrollHeight);
+  const shift=await picker.locator('[data-plan-group=ocio]').evaluate(t=>{const a=t.getBoundingClientRect().top;t.click();return Math.abs(t.getBoundingClientRect().top-a);});expect(shift).toBeLessThan(20);
+  await picker.locator('[data-plan-group=ocio]').click();await box.evaluate(e=>e.scrollTop=0);}
  expect(await picker.locator('.ev-plan-favorites [data-type]').evaluateAll(els=>els.map(e=>e.dataset.type))).toEqual(['Comida','Tomar algo','Cena','Barbacoa']);
  await expect(picker.locator('.ev-plan-group .ev-type-name')).toHaveText(['Comer y Beber','Quedada','Hacer Deporte','Celebrar','Ocio','Noche','Plan Cultural','Plan Exterior','Retrans\u00admisión']);
  await expect(picker.locator('[data-group-pick="noche"] [data-type]')).toHaveText(['Salir de Fiesta','Salir a Bailar','Copas']);

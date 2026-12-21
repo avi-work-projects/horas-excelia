@@ -1729,8 +1729,18 @@ button.bday-group-tag{cursor:pointer;min-height:44px;text-align:left}
 .ev-plan-group-pick .ev-culture-pick-inner{padding:6px 5px 8px}
 .ev-plan-group-pick .ev-culture-pick-grid>.ev-color-swatch{padding:4px 1px}
 /* Favoritos: panel con título, como los desplegables, separado de los grupos. */
-.ev-plan-favorites{grid-column:1 / -1;margin-bottom:4px}
-@media(prefers-reduced-motion:reduce){.ev-plan-chevron{transition:none}}
+/* v682: favoritos claramente aparte: panel con borde de acento y «Todos los planes» encima del resto. */
+.ev-plan-options{overflow-anchor:none}
+.ev-plan-favorites{grid-column:1 / -1}
+.ev-plan-favorites .ev-culture-pick-inner{border:1.5px solid color-mix(in srgb,var(--picker-accent) 60%,var(--border));background:color-mix(in srgb,var(--picker-accent) 11%,var(--surface));padding:8px 8px 10px}
+.ev-plan-favorites .ev-culture-pick-title{font-size:.74rem;font-weight:700;margin:0 0 0 2px}
+.ev-plan-fav-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.ev-plan-fav-toggle{display:inline-flex;align-items:center;gap:2px;border:0;background:none;color:var(--picker-accent);font:inherit;font-size:.7rem;font-weight:600;padding:6px 2px 6px 8px;min-height:32px;cursor:pointer}
+.ev-plan-fav-extra{margin-top:6px}
+.ev-plan-fav-extra[hidden]{display:none}
+.ev-plan-fav-extra:not([hidden]){animation:evCultureOpen .28s ease-out}
+.ev-plan-all-title{grid-column:1 / -1;margin:10px 0 0 2px;font-size:.74rem;font-weight:700;color:var(--text-muted)}
+@media(prefers-reduced-motion:reduce){.ev-plan-chevron{transition:none}.ev-plan-fav-extra:not([hidden]){animation:none}}
 .ev-plan-footer{padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -1px 0 var(--border);flex-shrink:0;background:var(--surface)}
 .ev-plan-confirm{width:100%;background:var(--picker-accent);color:#fff;font-weight:750;border-color:var(--picker-accent)}
 .ev-plan-confirm:disabled{opacity:.45;cursor:default}

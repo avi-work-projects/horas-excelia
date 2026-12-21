@@ -107,4 +107,7 @@ assert.doesNotThrow(()=>a.validateImport({events:[doubtful]}));assert.throws(()=
 a.EVENTS=[];assert.deepEqual([...a.evPlanFavorites(a.EV_PICKER_GROUPS.plans)],['Comida','Tomar algo','Cena','Barbacoa']);
 a.EVENTS=[{type:'Copas'},{type:'Copas'},{type:'Cine'},{type:'Plan cultural'},{type:'Viaje',kind:'grande'},{type:'Reunión con'}].map((e,i)=>({kind:'puntual',start:'2026-12-01',id:'f'+i,...e}));
 assert.deepEqual([...a.evPlanFavorites(a.EV_PICKER_GROUPS.plans)],['Copas','Videollamada con','Cine','Comida']);
+// v682: desplegados, hasta ocho; se completan con los de siempre sin repetir.
+assert.deepEqual([...a.evPlanFavorites(a.EV_PICKER_GROUPS.plans,8)],['Copas','Videollamada con','Cine','Comida','Tomar algo','Cena','Barbacoa','Quedar con']);
+const favHtml=a.renderEvPlanOptions(null);assert.match(favHtml,/data-fav-toggle aria-expanded="false"/);assert.match(favHtml,/id="evPlanFavExtra" hidden/);
 console.log('Planes: catálogo, alias Baile, preferencias intactas, altas al final sin hora y backup anterior OK');

@@ -256,7 +256,10 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   anterior (`EV_PLAN_FLAT_TYPES`) o la agrupada, hasta que Ángel decida. v679: el conmutador vive dentro
   de Elige tu Plan, bajo las casillas, y repinta las opciones conservando la elección. El formulario ya no
   vuelve a preguntar el tipo (cultural, exterior, retransmisión): sus botones quedan ocultos (`hidden`) y
-  solo guardan la opción elegida en el selector para el guardado y el título.
+  solo guardan la opción elegida en el selector para el guardado y el título. v682: los favoritos van en un
+  panel con borde de acento y «★ Favoritos», seguido del título «Todos los planes»; al abrir o cerrar
+  paneles, `evPlanKeepInPlace` deja la casilla pulsada en su sitio (relleno inferior si la lista encoge).
+  «Ver más / Ver menos» despliega una segunda fila de favoritos (hasta ocho, `EV_PLAN_FAV_OPEN` en memoria).
 - Formulario de eventos abierto desde la ventana de Calendario: siempre en su verde (`ev-form-cal`).
 - Estudio: el título es el conmutador Gas / Electricidad (llama roja anaranjada, rayo amarillo); Importar y
   el conmutador en el teal de Gastos del Hogar (`--hogar-accent`).
