@@ -81,6 +81,24 @@ def select_calendar_date(dialog, when):
     date.click()
 
 
+def close_compose(page):
+    # A failed attempt must not leave Outlook blocked behind its dialogs or an
+    # open editor: the next read or write refuses to start while they remain.
+    # Cancelar and Cerrar never send; the draft stays saved and visible.
+    try:
+        for _ in range(3):
+            dialogs=page.locator('[role=dialog]:visible')
+            if not dialogs.count():break
+            cancel=dialogs.last.get_by_role('button',name='Cancelar',exact=True)
+            if cancel.count()!=1:break
+            cancel.click();page.wait_for_timeout(500)
+        close=page.locator('[data-app-section=MailReadCompose] button[aria-label="Cerrar"]:visible')
+        if not page.locator('[role=dialog]:visible').count() and close.count():
+            close.first.click()
+    except Exception:
+        pass
+
+
 class OutlookWriter:
     def __init__(self, sender, reader, *, enabled=False, clock=None):
         self.sender=addresses([sender],True)[0]
@@ -109,7 +127,10 @@ class OutlookWriter:
                     page.get_by_role('button',name=re.compile('^Cancelar envío$|^Cancel send$',re.I),include_hidden=True).click()
                 else:
                     page.get_by_role('button',name=re.compile('^Correo nuevo$|^New mail$',re.I),include_hidden=True).click()
-                self.edit_and_schedule(page,request,row)
+                try:self.edit_and_schedule(page,request,row)
+                except Exception:
+                    close_compose(page)
+                    raise
             finally:browser.close()
 
     def edit_and_schedule(self, page, request, row):
@@ -138,7 +159,8 @@ class OutlookWriter:
         compose.locator('button[aria-label="Más opciones de envío"]:visible').click()
         page.get_by_role('menuitem',name='Programar envío',exact=True,include_hidden=True).click()
         suggested=visible_dialog(page,'Programar envío')
-        custom=suggested.locator('button').filter(has_text=re.compile(r'Tiempo personalizado$'))
+        # Outlook renamed «Tiempo personalizado» to «Personalizar fecha» in Dec 2026.
+        custom=suggested.locator('button').filter(has_text=re.compile(r'(?:Tiempo personalizado|Personalizar fecha)$'))
         if custom.count()!=1:raise ValueError('Control de fecha personalizada ambiguo')
         custom.click()
         dialog=visible_dialog(page,'Establecer fecha y hora personalizadas')

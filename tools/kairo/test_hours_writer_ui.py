@@ -23,7 +23,7 @@ HTML='''<!doctype html><html lang="es"><meta charset="utf-8"><title>Prueba ficti
 </section>
 <div id="menu" role="menu" hidden><button role="menuitem" onclick="document.getElementById('suggested').hidden=false;this.parentElement.hidden=true">Programar envío</button></div>
 <div id="suggested" role="dialog" aria-hidden="true" hidden><h2>Programar envío</h2>
-<button onclick="document.getElementById('custom').hidden=false;this.parentElement.hidden=true"><span aria-hidden="true">&#xe837;</span>Tiempo personalizado</button>
+<button onclick="document.getElementById('custom').hidden=false;this.parentElement.hidden=true"><span aria-hidden="true">&#xe837;</span>Personalizar fecha</button>
 <button onclick="immediate++">Enviar</button></div>
 <div id="custom" role="dialog" aria-hidden="true" aria-labelledby="customTitle" hidden>
 <h2 id="customTitle">Establecer fecha y hora personalizadas</h2>
