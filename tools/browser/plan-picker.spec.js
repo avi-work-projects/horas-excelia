@@ -79,7 +79,7 @@ test('Elige tu Plan agrupado: grupos, favoritos y opciones',async({page},info)=>
  {const box=picker.locator('.ev-plan-options');await picker.locator('[data-plan-group=comer]').click();await box.evaluate(e=>e.scrollTop=e.scrollHeight);
   const shift=await picker.locator('[data-plan-group=ocio]').evaluate(t=>{const a=t.getBoundingClientRect().top;t.click();return Math.abs(t.getBoundingClientRect().top-a);});expect(shift).toBeLessThan(20);
   await picker.locator('[data-plan-group=ocio]').click();await box.evaluate(e=>e.scrollTop=0);}
- expect(await picker.locator('.ev-plan-favorites [data-type]').evaluateAll(els=>els.map(e=>e.dataset.type))).toEqual(['Comida','Tomar algo','Cena','Barbacoa']);
+ expect(await picker.locator('.ev-plan-favorites [data-type]').evaluateAll(els=>els.map(e=>e.dataset.type))).toEqual(['Comida','Tomar algo','Cena','Barbacoa','Quedar con','En mi casa','Cine','Salir de fiesta']);
  await expect(picker.locator('.ev-plan-group .ev-type-name')).toHaveText(['Comer y Beber','Quedada','Hacer Deporte','Celebrar','Ocio','Noche','Plan Cultural','Plan Exterior','Retrans\u00admisión']);
  await expect(picker.locator('[data-group-pick="noche"] [data-type]')).toHaveText(['Salir de Fiesta','Salir a Bailar','Copas']);
  await expect(picker.locator('[data-group-pick="quedada"] [data-type="Videollamada con"]')).toHaveCount(1);
