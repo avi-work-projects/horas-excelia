@@ -1,4 +1,12 @@
 /* Home-only presentation. Actions keep their domain handlers and confirmations. */
+/* v683: los paneles de Home pendientes (correos y factura) y el aviso de factura laten a la vez.
+   El de factura se repinta por separado al llegar su estado; cada pulso que empieza se ancla al
+   inicio del reloj del documento para compartir fase con los demás. Solo presentación. */
+var HOME_PULSES={'home-panel-pulse':1,'home-invoice-alert-blink':1};
+if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('animationstart',function(e){
+  if(!HOME_PULSES[e.animationName]||!e.target.getAnimations)return;
+  e.target.getAnimations().forEach(function(a){if(HOME_PULSES[a.animationName])a.startTime=0;});
+});
 function homeStatusIcon(name){
   var paths={
     clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',

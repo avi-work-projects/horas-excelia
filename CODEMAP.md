@@ -338,8 +338,10 @@
 
 **Funciones:** homeReminderColor:4 · homeWarnIconHtml:12 · homeWarnHtml:13 · homeWarnGroupHtml:18 · homeAlarmBtnHtml:22 · homeReminderEventText:25 · homeReminderNoteHtml:31 · homeReminderEvents:38 · homeReminderTasksHtml:64 · homeReminderCardHtml:71 · homeReminderGroup:81 · homeReminderPendingHtml:84 · homeReminderLargeHtml:89 · homeReminderBirthdaysHtml:104 · homeMonitoringItems:116 · homeReminderMonitoringHtml:125 · homeReminderItemsHtml:129 · closeHomePopup:143 · homeReminderEdit:150 · homeReminderAlarm:162 · homeReminderRefresh:167 · homeReminderSelectEdit:175 · bindHomeReminderEditing:183 · choose:190 · homePopupAutoLast:212 · homePopupAutoAllowed:213 · homePopupAutoMark:223 · openHomePopup:224
 
-### js/home-status.js  _(24 líneas)_
-**Funciones:** homeStatusIcon:2 · homePanelHead:19 · homeActionLabel:22 · homePanelAction:23
+### js/home-status.js  _(32 líneas)_
+**Estado global:** HOME_PULSES:5
+
+**Funciones:** homeStatusIcon:10 · homePanelHead:27 · homeActionLabel:30 · homePanelAction:31
 
 ### js/home-week-actions.js  _(69 líneas)_
 **Estado global:** HOME_WEEK_ACTIONS:2 · HOME_EDIT_CONFIRM_KEY:3

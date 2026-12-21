@@ -128,3 +128,12 @@ test('la factura detecta cambios locales sin consultar Kairo ni alterar lo progr
   expect(api.calls).toHaveLength(count);expect(await page.evaluate(()=>INVOICE_HOME_CACHE.periods['2026-10'].data.state)).toBe('scheduled');
   const box=await page.locator('#homeInvoiceStatus').evaluate(el=>el.getBoundingClientRect().toJSON());await page.screenshot({path:info.outputPath('invoice-local-change.png'),animations:'disabled',clip:{x:0,y:0,width:400,height:Math.ceil(box.y+box.height+12)}});
 });
+/* v683: el panel de factura se repinta aparte; aun así late a la vez que el de correos. */
+test('Home: los paneles pendientes laten a la vez aunque se pinten en momentos distintos',async({page})=>{
+ await page.addInitScript(()=>{sessionStorage.setItem('excelia-popup-dismissed','1');});
+ await page.goto('/');
+ const phases=await page.evaluate(async()=>{const mk=c=>{const s=document.createElement('section');s.className=c;document.body.appendChild(s);return s;};
+  const mail=mk('home-panel pending');await new Promise(r=>setTimeout(r,700));const invoice=mk('home-invoice-status home-panel unsent');const alert=document.createElement('span');alert.className='home-invoice-alert';invoice.appendChild(alert);
+  await new Promise(r=>setTimeout(r,300));return [mail,invoice,alert].map(el=>Math.round(el.getAnimations()[0].currentTime%1600));});
+ expect(Math.abs(phases[0]-phases[1])).toBeLessThan(40);expect(Math.abs(phases[0]-phases[2])).toBeLessThan(40);
+});

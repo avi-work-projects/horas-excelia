@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v682 — Elige tu Plan: favoritos aparte, desplegables y sin saltos';
+var APP_VERSION = 'v683 — Home: correos y factura parpadean a la vez';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){
