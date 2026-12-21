@@ -248,7 +248,10 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(len(self.calls), 1)
         self.assertEqual(self.store.ledger()[self.req['weeks'][0]['key']]['state'], 'uncertain')
         next_plan = self.store.preview(self.req, self.inv, NOW)
-        self.assertEqual(next_plan['rows'][0]['state'], 'uncertain')
+        # Its exact message is in Outlook: shown as scheduled, never written again.
+        self.assertEqual((next_plan['rows'][0]['state'], next_plan['rows'][0]['action']), ('scheduled', None))
+        self.store.commit(next_plan['planId'], self.reader, self.writer, NOW, allow_writes=True, updates=[])
+        self.assertEqual(self.calls.count(self.req['weeks'][0]['key']), 1)
 
     def test_failed_write_that_left_nothing_can_be_scheduled_again(self):
         # 19/12: a write stopped before creating anything; a complete read shows no
@@ -333,6 +336,34 @@ class StoreTests(unittest.TestCase):
         again = self.store.preview(self.req, self.inv, NOW)['rows'][0]
         self.assertEqual((again['state'], again.get('reissue')), ('scheduled', True))
         self.assertEqual(self.calls.count(key), 1)
+
+    def test_reissue_retried_after_a_failed_write_is_confirmed(self):
+        # 21/12/2026: the first reissue stopped before scheduling; the retry
+        # scheduled it, but its check counted the replaced sent message too.
+        key = self.early_sent()
+        plan = self.store.preview(self.req, self.inv, NOW)
+        def broken(req, row):
+            raise ValueError('Outlook renamed a button')
+        self.store.commit(plan['planId'], self.reader, broken, NOW, allow_writes=True, updates=[], reissues=[key])
+        self.assertEqual(self.store.ledger()[key]['state'], 'uncertain')
+        retry = self.store.preview(self.req, self.inv, NOW)
+        self.assertEqual((retry['rows'][0]['state'], retry['rows'][0]['action']), ('ready', 'create'))
+        result = self.store.commit(retry['planId'], self.reader, self.append_writer, NOW, allow_writes=True, updates=[])
+        self.assertEqual(result['results'][0], {'key': key, 'state': 'scheduled'})
+        self.assertEqual(self.store.preview(self.req, self.inv, NOW)['rows'][0]['state'], 'scheduled')
+
+    def test_uncertain_week_with_its_exact_message_counts_as_scheduled(self):
+        key = self.early_sent()
+        plan = self.store.preview(self.req, self.inv, NOW)
+        def lost_check(req, row):
+            self.append_writer(req, row)
+            raise RuntimeError('check failed after writing')
+        self.store.commit(plan['planId'], self.reader, lost_check, NOW, allow_writes=True, updates=[], reissues=[key])
+        self.assertEqual(self.store.ledger()[key]['state'], 'uncertain')
+        row = self.store.preview(self.req, self.inv, NOW)['rows'][0]
+        self.assertEqual((row['state'], row['action']), ('scheduled', None))
+        self.inv['records'][-1]['contentHash'] = 'other'
+        self.assertEqual(self.store.preview(self.req, self.inv, NOW)['rows'][0]['state'], 'uncertain')
 
     def test_two_devices_cannot_reserve_the_same_week(self):
         from concurrent.futures import ThreadPoolExecutor

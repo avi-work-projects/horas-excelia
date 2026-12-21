@@ -110,7 +110,18 @@ def pending_attempt(row, found, now):
         return True
     if state != 'uncertain':
         return False
+    if landed(row, found):
+        return False
     return bool(found) or not withdrawn(dict(row, state='scheduled'), now)
+
+
+def landed(row, found):
+    """An interrupted write whose message a complete read shows exactly as it
+    was reserved: one scheduled message with the same content and send time
+    (21/12/2026: the write had worked and only its check had failed)."""
+    return (len(found) == 1 and isinstance(found[0], dict) and found[0].get('state') == 'scheduled'
+            and bool(row.get('content_hash')) and found[0].get('contentHash') == row.get('content_hash')
+            and bool(row.get('schedule')) and found[0].get('schedule') == row.get('schedule'))
 
 
 def vanished(row, now):

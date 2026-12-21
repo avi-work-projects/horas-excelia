@@ -159,7 +159,7 @@ class Store:
                     old = db.execute('SELECT state FROM weeks WHERE week=?', (row['key'],)).fetchone()
                     # An uncertain week the live read showed to be empty comes back as
                     # a plain create (hours_model.pending_attempt); any other attempt waits.
-                    if old and (old['state'] == 'reserved' or old['state'] == 'uncertain' and current['action'] != 'create'):
+                    if old and (old['state'] == 'reserved' or old['state'] == 'uncertain' and current['action'] not in ('create', 'update')):
                         raise StalePlan('Hay un intento pendiente de comprobar')
                     db.execute('INSERT OR REPLACE INTO weeks VALUES (?,?,?,?,?,?)',
                                (row['key'], 'reserved', plan_id, row.get('recordId'),
@@ -172,7 +172,10 @@ class Store:
                     writer(request, current)
                     observed = reader(request)
                     fresh = observed
-                    matches = week_records(observed.get('records', []), row['key'], replaced=[reissue.get(row['key'])])
+                    # The sent message already replaced in an earlier attempt is not
+                    # a second copy of the new one (21/12/2026).
+                    matches = week_records(observed.get('records', []), row['key'], self.ledger(keys).get(row['key']),
+                                           replaced=[reissue.get(row['key'])])
                     if not observed.get('complete') or not observed.get('accountVerified') or len(matches) != 1:
                         raise RuntimeError('Programación sin confirmación única')
                     record = matches[0]
