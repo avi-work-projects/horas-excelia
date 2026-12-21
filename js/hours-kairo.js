@@ -133,7 +133,7 @@ function hoursKairoExchange(url,request,popup,options){
       if(message.type==='job'&&sent){background=true;clearTimeout(timeout);if(options.onJob)options.onJob(message.job);}
       if(message.type==='ready'&&!sent){sent=true;popup.postMessage({channel:message.channel,id:id,type:'request',intent:options.intent||'review',request:request},origin);}
       if(message.type==='result'&&sent){
-        if(!message.ok)return finish(new Error('No se ha podido comprobar Outlook.'));
+        if(!message.ok){clearTimeout(timeout);if(options.onError)options.onError();return;} // Kairo ya muestra el error con «Reintentar»: sin aviso duplicado; se sigue escuchando el reintento.
         try{var result=validateHoursResult(message.result,request.period,request.weeks.map(function(w){return w.key;}));if(result.verified!==true)throw new Error('La lectura de Outlook está sin confirmar.');finish(null,result);}catch(e){finish(e);}
       }
     }
@@ -199,7 +199,6 @@ async function openHoursReview(targetWeek,intent){
     }
     rememberHoursReview(result,request,url);
     if(intent==='check'){surface.close();window.focus();showToast('Estado de Outlook actualizado.','success');}
-    else showToast('Revisa las semanas antes de confirmar.','info');
   }catch(e){HOURS_STATUS={period:'',phase:'error',rows:[],checkedAt:0};paintHoursStatus();showToast(e.message,'error');}
 }
 /* v660: la fecha del botón es la de la última LECTURA de Outlook en Kairo (la de los estados que se
