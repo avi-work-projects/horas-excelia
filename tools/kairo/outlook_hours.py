@@ -236,7 +236,7 @@ class OutlookReader:
         if folder == 'sentitems':
             # A sent conversation proves a send even when it includes replies.
             # Sent mail is immutable and needs no body or recipient comparison.
-            return record | {'state':'sent'}
+            return record | {'state':'sent', 'sentAt':anchor.isoformat()}
         # Scheduled items use ItemContainer rather than ConversationContainer.
         bodies = page.get_by_role('document', name=re.compile('Cuerpo del mensaje|Message body', re.I))
         bodies.first.wait_for()

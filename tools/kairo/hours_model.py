@@ -69,6 +69,21 @@ def user_confirmed(row):
     return row.get('state') == 'sent' and row.get('plan','').startswith('user-confirmed:')
 
 
+def week_records(records, key, row=None, replaced=()):
+    """Outlook messages of a week. A sent message the owner chose to replace
+    (sent before its date by mistake) no longer counts for that week."""
+    skip = set((row or {}).get('replaced') or ()) | set(replaced)
+    return [r for r in records if r.get('week') == key and r.get('id') not in skip]
+
+
+def sent_early(record, target):
+    """A sent message dated before the week's delivery day: it left by mistake."""
+    try:
+        return bool(target) and datetime.fromisoformat(record['sentAt']).astimezone(MADRID).date() < datetime.fromisoformat(target).date()
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
 # Outlook moves a scheduled message to Sent only at its send time. If one that
 # Kairo scheduled vanishes well before that, Ángel deleted or discarded it.
 WITHDRAWN_MARGIN = timedelta(minutes=15)
@@ -166,12 +181,17 @@ def inventory_signature(inventory):
                    'records': sorted(inventory.get('records', []), key=lambda r: (r.get('week', ''), r.get('id', '')))})
 
 
-def reconcile(request, inventory, now, ledger=None):
+def reconcile(request, inventory, now, ledger=None, reissue=None):
+    """reissue maps a week to the early sent message the owner confirmed to
+    replace with a new scheduled one (Kairo, 21/12/2026)."""
     validate_request(request)
     if now.tzinfo is None:
         raise ValueError('El reloj debe incluir zona horaria')
     ledger = ledger or {}
-    records = inventory.get('records', [])
+    reissue = reissue or {}
+    records = [r for r in inventory.get('records', [])
+               if r.get('id') not in set(ledger.get(r.get('week'),{}).get('replaced') or ())
+               and r.get('id') != reissue.get(r.get('week'))]
     verified = inventory.get('complete') is True and inventory.get('accountVerified') is True
     grouped = {}
     for record in records:
@@ -202,6 +222,9 @@ def reconcile(request, inventory, now, ledger=None):
         elif items and items[0].get('state') == 'sent':
             row['state'] = 'sent'
             row['recordId'] = items[0]['id']
+            row['sentAt'] = items[0].get('sentAt')
+            if sent_early(items[0], target) and not issue:
+                row['early'] = True
         elif pending_attempt(ledger.get(key, {}), items, now):
             row['state'] = 'uncertain'
             covered.discard(key)
@@ -241,6 +264,8 @@ def reconcile(request, inventory, now, ledger=None):
             if row['state'] == 'ready':
                 row['state'] = 'blocked-previous'
             row['previousPeriod'] = previous_month(request['period'])
+        if key in reissue or ledger.get(key,{}).get('replaced'):
+            row['reissue'] = True
         rows.append(row)
         previous = key
     return dict(schema=1, period=request['period'], mode=request['mode'],

@@ -34,6 +34,7 @@ def demo_reader(request):
             days=copy.deepcopy(week['days'])
             if index==2: days[1]['hours']=8
             record=dict(id='demo-'+week['key'],week=week['key'],state='sent' if index==0 else 'scheduled',days=days,toDisplay='Destino de prueba',ccDisplay='Copia de prueba',contentHash=content_hash({'days':days}),schedule=schedule(week,NOW)[0])
+            if index==0 and scenario=='early':record['sentAt']='2027-01-20T10:00:00+01:00'
             records.append(record)
         if scenario=='duplicate': records.append(records[2]|{'id':'demo-duplicate','schedule':'2027-02-11T08:00:00+01:00'})
     if scenario!='previous-missing':
@@ -54,7 +55,7 @@ if __name__=='__main__':
                     individual=params.get('mode')==['week']
                     example=synthetic_request(mode='week' if individual else 'month',target='2027-02-22' if individual else None)
                     scenario=params.get('scenario',['mixed'])[0]
-                    if scenario not in ('mixed','duplicate','previous-missing','incomplete'):return self.reply(400,{'error':'Ejemplo no válido'},cors=True)
+                    if scenario not in ('mixed','duplicate','previous-missing','incomplete','early'):return self.reply(400,{'error':'Ejemplo no válido'},cors=True)
                     example['demoScenario']=scenario
                     return self.reply(200,example,cors=True)
                 return super().do_GET()

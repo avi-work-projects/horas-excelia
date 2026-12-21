@@ -293,6 +293,47 @@ class StoreTests(unittest.TestCase):
         self.store.commit(plan['planId'], self.reader, self.writer, NOW, allow_writes=True, updates=[self.req['targetWeek']])
         self.assertEqual(next(r for r in self.inv['records'] if r['week']==self.req['targetWeek'])['id'], self.req['targetWeek'])
 
+    def early_sent(self, sent_at='2027-01-20T10:00:00+01:00'):
+        key = self.req['weeks'][0]['key']
+        self.inv['records'].append(dict(id='sent-'+key, week=key, state='sent', sentAt=sent_at))
+        return key
+
+    def append_writer(self, req, row):
+        # Outlook keeps the sent message; the new one is scheduled beside it.
+        self.calls.append(row['key'])
+        self.inv['records'].append(dict(id='new-'+row['key'], week=row['key'], state='scheduled', contentHash=row['contentHash'], schedule=row['schedule']))
+
+    def test_sent_before_its_day_is_marked_but_never_replaced_without_asking(self):
+        key = self.early_sent()
+        row = self.store.preview(self.req, self.inv, NOW)['rows'][0]
+        self.assertEqual((row['state'], row.get('early'), row['action']), ('sent', True, None))
+        plan = self.store.preview(self.req, self.inv, NOW)
+        self.store.commit(plan['planId'], self.reader, self.append_writer, NOW, allow_writes=True, updates=[])
+        self.assertNotIn(key, self.calls)
+        self.assertNotIn('replaced', self.store.ledger().get(key, {}))
+
+    def test_sent_on_its_day_cannot_be_scheduled_again(self):
+        key = self.early_sent('2027-02-05T08:00:00+01:00')
+        plan = self.store.preview(self.req, self.inv, NOW)
+        self.assertNotIn('early', plan['rows'][0])
+        with self.assertRaises(ValueError):
+            self.store.commit(plan['planId'], self.reader, self.append_writer, NOW, allow_writes=True, updates=[], reissues=[key])
+        self.assertEqual(self.calls, [])
+
+    def test_confirmed_reissue_schedules_once_and_records_who_asked(self):
+        key = self.early_sent()
+        plan = self.store.preview(self.req, self.inv, NOW)
+        result = self.store.commit(plan['planId'], self.reader, self.append_writer, NOW, allow_writes=True,
+                                   updates=[], reissues=[key], requested_by='owner@example.invalid')
+        self.assertEqual(result['results'][0], {'key': key, 'state': 'scheduled'})
+        self.assertEqual(self.store.ledger()[key]['replaced'], ['sent-'+key])
+        with self.store.db() as db:
+            saved = dict(db.execute('SELECT * FROM reissues').fetchone())
+        self.assertEqual((saved['week'], saved['requested_by'], saved['plan']), (key, 'owner@example.invalid', plan['planId']))
+        again = self.store.preview(self.req, self.inv, NOW)['rows'][0]
+        self.assertEqual((again['state'], again.get('reissue')), ('scheduled', True))
+        self.assertEqual(self.calls.count(key), 1)
+
     def test_two_devices_cannot_reserve_the_same_week(self):
         from concurrent.futures import ThreadPoolExecutor
         plans = [self.store.preview(self.req, self.inv, NOW) for _ in range(2)]
@@ -301,6 +342,14 @@ class StoreTests(unittest.TestCase):
             except StalePlan:return None
         with ThreadPoolExecutor(2) as pool: list(pool.map(run, plans))
         self.assertEqual(len(self.calls), len(set(self.calls)))
+
+
+class ReplacedRecordTests(unittest.TestCase):
+    def test_week_records_skip_only_the_replaced_sent_message(self):
+        from hours_model import week_records
+        records = [dict(id='a', week='2027-02-01', state='sent'), dict(id='b', week='2027-02-01', state='scheduled'), dict(id='c', week='2027-02-08', state='sent')]
+        self.assertEqual([r['id'] for r in week_records(records, '2027-02-01', {'replaced': ['a']})], ['b'])
+        self.assertEqual(len(week_records(records, '2027-02-01')), 2)
 
 
 class HttpTests(unittest.TestCase):

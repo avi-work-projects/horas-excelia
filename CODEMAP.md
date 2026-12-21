@@ -369,10 +369,10 @@
 
 **Funciones:** hoursJobsRead:4 · hoursJobsSave:8 · hoursAcceptSnapshot:9 · hoursAcceptJobResult:17 · hoursTrackJob:24
 
-### js/hours-kairo.js  _(350 líneas)_
-**Estado global:** HOURS_STATUS:3 · HOURS_REQUEST:4 · HOURS_HISTORY_BEFORE:6 · HOURS_BADGE_ICONS:40 · HOME_SYNC_OK:270
+### js/hours-kairo.js  _(355 líneas)_
+**Estado global:** HOURS_STATUS:3 · HOURS_REQUEST:4 · HOURS_HISTORY_BEFORE:6 · HOURS_BADGE_ICONS:40 · HOME_SYNC_OK:275
 
-**Funciones:** hoursHistorySent:7 · hoursKairoUrl:8 · hoursWeekDays:12 · hoursCivilTime:16 · hoursWeekState:21 · hoursRemoteConfigured:32 · hoursCovered:33 · hoursHasConfirmedMail:34 · hoursWeekBadge:35 · hoursBadgeKind:47 · hoursBadgeHtml:48 · hoursWeekDate:52 · hoursJobRunning:57 · renderHoursAccess:60 · hoursMailSubject:64 · hoursCalendarDays:65 · hoursMailRequest:71 · validateHoursResult:81 · rememberHoursReview:94 · hoursKairoExchange:105 · leave:109 · closed:110 · verifySource:111 · stopWatch:126 · finish:128 · receive:129 · hoursReviewSurface:144 · close:155 · invalidateHoursReview:160 · hoursOutlookReadAt:202 · paintHomeSyncDate:209 · paintHoursStatus:216 · initHoursKairo:293 · closeSync:297 · syncLine:302 · syncApproval:308 · syncReset:313 · resume:345
+**Funciones:** hoursHistorySent:7 · hoursKairoUrl:8 · hoursWeekDays:12 · hoursCivilTime:16 · hoursWeekState:21 · hoursRemoteConfigured:32 · hoursCovered:33 · hoursHasConfirmedMail:34 · hoursWeekBadge:35 · hoursBadgeKind:47 · hoursBadgeHtml:48 · hoursWeekDate:52 · hoursJobRunning:57 · renderHoursAccess:60 · hoursMailSubject:64 · hoursCalendarDays:65 · hoursMailRequest:71 · validateHoursResult:81 · rememberHoursReview:94 · hoursKairoExchange:105 · leave:109 · closed:110 · verifySource:111 · stopWatch:127 · finish:129 · receive:130 · hoursReviewSurface:145 · close:157 · invalidateHoursReview:162 · hoursOutlookReadAt:207 · paintHomeSyncDate:214 · paintHoursStatus:221 · initHoursKairo:298 · closeSync:302 · syncLine:307 · syncApproval:313 · syncReset:318 · resume:350
 
 ### js/household-summary.js  _(111 líneas)_
 **Funciones:** householdMortgagePayment:2 · householdMortgagePeriod:5 · householdValue:18 · householdLoanPayments:19 · renderLoanPayments:29 · householdMortgageCard:38 · date:39 · householdUtilityPrices:54 · householdUtilityCard:86 · householdMortgageAnalysisButton:98 · renderHouseholdSummary:99
@@ -1052,15 +1052,16 @@
 **Rangos por prefijo de clase:**
 .contact-address:132-144 · .contact-entry:131-131 · .contact-primary:142-148 · .contact-shortcuts:137-160 · .energy-contract:113-114 · .energy-field:116-117 · .energy-history:111-112 · .energy-price:115-120 · .energy-sheet:110-110 · .energy-tax:118-118 · .ev-cal:42-109 · .ev-list:126-155 · .ev-period:169-172 · .ev-share:40-41 · .ev-stat:124-125 · .ev-stats:156-161 · .ev-up:152-176 · .ev-week:74-87 · .ev-wk:3-3 · .header:2-2 · .home-equation:30-30 · .home-formula:25-25 · .home-hours:29-34 · .home-line:33-33 · .home-summary:9-26 · .home-total:27-27 · .home-worked:17-17 · .month-summary:10-28 · .ms-caption:24-24
 
-### css/source/hours-kairo.css  _(74 líneas)_
+### css/source/hours-kairo.css  _(84 líneas)_
 
 **Secciones:**
 
 - The warning owns the batch entry; individual week actions stay in place.:1
 - Rótulo de estado de semana (v596): símbolo dibujado + palabra, sin pastilla ni subrayado.:8
+- v680: la revisión es Kairo (su verde en claro), no una ventana de Gestify; la cabecera lo acompaña.:34
 
 **Rangos por prefijo de clase:**
-.hours-calendar:33-37 · .hours-check:4-5 · .hours-home:2-56 · .hours-job:7-7 · .hours-pending:13-14 · .hours-review:27-32 · .hours-verified:15-15 · .hours-week:19-20 · .kairo-vpn:70-73 · .mobile-connection:42-55 · .mobile-kairo:50-50 · .mobile-modes:47-54 · .settings-connection:57-66 · .week-actions:16-18 · .week-badge:11-11 · .week-card:68-69 · .week-info:9-26
+.hours-calendar:44-48 · .hours-check:4-5 · .hours-home:2-66 · .hours-job:7-7 · .hours-pending:13-14 · .hours-review:27-43 · .hours-verified:15-15 · .hours-week:19-20 · .kairo-vpn:80-83 · .mobile-connection:52-65 · .mobile-kairo:60-60 · .mobile-modes:57-64 · .settings-connection:67-76 · .week-actions:16-18 · .week-badge:11-11 · .week-card:78-79 · .week-info:9-26
 
 ### css/source/energy-refinements.css  _(310 líneas)_
 

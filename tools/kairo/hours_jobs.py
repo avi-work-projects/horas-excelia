@@ -95,6 +95,14 @@ class Jobs:
             except HoursFailure as failure:
                 result, phase = None, 'error'
                 error = json.dumps({'code': failure.code})
+                if failure.code == 'auth_required':
+                    # Ask the bounded recoverer at once instead of sending the
+                    # user to another screen. It never answers MFA by itself.
+                    try:
+                        from outlook_auth import request_check
+                        request_check(self.store.root)
+                    except Exception:
+                        pass
             except Exception:
                 # Browser exceptions can contain selectors, addresses or bodies.
                 result, phase = None, 'error'

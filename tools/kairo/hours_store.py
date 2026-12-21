@@ -7,7 +7,7 @@ from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from hours_model import inventory_signature, reconcile, reconciliation_keys, monday, MADRID
+from hours_model import inventory_signature, reconcile, reconciliation_keys, monday, week_records, MADRID
 
 
 class StalePlan(ValueError):
@@ -28,7 +28,10 @@ class Store:
                 week TEXT PRIMARY KEY, state TEXT NOT NULL, plan TEXT NOT NULL,
                 record_id TEXT, content_hash TEXT NOT NULL, schedule TEXT);
                 CREATE TABLE IF NOT EXISTS history_confirmations (
-                before_week TEXT PRIMARY KEY, confirmed_at TEXT NOT NULL);''')
+                before_week TEXT PRIMARY KEY, confirmed_at TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS reissues (
+                week TEXT NOT NULL, record_id TEXT NOT NULL, requested_by TEXT,
+                requested_at TEXT NOT NULL, plan TEXT NOT NULL, PRIMARY KEY (week, record_id));''')
         os.chmod(self.path, 0o600)
 
     @contextmanager
@@ -82,6 +85,8 @@ class Store:
         with self.db() as db:
             result={row['week']: dict(row) for row in db.execute('SELECT * FROM weeks')}
             confirmation=db.execute('SELECT * FROM history_confirmations ORDER BY before_week DESC LIMIT 1').fetchone()
+            for row in db.execute('SELECT week, record_id FROM reissues'):
+                result.setdefault(row['week'], dict(week=row['week'])).setdefault('replaced', []).append(row['record_id'])
         if confirmation:
             boundary=monday(confirmation['before_week'])
             for key in keys:
@@ -100,11 +105,14 @@ class Store:
                        (plan_id, json.dumps(request), result['signature'], expires))
         return result | {'planId': plan_id, 'expiresAt': expires}
 
-    def commit(self, plan_id, reader, writer, now, *, allow_writes=False, updates=(), clock=None):
+    def commit(self, plan_id, reader, writer, now, *, allow_writes=False, updates=(), reissues=(), requested_by=None, clock=None):
         if not allow_writes:
             raise PermissionError('Modo de revisión: los correos reales no están habilitados')
         if not isinstance(updates, list) or len(updates) != len(set(updates)):
             raise ValueError('Confirmaciones de actualización no válidas')
+        reissues = list(reissues)
+        if len(reissues) != len(set(reissues)):
+            raise ValueError('Reprogramaciones no válidas')
         with self.exclusive():
             with self.db() as db:
                 plan = db.execute('SELECT * FROM plans WHERE id=?', (plan_id,)).fetchone()
@@ -118,7 +126,15 @@ class Store:
             inventory = reader(request)
             if inventory_signature(inventory) != plan['signature']:
                 raise StalePlan('Outlook ha cambiado; revisa el nuevo resultado')
-            decision = reconcile(request, inventory, now, self.ledger(reconciliation_keys(request)))
+            keys = reconciliation_keys(request)
+            # Only a week whose sent message left before its delivery day can be
+            # scheduled again, and only when the owner named it in this commit.
+            early = {r['key']: r['recordId'] for r in reconcile(request, inventory, now, self.ledger(keys))['rows']
+                     if r['selected'] and r.get('early') and r.get('recordId')}
+            if not set(reissues) <= set(early):
+                raise ValueError('La reprogramación no corresponde a esta revisión')
+            reissue = {key: early[key] for key in reissues}
+            decision = reconcile(request, inventory, now, self.ledger(keys), reissue)
             allowed_updates = {r['key'] for r in decision['rows']
                                if r['selected'] and r['action'] == 'update'}
             if not set(updates) <= allowed_updates:
@@ -132,7 +148,7 @@ class Store:
                     continue
                 # The initial live read checks the first write. Each confirmed
                 # read below also checks the next week, under the same lock.
-                live = reconcile(request, fresh, clock() if clock else now, self.ledger(reconciliation_keys(request)))
+                live = reconcile(request, fresh, clock() if clock else now, self.ledger(keys), reissue)
                 current = next(r for r in live['rows'] if r['key'] == row['key'])
                 # A preceding write is verified in Outlook before the next one.
                 if current['action'] != row['action'] or current['contentHash'] != row['contentHash'] or current.get('recordId') != row.get('recordId'):
@@ -148,11 +164,15 @@ class Store:
                     db.execute('INSERT OR REPLACE INTO weeks VALUES (?,?,?,?,?,?)',
                                (row['key'], 'reserved', plan_id, row.get('recordId'),
                                 row['contentHash'], row['schedule']))
+                    if row['key'] in reissue:
+                        # Who asked and when; kept even if the write fails.
+                        db.execute('INSERT OR IGNORE INTO reissues VALUES (?,?,?,?,?)',
+                                   (row['key'], reissue[row['key']], requested_by, now.isoformat(), plan_id))
                 try:
                     writer(request, current)
                     observed = reader(request)
                     fresh = observed
-                    matches = [r for r in observed.get('records', []) if r.get('week') == row['key']]
+                    matches = week_records(observed.get('records', []), row['key'], replaced=[reissue.get(row['key'])])
                     if not observed.get('complete') or not observed.get('accountVerified') or len(matches) != 1:
                         raise RuntimeError('Programación sin confirmación única')
                     record = matches[0]

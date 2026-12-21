@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v679 — Elige tu Plan: conmutador dentro y sin repetir el tipo';
+var APP_VERSION = 'v680 — Correo de Horas con el verde de Kairo';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

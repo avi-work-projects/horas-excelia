@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from hours_model import MADRID, inventory_signature, scope, validate_request, reconciliation_keys, user_confirmed, vanished, pending_attempt
+from hours_model import MADRID, inventory_signature, scope, validate_request, reconciliation_keys, user_confirmed, vanished, pending_attempt, week_records
 from hours_store import Store
 from mail_calendar import calendar_data, grid_periods, save_calendars, remember_review_days
 from hours_jobs import Jobs
@@ -18,7 +18,7 @@ from hours_errors import HoursFailure
 from outlook_hours import OutlookReader
 
 
-def simulate(store, plan_id, reader, now, updates):
+def simulate(store, plan_id, reader, now, updates, reissues=()):
     with store.db() as db:
         saved = db.execute('SELECT * FROM plans WHERE id=?', (plan_id,)).fetchone()
     if not saved:
@@ -33,8 +33,11 @@ def simulate(store, plan_id, reader, now, updates):
         # unsafe recovery path. Copy only ledger entries, not credentials.
         with sandbox.db() as db:
             for row in store.ledger(reconciliation_keys(request)).values():
-                db.execute('INSERT INTO weeks VALUES (?,?,?,?,?,?)',
-                           tuple(row[k] for k in ('week','state','plan','record_id','content_hash','schedule')))
+                if 'state' in row:
+                    db.execute('INSERT INTO weeks VALUES (?,?,?,?,?,?)',
+                               tuple(row[k] for k in ('week','state','plan','record_id','content_hash','schedule')))
+                for record_id in row.get('replaced', []):
+                    db.execute('INSERT INTO reissues VALUES (?,?,?,?,?)', (row['week'], record_id, None, now.isoformat(), 'simulation'))
         plan = sandbox.preview(request, observed, now)
         local = copy.deepcopy(observed)
 
@@ -45,7 +48,7 @@ def simulate(store, plan_id, reader, now, updates):
             local['records'].append(dict(week=row['key'], id=row.get('recordId', 'simulation-'+row['key']),
                                          state='scheduled', schedule=row['schedule'], contentHash=row['contentHash']))
 
-        result = sandbox.commit(plan['planId'], read, write, now, allow_writes=True, updates=updates)
+        result = sandbox.commit(plan['planId'], read, write, now, allow_writes=True, updates=updates, reissues=reissues)
         return {'simulation': True, 'results': result['results']}
 
 
@@ -67,7 +70,7 @@ def make_handler(config, store, reader, clock=lambda:datetime.now(MADRID)):
         for period in request.get('periods', [request['period']]):
             rows = []
             for key in scope(period):
-                found = [r for r in inventory['records'] if r.get('week') == key]
+                found = week_records(inventory['records'], key, ledger.get(key))
                 state = 'missing' if not found else 'duplicate' if len(found)>1 else found[0]['state']
                 if user_confirmed(ledger.get(key,{})):
                     state='sent'
@@ -124,7 +127,7 @@ def make_handler(config, store, reader, clock=lambda:datetime.now(MADRID)):
                 return plan | {'allowWrites':allow_writes}
         if kind == 'simulate':
             with store.exclusive():
-                return simulate(store, payload['planId'], observed, now, payload.get('updates', []))
+                return simulate(store, payload['planId'], observed, now, payload.get('updates', []), payload.get('reissues', []))
         if kind == 'commit':
             from outlook_hours_writer import OutlookWriter
             with store.db() as db:
@@ -134,7 +137,8 @@ def make_handler(config, store, reader, clock=lambda:datetime.now(MADRID)):
             request = json.loads(saved['payload'])
             result = store.commit(payload['planId'], current,
                                   OutlookWriter(config['sender'], reader, enabled=True), now,
-                                  allow_writes=allow_writes, updates=payload.get('updates', []), clock=clock)
+                                  allow_writes=allow_writes, updates=payload.get('updates', []),
+                                  reissues=payload.get('reissues', []), requested_by=payload.get('requestedBy'), clock=clock)
             cache.clear()
             # The confirming browser read happens while the ledger is still
             # reserved. Reapply the completed ledger without another Outlook scan.
@@ -245,7 +249,7 @@ def make_handler(config, store, reader, clock=lambda:datetime.now(MADRID)):
                     rows = []
                     ledger = store.ledger(keys)
                     for key in keys:
-                        found = [r for r in inventory['records'] if r.get('week') == key]
+                        found = week_records(inventory['records'], key, ledger.get(key))
                         state = 'missing' if not found else 'duplicate' if len(found)>1 else found[0]['state']
                         if user_confirmed(ledger.get(key,{})):
                             state='sent'
@@ -319,6 +323,9 @@ def make_handler(config, store, reader, clock=lambda:datetime.now(MADRID)):
                         raise ValueError()
                     if kind == 'commit' and (not allow_writes or data.get('sourceVerified') is not True):
                         return self.reply(403, {'error':'Revisa los datos antes de programar'})
+                    if kind == 'commit':
+                        # Who asked comes from Tailscale, never from the page.
+                        data['requestedBy'] = self.headers.get('Tailscale-User-Login') or ('local' if config.get('local_review') else None)
                     identity = 'commit:'+data['planId'] if kind == 'commit' else kind+':'+(identifier or str(uuid.uuid4()))
                     return self.reply(202, jobs.submit(kind, data, identity, identifier))
                 if self.route() == '/preview':
@@ -329,13 +336,13 @@ def make_handler(config, store, reader, clock=lambda:datetime.now(MADRID)):
                     return self.reply(200, result | {'allowWrites':allow_writes})
                 if self.route() == '/simulate':
                     with store.exclusive():
-                        result = simulate(store, data['planId'], observed, now, data.get('updates',[]))
+                        result = simulate(store, data['planId'], observed, now, data.get('updates',[]), data.get('reissues',[]))
                     return self.reply(200, result)
                 if self.route() == '/commit':
                     if not allow_writes or data.get('sourceVerified') is not True:
                         return self.reply(403, {'error':'Revisión previa: la programación real está deshabilitada'})
                     from outlook_hours_writer import OutlookWriter
-                    result=store.commit(data['planId'],current,OutlookWriter(config['sender'],reader,enabled=True),now,allow_writes=True,updates=data.get('updates',[]),clock=clock)
+                    result=store.commit(data['planId'],current,OutlookWriter(config['sender'],reader,enabled=True),now,allow_writes=True,updates=data.get('updates',[]),reissues=data.get('reissues',[]),requested_by=self.headers.get('Tailscale-User-Login'),clock=clock)
                     cache.clear()
                     return self.reply(200,result)
                 return self.reply(404, {'error':'No encontrado'})

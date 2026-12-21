@@ -117,6 +117,7 @@ function hoursKairoExchange(url,request,popup,options){
         popup.postMessage({channel:m.channel,id:id,type:'source-result',probe:m.probe,matches:matches},origin);
       }
       if(m.type==='committed'&&options.onCommitted)options.onCommitted();
+      if(m.type==='header'&&options.onHeader)options.onHeader(String(m.text||'').slice(0,40));
       if(m.type==='result'&&done&&sent){
         try{if(!m.ok)throw new Error();validateHoursResult(m.result,request.period,request.weeks.map(function(w){return w.key;}));if(options.onUpdate)options.onUpdate(m.result);}
         catch(e){if(options.onError)options.onError();}
@@ -148,14 +149,15 @@ function hoursReviewSurface(url){
     if(!popup)throw new Error('Permite abrir la revisión privada de Kairo.');
     return {window:popup,close:function(){popup.close();},isClosed:function(){return popup.closed;}};
   }
-  var dialog=document.createElement('dialog'),header=document.createElement('header'),title=document.createElement('strong'),back=document.createElement('button'),frame=document.createElement('iframe'),previous=document.activeElement;
-  /* v673: cabecera como el resto de ventanas, ← a la izquierda y título centrado; Kairo oculta la suya dentro. */
+  var dialog=document.createElement('dialog'),header=document.createElement('header'),heading=document.createElement('div'),title=document.createElement('strong'),subtitle=document.createElement('small'),back=document.createElement('button'),frame=document.createElement('iframe'),previous=document.activeElement;
+  /* v680: la revisión ya es Kairo; la cabecera usa su verde y resume el mes (← · título · mes y estado). */
   dialog.className='hours-review-dialog';title.id='hours-review-title';title.textContent='Correo de Horas';dialog.setAttribute('aria-labelledby',title.id);
+  heading.className='hours-review-title';heading.append(title,subtitle);
   back.type='button';back.className='sy-back';back.innerHTML='&#8592;';back.setAttribute('aria-label','Volver a Home');frame.title='Revisión de programación de horas';frame.referrerPolicy='no-referrer';frame.setAttribute('sandbox','allow-scripts allow-same-origin');frame.setAttribute('allow','local-network-access');
   function close(){if(!dialog.isConnected)return;dialog.close();dialog.remove();if(previous&&previous.isConnected)previous.focus();}
-  header.append(back,title,document.createElement('span'));dialog.append(header,frame);document.body.append(dialog);dialog.showModal();
+  header.append(back,heading,document.createElement('span'));dialog.append(header,frame);document.body.append(dialog);dialog.showModal();
   back.onclick=close;dialog.addEventListener('cancel',function(event){event.preventDefault();close();});frame.src=url;
-  return {window:frame.contentWindow,close:close,isClosed:function(){return !dialog.isConnected;}};
+  return {window:frame.contentWindow,close:close,isClosed:function(){return !dialog.isConnected;},setSubtitle:function(value){subtitle.textContent=value;}};
 }
 function invalidateHoursReview(request,url,phase){
   // Preserve observed facts until Kairo confirms the replacement. A lost
@@ -177,6 +179,8 @@ async function openHoursReview(targetWeek,intent){
     }
     var request=hoursMailRequest(targetWeek),original=JSON.stringify(request);
     surface=hoursReviewSurface('about:blank');popup=surface.window;
+    var month=new Date(request.period+'-01T12:00:00').toLocaleDateString('es-ES',{month:'long',year:'numeric'}).replace(' de ',' ');
+    month=month.charAt(0).toUpperCase()+month.slice(1);if(surface.setSubtitle)surface.setSubtitle(month);
     if(!await ensureKairoConnection()){surface.close();return;}
     if(surface.isClosed())return;
     popup.location.replace(url);
@@ -184,6 +188,7 @@ async function openHoursReview(targetWeek,intent){
       intent:intent||'review',sourceMatches:function(){return intent!=='check'&&JSON.stringify(hoursMailRequest(request.targetWeek))===original;},
       isClosed:surface.isClosed,close:surface.close,
       onCommitted:function(){invalidateHoursReview(request,url,'loading');},
+      onHeader:function(text){if(surface.setSubtitle)surface.setSubtitle(text?month+' · '+text:month);},
       onJob:function(job){hoursTrackJob(job,request,url);},
       onUpdate:function(result){rememberHoursReview(result,request,url);},
       onError:function(){HOURS_STATUS.phase='error';paintHoursStatus();}

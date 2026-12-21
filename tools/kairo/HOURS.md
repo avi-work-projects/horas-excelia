@@ -341,3 +341,17 @@ arrancar, con linger. El navegador actual continúa en la unidad temporal anteri
 para conservar la sesión; no se debe arrancar otro sobre el mismo perfil. Sigue
 sin ensayarse el reinicio completo de Kairo. En esta comprobación no se cambian
 servicios ni se crean, actualizan o cancelan correos.
+
+## Revisión con el verde de Kairo y reprogramación (v680, 21/12/2026)
+
+- La revisión es Kairo aunque se abra dentro de Gestify: tema claro de Kairo, sin
+  acentos de Gestify. La cabecera de Gestify usa ese verde y muestra «Mes · N por
+  revisar» (mensaje `header` del receptor). El calendario es el de la agenda.
+- Semanas en una lista como «Correos de horas» de la agenda. Los cambios, uno por
+  línea; sin casilla: confirmar actualiza todas las semanas con cambios.
+- Reprogramar: solo una semana enviada antes de su día de envío (`sentAt` de
+  Outlook < día de entrega). Diálogo y confirmación; `commit(reissues=[...])`
+  registra semana, correo sustituido, quién (Tailscale) y cuándo en `reissues`.
+  `week_records` excluye ese enviado en conciliación y estados.
+- La pantalla vive en el repo Kairo (`casa/ui-horas`); la copia de `tools/kairo`
+  es la de las pruebas de Gestify.
