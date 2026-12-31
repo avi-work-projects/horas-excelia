@@ -2088,6 +2088,7 @@ svg.bell-icon.bell-on path:first-child{fill:#ffd21f;fill-opacity:1}
 /* El contorno va 3 px por fuera de los días para no pisar barras ni marcadores. */
 .ev-pending-outline{position:absolute;top:-1.5px;bottom:-1.5px;left:calc(var(--ev-pending-from) * (100% + 2px) / 7 - 3px);right:-3px;pointer-events:none;z-index:2}
 .ev-pending-start{top:-3px}.ev-pending-end{bottom:-3px}
+.ev-pending-tail{top:calc(100% + 3px);bottom:auto;height:28px}
 .ev-pending-outline>span{position:absolute;box-sizing:border-box;border-color:var(--calendar-tone);border-style:solid;border-width:0;pointer-events:none}
 .ev-pending-outline>.ev-pending-left{left:0;top:0;bottom:0;border-left-width:2px}
 .ev-pending-outline>.ev-pending-right{right:0;top:0;bottom:0;border-right-width:2px}

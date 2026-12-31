@@ -237,10 +237,10 @@
 
 **Funciones:** _evContReduced:23 · _evContShift:24 · _evContDate:25 · _evContWeeksHtml:28 · _evContBuild:37 · _evContEdges:70 · r:73 · _evContTagCell:96 · _evContPutTag:100 · _evContShiftTags:105 · _evContTarget:114 · _evContPlace:121 · _evContPaint:126 · _evContVisibleMonths:134 · _evContTitle:143 · _evContRestore:158 · _evContRelease:166 · done:171 · _bindEvContinuous:187 · stopSide:191 · watchSide:192 · wrapFor:201 · cancelHold:209 · abort:210 · end:242
 
-### js/events-cal.js  _(431 líneas)_
+### js/events-cal.js  _(435 líneas)_
 **Estado global:** DN7:38
 
-**Funciones:** _renderEvCalMonth:17 (!193) · _renderEvMonthCard:210 (!165) · _renderEvAnnual:375 · _renderEvQuad:384 · _evMonthRemainingOutline:406 · _evMonthRailOutline:422 · renderEvCalMonth:428 · renderEvAnnual:429 · renderEvQuad:430
+**Funciones:** _renderEvCalMonth:17 (!193) · _renderEvMonthCard:210 (!165) · _renderEvAnnual:375 · _renderEvQuad:384 · _evMonthRemainingOutline:406 · _evMonthRailOutline:426 · renderEvCalMonth:432 · renderEvAnnual:433 · renderEvQuad:434
 
 ### js/events-calendar-export.js  _(230 líneas)_
 **Estado global:** EV_CAL_EXPORT:3 · EV_ICS_KEY:4 · EV_ICS_UPPER_KEY:5 · EV_ICS_NOTES_KEY:6 · EV_ICS_AUTHOR_KEY:7
@@ -815,7 +815,7 @@
 **Rangos por prefijo de clase:**
 .app-symbol:166-166 · .bd-alarm:26-193 · .bd-detail:101-108 · .bda-body:53-53 · .bda-card:54-146 · .bda-edit:128-129 · .bda-foot:72-119 · .bda-head:51-117 · .bda-ic:64-64 · .bda-info:112-127 · .bda-lbl:61-118 · .bda-lbl2:65-66 · .bda-row:59-60 · .bda-seg:69-71 · .bda-side:131-131 · .bda-vip:63-63 · .bday-hdr:6-6 · .bday-upcoming:24-24 · .bday-vip:23-23 · .ev-alarm:42-196 · .ev-bright:171-175 · .ev-btn:178-178 · .ev-detail:160-184 · .ev-drow:186-191 · .ev-hdr:7-7 · .ev-upcoming:29-163 · .ev-wk:176-176 · .line-icon:168-169 · .macro-section:85-86 · .macro-url:87-89 · .nav-bar:3-99 · .overlay-nav:2-4 · .pick-field:48-48 · .ring-sym:167-167 · .sy-puente:14-21 · .sy-tab:9-12
 
-### css/source/event-panels.css  _(518 líneas)_
+### css/source/event-panels.css  _(519 líneas)_
 
 **Secciones:**
 
@@ -825,50 +825,50 @@
 - Feat 2: Lista de Eventos subtabs:13
 - Contenedor semana: barras multi-día ENCIMA (position:absolute) de las celdas:39
 - El contorno va 3 px por fuera de los días para no pisar barras ni marcadores.:46
-- Final abierto: puntos del grosor de la línea, juntos al principio y cada vez más separados y tenues.:55
-- La línea se convierte en puntos en su último tramo: no añade alto al calendario.:59
-- Barras multi-día: 65% de la celda, centradas verticalmente, encima de números:67
-- Si hay columna de marcadores en la esquina, la fila se queda a su izquierda:79
-- Marcadores desbordados: SEGUNDA COLUMNA (uno debajo de otro), no en fila:83
-- Carrusel del dia (estrellas VIP / "+" del calendario de 1 mes):89
-- El aspecto base precede a .ev-btn; la geometría final va después de su base.:98
-- Rutinas en anual y 4 meses: puntitos en fila arriba del dia:105
-- Conservar espacio cuando la pila está llena.:114
-- Los cumpleaños VIP se solapan al 75% (12px de marcador -> -9px):117
-- Barra fina: letra algo menor y sin interlineado extra, para no tocar los bordes.:148
-- En la barra fina el texto es más alto que la barra: recortar solo a lo ancho, para no cortar la «g» o la «p».:151
-- Título abajo en la barra cuando los marcadores de sus dos primeros días llegan a su altura (it.lowTitle).:157
-- Sin z-index propio para no crear stacking context — permite que ev-badge (z-index:4) quede encima de ev-bars-row (z-index:3):184
-- Perímetro puente: capa inferior a eventos:186
-- Bright past: bombilla override:204
-- Bombilla en Anual/Quad — mismo estilo que la pequeña inline del 1-mes/Semanal:217
-- Bombilla en 1-mes y agenda semanal: posicionada en el centro entre el ▶ y "Hoy":222
-- Quad label 3 lines:225
-- ev-num con altura fija para alinear perfectamente todos los números de la misma semana:232
-- ev-badge: z-index:4 > ev-bars-row z-index:3 → los badges 1-día quedan encima de barras multi-día:234
-- Events list view:236
-- Event form overlay (inside eventsOverlay):251
-- v598: en oscuro, el botón secundario sin variante no queda con el gris claro del navegador. Misma especificidad que .ev-btn: cualquier variante posterior manda.:275
-- Flechas de carrusel: mantener el padding, fuente y borde heredados de .ev-btn.:277
-- Crear alarma: mismo formato que Editar evento (relleno o suave según el estilo elegido), en el color de su ventana.:303
-- Event detail:309
-- El color del título depende de la familia; el símbolo conserva su identidad.:314
-- Fichas de consulta: jerarquía común, datos legibles y controles discretos.:318
-- Ficha de un evento (v600): la misma para puntuales y grandes.:328
-- Consulta compacta: fecha y estado comparten fila; el carrusel no cambia de alto.:369
-- Formulario de evento: marco fijo, texto a la izquierda y agenda a la derecha.:400
-- v599: un título largo se ve en dos líneas; más allá, «…».:404
-- Monitoring elige semana y días en su propio bloque: el texto ocupa todo el ancho.:436
-- Las etiquetas de las dos columnas miden lo mismo: Título y Notas comparten bordes con Hora y Día.:439
-- v599: Título en una caja que admite dos líneas (textarea sin saltos), centrado como Hora.:441
-- Solo el contenido de la ficha acompaña el dedo.:465
-- v610: 76 % (antes 64 %) para que la ficha de cualquier evento quepa sin scroll; sigue fija al deslizar.:466
-- Las etiquetas comparten la línea de Título/Notas; solo el dato ocupa la tarjeta.:475
-- Alarma evento: campanas dibujadas (bellIconHtml) en título, estado, hora y Crear alarma.:510
-- Estado: sin configurar, gris y tachada; configurada, rellena en amarillo con una transición suave.:513
+- Final abierto: puntos del grosor de la línea, juntos al principio y cada vez más separados y tenues.:56
+- La línea se convierte en puntos en su último tramo: no añade alto al calendario.:60
+- Barras multi-día: 65% de la celda, centradas verticalmente, encima de números:68
+- Si hay columna de marcadores en la esquina, la fila se queda a su izquierda:80
+- Marcadores desbordados: SEGUNDA COLUMNA (uno debajo de otro), no en fila:84
+- Carrusel del dia (estrellas VIP / "+" del calendario de 1 mes):90
+- El aspecto base precede a .ev-btn; la geometría final va después de su base.:99
+- Rutinas en anual y 4 meses: puntitos en fila arriba del dia:106
+- Conservar espacio cuando la pila está llena.:115
+- Los cumpleaños VIP se solapan al 75% (12px de marcador -> -9px):118
+- Barra fina: letra algo menor y sin interlineado extra, para no tocar los bordes.:149
+- En la barra fina el texto es más alto que la barra: recortar solo a lo ancho, para no cortar la «g» o la «p».:152
+- Título abajo en la barra cuando los marcadores de sus dos primeros días llegan a su altura (it.lowTitle).:158
+- Sin z-index propio para no crear stacking context — permite que ev-badge (z-index:4) quede encima de ev-bars-row (z-index:3):185
+- Perímetro puente: capa inferior a eventos:187
+- Bright past: bombilla override:205
+- Bombilla en Anual/Quad — mismo estilo que la pequeña inline del 1-mes/Semanal:218
+- Bombilla en 1-mes y agenda semanal: posicionada en el centro entre el ▶ y "Hoy":223
+- Quad label 3 lines:226
+- ev-num con altura fija para alinear perfectamente todos los números de la misma semana:233
+- ev-badge: z-index:4 > ev-bars-row z-index:3 → los badges 1-día quedan encima de barras multi-día:235
+- Events list view:237
+- Event form overlay (inside eventsOverlay):252
+- v598: en oscuro, el botón secundario sin variante no queda con el gris claro del navegador. Misma especificidad que .ev-btn: cualquier variante posterior manda.:276
+- Flechas de carrusel: mantener el padding, fuente y borde heredados de .ev-btn.:278
+- Crear alarma: mismo formato que Editar evento (relleno o suave según el estilo elegido), en el color de su ventana.:304
+- Event detail:310
+- El color del título depende de la familia; el símbolo conserva su identidad.:315
+- Fichas de consulta: jerarquía común, datos legibles y controles discretos.:319
+- Ficha de un evento (v600): la misma para puntuales y grandes.:329
+- Consulta compacta: fecha y estado comparten fila; el carrusel no cambia de alto.:370
+- Formulario de evento: marco fijo, texto a la izquierda y agenda a la derecha.:401
+- v599: un título largo se ve en dos líneas; más allá, «…».:405
+- Monitoring elige semana y días en su propio bloque: el texto ocupa todo el ancho.:437
+- Las etiquetas de las dos columnas miden lo mismo: Título y Notas comparten bordes con Hora y Día.:440
+- v599: Título en una caja que admite dos líneas (textarea sin saltos), centrado como Hora.:442
+- Solo el contenido de la ficha acompaña el dedo.:466
+- v610: 76 % (antes 64 %) para que la ficha de cualquier evento quepa sin scroll; sigue fija al deslizar.:467
+- Las etiquetas comparten la línea de Título/Notas; solo el dato ocupa la tarjeta.:476
+- Alarma evento: campanas dibujadas (bellIconHtml) en título, estado, hora y Crear alarma.:511
+- Estado: sin configurar, gris y tachada; configurada, rellena en amarillo con una transición suave.:514
 
 **Rangos por prefijo de clase:**
-.data-btn:2-2 · .ev-alarm:304-508 · .ev-ann:110-112 · .ev-annual:183-203 · .ev-badge:235-235 · .ev-badges:75-75 · .ev-bar:146-146 · .ev-bars:68-68 · .ev-bright:176-224 · .ev-btn:274-288 · .ev-car:90-484 · .ev-category:479-482 · .ev-cell:191-231 · .ev-char:263-263 · .ev-checkbox:268-268 · .ev-chip:127-127 · .ev-colors:264-264 · .ev-date:265-265 · .ev-day:78-137 · .ev-dcard:329-334 · .ev-delete:485-485 · .ev-detail:290-486 · .ev-dfich:343-344 · .ev-dgo:347-349 · .ev-drow:335-342 · .ev-edit:281-282 · .ev-event:402-413 · .ev-field:257-258 · .ev-fixed:424-430 · .ev-form:252-463 · .ev-hdr:3-5 · .ev-input:259-260 · .ev-io:307-308 · .ev-kind:483-483 · .ev-list:14-250 · .ev-main:6-6 · .ev-management:352-354 · .ev-month:22-175 · .ev-multi:72-177 · .ev-num:233-233 · .ev-otros:88-142 · .ev-pending:47-66 · .ev-puente:187-187 · .ev-quad:226-227 · .ev-repeat:269-269 · .ev-routine:487-487 · .ev-rut:133-489 · .ev-schedule:455-478 · .ev-stepped:178-212 · .ev-textarea:261-262 · .ev-title:150-445 · .ev-toggle:266-267 · .ev-trip:345-346 · .ev-types:17-19 · .ev-view:4-8 · .ev-wd:271-272 · .ev-week:37-185 · .ev-weekday:270-270 · .rut-marker:129-132 · .rut-week:494-496 · .rut-wpick:497-501 · .swipe-content:492-492 · .sy-body:25-491
+.data-btn:2-2 · .ev-alarm:305-509 · .ev-ann:111-113 · .ev-annual:184-204 · .ev-badge:236-236 · .ev-badges:76-76 · .ev-bar:147-147 · .ev-bars:69-69 · .ev-bright:177-225 · .ev-btn:275-289 · .ev-car:91-485 · .ev-category:480-483 · .ev-cell:192-232 · .ev-char:264-264 · .ev-checkbox:269-269 · .ev-chip:128-128 · .ev-colors:265-265 · .ev-date:266-266 · .ev-day:79-138 · .ev-dcard:330-335 · .ev-delete:486-486 · .ev-detail:291-487 · .ev-dfich:344-345 · .ev-dgo:348-350 · .ev-drow:336-343 · .ev-edit:282-283 · .ev-event:403-414 · .ev-field:258-259 · .ev-fixed:425-431 · .ev-form:253-464 · .ev-hdr:3-5 · .ev-input:260-261 · .ev-io:308-309 · .ev-kind:484-484 · .ev-list:14-251 · .ev-main:6-6 · .ev-management:353-355 · .ev-month:22-176 · .ev-multi:73-178 · .ev-num:234-234 · .ev-otros:89-143 · .ev-pending:47-67 · .ev-puente:188-188 · .ev-quad:227-228 · .ev-repeat:270-270 · .ev-routine:488-488 · .ev-rut:134-490 · .ev-schedule:456-479 · .ev-stepped:179-213 · .ev-textarea:262-263 · .ev-title:151-446 · .ev-toggle:267-268 · .ev-trip:346-347 · .ev-types:17-19 · .ev-view:4-8 · .ev-wd:272-273 · .ev-week:37-186 · .ev-weekday:271-271 · .rut-marker:130-133 · .rut-week:495-497 · .rut-wpick:498-502 · .swipe-content:493-493 · .sy-body:25-492
 
 ### css/source/dialogs-responsive.css  _(191 líneas)_
 

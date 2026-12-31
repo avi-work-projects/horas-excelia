@@ -269,6 +269,8 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   programación de esa semana en vez de la agenda. El aviso caduca en `dueAt`.
 - v686: todo giro de carga va en sentido horario (`homeSyncSpin`, sin `reverse`) y las puntas de las flechas
   del icono `sync` apuntan hacia ese lado; el dibujo está centrado en su caja para girar sin bailar.
+- v687: con hoy a mitad de la última semana del mes, `.ev-pending-tail` lleva el contorno por debajo de los días
+  ya pasados hasta el borde izquierdo y baja los puntos de los dos laterales al mismo nivel.
 - Formulario de eventos abierto desde la ventana de Calendario: siempre en su verde (`ev-form-cal`).
 - Estudio: el título es el conmutador Gas / Electricidad (llama roja anaranjada, rayo amarillo); Importar y
   el conmutador en el teal de Gastos del Hogar (`--hogar-accent`).

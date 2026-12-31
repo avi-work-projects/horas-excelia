@@ -409,13 +409,17 @@ function _evMonthRemainingOutline(week,today,last){
   var column=(today.getDay()+6)%7;
   var since=Math.round((week[0]-today)/86400000);
   var step=since>0&&since<7?column:0;
-  var turn=starts&&column>0&&!ends;
+  /* v687: si hoy cae a mitad de la última semana, el escalón y los puntos van en una pieza bajo ella:
+     la línea pasa por debajo de los días ya pasados hasta el borde, como en las demás semanas. */
+  var turn=starts&&column>0,tail=turn&&ends;
+  var fades='<span class="ev-pending-fade ev-fade-down ev-fade-l"></span><span class="ev-pending-fade ev-fade-down ev-fade-r"></span>',stepEdges='<span class="ev-pending-step-edge"></span><span class="ev-pending-step-turn"></span>';
   return '<div aria-hidden="true" class="ev-pending-outline'+(starts?' ev-pending-start':'')+(ends?' ev-pending-end':'')+(step?' ev-pending-step':'')+(turn?' ev-pending-turn':'')+'" style="--ev-pending-from:'+(starts?column:0)+';--ev-pending-step:'+step+'">'
     +'<span class="ev-pending-left"></span><span class="ev-pending-right"></span>'
-    +(starts?'<span class="ev-pending-top"></span>':'')+(ends?'<span class="ev-pending-fade ev-fade-down ev-fade-l"></span><span class="ev-pending-fade ev-fade-down ev-fade-r"></span>':'')
+    +(starts?'<span class="ev-pending-top"></span>':'')+(ends&&!tail?fades:'')
     /* v605: el giro hacia arriba va en la misma pieza que la línea horizontal de la semana
        siguiente; repartido entre dos semanas, cada una se ajustaba al píxel por su lado y no casaban. */
-    +(step?'<span class="ev-pending-step-edge"></span><span class="ev-pending-step-turn"></span>':'')+'</div>';
+    +(step?stepEdges:'')+'</div>'
+    +(tail?'<div aria-hidden="true" class="ev-pending-outline ev-pending-step ev-pending-tail" style="--ev-pending-from:0;--ev-pending-step:'+column+'"><span class="ev-pending-left"></span><span class="ev-pending-right"></span>'+fades+stepEdges+'</div>':'');
 }
 /* Meses siguientes: dos líneas por el borde externo de los días; en la primera
    y la última semana, puntos que se desvanecen para indicar que continúa. */

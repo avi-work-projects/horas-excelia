@@ -88,3 +88,18 @@ for(const width of [320,400,440])test('Mes siguiente continúa el contorno desde
   }
   await page.evaluate(()=>{EV_MONTH=11;refreshEvents(false);});await expect(page.locator('.ev-pending-start')).toHaveCount(0);await expect(page.locator('.ev-pending-rail .ev-fade-up')).toHaveCount(2);await expect(page.locator('.ev-pending-rail .ev-fade-down')).toHaveCount(2);await expect(page.locator('.ev-current-weekday')).toHaveCount(0);
 });
+
+for(const width of [320,393])for(const [date,year,month,first,last] of [['2026-12-31',2026,11,'2026-12-28','2027-01-03'],['2026-12-29',2026,11,'2026-12-28','2027-01-03'],['2027-01-31',2027,0,'2027-01-25','2027-01-31']])test('Hoy a mitad de la última semana: la línea pasa bajo los días pasados '+date+' '+width,async({page},info)=>{
+  await page.setViewportSize({width,height:880});await page.clock.setFixedTime(new Date(date+'T12:00:00+01:00'));
+  await page.evaluate(({year,month})=>{EV_YEAR=year;EV_MONTH=month;refreshEvents(false);},{year,month});
+  const box=s=>page.locator(s).boundingBox(),tail='.ev-pending-tail';
+  await expect(page.locator(tail)).toHaveCount(1);await expect(page.locator('.ev-pending-fade')).toHaveCount(2);await expect(page.locator(tail+' .ev-pending-fade')).toHaveCount(2);
+  const start=await box('.ev-pending-start'),t=await box(tail),a=await box('.ev-cell[data-ds="'+first+'"]'),z=await box('.ev-cell[data-ds="'+last+'"]'),today=await box('.ev-cell[data-ds="'+date+'"]');
+  const edge=await box(tail+' .ev-pending-step-edge'),turn=await box(tail+' .ev-pending-step-turn'),wall=await box('.ev-pending-start .ev-pending-left'),l=await box(tail+' .ev-fade-l'),r=await box(tail+' .ev-fade-r');
+  expect(Math.abs(start.y+start.height-t.y)).toBeLessThan(.6);
+  expect(Math.abs(t.x-a.x+3)).toBeLessThan(1);expect(Math.abs(t.x+t.width-z.x-z.width-3)).toBeLessThan(1);
+  expect(edge.y).toBeGreaterThan(a.y+a.height);expect(Math.abs(edge.x+edge.width-turn.x-2)).toBeLessThan(1);
+  expect(Math.abs(wall.x+wall.width-turn.x-turn.width)).toBeLessThan(.6);expect(Math.abs(wall.y+wall.height-turn.y)).toBeLessThan(.6);expect(Math.abs(wall.x-today.x+3)).toBeLessThan(1);
+  expect(Math.abs(l.y-r.y)).toBeLessThan(.1);expect(l.y).toBeGreaterThan(edge.y);
+  await page.screenshot({path:info.outputPath('ultima-semana.png'),animations:'disabled'});
+});
