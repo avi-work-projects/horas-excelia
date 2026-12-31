@@ -21,6 +21,7 @@
 .week-info .week-badge-sent{color:var(--sent-text)}
 .week-info .week-badge-scheduled{color:var(--upcoming-text)}
 .week-info .week-badge-pending{color:var(--c-orange)}
+.week-info .week-badge-early{color:var(--c-yellow)}
 .week-info .week-badge-changed{color:var(--c-red)}
 .week-info .week-badge-unknown{color:var(--text-muted)}
 .week-info .hours-week-readonly{font-size:.65rem;color:var(--text-muted);margin-top:3px}

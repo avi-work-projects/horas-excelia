@@ -34,6 +34,8 @@ function hoursCacheRow(row,checkedAt){
   if(row.days)clean.days=row.days.map(function(d){return {date:d.date,type:d.type,hours:d.hours};});
   if(row.schedule)clean.schedule=row.schedule;
   if(typeof row.settings==='string'&&row.settings.length<100)clean.settings=row.settings;
+  /* v685: enviada antes del día previsto; Kairo deja de mandarlo cuando llega ese día. */
+  if(row.state==='sent'&&row.early===true){clean.early=true;['sentAt','dueAt'].forEach(function(k){if(hoursCivilTime(row[k]))clean[k]=row[k];});}
   return clean;
 }
 var HOURS_CACHE=hoursCacheRead();

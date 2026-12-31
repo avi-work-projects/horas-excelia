@@ -8,7 +8,7 @@ var HOURS_JOBS=hoursJobsRead();
 function hoursJobsSave(){try{localStorage.setItem(HOURS_JOBS_KEY,JSON.stringify(HOURS_JOBS));}catch(e){}}
 function hoursAcceptSnapshot(result,url,settings){
   if(!result||!Array.isArray(result.rows))throw new Error('Resultado de Kairo incompleto');
-  var rows=result.rows.map(function(r){var row={key:r.key,state:r.state};if(r.days||r.existingDays)row.days=r.existingDays||r.days;if(r.previousSchedule||r.schedule&&['scheduled','changed'].includes(r.state))row.schedule=r.previousSchedule||r.schedule;return row;});
+  var rows=result.rows.map(function(r){var row={key:r.key,state:r.state};if(r.days||r.existingDays)row.days=r.existingDays||r.days;if(r.previousSchedule||r.schedule&&['scheduled','changed'].includes(r.state))row.schedule=r.previousSchedule||r.schedule;if(r.early===true){row.early=true;row.sentAt=r.sentAt;row.dueAt=r.dueAt;}return row;});
   var snapshot={period:result.period,checkedAt:result.checkedAt,rows:rows,verified:result.verified};
   var keys=hoursScopeKeys(snapshot.period);validateHoursResult(snapshot,snapshot.period,keys);
   if(snapshot.verified!==true)throw new Error('Lectura de Outlook sin confirmar');

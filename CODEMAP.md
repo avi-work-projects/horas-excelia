@@ -361,20 +361,20 @@
 
 **Funciones:** hoursAuthApprovalText:4
 
-### js/hours-cache.js  _(88 líneas)_
-**Estado global:** HOURS_CACHE_KEY:3 · HOURS_ATTEMPTS:4 · HOURS_CACHE:39
+### js/hours-cache.js  _(90 líneas)_
+**Estado global:** HOURS_CACHE_KEY:3 · HOURS_ATTEMPTS:4 · HOURS_CACHE:41
 
-**Funciones:** hoursScopeKeys:5 · hoursCacheRead:9 · hoursCacheRow:32 · hoursCacheSave:40 · hoursCachedWeek:55 · hoursSourceSignature:58 · hoursSettingsSignature:61 · hoursCacheRemember:66 · hoursAccessIssue:74 · hoursCheckMessage:75 · hoursRecordCheck:78 · hoursCacheInvalidate:82
+**Funciones:** hoursScopeKeys:5 · hoursCacheRead:9 · hoursCacheRow:32 · hoursCacheSave:42 · hoursCachedWeek:57 · hoursSourceSignature:60 · hoursSettingsSignature:63 · hoursCacheRemember:68 · hoursAccessIssue:76 · hoursCheckMessage:77 · hoursRecordCheck:80 · hoursCacheInvalidate:84
 
 ### js/hours-jobs.js  _(68 líneas)_
 **Estado global:** HOURS_JOBS_KEY:3 · HOURS_JOBS:7
 
 **Funciones:** hoursJobsRead:4 · hoursJobsSave:8 · hoursAcceptSnapshot:9 · hoursAcceptJobResult:17 · hoursTrackJob:24
 
-### js/hours-kairo.js  _(377 líneas)_
-**Estado global:** HOURS_STATUS:3 · HOURS_REQUEST:4 · HOURS_HISTORY_BEFORE:6 · HOURS_BADGE_ICONS:40 · HOME_SYNC_BUSY:214 · HOME_SYNC_OK:293
+### js/hours-kairo.js  _(394 líneas)_
+**Estado global:** HOURS_STATUS:3 · HOURS_REQUEST:4 · HOURS_HISTORY_BEFORE:6 · HOURS_BADGE_ICONS:56 · HOME_SYNC_BUSY:231 · HOME_SYNC_OK:310
 
-**Funciones:** hoursHistorySent:7 · hoursKairoUrl:8 · hoursWeekDays:12 · hoursCivilTime:16 · hoursWeekState:21 · hoursRemoteConfigured:32 · hoursCovered:33 · hoursHasConfirmedMail:34 · hoursWeekBadge:35 · hoursBadgeKind:47 · hoursBadgeHtml:48 · hoursWeekDate:52 · hoursJobRunning:57 · renderHoursAccess:60 · hoursMailSubject:64 · hoursCalendarDays:65 · hoursMailRequest:71 · validateHoursResult:81 · rememberHoursReview:94 · hoursKairoExchange:105 · leave:109 · closed:110 · verifySource:111 · stopWatch:127 · finish:129 · receive:130 · hoursReviewSurface:145 · close:157 · invalidateHoursReview:162 · hoursOutlookReadAt:206 · homeSyncReading:215 · paintHomeSyncDate:219 · paintHoursStatus:239 · initHoursKairo:318 · closeSync:322 · syncLine:327 · syncApproval:333 · syncReset:338 · resume:372
+**Funciones:** hoursHistorySent:7 · hoursKairoUrl:8 · hoursWeekDays:12 · hoursCivilTime:16 · hoursWeekState:21 · hoursRemoteConfigured:32 · hoursCovered:33 · hoursHasConfirmedMail:34 · hoursWeekEarly:37 · hoursWeekView:42 · hoursReviewLabel:43 · hoursWeekNote:44 · hoursWeekBadge:51 · hoursBadgeKind:64 · hoursBadgeHtml:65 · hoursWeekDate:69 · hoursJobRunning:74 · renderHoursAccess:77 · hoursMailSubject:81 · hoursCalendarDays:82 · hoursMailRequest:88 · validateHoursResult:98 · rememberHoursReview:111 · hoursKairoExchange:122 · leave:126 · closed:127 · verifySource:128 · stopWatch:144 · finish:146 · receive:147 · hoursReviewSurface:162 · close:174 · invalidateHoursReview:179 · hoursOutlookReadAt:223 · homeSyncReading:232 · paintHomeSyncDate:236 · paintHoursStatus:256 · initHoursKairo:335 · closeSync:339 · syncLine:344 · syncApproval:350 · syncReset:355 · resume:389
 
 ### js/household-summary.js  _(111 líneas)_
 **Funciones:** householdMortgagePayment:2 · householdMortgagePeriod:5 · householdValue:18 · householdLoanPayments:19 · renderLoanPayments:29 · householdMortgageCard:38 · date:39 · householdUtilityPrices:54 · householdUtilityCard:86 · householdMortgageAnalysisButton:98 · renderHouseholdSummary:99
@@ -1055,16 +1055,16 @@
 **Rangos por prefijo de clase:**
 .contact-address:134-146 · .contact-entry:133-133 · .contact-primary:144-150 · .contact-shortcuts:139-162 · .energy-contract:115-116 · .energy-field:118-119 · .energy-history:113-114 · .energy-price:117-122 · .energy-sheet:112-112 · .energy-tax:120-120 · .ev-cal:44-111 · .ev-list:128-157 · .ev-period:171-174 · .ev-share:42-43 · .ev-stat:126-127 · .ev-stats:158-163 · .ev-up:154-178 · .ev-week:76-89 · .ev-wk:3-3 · .header:2-2 · .home-equation:30-30 · .home-formula:25-25 · .home-hours:29-36 · .home-line:33-33 · .home-summary:9-26 · .home-total:27-27 · .home-worked:17-35 · .month-summary:10-34 · .ms-caption:24-24
 
-### css/source/hours-kairo.css  _(84 líneas)_
+### css/source/hours-kairo.css  _(85 líneas)_
 
 **Secciones:**
 
 - The warning owns the batch entry; individual week actions stay in place.:1
 - Rótulo de estado de semana (v596): símbolo dibujado + palabra, sin pastilla ni subrayado.:8
-- v680: la revisión es Kairo (su verde en claro), no una ventana de Gestify; la cabecera lo acompaña.:34
+- v680: la revisión es Kairo (su verde en claro), no una ventana de Gestify; la cabecera lo acompaña.:35
 
 **Rangos por prefijo de clase:**
-.hours-calendar:44-48 · .hours-check:4-5 · .hours-home:2-66 · .hours-job:7-7 · .hours-pending:13-14 · .hours-review:27-43 · .hours-verified:15-15 · .hours-week:19-20 · .kairo-vpn:80-83 · .mobile-connection:52-65 · .mobile-kairo:60-60 · .mobile-modes:57-64 · .settings-connection:67-76 · .week-actions:16-18 · .week-badge:11-11 · .week-card:78-79 · .week-info:9-26
+.hours-calendar:45-49 · .hours-check:4-5 · .hours-home:2-67 · .hours-job:7-7 · .hours-pending:13-14 · .hours-review:28-44 · .hours-verified:15-15 · .hours-week:19-20 · .kairo-vpn:81-84 · .mobile-connection:53-66 · .mobile-kairo:61-61 · .mobile-modes:58-65 · .settings-connection:68-77 · .week-actions:16-18 · .week-badge:11-11 · .week-card:79-80 · .week-info:9-27
 
 ### css/source/energy-refinements.css  _(310 líneas)_
 

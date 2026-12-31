@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v684 — Sync Kairo inmediato, trayectos alineados y cuenta en línea';
+var APP_VERSION = 'v685 — Correo enviado antes de tiempo: aviso y nueva programación';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){
@@ -623,12 +623,12 @@ function buildHomeCalendar(c){
     card.dataset.week=wkey;card.dataset.mailState=mailState;
     var doubt=typeof weekDoubt==='function'?weekDoubt(wkey):null;
     card.className='week-card'+(sent?' sent':'')+(doubt?' doubt':'');
-    var reviewLabel=mailState==='sent'?'Ver estado':mailState==='scheduled'?'Ver programación':mailState==='changed'?'Revisar cambios':'Programar semana';
-    var badgeText=mailState==='missing'||mailState==='ready'?reviewLabel:hoursWeekBadge(mailState);
-    var badge=hoursHistorySent(wkey)?'<span class="sent-badge week-badge-sent">'+hoursBadgeHtml('sent')+'</span>':mailState==='unrecorded'?'<span class="sent-badge hours-unrecorded week-badge-unknown">'+hoursBadgeHtml('unrecorded')+'</span>':remote?'<button type="button" class="sent-badge hours-week-badge '+(covered?'covered':mailState?'attention':'unknown')+' week-badge-'+hoursBadgeKind(mailState)+'" data-hours-week="'+wkey+'" data-sig="'+escHtml(mailState+'|'+badgeText)+'" aria-label="'+reviewLabel+'">'+hoursBadgeHtml(mailState,badgeText)+'</button>':sent?'<span class="sent-badge week-badge-sent">'+hoursBadgeHtml('sent')+'</span>':'';
+    var mailView=hoursWeekView(wkey,mailState),reviewLabel=hoursReviewLabel(mailView);
+    var badgeText=mailState==='missing'||mailState==='ready'?reviewLabel:hoursWeekBadge(mailView);
+    var badge=hoursHistorySent(wkey)?'<span class="sent-badge week-badge-sent">'+hoursBadgeHtml('sent')+'</span>':mailState==='unrecorded'?'<span class="sent-badge hours-unrecorded week-badge-unknown">'+hoursBadgeHtml('unrecorded')+'</span>':remote?'<button type="button" class="sent-badge hours-week-badge '+(covered?'covered':mailState?'attention':'unknown')+' week-badge-'+hoursBadgeKind(mailView)+'" data-hours-week="'+wkey+'" data-sig="'+escHtml(mailView+'|'+badgeText)+'" aria-label="'+reviewLabel+'">'+hoursBadgeHtml(mailView,badgeText)+'</button>':sent?'<span class="sent-badge week-badge-sent">'+hoursBadgeHtml('sent')+'</span>':'';
     card.innerHTML='<div class="week-header"><div class="week-info"><h3>Semana '+wn(mon)+badge+'</h3><div class="week-range">'+fd(mon)+' \u2014 '+fd(sun)+'</div></div><div class="week-header-side">'+(typeof weekDoubtBadgeHtml==='function'&&weekDoubtAllowed(wkey)?weekDoubtBadgeHtml(wkey):'')+'<div class="week-total">'+dStr+'</div></div></div>';
     if(doubt){var doubtNote=document.createElement('div');doubtNote.className='week-doubt-note';doubtNote.textContent='En duda'+(weekDoubtSummary(doubt)?' · '+weekDoubtSummary(doubt):'');card.querySelector('.week-info').appendChild(doubtNote);}
-    if(remote&&hoursWeekDate(wkey,mailState)){var scheduleNote=document.createElement('div');scheduleNote.className='hours-week-readonly';scheduleNote.textContent='Envío '+hoursWeekDate(wkey,mailState);card.querySelector('.week-info').appendChild(scheduleNote);}
+    if(remote&&hoursWeekNote(wkey,mailView)){var scheduleNote=document.createElement('div');scheduleNote.className='hours-week-readonly';scheduleNote.textContent=hoursWeekNote(wkey,mailView);card.querySelector('.week-info').appendChild(scheduleNote);}
 
     var grid=document.createElement('div'); grid.className='days-grid';
     for(var i=0;i<5;i++){

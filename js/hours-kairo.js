@@ -32,8 +32,24 @@ function hoursWeekState(key){
 function hoursRemoteConfigured(){try{return !!hoursKairoUrl();}catch(e){return false;}}
 function hoursCovered(key){var state=hoursWeekState(key);return state==='sent'||state==='scheduled';}
 function hoursHasConfirmedMail(key){var row=hoursCachedWeek(key);return hoursHistorySent(key)||!!row&&['sent','scheduled','changed'].includes(row.state);}
+/* v685: un correo enviado antes de tiempo sigue siendo «enviado» (no cuenta como pendiente ni error);
+   solo cambia su rótulo, en ámbar, y permite programar otro para el día que toca. */
+function hoursWeekEarly(key){
+  if(hoursHistorySent(key))return null;
+  var row=hoursCachedWeek(key);
+  return row&&row.state==='sent'&&row.early&&!(row.dueAt&&Date.parse(row.dueAt)<=Date.now())?row:null;
+}
+function hoursWeekView(key,state){return state==='sent'&&hoursRemoteConfigured()&&hoursWeekEarly(key)?'early':state;}
+function hoursReviewLabel(state){return state==='early'?'Enviada antes de tiempo. Programar de nuevo':state==='sent'?'Ver estado':state==='scheduled'?'Ver programación':state==='changed'?'Revisar cambios':'Programar semana';}
+function hoursWeekNote(key,state){
+  if(state==='early'){
+    var row=hoursWeekEarly(key),day=function(v){var d=hoursCivilTime(v);return d.slice(8,10)+'/'+d.slice(5,7);};
+    return [row.sentAt?'Enviada '+day(row.sentAt):'',row.dueAt?'Toca '+day(row.dueAt):''].filter(Boolean).join(' · ');
+  }
+  var date=hoursWeekDate(key,state);return date?'Envío '+date:'';
+}
 function hoursWeekBadge(state){
-  var labels={sent:'Enviada',scheduled:'Programada',unrecorded:'Sin registro',changed:'Revisar cambios',missing:'Pendiente',ready:'Pendiente',unverified:'Pendiente',draft:'Pendiente','blocked-previous':'Pendiente','past-due':'Pendiente','no-workdays':'Pendiente'};
+  var labels={early:'Enviada antes',sent:'Enviada',scheduled:'Programada',unrecorded:'Sin registro',changed:'Revisar cambios',missing:'Pendiente',ready:'Pendiente',unverified:'Pendiente',draft:'Pendiente','blocked-previous':'Pendiente','past-due':'Pendiente','no-workdays':'Pendiente'};
   return labels[state]||(state?'Revisar':'Sin programar');
 }
 /* Rótulo de estado de semana (v596): símbolo dibujado + palabra, un color por estado. */
@@ -41,10 +57,11 @@ var HOURS_BADGE_ICONS={
   sent:'<circle cx="12" cy="12" r="9"/><path d="m7.5 12.3 3 3 6-6.3"/>',
   scheduled:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
   pending:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6 M12 16.4v.1"/>',
+  early:'<path d="M12 3 2 21h20Z M12 9.5v5 M12 17.6v.1"/>',
   changed:'<path d="M12 3 2 21h20Z M12 9.5v5 M12 17.6v.1"/>',
   unknown:'<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>'
 };
-function hoursBadgeKind(state){return state==='sent'||state==='scheduled'||state==='changed'?state:state==='unrecorded'||!state?'unknown':'pending';}
+function hoursBadgeKind(state){return state==='early'||state==='sent'||state==='scheduled'||state==='changed'?state:state==='unrecorded'||!state?'unknown':'pending';}
 function hoursBadgeHtml(state,text){
   var kind=hoursBadgeKind(state);
   return '<svg class="week-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+HOURS_BADGE_ICONS[kind]+'</svg><span>'+escHtml(text||hoursWeekBadge(state))+'</span>';
@@ -242,14 +259,14 @@ function paintHoursStatus(){
   if(typeof paintHomeInvoiceStatus==='function')paintHomeInvoiceStatus();
   var summary=container.querySelector('.home-submission'),state=homeSubmissionStatus(CY,CM);if(summary){replaceIfChanged(summary,renderHomeSubmissionStatus(CY,CM,state));paintHomeMonthFoot(container,state);}
   container.querySelectorAll('.week-card[data-week]').forEach(function(card){
-    var key=card.dataset.week,state=homeMailState(key,CY,CM),covered=homeWeekCovered(key),open=homeWeekUnlocked(key),badge=card.querySelector('.hours-week-badge,.hours-unrecorded');
+    var key=card.dataset.week,state=homeMailState(key,CY,CM),view=hoursWeekView(key,state),covered=homeWeekCovered(key),open=homeWeekUnlocked(key),badge=card.querySelector('.hours-week-badge,.hours-unrecorded');
     card.dataset.mailState=state;card.classList.toggle('sent',covered&&!open);
     if(badge&&state==='unrecorded'){var label=document.createElement('span');label.className='sent-badge hours-unrecorded week-badge-unknown';label.innerHTML=hoursBadgeHtml('unrecorded');badge.replaceWith(label);badge=null;}
     else if(badge&&badge.classList.contains('hours-unrecorded')){var button=document.createElement('button');button.type='button';button.dataset.hoursWeek=key;badge.replaceWith(button);badge=button;}
-    if(badge){var badgeText=state==='missing'||state==='ready'?'Programar semana':hoursWeekBadge(state),badgeClass='sent-badge hours-week-badge '+(covered?'covered':state?'attention':'unknown')+' week-badge-'+hoursBadgeKind(state),badgeSig=state+'|'+badgeText;if(badge.dataset.sig!==badgeSig){badge.innerHTML=hoursBadgeHtml(state,badgeText);badge.dataset.sig=badgeSig;}if(badge.className!==badgeClass)badge.className=badgeClass;badge.setAttribute('aria-label',state==='sent'?'Ver estado':state==='scheduled'?'Ver programación':state==='changed'?'Revisar cambios':'Programar semana');}
-    var note=card.querySelector('.hours-week-readonly'),date=hoursWeekDate(key,state);
-    if(date&&!note){note=document.createElement('div');note.className='hours-week-readonly';card.querySelector('.week-info').appendChild(note);}
-    if(note){var noteText=date?'Envío '+date:'';if(note.textContent!==noteText)note.textContent=noteText;if(note.hidden!==!date)note.hidden=!date;}
+    if(badge){var badgeText=state==='missing'||state==='ready'?'Programar semana':hoursWeekBadge(view),badgeClass='sent-badge hours-week-badge '+(covered?'covered':state?'attention':'unknown')+' week-badge-'+hoursBadgeKind(view),badgeSig=view+'|'+badgeText;if(badge.dataset.sig!==badgeSig){badge.innerHTML=hoursBadgeHtml(view,badgeText);badge.dataset.sig=badgeSig;}if(badge.className!==badgeClass)badge.className=badgeClass;badge.setAttribute('aria-label',hoursReviewLabel(view));}
+    var note=card.querySelector('.hours-week-readonly'),noteText=hoursWeekNote(key,view);
+    if(noteText&&!note){note=document.createElement('div');note.className='hours-week-readonly';card.querySelector('.week-info').appendChild(note);}
+    if(note){if(note.textContent!==noteText)note.textContent=noteText;if(note.hidden!==!noteText)note.hidden=!noteText;}
     renderHomeWeekActions(card,key);
   });
 }
@@ -368,7 +385,7 @@ function initHoursKairo(){
       if(!dialog.open&&message)showToast(message);
     }
   });
-  container.addEventListener('click',function(event){var week=event.target.closest('[data-hours-week]');if(event.target.closest('[data-mobile-connection]'))openMobileConnection(null,'vpn');else if(week&&hoursCovered(week.dataset.hoursWeek))openMailCalendar();else if(week)openHoursReview(week.dataset.hoursWeek);else if(event.target.closest('[data-hours-review]'))openHoursReview();else if(event.target.closest('[data-home-formula]')){HOME_FORMULA_OPEN=!HOME_FORMULA_OPEN;paintHoursStatus();}});
+  container.addEventListener('click',function(event){var week=event.target.closest('[data-hours-week]');if(event.target.closest('[data-mobile-connection]'))openMobileConnection(null,'vpn');else if(week&&hoursCovered(week.dataset.hoursWeek)&&!hoursWeekEarly(week.dataset.hoursWeek))openMailCalendar();else if(week)openHoursReview(week.dataset.hoursWeek);else if(event.target.closest('[data-hours-review]'))openHoursReview();else if(event.target.closest('[data-home-formula]')){HOME_FORMULA_OPEN=!HOME_FORMULA_OPEN;paintHoursStatus();}});
   function resume(){if(!document.hidden)hoursResumeJobs();}
   window.addEventListener('focus',resume);window.addEventListener('online',resume);document.addEventListener('visibilitychange',resume);
   window.addEventListener('storage',function(event){if(event.key===HOURS_CACHE_KEY){HOURS_CACHE=hoursCacheRead();paintHoursStatus();}});hoursResumeJobs();syncHoursStatus(false);
