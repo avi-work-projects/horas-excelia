@@ -267,6 +267,8 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
 - v685: una fila de Kairo `sent` con `early:true` (`sentAt`, `dueAt`) es un correo enviado antes de su día. Sigue
   contando como enviada; `hoursWeekView` solo cambia el rótulo a «Enviada antes», en ámbar, y al tocarlo abre la
   programación de esa semana en vez de la agenda. El aviso caduca en `dueAt`.
+- v686: todo giro de carga va en sentido horario (`homeSyncSpin`, sin `reverse`) y las puntas de las flechas
+  del icono `sync` apuntan hacia ese lado; el dibujo está centrado en su caja para girar sin bailar.
 - Formulario de eventos abierto desde la ventana de Calendario: siempre en su verde (`ev-form-cal`).
 - Estudio: el título es el conmutador Gas / Electricidad (llama roja anaranjada, rayo amarillo); Importar y
   el conmutador en el teal de Gastos del Hogar (`--hogar-accent`).

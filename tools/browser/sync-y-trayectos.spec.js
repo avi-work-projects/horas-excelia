@@ -29,6 +29,10 @@ for(const final of ['done','error'])test('Sync Kairo gira hasta que la lectura t
   await expect(date).toHaveText('Leyendo…');await expect(button).toHaveAttribute('aria-busy','true');
   await expect.poll(()=>page.evaluate(()=>HOME_SYNC_WAIT)).toBe(true);
   await expect(check).toBeDisabled();await expect(check).toHaveAttribute('aria-busy','true');await expect(check).not.toHaveAttribute('data-state');
+  /* Las flechas y el círculo giran en el mismo sentido. */
+  const giros=await page.evaluate(()=>[getComputedStyle(document.querySelector('#homeSyncBtn .home-sync-label svg')),getComputedStyle(document.querySelector('[data-hours-check]'),'::after')].map(s=>[s.animationName,s.animationDirection]));
+  expect(giros).toEqual([['homeSyncSpin','normal'],['homeSyncSpin','normal']]);
+  await page.screenshot({path:info.outputPath('sync-giro.png')});
   await page.locator('[data-close-sync]').click();
   await page.screenshot({path:info.outputPath('sync-leyendo.png')});
   await expect(date).toHaveText('Leyendo…');
