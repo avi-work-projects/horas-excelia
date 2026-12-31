@@ -78,13 +78,12 @@ function renderEvUpcoming(){
         +_dsN.slice(8)+'/'+_dsN.slice(5,7)+'</span> '+escHtml(ev.dayNotes[_dsN].trim())+'</div>';
     }
     /* Hora del evento y, en los grandes, los trayectos de ida y vuelta */
-    var _evT=evTimeLabel(ev);
+    var _trs=evTramos(ev),_evT=evHorarioSinTramos(ev,_trs);
     if(_evT&&!ev._rut&&getEvType(ev)!=='Ensayos boda')
       s+='<div class="ev-upcoming-boda">\ud83d\udd52 '+_evT+'</div>';
-    var _trs=evTramos(ev);
     if(_trs.length){
       s+='<div class="ev-upcoming-boda ev-upcoming-trips">'
-        +_trs.map(function(tr){return '<span>'+evTramoTexto(tr,true)+'</span>';}).join('')+'</div>';
+        +evTramosFilasHtml(ev,_trs)+'</div>';
     }
     /* Ensayos de boda: hora y sala al pie de la tarjeta */
     if(getEvType(ev)==='Ensayos boda'&&typeof bodaPlaceOf==='function'){

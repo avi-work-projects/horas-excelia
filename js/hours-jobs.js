@@ -39,7 +39,7 @@ async function hoursResumeJobs(){
         if(response.status===404){
           if(job.submittedAt&&Date.now()-job.submittedAt<15000)continue;
           HOURS_JOBS=HOURS_JOBS.filter(function(j){return j.id!==job.id;});
-          HOURS_JOB_ERROR='Kairo no ha registrado este trabajo. Vuelve a abrir la revisión.';continue;
+          HOURS_JOB_ERROR='Kairo no ha registrado este trabajo. Vuelve a abrir la revisión.';if(job.manual&&job.kind==='status')HOME_SYNC_ERROR=true;continue;
         }
         if(!response.ok)throw new Error('Kairo no está disponible');
         var data=await response.json();if(data.jobId!==job.id||!['queued','running','done','error'].includes(data.phase))throw new Error('Trabajo no válido');
@@ -51,7 +51,7 @@ async function hoursResumeJobs(){
           if(job.manual&&typeof HOME_SYNC_ERROR!=='undefined')HOME_SYNC_ERROR=true;
           if(job.kind==='status')hoursRecordCheck(job.period,'error',data.errorCode,Date.parse(data.updatedAt)||Date.now());
           var sync=document.getElementById('homeSyncDialog');
-          if(accessIssue&&sync&&sync.open)document.getElementById('homeSyncResult').textContent=message;
+          if(accessIssue&&sync&&sync.open){var syncResult=document.getElementById('homeSyncResult');syncResult.className='is-error';syncResult.textContent=message;}
           else if(job.manual||accessIssue)showToast(message);
           if(accessIssue&&typeof checkHoursAuth==='function')checkHoursAuth();
         }
@@ -62,6 +62,6 @@ async function hoursResumeJobs(){
     hoursJobsSave();paintHoursStatus();
   }finally{
     HOURS_JOB_POLL=null;
-    if(!document.hidden&&HOURS_JOBS.some(function(j){try{return j.url===hoursKairoUrl();}catch(e){return false;}}))HOURS_JOB_POLL=setTimeout(function(){HOURS_JOB_POLL=null;hoursResumeJobs();},HOURS_JOB_ERROR?30000:2000);
+    if(!document.hidden&&HOURS_JOBS.some(function(j){try{return j.url===hoursKairoUrl();}catch(e){return false;}}))HOURS_JOB_POLL=setTimeout(function(){HOURS_JOB_POLL=null;hoursResumeJobs();},HOURS_JOB_NETWORK_ERROR&&HOURS_JOBS.some(function(j){return Date.now()-j.submittedAt<300000;})?5000:HOURS_JOB_ERROR?30000:2000);
   }
 }

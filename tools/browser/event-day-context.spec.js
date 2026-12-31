@@ -74,7 +74,9 @@ test('Próximos muestra los SVG de los cuatro transportes y admite trayectos sin
   }
   await expect(trips.filter({hasText:'Conductor de prueba'})).toContainText('20:45');
   const withoutMode=trips.filter({hasText:'sin hora'});
-  await expect(withoutMode.getByRole('img')).toHaveCount(0);
+  await expect(withoutMode.locator('.ev-up-trip-mode').first()).toBeEmpty();
+  await expect(withoutMode.getByRole('img')).toHaveCount(1);
+  await expect(withoutMode.locator('.ev-up-trip-mode').last().getByRole('img',{name:'Transporte sin definir'})).toBeVisible();
   for(const width of [320,400,1280]){
     await page.setViewportSize({width,height:880});
     expect(await trips.evaluateAll(rows=>rows.every(row=>row.scrollWidth<=row.clientWidth+1))).toBe(true);

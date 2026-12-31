@@ -968,6 +968,29 @@ function evTramoTexto(tr,conIconoSvg){
   if(tr.t.modo==='coche'&&tr.t.conductor)s+=' ('+escHtml(tr.t.conductor)+')';
   return s;
 }
+/* Trayecto sin rellenar: círculo discontinuo con interrogación, en el color del texto. */
+function evTramoPendienteIconHtml(){
+  return '<svg class="ev-transport-svg ev-transport-pending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Transporte sin definir">'
+    +'<circle cx="12" cy="12" r="10" stroke-width="1.6" stroke-dasharray="3.6 2.68"/><path d="M9.2 9.4a2.9 2.9 0 1 1 4.5 2.5c-1 .7-1.7 1.1-1.7 2.2"/><path d="M12 17.2v.01" stroke-width="2.6"/></svg>';
+}
+/* Tarjeta de Próximos: con algún tramo fijado salen siempre Ida y Vuelta, en columnas (rótulo, transporte, hora). */
+function evTramosFilasHtml(ev,tramos){
+  if(!tramos.length)return '';
+  return [['ida','Ida',evStartTime(ev)],['vuelta','Vuelta',evEndTime(ev)]].map(function(f){
+    var tr=tramos.find(function(t){return t.k===f[0];}),medio=tr&&EV_TRANSPORTES.find(function(t){return t.k===tr.t.modo;});
+    return '<span class="ev-up-trip-lbl">'+f[1]+'</span><span class="ev-up-trip-mode">'+(tr?evTransportIconHtml(medio,medio&&medio.l):evTramoPendienteIconHtml())+'</span><span class="ev-up-trip-time">'
+      +escHtml(tr?tr.t.time||'sin hora':f[2]||'sin definir')+(tr&&tr.t.modo==='coche'&&tr.t.conductor?' ('+escHtml(tr.t.conductor)+')':'')+'</span>';
+  }).join('');
+}
+/* Horario del evento que esas filas no cuentan ya: sin tramos, completo; con ellos, solo la hora que difiera. */
+function evHorarioSinTramos(ev,tramos){
+  var ini=evStartTime(ev),fin=evEndTime(ev);
+  if(!tramos.length)return ini?evTimeLabel(ev):'';
+  function dicha(k,hora){var tr=tramos.find(function(t){return t.k===k;});return !tr||tr.t.time===hora;}
+  var verIni=ini&&!dicha('ida',ini),verFin=ini&&fin&&!dicha('vuelta',fin);
+  if(verIni&&verFin)return evTimeLabel(ev);
+  return verIni?'Inicio '+ini:verFin?'Fin '+fin:'';
+}
 /* Minutos desde medianoche de una hora HH:MM */
 function evMinutosDe(hhmm){
   if(!hhmm)return null;

@@ -22,6 +22,7 @@ Una tarea exclusivamente documental conserva las versiones y los archivos de la 
 - PWA estática sin backend. Mantener la arquitectura actual y la compatibilidad de backups JSON.
 - css/styles.css es generado. Editar css/source/; las otras hojas CSS siguen siendo editables. No alterar el orden de cascada del catálogo por comodidad.
 - Atrás, flechas y Hoy: base y variantes en css/source/navigation-controls.css; disposición de cabeceras en su módulo. El carrusel conserva su combinación con .ev-btn en event-panels.css. No añadir parches de estos controles a shared-refinements.css.
+- Próximos (v684): con algún trayecto fijado se pintan siempre Ida y Vuelta en columnas; el que falta lleva el símbolo de interrogación. No repetir encima las horas que ya dicen esas filas.
 - El orden de swipe de Próximos, Wedding Moves y Rutinas vive solo en EV_SWIPE_ORDER (swipe-render.js); controladores y previsualización comparten esas listas y conservan sus efectos separados.
 - Renders sin escrituras. Estado de pantalla explícito y listeners separados; consultas del formulario acotadas a su hoja.
 - appStorage para persistencia, validación previa e importaciones atómicas con restauración. Toda clave nueva se declara en el censo de backup.

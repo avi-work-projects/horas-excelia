@@ -3,7 +3,7 @@
    ============================================================ */
 
 // ── Versión de la app (actualizar en cada push significativo) ─
-var APP_VERSION = 'v683 — Home: correos y factura parpadean a la vez';
+var APP_VERSION = 'v684 — Sync Kairo inmediato, trayectos alineados y cuenta en línea';
 
 // ── MacroDroid: normalizar URL base (quita trailing slash y nombre de macro) ─
 function normalizeMacroBase(url){

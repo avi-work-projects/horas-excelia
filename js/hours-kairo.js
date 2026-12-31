@@ -210,8 +210,27 @@ function hoursOutlookReadAt(){
   Object.keys(periods).forEach(function(k){var t=periods[k]&&periods[k].checkedAt;if(t>latest)latest=t;});
   return latest||HOURS_CACHE.lastMailSync||0;
 }
+/* Lectura de Outlook en marcha: desde el toque hasta que Kairo entrega el resultado, también tras recargar. */
+var HOME_SYNC_BUSY=false,HOME_SYNC_WAIT=false;
+function homeSyncReading(){
+  var url='';try{url=hoursKairoUrl();}catch(e){}
+  return HOME_SYNC_BUSY||HOURS_JOBS.some(function(job){return job.kind==='status'&&job.url===url;});
+}
 function paintHomeSyncDate(){
   var label=document.getElementById('homeSyncDate');if(!label)return;
+  var button=document.getElementById('homeSyncBtn'),check=document.querySelector('#homeSyncDialog [data-hours-check]'),reading=homeSyncReading();
+  button.setAttribute('aria-busy',String(reading));
+  /* El menú ya respondió pero Kairo sigue leyendo: su opción gira hasta el resultado real. */
+  if(check&&HOME_SYNC_WAIT){
+    check.disabled=reading;
+    if(reading){check.setAttribute('aria-busy','true');check.removeAttribute('data-state');}
+    else{HOME_SYNC_WAIT=false;check.removeAttribute('aria-busy');if(!HOME_SYNC_ERROR)check.setAttribute('data-state','ok');}
+  }
+  if(reading){
+    label.classList.remove('home-sync-error');label.removeAttribute('title');
+    label.textContent=HOURS_JOB_NETWORK_ERROR?'Reconectando…':'Leyendo…';
+    return;
+  }
   var stamp=hoursOutlookReadAt();
   label.classList.toggle('home-sync-error',HOME_SYNC_ERROR);
   label.innerHTML=HOME_SYNC_ERROR?'<em>error</em>':stamp?escHtml(homeInvoiceCheckedAt(stamp)):'';
@@ -273,8 +292,10 @@ async function syncHoursStatus(force,requestedPeriod,fresh){
 }
 var HOME_SYNC_OK='Correos y factura actualizados.',HOME_SYNC_RUNNING='Kairo está comprobando los correos.';
 async function refreshHomeStates(){
-  var url=hoursKairoUrl(),period=mkey(CY,CM);
-  var results=await Promise.all([syncHoursStatus(true,period,true),syncHomeInvoiceStatus(true)]);
+  var url=hoursKairoUrl(),period=mkey(CY,CM),results;
+  HOME_SYNC_BUSY=true;HOME_SYNC_ERROR=false;paintHomeSyncDate();
+  try{results=await Promise.all([syncHoursStatus(true,period,true),syncHomeInvoiceStatus(true)]);}
+  finally{HOME_SYNC_BUSY=false;paintHomeSyncDate();}
   if(url!==hoursKairoUrl())return 'La conexión con Kairo ha cambiado.';
   if(results[0]&&results[1]){
     HOURS_CACHE.lastMailSync=Date.now();hoursCacheSave();
@@ -321,6 +342,7 @@ function initHoursKairo(){
     syncReset();
     var last=HOURS_CACHE.url===hoursKairoUrl()&&HOURS_CACHE.checks&&HOURS_CACHE.checks[mkey(CY,CM)];
     if(last&&last.phase==='error'&&hoursAccessIssue(last.code))syncLine(hoursCheckMessage(last.code),'error');
+    if(homeSyncReading()){HOME_SYNC_WAIT=true;paintHomeSyncDate();}
     restore=settingsPanelBack();NAV_BACK=closeSync;dialog.showModal();
   });
   dialog.querySelector('[data-close-sync]').onclick=closeSync;
@@ -340,8 +362,9 @@ function initHoursKairo(){
     catch(e){HOME_SYNC_ERROR=true;paintHomeSyncDate();state='error';message=action===access?'No se pudo comprobar el acceso a Outlook. Revisa la conexión con Kairo.':'No se pudo sincronizar con Kairo.';}
     finally{
       action.removeAttribute('aria-busy');check.disabled=access.disabled=false;
+      var reading=action===check&&homeSyncReading();if(reading){HOME_SYNC_WAIT=true;paintHomeSyncDate();}
       if(state==='error')syncLine(message,'error');
-      else if(state){syncLine(message,'quiet');action.setAttribute('data-state',state);stateTimer=setTimeout(function(){action.removeAttribute('data-state');},4000);}
+      else if(state){syncLine(message,'quiet');if(reading)return;action.setAttribute('data-state',state);stateTimer=setTimeout(function(){action.removeAttribute('data-state');},4000);}
       if(!dialog.open&&message)showToast(message);
     }
   });

@@ -50,7 +50,7 @@ function renderHomeMonthSummary(data){
     if(data.adjustment)html+='<span class="month-stat adjustment"><span>'+(data.adjustment<0?'−':'+')+' Ajuste jornada</span><span class="ms-value">'+hours(Math.abs(data.adjustment))+'</span></span>';
     html+='</div>';
   }
-  html+='<div class="month-stat worked'+(data.off.length?' home-worked-total':'')+'" aria-label="'+data.workedDays+' días trabajados, '+hours(data.workedHours)+' trabajadas"><span class="ms-days">'+data.workedDays+' día'+(data.workedDays===1?'':'s')+' trabajado'+(data.workedDays===1?'':'s')+(data.off.length?lineTerms(data.workedBuckets):'')+'</span>'+(!data.off.length?(HOME_FORMULA_OPEN?'':total):'<strong class="ms-num">'+hours(data.workedHours)+'</strong>')+'</div>';
+  html+='<div class="month-stat worked'+(data.off.length?' home-worked-total':'')+'" aria-label="'+data.workedDays+' días trabajados, '+hours(data.workedHours)+' trabajadas"><span class="ms-days">'+data.workedDays+' día'+(data.workedDays===1?'':'s')+' trabajado'+(data.workedDays===1?'':'s')+'</span>'+(!data.off.length?(HOME_FORMULA_OPEN?'':total):'<strong class="ms-num">'+hours(data.workedHours)+'</strong>')+(data.off.length&&HOME_FORMULA_OPEN?'<span class="home-hours-terms home-worked-terms">'+homeHoursTerms(data.workedBuckets)+'</span>':'')+'</div>';
   if(!data.off.length)html+=formula+'<div class="ms-no-off"><em>* sin días no trabajados</em>'+toggle+'</div>';
   return html;
 }

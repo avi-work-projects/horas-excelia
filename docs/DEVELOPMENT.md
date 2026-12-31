@@ -260,6 +260,10 @@ de JavaScript. Los datos personales residen en el dispositivo y viajan en JSON.
   panel con borde de acento y «★ Favoritos», seguido del título «Todos los planes»; al abrir o cerrar
   paneles, `evPlanKeepInPlace` deja la casilla pulsada en su sitio (relleno inferior si la lista encoge).
   «Ver más / Ver menos» despliega una segunda fila de favoritos (hasta ocho, `EV_PLAN_FAV_OPEN` en memoria).
+- v684: en Próximos, `evTramosFilasHtml` pinta Ida y Vuelta en cuanto hay un trayecto; el que falta usa
+  `evTramoPendienteIconHtml` y la hora del evento, o «sin definir». `evHorarioSinTramos` evita repetir horas.
+  Sync Kairo muestra «Leyendo…» o «Reconectando…» hasta el resultado real, no la fecha anterior. En Home,
+  la cuenta de días trabajados va debajo del total, en una línea.
 - Formulario de eventos abierto desde la ventana de Calendario: siempre en su verde (`ev-form-cal`).
 - Estudio: el título es el conmutador Gas / Electricidad (llama roja anaranjada, rayo amarillo); Importar y
   el conmutador en el teal de Gastos del Hogar (`--hogar-accent`).
@@ -1724,16 +1728,16 @@ un bloque de calendario (día de la semana, número, mes y, debajo, cuánto falt
 tintado con el color del evento; a la derecha, el nombre neutro con su símbolo, la
 hora y la descripción (tipo de rutina, nota o categoría). Fondo blanco con borde
 del evento; el lápiz blanco con borde naranja y la ficha blanca con borde e icono
-del color del evento.
-
+del color del evento.
+
 v672: se integran los símbolos que Ángel eligió el 18/12 en la revisión con Codex (rondas de
 propuestas fuera del repositorio; Codex solo publicó las alianzas, v671): Quedar con, Reunión
 con (dos ventanas), Retransmisión y Televisión (mismo televisor), Online sin base, Partido de
 fútbol con balón, Reunión vecinal (tres vecinos con bocadillo), Sala de la escuela, Sin sala
 y la cartera de Devolución y A pagar. Se mantienen candados, paleta, bombilla e Ir al hospital.
 En el calendario de Wedding Moves cada clase vuelve a ser un círculo del color de su pareja
-(blanco con borde si no tiene), como antes de v562.
-
+(blanco con borde si no tiene), como antes de v562.
+
 v675–v676 (19/12, sesión con Kairo atascado): el robot de acceso (`tools/kairo/outlook_auth.py`)
 trata «Please enter your password» como formulario no juzgado (no como rechazo), comprueba la longitud
 del campo antes de enviar, espera a que Outlook muestre la cuenta antes de juzgar el buzón y reintenta
